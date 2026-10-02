@@ -54,4 +54,17 @@ check "authored skills: rollback restores original content" \
 check "authored skills: rollback retains extra data" \
     [ "$(cat "$skill_home/.copilot/skills/skill-create/extra.txt")" = private ]
 
+# Copilot can share the common discovery directory rather than hold another copy.
+skill_home="$tmp/sharedhome"
+mkdir -p "$skill_home/.agents/skills/skill-create" "$skill_home/.copilot"
+echo shared > "$skill_home/.agents/skills/skill-create/SKILL.md"
+ln -s "$skill_home/.agents/skills" "$skill_home/.copilot/skills"
+install_skills >/dev/null
+check "authored skills: aliased discovery folder reaches the tracked skill" \
+    [ "$skill_home/.copilot/skills/skill-create" -ef "$repo_dir/skills/skill-create" ]
+check "authored skills: aliased original backed up once" \
+    [ "$(cat "$skill_home/.agents/skills.bak/skill-create/SKILL.md")" = shared ]
+check "authored skills: no duplicate backup through directory alias" \
+    [ ! -e "$skill_home/.copilot/skills.bak" ]
+
 unit_finish
