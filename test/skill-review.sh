@@ -14,8 +14,10 @@ printf '# Fixture\n' > "$fixture/SKILL.md"
 echo '{}' > "$fixture/cspell.json"
 printf 'MIT License\n' > "$fixture/LICENCE"
 # Restrict tool discovery so the optional-tool-absent case works on any machine.
-for tool in dirname basename mktemp rm find xargs grep head sed awk; do
-    ln -s "$(command -v "$tool")" "$tools/$tool"
+for tool in dirname basename mktemp rm find xargs grep head sed awk sh; do
+    # Launch the original executable so Windows finds its adjacent runtime DLLs.
+    printf '#!/bin/sh\nexec "%s" "$@"\n' "$(command -v "$tool")" > "$tools/$tool"
+    chmod +x "$tools/$tool"
 done
 for tool in markdownlint shellcheck; do
     printf '#!/bin/sh\nexit 0\n' > "$tools/$tool"
@@ -25,12 +27,19 @@ run_review() {
     PATH="$tools" INTERNAL_MARKERS_REGEX="${test_markers:-}" SKILL_REVIEW_CONFIG='' \
         /bin/sh "$review" "$fixture" > "$tmp/review.log" 2>&1
 }
-check "skill review: optional tools absent still passes" run_review
+review_passes() {
+    if run_review; then
+        return 0
+    fi
+    cat "$tmp/review.log" >&2
+    return 1
+}
+check "skill review: optional tools absent still passes" review_passes
 check "skill review: missing spelling tool reported" grep -q 'cspell not installed' "$tmp/review.log"
 printf '#!/bin/sh\nprintf "%%s\\n" "$@" > "$SPELL_ARGS"\nexit "$SPELL_STATUS"\n' > "$tools/cspell"
 chmod +x "$tools/cspell"
 export SPELL_ARGS="$tmp/spell-args" SPELL_STATUS=0
-check "skill review: installed spelling tool succeeds" run_review
+check "skill review: installed spelling tool succeeds" review_passes
 check "skill review: hidden directories included in spelling check" grep -qx -- --dot "$SPELL_ARGS"
 SPELL_STATUS=1
 if run_review; then
@@ -38,6 +47,8 @@ if run_review; then
 else
     check "skill review: spelling failures propagated" true
 fi
+check "skill review: spelling failure reaches final report" \
+    grep -q 'Some checks failed' "$tmp/review.log"
 SPELL_STATUS=0
 test_markers=PRIVATE_FIXTURE_MARKER
 echo PRIVATE_FIXTURE_MARKER >> "$fixture/SKILL.md"
@@ -46,7 +57,9 @@ if run_review; then
 else
     check "skill review: configured private marker rejected" true
 fi
+check "skill review: configured marker failure is reported" \
+    grep -q 'Found organisation-specific markers' "$tmp/review.log"
 test_markers=
-check "skill review: blank marker regex does not match everything" run_review
+check "skill review: blank marker regex does not match everything" review_passes
 
 unit_finish
