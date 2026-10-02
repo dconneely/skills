@@ -11,7 +11,7 @@ fi
 INTERNAL_MARKERS_REGEX=${INTERNAL_MARKERS_REGEX:-}
 
 SKILL_DIR="${1:?Usage: review_skill.sh <skill-directory>}"
-SKILL_DIR="$(cd "$SKILL_DIR" && pwd)"
+SKILL_DIR="$(cd "$SKILL_DIR" && pwd -P)"
 SKILL_NAME="$(basename "$SKILL_DIR")"
 
 FAILED=0

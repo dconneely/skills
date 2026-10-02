@@ -62,4 +62,16 @@ check "skill review: configured marker failure is reported" \
 test_markers=
 check "skill review: blank marker regex does not match everything" review_passes
 
+ln -s "$fixture" "$tmp/linked-fixture"
+fixture="$tmp/linked-fixture"
+SPELL_STATUS=1
+if run_review; then
+    check "skill review: installed symlink propagates lint failures" false
+else
+    check "skill review: installed symlink propagates lint failures" true
+fi
+check "skill review: installed symlink runs Markdown checks" grep -q '^--- markdownlint ---' "$tmp/review.log"
+SPELL_STATUS=0
+check "skill review: installed symlink passes with successful tools" review_passes
+
 unit_finish
