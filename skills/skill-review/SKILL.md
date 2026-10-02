@@ -1,0 +1,130 @@
+---
+name: skill-review
+description: 'Review a Copilot skill directory for structure, naming, content quality, safety, and publish readiness. Use when asked to lint, review, check, or assess a skill before publishing or sharing.'
+allowed-tools: shell
+---
+
+# skill-review
+
+Review a skill in report-first mode and provide actionable findings without editing files unless
+explicitly requested.
+
+## When to Use This Skill
+
+- User asks to lint, review, or check a skill directory.
+- User asks whether a skill is ready to publish.
+- User asks for a standards-compliance review of `SKILL.md` and related files.
+
+## Prerequisites
+
+- `markdownlint` available in `PATH`.
+- `shellcheck` available in `PATH`.
+- Optional: `cspell` and `ruff` for additional checks.
+- Private marker checks: set `INTERNAL_MARKERS_REGEX` in the environment or copy
+  `templates/config.template.sh` to a local file and pass its path through `SKILL_REVIEW_CONFIG`.
+  Never publish populated local configuration.
+
+## Step-by-Step Workflows
+
+### Baseline Review Workflow
+
+1. Run `review_skill.sh <skill-directory>`.
+2. Report automated failures and warnings.
+3. Classify Markdown ownership before applying style findings:
+   - `SKILL.md` and `README.md` are authored.
+   - `ownership: authored` frontmatter marks an authored reference.
+   - Other Markdown with YAML frontmatter is vendored unless explicitly marked authored; do not
+     reformat it.
+   - For a reference without frontmatter, show its path and a concise content hint, then ask whether
+     it is authored or vendored. If the user confirms it is authored, add `ownership: authored`
+     frontmatter before linting it.
+4. Apply manual checklist findings from this file.
+5. Stop and wait for user approval before changing files.
+6. If asked to fix, apply targeted edits and re-run `review_skill.sh`.
+
+## Gotchas
+
+- **Report-first only**: do not edit files during the first review pass.
+- **Do not over-compress skills**: shortening docs must preserve unique rules, edge cases, and
+  operational guidance.
+- **Avoid default commit/push instructions**: skill docs should not imply the `commit` or `push` Git
+  commands as automatic workflow steps.
+- **Do not treat public technical terms as sensitive** unless they expose private internal detail.
+- **Allow installation-location comparison examples** when they compare supported directories such
+  as `~/.agents`, `~/.claude`, `~/.copilot`, and `~/.gemini`.
+
+## Troubleshooting
+
+| Issue                        | Solution                                                       |
+| ---------------------------- | -------------------------------------------------------------- |
+| `markdownlint` not found     | Install `markdownlint-cli` and re-run the review               |
+| `shellcheck` not found       | Install `shellcheck` and re-run the review                     |
+| `cspell` or `ruff` not found | Treat as optional and continue baseline review                 |
+| Review output is noisy       | Prioritise failed checks, then high-confidence manual findings |
+
+## Review Checklist
+
+### PII and private data
+
+- Real names, email addresses, or Atlassian `accountId` values.
+- Hardcoded ticket keys with real numbers (replace with `PROJ-XXXX` or `<KEY>`).
+- Long numeric IDs that appear to be internal identifiers.
+- Internal-only URL paths or identifiers that should stay private.
+
+### Secrets and credentials
+
+- API tokens, passwords, keys, or secrets.
+- URLs containing credentials or session tokens.
+- Embedded environment variable values.
+
+### Reputational and content quality
+
+- Internal codenames or unreleased names.
+- Disparaging or embarrassing wording.
+- Pompous or jargon-heavy prose; require straightforward factual language.
+- Duplicate SKILL/README content without clear purpose split.
+- Wrong or unverified install commands.
+- For cspell findings, fix likely typos first; only add words to `cspell.json` when they are valid
+  domain/project terms.
+- Use title-style headings in `SKILL.md` (for example, `## When to Use This Skill`) to align with
+  the agent-skills guidance.
+
+### Naming and Structure
+
+- Directory name matches `name` in frontmatter.
+- Verb-noun name pattern.
+- `snake_case` for shell/Python scripts.
+- Required files: `SKILL.md`, `cspell.json`, and a license file named one of: `LICENSE.txt`,
+  `LICENCE.txt`, `LICENSE.html`, `LICENCE.html`, `LICENSE.md`, `LICENCE.md`, `LICENSE`, `LICENCE`.
+- `.markdownlint.json` is optional as a per-skill override; default rules come from
+  `skill-review/assets/.markdownlint.json`.
+- Markdown ownership: lint top-level `SKILL.md`/`README.md` and references with
+  `ownership: authored` frontmatter. Treat all other frontmatter-bearing Markdown as vendored and do
+  not reformat it. Ask the user to classify frontmatter-free reference Markdown before linting it.
+- Executable scripts belong in `scripts/`.
+- Context documentation belongs in `references/`.
+- Static files used as-is belong in `assets/`.
+- Starter code/scaffolds the AI should modify belong in `templates/`.
+- `LICENCE` filename is preferred (for example `LICENCE` or `LICENCE.txt`).
+- MIT license text is preferred, but other licenses are allowed.
+- Optional files only when justified: `README.md`, `config.sh`, `templates/config.template.sh`,
+  `test_skill.sh`.
+- If `config.sh` exists, require `templates/config.template.sh` with blank values and clear
+  comments, and avoid legacy root `config.template.sh`.
+
+## Available Tools
+
+### review_skill
+
+Run automated review checks for one skill directory.
+
+- **Command**: `<SKILL_DIR>/scripts/review_skill.sh`
+- **Usage**: `review_skill.sh <skill-directory>`
+- **Example**: `review_skill.sh <TARGET_SKILL_DIR>`
+
+## References
+
+- [Agent skills instructions][instructions]
+
+[instructions]:
+  https://github.com/github/awesome-copilot/blob/30472ecf0fe34cc561df958c08501ecc5ca80ea4/instructions/agent-skills.instructions.md
