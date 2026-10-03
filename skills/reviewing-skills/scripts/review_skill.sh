@@ -108,17 +108,18 @@ check_config_template() {
     fi
 
     echo "--- Config template ---"
+    TEMPLATE_FAILED=0
     TEMPLATE_FILE="$SKILL_DIR/templates/config.template.sh"
 
     if [ ! -f "$TEMPLATE_FILE" ]; then
         echo "  Missing required file: templates/config.template.sh"
-        FAILED=1
+        FAILED=1 TEMPLATE_FAILED=1
         return
     fi
 
     if [ -f "$SKILL_DIR/config.template.sh" ]; then
         echo "  Legacy config.template.sh found at skill root (move it to templates/)."
-        FAILED=1
+        FAILED=1 TEMPLATE_FAILED=1
     fi
 
     # templates/config.template.sh must keep all assignments blank.
@@ -131,7 +132,7 @@ check_config_template() {
     ' "$TEMPLATE_FILE")
     if [ -n "$NON_EMPTY_TEMPLATE_VALUES" ]; then
         printf '  Non-empty values found in templates/config.template.sh:\n%s\n' "$NON_EMPTY_TEMPLATE_VALUES"
-        FAILED=1
+        FAILED=1 TEMPLATE_FAILED=1
     fi
 
     # Keep templates generic - no organisation-specific markers.
@@ -141,7 +142,7 @@ check_config_template() {
     fi
     if [ -n "$TEMPLATE_INTERNAL_HITS" ]; then
         printf '  Organisation-specific markers found in templates/config.template.sh:\n%s\n' "$TEMPLATE_INTERNAL_HITS"
-        FAILED=1
+        FAILED=1 TEMPLATE_FAILED=1
     fi
 
     # Require meaningful guidance comments.
@@ -149,25 +150,24 @@ check_config_template() {
     COMMENT_COUNT=$(grep -Ec '^#' "$TEMPLATE_FILE" || true)
     if [ "$ASSIGNMENT_COUNT" -gt 0 ] && [ "$COMMENT_COUNT" -lt "$ASSIGNMENT_COUNT" ]; then
         echo "  templates/config.template.sh needs more explanatory comments."
-        FAILED=1
+        FAILED=1 TEMPLATE_FAILED=1
     fi
 
-    if [ "$FAILED" -eq 0 ]; then
+    if [ "$TEMPLATE_FAILED" -eq 0 ]; then
         echo "  Passed (template exists, values are blank, comments are present)."
     fi
 }
 
 echo "=== Linting skill: $SKILL_NAME ==="
 
-# markdownlint — use per-skill override when present, otherwise central config
+# markdownlint-cli2 — the shared config is the base; markdownlint-cli2 finds a
+# skill's own .markdownlint.json itself and applies it on top. `--` makes it
+# take the paths literally rather than as globs.
 collect_authored_markdown > "$MARKDOWN_FILE_LIST"
 if [ -s "$MARKDOWN_FILE_LIST" ]; then
     echo "--- markdownlint ---"
-    MARKDOWNLINT_CONFIG="$SKILL_TOOL_DIR/assets/.markdownlint.json"
-    if [ -f "$SKILL_DIR/.markdownlint.json" ]; then
-        MARKDOWNLINT_CONFIG="$SKILL_DIR/.markdownlint.json"
-    fi
-    xargs -0 markdownlint --config "$MARKDOWNLINT_CONFIG" < "$MARKDOWN_FILE_LIST" || FAILED=1
+    xargs -0 markdownlint-cli2 --config "$SKILL_TOOL_DIR/assets/.markdownlint.json" -- \
+        < "$MARKDOWN_FILE_LIST" || FAILED=1
 fi
 
 # cspell — spell-check authored Markdown with the skill-specific dictionary

@@ -18,7 +18,7 @@ for tool in dirname basename mktemp rm find xargs grep head sed awk sh; do
     printf '#!/bin/sh\nexec "%s" "$@"\n' "$(command -v "$tool")" > "$tools/$tool"
     chmod +x "$tools/$tool"
 done
-for tool in markdownlint shellcheck; do
+for tool in markdownlint-cli2 shellcheck; do
     printf '#!/bin/sh\nexit 0\n' > "$tools/$tool"
     chmod +x "$tools/$tool"
 done

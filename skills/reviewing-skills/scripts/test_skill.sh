@@ -10,7 +10,7 @@ echo "Checking prerequisites..."
 
 MISSING=0
 
-for tool in markdownlint shellcheck; do
+for tool in markdownlint-cli2 shellcheck; do
     if command -v "$tool" >/dev/null 2>&1; then
         echo "  $tool: $(command -v "$tool")"
     else

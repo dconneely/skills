@@ -17,7 +17,7 @@ explicitly requested.
 
 ## Prerequisites
 
-- `markdownlint` available in `PATH`.
+- `markdownlint-cli2` available in `PATH` (`npm install --global markdownlint-cli2`).
 - `shellcheck` available in `PATH`.
 - Optional: `cspell` and `ruff` for additional checks.
 - Private marker checks: set `INTERNAL_MARKERS_REGEX` in the environment or copy
@@ -55,12 +55,12 @@ explicitly requested.
 
 ## Troubleshooting
 
-| Issue                        | Solution                                                       |
-| ---------------------------- | -------------------------------------------------------------- |
-| `markdownlint` not found     | Install `markdownlint-cli` and re-run the review               |
-| `shellcheck` not found       | Install `shellcheck` and re-run the review                     |
-| `cspell` or `ruff` not found | Treat as optional and continue baseline review                 |
-| Review output is noisy       | Prioritise failed checks, then high-confidence manual findings |
+| Issue                         | Solution                                                       |
+| ----------------------------- | -------------------------------------------------------------- |
+| `markdownlint-cli2` not found | Install `markdownlint-cli2` and re-run the review              |
+| `shellcheck` not found        | Install `shellcheck` and re-run the review                     |
+| `cspell` or `ruff` not found  | Treat as optional and continue baseline review                 |
+| Review output is noisy        | Prioritise failed checks, then high-confidence manual findings |
 
 ## Review Checklist
 
@@ -98,7 +98,7 @@ explicitly requested.
 - Required files: `SKILL.md` and `cspell.json`.
 - Optional license file, named one of: `LICENSE.txt`, `LICENCE.txt`, `LICENSE.html`, `LICENCE.html`,
   `LICENSE.md`, `LICENCE.md`, `LICENSE`, `LICENCE`.
-- `.markdownlint.json` is optional as a per-skill override; default rules come from
+- `.markdownlint.json` is optional: it overrides the rules it names, on top of the shared
   `reviewing-skills/assets/.markdownlint.json`.
 - Markdown ownership: lint top-level `SKILL.md`/`README.md` and references with
   `ownership: authored` frontmatter. Treat all other frontmatter-bearing Markdown as vendored and do
