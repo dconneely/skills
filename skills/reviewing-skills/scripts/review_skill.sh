@@ -63,7 +63,7 @@ check_layout() {
             break
         fi
     done
-    # A license file is optional; when one exists, prefer LICENCE with MIT text.
+    # A licence file is optional; when one exists, prefer LICENCE with MIT text.
     if [ -n "$LICENSE_FILE" ]; then
         LICENSE_BASENAME=$(basename "$LICENSE_FILE")
         case "$LICENSE_BASENAME" in
@@ -73,7 +73,7 @@ check_layout() {
                 ;;
         esac
         if ! grep -Eq 'MIT License|Permission is hereby granted, free of charge' "$LICENSE_FILE"; then
-            echo "  WARNING: MIT license text is preferred, but other licenses are allowed."
+            echo "  WARNING: MIT licence text is preferred, but other licences are allowed."
         fi
     fi
 

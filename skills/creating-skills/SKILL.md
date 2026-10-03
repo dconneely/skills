@@ -23,7 +23,7 @@ Create a new agent skill skeleton that follows the current skill authoring guide
 ## Core Capabilities
 
 1. Create a new skill directory with `SKILL.md`.
-2. Add the required baseline file `cspell.json` and, optionally, a supported license file.
+2. Add the required baseline file `cspell.json` and, optionally, a supported licence file.
 3. Add `.markdownlint.json` only when the skill needs custom markdownlint rules; otherwise rely on
    the shared review config.
 4. Write `name`/`description` frontmatter and structure sections for discovery and reliable use.
@@ -36,7 +36,7 @@ Create a new agent skill skeleton that follows the current skill authoring guide
 ### Creating a New Skill Scaffold
 
 1. Create `skills/<name>/` with `SKILL.md` frontmatter (`name`, `description`).
-2. Add `cspell.json` and, optionally, a supported license file (prefer `LICENCE` with MIT text).
+2. Add `cspell.json` and, optionally, a supported licence file (prefer `LICENCE` with MIT text).
 3. Add `.markdownlint.json` only when custom markdownlint rules are needed.
 4. Add `scripts/`, `references/`, `assets/`, and `templates/` only when each has a clear purpose.
 5. If runtime config is needed, add `config.sh` and `templates/config.template.sh`.
@@ -45,10 +45,10 @@ Create a new agent skill skeleton that follows the current skill authoring guide
 ### Applying Quality Rules
 
 1. Follow the linked agent-skills instructions as the baseline, plus the stricter rules below.
-2. A license file is optional. If provided, use a filename from this allowed set: `LICENCE`,
+2. A licence file is optional. If provided, use a filename from this allowed set: `LICENCE`,
    `LICENSE`, `LICENCE.txt`, `LICENSE.txt`, `LICENCE.md`, `LICENSE.md`, `LICENCE.html`,
    `LICENSE.html`.
-3. Prefer `LICENCE` as filename and MIT license text.
+3. Prefer `LICENCE` as filename and MIT licence text.
 4. Ensure the directory name matches frontmatter `name`. Name skills in gerund form (verb + -ing,
    for example `processing-pdfs`), consistently across the collection. Avoid vague or generic names
    (`helper`, `utils`, `documents`) and the reserved words `anthropic` and `claude`.
