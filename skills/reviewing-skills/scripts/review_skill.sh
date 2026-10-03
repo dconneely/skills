@@ -2,26 +2,36 @@
 # Run all automated linting checks on an agent skill directory.
 set -eu
 
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-SKILL_TOOL_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+skill_tool_dir="$(cd "$script_dir/.." && pwd)"
 if [ -n "${SKILL_REVIEW_CONFIG:-}" ]; then
     # shellcheck disable=SC1090
     . "$SKILL_REVIEW_CONFIG"
 fi
 INTERNAL_MARKERS_REGEX=${INTERNAL_MARKERS_REGEX:-}
 
-SKILL_DIR="${1:?Usage: review_skill.sh <skill-directory>}"
-SKILL_DIR="$(cd "$SKILL_DIR" && pwd -P)"
-SKILL_NAME="$(basename "$SKILL_DIR")"
+skill_dir="${1:?Usage: review_skill.sh <skill-directory>}"
+skill_dir="$(cd "$skill_dir" && pwd -P)"
+skill_name="$(basename "$skill_dir")"
 
-FAILED=0
-MARKDOWN_FILE_LIST=$(mktemp)
-trap 'rm -f "$MARKDOWN_FILE_LIST"' EXIT HUP INT TERM
+failed=0
+markdown_file_list=$(mktemp)
+trap 'rm -f "$markdown_file_list"' EXIT HUP INT TERM
+
+# Lists script files under $1, to depth 3, with any further find tests
+# given after it.
+find_scripts() {
+    dir=$1
+    shift
+    find "$dir" -maxdepth 3 -type f \
+        \( -name "*.sh" -o -name "*.py" -o -name "*.ps1" -o -name "*.cmd" -o -name "*.bat" -o -name "*.rb" \) \
+        "$@"
+}
 
 collect_authored_markdown() {
-    find "$SKILL_DIR" -maxdepth 1 -type f -name "*.md" -print0
-    if [ -d "$SKILL_DIR/references" ]; then
-        find "$SKILL_DIR/references" -type f -name "*.md" -exec sh -c '
+    find "$skill_dir" -maxdepth 1 -type f -name "*.md" -print0
+    if [ -d "$skill_dir/references" ]; then
+        find "$skill_dir/references" -type f -name "*.md" -exec sh -c '
             for file do
                 if grep -qx "ownership: authored" "$file"; then
                     printf "%s\0" "$file"
@@ -32,9 +42,9 @@ collect_authored_markdown() {
 }
 
 report_ambiguous_reference_markdown() {
-    [ -d "$SKILL_DIR/references" ] || return 0
+    [ -d "$skill_dir/references" ] || return 0
 
-    AMBIGUOUS=$(find "$SKILL_DIR/references" -type f -name "*.md" -exec sh -c '
+    ambiguous=$(find "$skill_dir/references" -type f -name "*.md" -exec sh -c '
         for file do
             if ! grep -qx "ownership: authored" "$file" \
                 && [ "$(sed -n "1p" "$file")" != "---" ]; then
@@ -43,139 +53,137 @@ report_ambiguous_reference_markdown() {
             fi
         done
     ' sh {} +)
-    if [ -n "$AMBIGUOUS" ]; then
+    if [ -n "$ambiguous" ]; then
         printf '%s\n%s\n' \
             '  WARNING: unclassified reference Markdown (ask whether each file is authored or vendored):' \
-            "$AMBIGUOUS"
+            "$ambiguous"
     fi
 }
 
 check_layout() {
     echo "--- Layout checks ---"
 
-    LICENSE_FILE=""
+    license_file=""
     for candidate in \
         LICENSE.txt LICENCE.txt LICENSE.html LICENCE.html \
         LICENSE.md LICENCE.md LICENSE LICENCE
     do
-        if [ -f "$SKILL_DIR/$candidate" ]; then
-            LICENSE_FILE="$SKILL_DIR/$candidate"
+        if [ -f "$skill_dir/$candidate" ]; then
+            license_file="$skill_dir/$candidate"
             break
         fi
     done
     # A licence file is optional; when one exists, prefer LICENCE with MIT text.
-    if [ -n "$LICENSE_FILE" ]; then
-        LICENSE_BASENAME=$(basename "$LICENSE_FILE")
-        case "$LICENSE_BASENAME" in
+    if [ -n "$license_file" ]; then
+        license_basename=$(basename "$license_file")
+        case "$license_basename" in
             LICENCE|LICENCE.txt|LICENCE.md|LICENCE.html) : ;;
             *)
                 echo "  WARNING: Prefer using LICENCE as the filename."
                 ;;
         esac
-        if ! grep -Eq 'MIT License|Permission is hereby granted, free of charge' "$LICENSE_FILE"; then
+        if ! grep -Eq 'MIT License|Permission is hereby granted, free of charge' "$license_file"; then
             echo "  WARNING: MIT licence text is preferred, but other licences are allowed."
         fi
     fi
 
-    EXEC_SCRIPTS_OUTSIDE=$(find "$SKILL_DIR" -maxdepth 3 -type f -perm -111 \
-        \( -name "*.sh" -o -name "*.py" -o -name "*.ps1" -o -name "*.cmd" -o -name "*.bat" -o -name "*.rb" \) \
-        ! -path "$SKILL_DIR/scripts/*")
-    if [ -n "$EXEC_SCRIPTS_OUTSIDE" ]; then
-        printf '  Executable scripts outside scripts/ (move these into scripts/):\n%s\n' "$EXEC_SCRIPTS_OUTSIDE"
-        FAILED=1
+    exec_scripts_outside=$(find_scripts "$skill_dir" -perm -111 ! -path "$skill_dir/scripts/*")
+    if [ -n "$exec_scripts_outside" ]; then
+        printf '  Executable scripts outside scripts/ (move these into scripts/):\n%s\n' "$exec_scripts_outside"
+        failed=1
     fi
 
-    DOCS_OUTSIDE=$(find "$SKILL_DIR" -maxdepth 4 -type f -name "*.md" \
-        ! -path "$SKILL_DIR/references/*" ! -name "SKILL.md" ! -name "README.md" \
+    docs_outside=$(find "$skill_dir" -maxdepth 4 -type f -name "*.md" \
+        ! -path "$skill_dir/references/*" ! -name "SKILL.md" ! -name "README.md" \
         ! -name "LICENCE.md" ! -name "LICENSE.md")
-    if [ -n "$DOCS_OUTSIDE" ]; then
-        printf '  Context docs outside references/ (move these into references/):\n%s\n' "$DOCS_OUTSIDE"
-        FAILED=1
+    if [ -n "$docs_outside" ]; then
+        printf '  Context docs outside references/ (move these into references/):\n%s\n' "$docs_outside"
+        failed=1
     fi
 
-    STATIC_OUTSIDE=$(find "$SKILL_DIR" -maxdepth 4 -type f \
+    static_outside=$(find "$skill_dir" -maxdepth 4 -type f \
         \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" -o -name "*.gif" -o -name "*.svg" -o -name "*.pdf" -o -name "*.pptx" -o -name "*.ttf" -o -name "*.otf" \) \
-        ! -path "$SKILL_DIR/assets/*")
-    if [ -n "$STATIC_OUTSIDE" ]; then
-        printf '  Static files outside assets/ (move these into assets/):\n%s\n' "$STATIC_OUTSIDE"
-        FAILED=1
+        ! -path "$skill_dir/assets/*")
+    if [ -n "$static_outside" ]; then
+        printf '  Static files outside assets/ (move these into assets/):\n%s\n' "$static_outside"
+        failed=1
     fi
 }
 
 check_config_template() {
-    if [ ! -f "$SKILL_DIR/config.sh" ]; then
+    if [ ! -f "$skill_dir/config.sh" ]; then
         return
     fi
 
     echo "--- Config template ---"
-    TEMPLATE_FAILED=0
-    TEMPLATE_FILE="$SKILL_DIR/templates/config.template.sh"
+    template_failed=0
+    template_file="$skill_dir/templates/config.template.sh"
 
-    if [ ! -f "$TEMPLATE_FILE" ]; then
+    if [ ! -f "$template_file" ]; then
         echo "  Missing required file: templates/config.template.sh"
-        FAILED=1 TEMPLATE_FAILED=1
+        failed=1 template_failed=1
         return
     fi
 
-    if [ -f "$SKILL_DIR/config.template.sh" ]; then
+    if [ -f "$skill_dir/config.template.sh" ]; then
         echo "  config.template.sh found at skill root (it belongs in templates/)."
-        FAILED=1 TEMPLATE_FAILED=1
+        failed=1 template_failed=1
     fi
 
     # templates/config.template.sh must keep all assignments blank.
-    NON_EMPTY_TEMPLATE_VALUES=$(awk -F= '
+    non_empty_template_values=$(awk -F= '
         /^[A-Z_][A-Z0-9_]*=/ {
             v=$2
             gsub(/[[:space:]]/, "", v)
             if (v != "\"\"" && v != "\047\047") print NR ":" $0
         }
-    ' "$TEMPLATE_FILE")
-    if [ -n "$NON_EMPTY_TEMPLATE_VALUES" ]; then
-        printf '  Non-empty values found in templates/config.template.sh:\n%s\n' "$NON_EMPTY_TEMPLATE_VALUES"
-        FAILED=1 TEMPLATE_FAILED=1
+    ' "$template_file")
+    if [ -n "$non_empty_template_values" ]; then
+        printf '  Non-empty values found in templates/config.template.sh:\n%s\n' "$non_empty_template_values"
+        failed=1 template_failed=1
     fi
 
     # Keep templates generic - no organisation-specific markers.
-    TEMPLATE_INTERNAL_HITS=
+    template_internal_hits=
     if [ -n "$INTERNAL_MARKERS_REGEX" ]; then
-        TEMPLATE_INTERNAL_HITS=$(grep -En "$INTERNAL_MARKERS_REGEX" "$TEMPLATE_FILE" || true)
+        template_internal_hits=$(grep -En "$INTERNAL_MARKERS_REGEX" "$template_file" || true)
     fi
-    if [ -n "$TEMPLATE_INTERNAL_HITS" ]; then
-        printf '  Organisation-specific markers found in templates/config.template.sh:\n%s\n' "$TEMPLATE_INTERNAL_HITS"
-        FAILED=1 TEMPLATE_FAILED=1
+    if [ -n "$template_internal_hits" ]; then
+        printf '  Organisation-specific markers found in templates/config.template.sh:\n%s\n' "$template_internal_hits"
+        failed=1 template_failed=1
     fi
 
     # Require meaningful guidance comments.
-    ASSIGNMENT_COUNT=$(grep -Ec '^[A-Z_][A-Z0-9_]*=' "$TEMPLATE_FILE" || true)
-    COMMENT_COUNT=$(grep -Ec '^#' "$TEMPLATE_FILE" || true)
-    if [ "$ASSIGNMENT_COUNT" -gt 0 ] && [ "$COMMENT_COUNT" -lt "$ASSIGNMENT_COUNT" ]; then
+    assignment_count=$(grep -Ec '^[A-Z_][A-Z0-9_]*=' "$template_file" || true)
+    comment_count=$(grep -Ec '^#' "$template_file" || true)
+    if [ "$assignment_count" -gt 0 ] && [ "$comment_count" -lt "$assignment_count" ]; then
         echo "  templates/config.template.sh needs more explanatory comments."
-        FAILED=1 TEMPLATE_FAILED=1
+        failed=1 template_failed=1
     fi
 
-    if [ "$TEMPLATE_FAILED" -eq 0 ]; then
+    if [ "$template_failed" -eq 0 ]; then
         echo "  Passed (template exists, values are blank, comments are present)."
     fi
 }
 
-echo "=== Linting skill: $SKILL_NAME ==="
+echo "=== Linting skill: $skill_name ==="
 
 # markdownlint-cli2 — the shared config is the base; markdownlint-cli2 finds a
 # skill's own .markdownlint.json itself and applies it on top. `--` makes it
 # take the paths literally rather than as globs.
-collect_authored_markdown > "$MARKDOWN_FILE_LIST"
-if [ -s "$MARKDOWN_FILE_LIST" ]; then
+collect_authored_markdown > "$markdown_file_list"
+if [ -s "$markdown_file_list" ]; then
     echo "--- markdownlint ---"
-    xargs -0 markdownlint-cli2 --config "$SKILL_TOOL_DIR/assets/.markdownlint.json" -- \
-        < "$MARKDOWN_FILE_LIST" || FAILED=1
+    xargs -0 markdownlint-cli2 --config "$skill_tool_dir/assets/.markdownlint.json" -- \
+        < "$markdown_file_list" || failed=1
 fi
 
 # CSpell — spell-check authored Markdown with the skill-specific dictionary
-if [ -s "$MARKDOWN_FILE_LIST" ] && command -v cspell >/dev/null 2>&1; then
+if [ -s "$markdown_file_list" ] && command -v cspell >/dev/null 2>&1; then
     echo "--- cspell ---"
     xargs -0 cspell lint --dot --no-progress \
-        --config "$SKILL_DIR/cspell.json" < "$MARKDOWN_FILE_LIST" || FAILED=1
-elif [ -s "$MARKDOWN_FILE_LIST" ]; then
+        --config "$skill_dir/cspell.json" < "$markdown_file_list" || failed=1
+elif [ -s "$markdown_file_list" ]; then
     echo "  cspell not installed; spelling checks skipped."
 fi
 
@@ -183,30 +191,29 @@ echo "--- Markdown ownership ---"
 report_ambiguous_reference_markdown
 
 # ShellCheck
-if find "$SKILL_DIR" -maxdepth 3 -name "*.sh" -type f | grep -q .; then
+if find "$skill_dir" -maxdepth 3 -name "*.sh" -type f | grep -q .; then
     echo "--- ShellCheck ---"
     # shellcheck disable=SC2016
-    find "$SKILL_DIR" -maxdepth 3 -name "*.sh" -type f -print0 | xargs -0 shellcheck -x || FAILED=1
+    find "$skill_dir" -maxdepth 3 -name "*.sh" -type f -print0 | xargs -0 shellcheck -x || failed=1
 fi
 
 # Executable bit check
-if [ -d "$SKILL_DIR/scripts" ]; then
+if [ -d "$skill_dir/scripts" ]; then
     echo "--- Executable bit ---"
-    NON_EXEC=$(find "$SKILL_DIR/scripts" -maxdepth 3 -type f \
-        \( -name "*.sh" -o -name "*.py" -o -name "*.ps1" -o -name "*.cmd" -o -name "*.bat" -o -name "*.rb" \) \
+    non_exec=$(find_scripts "$skill_dir/scripts" \
         | while IFS= read -r f; do [ -x "$f" ] || printf '%s\n' "$f"; done)
-    if [ -n "$NON_EXEC" ]; then
-        printf '  NOT executable:\n%s\n' "$NON_EXEC"
-        FAILED=1
+    if [ -n "$non_exec" ]; then
+        printf '  NOT executable:\n%s\n' "$non_exec"
+        failed=1
     fi
 fi
 
 # Ruff (Python)
-if find "$SKILL_DIR" -maxdepth 3 -name "*.py" -type f | grep -q .; then
+if find "$skill_dir" -maxdepth 3 -name "*.py" -type f | grep -q .; then
     if command -v ruff >/dev/null 2>&1; then
         echo "--- ruff ---"
-        find "$SKILL_DIR" -maxdepth 3 -name "*.py" -type f -print0 |
-            xargs -0 ruff check --no-cache || FAILED=1
+        find "$skill_dir" -maxdepth 3 -name "*.py" -type f -print0 |
+            xargs -0 ruff check --no-cache || failed=1
     else
         echo "  ruff not installed; Python checks skipped."
     fi
@@ -217,47 +224,47 @@ check_layout
 
 # Heuristic scan for hardcoded identifiers (informational only)
 echo "--- Heuristic scan ---"
-TICKET_HITS=$(grep -rEn '[A-Z]{2,10}-[0-9]{3,}' "$SKILL_DIR" \
+ticket_hits=$(grep -rEn '[A-Z]{2,10}-[0-9]{3,}' "$skill_dir" \
     --include='*.md' --include='*.sh' --include='*.py' 2>/dev/null \
     | grep -vE 'XXXX|<KEY>' || true)
-ID_HITS=$(grep -rEn '[0-9]{7,}' "$SKILL_DIR" \
+id_hits=$(grep -rEn '[0-9]{7,}' "$skill_dir" \
     --include='*.md' --include='*.sh' --include='*.py' 2>/dev/null \
     | grep -vE '^[^:]+:[0-9]+:sourceURL:' || true)
-ABSOLUTE_PATH_HITS=$(grep -rEn '(^|[^[:alnum:]_])(~\/|\/(Users|home)\/)' "$SKILL_DIR" \
+absolute_path_hits=$(grep -rEn '(^|[^[:alnum:]_])(~\/|\/(Users|home)\/)' "$skill_dir" \
     --include='*.md' --include='*.sh' --include='*.py' --include='*.json' 2>/dev/null \
     | grep -vE '```|example|Example|README' \
     | grep -vE '~\/\.(agents|claude|copilot|gemini)' \
     | grep -vE '/references/agent-skills\.instructions\.md:' || true)
-GIT_WORKFLOW_HITS=$(grep -rEn '\bgit[[:space:]]+(commit|push)\b' "$SKILL_DIR" \
+git_workflow_hits=$(grep -rEn '\bgit[[:space:]]+(commit|push)\b' "$skill_dir" \
     --include='*.md' --include='*.sh' --include='*.py' 2>/dev/null || true)
 
-if [ -n "$TICKET_HITS" ]; then
-    printf '  WARNING: possible hardcoded ticket keys:\n%s\n' "$TICKET_HITS" | head -5
+if [ -n "$ticket_hits" ]; then
+    printf '  WARNING: possible hardcoded ticket keys:\n%s\n' "$ticket_hits" | head -5
 fi
-if [ -n "$ID_HITS" ]; then
-    printf '  WARNING: long numeric literals (possible hardcoded IDs):\n%s\n' "$ID_HITS" | head -5
+if [ -n "$id_hits" ]; then
+    printf '  WARNING: long numeric literals (possible hardcoded IDs):\n%s\n' "$id_hits" | head -5
 fi
-if [ -n "$ABSOLUTE_PATH_HITS" ]; then
-    printf '  WARNING: possible absolute paths:\n%s\n' "$ABSOLUTE_PATH_HITS" | head -5
+if [ -n "$absolute_path_hits" ]; then
+    printf '  WARNING: possible absolute paths:\n%s\n' "$absolute_path_hits" | head -5
 fi
-if [ -n "$GIT_WORKFLOW_HITS" ]; then
-    printf '  WARNING: possible commit/push instructions:\n%s\n' "$GIT_WORKFLOW_HITS" | head -5
+if [ -n "$git_workflow_hits" ]; then
+    printf '  WARNING: possible commit/push instructions:\n%s\n' "$git_workflow_hits" | head -5
 fi
-[ -z "$TICKET_HITS" ] && [ -z "$ID_HITS" ] && [ -z "$ABSOLUTE_PATH_HITS" ] && [ -z "$GIT_WORKFLOW_HITS" ] && echo "  No obvious issues found."
+[ -z "$ticket_hits" ] && [ -z "$id_hits" ] && [ -z "$absolute_path_hits" ] && [ -z "$git_workflow_hits" ] && echo "  No obvious issues found."
 echo "  Note: manual review for PII, secrets, and reputational risk required."
 echo "  See SKILL.md for the full checklist."
 
 # Organisation-specific marker isolation check (must stay in config.sh)
 echo "--- Internal marker isolation ---"
-INTERNAL_HITS=
+internal_hits=
 if [ -n "$INTERNAL_MARKERS_REGEX" ]; then
-    INTERNAL_HITS=$(grep -rEn "$INTERNAL_MARKERS_REGEX" "$SKILL_DIR" \
+    internal_hits=$(grep -rEn "$INTERNAL_MARKERS_REGEX" "$skill_dir" \
     --include='*.md' --include='*.sh' --include='*.py' --include='*.json' \
         --exclude='config.sh' || true)
 fi
-if [ -n "$INTERNAL_HITS" ]; then
-    printf '  Found organisation-specific markers outside config.sh:\n%s\n' "$INTERNAL_HITS" | head -5
-    FAILED=1
+if [ -n "$internal_hits" ]; then
+    printf '  Found organisation-specific markers outside config.sh:\n%s\n' "$internal_hits" | head -5
+    failed=1
 else
     echo "  Passed (no organisation-specific markers outside config.sh)."
 fi
@@ -266,17 +273,17 @@ fi
 # no file changes). Recurse through the whole skill directory, not just the
 # top level, since caches can appear under scripts/ or other subdirectories.
 echo "--- Cache directories ---"
-CACHE_DIRS=$(find "$SKILL_DIR" -type d \( -name "__pycache__" -o -name ".ruff_cache" \))
-CACHE_FILES=$(find "$SKILL_DIR" -type f -name ".DS_Store")
-CACHE_HITS=$(printf '%s\n%s' "$CACHE_DIRS" "$CACHE_FILES" | sed '/^$/d')
-if [ -n "$CACHE_HITS" ]; then
-    printf '  Found generated cache directories/files (manual cleanup required):\n%s\n' "$CACHE_HITS"
+cache_dirs=$(find "$skill_dir" -type d \( -name "__pycache__" -o -name ".ruff_cache" \))
+cache_files=$(find "$skill_dir" -type f -name ".DS_Store")
+cache_hits=$(printf '%s\n%s' "$cache_dirs" "$cache_files" | sed '/^$/d')
+if [ -n "$cache_hits" ]; then
+    printf '  Found generated cache directories/files (manual cleanup required):\n%s\n' "$cache_hits"
 else
     echo "  No cache directories or artefact files found."
 fi
 
 echo ""
-if [ "$FAILED" -eq 0 ]; then
+if [ "$failed" -eq 0 ]; then
     echo "=== All checks passed ==="
 else
     echo "=== Some checks failed ==="
