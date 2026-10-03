@@ -75,7 +75,7 @@ Create a new agent skill skeleton that follows the current skill authoring guide
 - **Do not** put executable tools outside `scripts/`.
 - **Do not** put context docs outside `references/`.
 - **Do not** treat `templates/` as a dump folder; include only files the AI is expected to modify.
-- **Do not** keep a legacy root `config.template.sh`; use `templates/config.template.sh`.
+- **Do not** put `config.template.sh` at the skill root; it belongs in `templates/`.
 - **Do not** skip running `reviewing-skills` before considering a scaffold complete.
 
 ## Troubleshooting

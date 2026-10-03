@@ -112,7 +112,7 @@ explicitly requested.
 - Optional files only when justified: `README.md`, `config.sh`, `templates/config.template.sh`,
   `test_skill.sh`.
 - If `config.sh` exists, require `templates/config.template.sh` with blank values and clear
-  comments, and avoid legacy root `config.template.sh`.
+  comments, and no `config.template.sh` at the skill root.
 
 ## Available Tools
 

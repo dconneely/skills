@@ -118,7 +118,7 @@ check_config_template() {
     fi
 
     if [ -f "$SKILL_DIR/config.template.sh" ]; then
-        echo "  Legacy config.template.sh found at skill root (move it to templates/)."
+        echo "  config.template.sh found at skill root (it belongs in templates/)."
         FAILED=1 TEMPLATE_FAILED=1
     fi
 
