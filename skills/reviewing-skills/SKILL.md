@@ -47,8 +47,8 @@ explicitly requested.
 - **Report-first only**: do not edit files during the first review pass.
 - **Do not over-compress skills**: shortening docs must preserve unique rules, edge cases, and
   operational guidance.
-- **Avoid default commit/push instructions**: skill docs should not imply the `commit` or `push` Git
-  commands as automatic workflow steps.
+- **Avoid default commit/push instructions**: skill docs should not present the `commit` or `push`
+  Git commands as automatic workflow steps.
 - **Do not treat public technical terms as sensitive** unless they expose private internal detail.
 - **Allow installation-location comparison examples** when they compare supported directories such
   as `~/.agents`, `~/.claude`, `~/.copilot`, and `~/.gemini`.
