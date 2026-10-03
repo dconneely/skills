@@ -84,7 +84,7 @@ explicitly requested.
 - Pompous or jargon-heavy prose; require straightforward factual language.
 - Duplicate SKILL/README content without clear purpose split.
 - Wrong or unverified install commands.
-- For cspell findings, fix likely typos first; only add words to `cspell.json` when they are valid
+- For CSpell findings, fix likely typos first; only add words to `cspell.json` when they are valid
   domain/project terms.
 - Use title-style headings in `SKILL.md` (for example, `## When to Use This Skill`) to align with
   the agent-skills guidance.

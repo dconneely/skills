@@ -53,7 +53,7 @@ Create a new agent skill skeleton that follows the current skill authoring guide
    for example `processing-pdfs`), consistently across the collection. Avoid vague or generic names
    (`helper`, `utils`, `documents`) and the reserved words `anthropic` and `claude`.
 5. Use title-style headings in `SKILL.md`.
-6. Treat cspell as a quality gate: fix likely typos first, then add only justified domain terms to
+6. Treat CSpell as a quality gate: fix likely typos first, then add only justified domain terms to
    `cspell.json`.
 7. Keep shell/Python scripts in `snake_case`; executable scripts in `scripts/`, context docs in
    `references/`, static files in `assets/`, and modifiable starter code in `templates/`.

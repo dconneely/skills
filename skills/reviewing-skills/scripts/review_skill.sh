@@ -170,7 +170,7 @@ if [ -s "$MARKDOWN_FILE_LIST" ]; then
         < "$MARKDOWN_FILE_LIST" || FAILED=1
 fi
 
-# cspell — spell-check authored Markdown with the skill-specific dictionary
+# CSpell — spell-check authored Markdown with the skill-specific dictionary
 if [ -s "$MARKDOWN_FILE_LIST" ] && command -v cspell >/dev/null 2>&1; then
     echo "--- cspell ---"
     xargs -0 cspell lint --dot --no-progress \
@@ -201,7 +201,7 @@ if [ -d "$SKILL_DIR/scripts" ]; then
     fi
 fi
 
-# ruff (Python)
+# Ruff (Python)
 if find "$SKILL_DIR" -maxdepth 3 -name "*.py" -type f | grep -q .; then
     if command -v ruff >/dev/null 2>&1; then
         echo "--- ruff ---"
