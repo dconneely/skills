@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run all automated linting checks on a Copilot CLI skill directory.
+# Run all automated linting checks on an agent skill directory.
 set -eu
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"

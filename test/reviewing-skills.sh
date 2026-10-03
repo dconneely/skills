@@ -6,7 +6,7 @@ set -e
 . "$(dirname "$0")/common.sh"
 unit_init "$0"
 
-review="$repo_dir/skills/skill-review/scripts/review_skill.sh"
+review="$repo_dir/skills/reviewing-skills/scripts/review_skill.sh"
 fixture="$tmp/fixture"
 tools="$tmp/tools"
 mkdir -p "$fixture" "$tools"

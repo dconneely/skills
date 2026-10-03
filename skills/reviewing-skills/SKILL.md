@@ -1,10 +1,10 @@
 ---
-name: skill-review
-description: 'Review a Copilot skill directory for structure, naming, content quality, safety, and publish readiness. Use when asked to lint, review, check, or assess a skill before publishing or sharing.'
+name: reviewing-skills
+description: 'Review an agent skill directory for structure, naming, content quality, safety, and publish readiness. Use when asked to lint, review, check, or assess a skill before publishing or sharing.'
 allowed-tools: shell
 ---
 
-# skill-review
+# reviewing-skills
 
 Review a skill in report-first mode and provide actionable findings without editing files unless
 explicitly requested.
@@ -92,13 +92,14 @@ explicitly requested.
 ### Naming and Structure
 
 - Directory name matches `name` in frontmatter.
-- Verb-noun name pattern.
+- Gerund-form name (verb + -ing, for example `processing-pdfs`), consistent with the other skills;
+  no vague or generic names, and no reserved words `anthropic` or `claude`.
 - `snake_case` for shell/Python scripts.
 - Required files: `SKILL.md` and `cspell.json`.
 - Optional license file, named one of: `LICENSE.txt`, `LICENCE.txt`, `LICENSE.html`, `LICENCE.html`,
   `LICENSE.md`, `LICENCE.md`, `LICENSE`, `LICENCE`.
 - `.markdownlint.json` is optional as a per-skill override; default rules come from
-  `skill-review/assets/.markdownlint.json`.
+  `reviewing-skills/assets/.markdownlint.json`.
 - Markdown ownership: lint top-level `SKILL.md`/`README.md` and references with
   `ownership: authored` frontmatter. Treat all other frontmatter-bearing Markdown as vendored and do
   not reformat it. Ask the user to classify frontmatter-free reference Markdown before linting it.

@@ -1,12 +1,12 @@
 ---
-name: skill-create
-description: Create or scaffold a new Copilot skill directory with valid frontmatter, clear discovery description, required files, and optional resources. Use when asked to create a new skill or bootstrap skill documentation.
+name: creating-skills
+description: Create or scaffold a new agent skill directory with valid frontmatter, clear discovery description, required files, and optional resources. Use when asked to create a new skill or bootstrap skill documentation.
 allowed-tools: shell
 ---
 
-# skill-create
+# creating-skills
 
-Create a new Copilot skill skeleton that follows the current skill authoring guidelines.
+Create a new agent skill skeleton that follows the current skill authoring guidelines.
 
 ## When to Use This Skill
 
@@ -40,17 +40,18 @@ Create a new Copilot skill skeleton that follows the current skill authoring gui
 3. Add `.markdownlint.json` only when custom markdownlint rules are needed.
 4. Add `scripts/`, `references/`, `assets/`, and `templates/` only when each has a clear purpose.
 5. If runtime config is needed, add `config.sh` and `templates/config.template.sh`.
-6. Run `skill-review` against the new skill and fix findings.
+6. Run `reviewing-skills` against the new skill and fix findings.
 
 ### Applying Quality Rules
 
-1. Follow the linked agent-skills instructions as the baseline and apply stricter local adaptations
-   in this repo.
+1. Follow the linked agent-skills instructions as the baseline, plus the stricter rules below.
 2. A license file is optional. If provided, use a filename from this allowed set: `LICENCE`,
    `LICENSE`, `LICENCE.txt`, `LICENSE.txt`, `LICENCE.md`, `LICENSE.md`, `LICENCE.html`,
    `LICENSE.html`.
 3. Prefer `LICENCE` as filename and MIT license text.
-4. Ensure the directory name matches frontmatter `name` and uses a verb-noun pattern.
+4. Ensure the directory name matches frontmatter `name`. Name skills in gerund form (verb + -ing,
+   for example `processing-pdfs`), consistently across the collection. Avoid vague or generic names
+   (`helper`, `utils`, `documents`) and the reserved words `anthropic` and `claude`.
 5. Use title-style headings in `SKILL.md`.
 6. Treat cspell as a quality gate: fix likely typos first, then add only justified domain terms to
    `cspell.json`.
@@ -61,7 +62,7 @@ Create a new Copilot skill skeleton that follows the current skill authoring gui
 9. Keep the description specific and keep content factual, concise, and actionable.
 10. Mark locally maintained Markdown under `references/` with `ownership: authored` YAML
     frontmatter. Preserve a third-party source's frontmatter (including `sourceURL`) so
-    `skill-review` treats it as vendored and does not reformat it.
+    `reviewing-skills` treats it as vendored and does not reformat it.
 
 ## Available Tools
 
@@ -75,13 +76,13 @@ Create a new Copilot skill skeleton that follows the current skill authoring gui
 - **Do not** put context docs outside `references/`.
 - **Do not** treat `templates/` as a dump folder; include only files the AI is expected to modify.
 - **Do not** keep a legacy root `config.template.sh`; use `templates/config.template.sh`.
-- **Do not** skip running `skill-review` before considering a scaffold complete.
+- **Do not** skip running `reviewing-skills` before considering a scaffold complete.
 
 ## Troubleshooting
 
 | Issue                                           | Solution                                                                                        |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Skill passes basic lint but fails review checks | Run `skill-review` and fix layout, naming, and policy findings.                                 |
+| Skill passes basic lint but fails review checks | Run `reviewing-skills` and fix layout, naming, and policy findings.                             |
 | Config template is flagged                      | Ensure `templates/config.template.sh` exists, values are blank, and comments explain variables. |
 | Skill content is too large/noisy                | Keep core instructions in `SKILL.md` and move detail to `references/`.                          |
 

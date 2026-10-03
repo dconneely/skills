@@ -20,50 +20,50 @@ dry_run=0
 install_skills >/dev/null
 check "authored skills: absent Copilot left alone" [ ! -e "$skill_home/.copilot" ]
 check "authored skills: absent Claude left alone" [ ! -e "$skill_home/.claude" ]
-for skill in skill-create skill-review; do
+for skill in creating-skills reviewing-skills; do
     check "authored skills: $skill discoverable through shared link" \
         [ "$skill_home/.agents/skills/$skill/SKILL.md" -ef "$repo_dir/skills/$skill/SKILL.md" ]
 done
 
-mkdir -p "$skill_home/.copilot/skills/skill-create" "$skill_home/.claude/skills"
-echo fixture > "$skill_home/.copilot/skills/skill-create/SKILL.md"
-echo private > "$skill_home/.copilot/skills/skill-create/extra.txt"
+mkdir -p "$skill_home/.copilot/skills/creating-skills" "$skill_home/.claude/skills"
+echo fixture > "$skill_home/.copilot/skills/creating-skills/SKILL.md"
+echo private > "$skill_home/.copilot/skills/creating-skills/extra.txt"
 dry_run=1
 install_skills >/dev/null
 check "authored skills: conflicting folder survives dry run" \
-    [ "$(cat "$skill_home/.copilot/skills/skill-create/extra.txt")" = private ]
+    [ "$(cat "$skill_home/.copilot/skills/creating-skills/extra.txt")" = private ]
 dry_run=0
 install_skills >/dev/null
 check "authored skills: whole conflicting folder preserved outside discovery" \
-    [ "$(cat "$skill_home/.copilot/skills.bak/skill-create/extra.txt")" = private ]
+    [ "$(cat "$skill_home/.copilot/skills.bak/creating-skills/extra.txt")" = private ]
 for agent in .agents .copilot .claude; do
-    for skill in skill-create skill-review; do
+    for skill in creating-skills reviewing-skills; do
         check "authored skills: $agent/$skill linked" \
             [ "$skill_home/$agent/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     done
 done
 install_skills >/dev/null
 check "authored skills: repeated install makes no extra backup" \
-    [ ! -e "$skill_home/.copilot/skills.bak/skill-create.1" ]
+    [ ! -e "$skill_home/.copilot/skills.bak/creating-skills.1" ]
 
 # Roll back only the tested skill; the original folder includes all private data.
-rm "$skill_home/.copilot/skills/skill-create"
-mv "$skill_home/.copilot/skills.bak/skill-create" "$skill_home/.copilot/skills/skill-create"
+rm "$skill_home/.copilot/skills/creating-skills"
+mv "$skill_home/.copilot/skills.bak/creating-skills" "$skill_home/.copilot/skills/creating-skills"
 check "authored skills: rollback restores original content" \
-    [ "$(cat "$skill_home/.copilot/skills/skill-create/SKILL.md")" = fixture ]
+    [ "$(cat "$skill_home/.copilot/skills/creating-skills/SKILL.md")" = fixture ]
 check "authored skills: rollback retains extra data" \
-    [ "$(cat "$skill_home/.copilot/skills/skill-create/extra.txt")" = private ]
+    [ "$(cat "$skill_home/.copilot/skills/creating-skills/extra.txt")" = private ]
 
 # Copilot can share the common discovery directory rather than hold another copy.
 skill_home="$tmp/sharedhome"
-mkdir -p "$skill_home/.agents/skills/skill-create" "$skill_home/.copilot"
-echo shared > "$skill_home/.agents/skills/skill-create/SKILL.md"
+mkdir -p "$skill_home/.agents/skills/creating-skills" "$skill_home/.copilot"
+echo shared > "$skill_home/.agents/skills/creating-skills/SKILL.md"
 ln -s "$skill_home/.agents/skills" "$skill_home/.copilot/skills"
 install_skills >/dev/null
 check "authored skills: aliased discovery folder reaches the tracked skill" \
-    [ "$skill_home/.copilot/skills/skill-create" -ef "$repo_dir/skills/skill-create" ]
+    [ "$skill_home/.copilot/skills/creating-skills" -ef "$repo_dir/skills/creating-skills" ]
 check "authored skills: aliased original backed up once" \
-    [ "$(cat "$skill_home/.agents/skills.bak/skill-create/SKILL.md")" = shared ]
+    [ "$(cat "$skill_home/.agents/skills.bak/creating-skills/SKILL.md")" = shared ]
 check "authored skills: no duplicate backup through directory alias" \
     [ ! -e "$skill_home/.copilot/skills.bak" ]
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# test_skill.sh - Smoke tests for the skill-review skill
+# test_skill.sh - Smoke tests for the reviewing-skills skill
 
 set -eu
 
@@ -28,10 +28,10 @@ for tool in cspell ruff; do
 done
 
 if [ "$MISSING" -ne 0 ]; then
-    echo "Required prerequisites missing. See README.md."
+    echo "Required prerequisites missing. See Prerequisites in SKILL.md."
     exit 1
 fi
 
 echo
-echo "Smoke test: reviewing skill-review itself..."
+echo "Smoke test: reviewing reviewing-skills itself..."
 "$SCRIPT_DIR/review_skill.sh" "$SKILL_DIR"
