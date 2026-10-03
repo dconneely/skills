@@ -48,7 +48,7 @@ Create a new agent skill skeleton that follows the current skill authoring guide
 2. A licence file is optional. If provided, use a filename from this allowed set: `LICENCE`,
    `LICENSE`, `LICENCE.txt`, `LICENSE.txt`, `LICENCE.md`, `LICENSE.md`, `LICENCE.html`,
    `LICENSE.html`.
-3. Prefer `LICENCE` as filename and MIT licence text.
+3. Prefer `LICENCE` as the filename and MIT licence text.
 4. Ensure the directory name matches frontmatter `name`. Name skills in gerund form (verb + -ing,
    for example `processing-pdfs`), consistently across the collection. Avoid vague or generic names
    (`helper`, `utils`, `documents`) and the reserved words `anthropic` and `claude`.
