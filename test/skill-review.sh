@@ -12,7 +12,6 @@ tools="$tmp/tools"
 mkdir -p "$fixture" "$tools"
 printf '# Fixture\n' > "$fixture/SKILL.md"
 echo '{}' > "$fixture/cspell.json"
-printf 'MIT License\n' > "$fixture/LICENCE"
 # Restrict tool discovery so the optional-tool-absent case works on any machine.
 for tool in dirname basename mktemp rm find xargs grep head sed awk sh; do
     # Launch the original executable so Windows finds its adjacent runtime DLLs.

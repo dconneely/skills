@@ -94,8 +94,9 @@ explicitly requested.
 - Directory name matches `name` in frontmatter.
 - Verb-noun name pattern.
 - `snake_case` for shell/Python scripts.
-- Required files: `SKILL.md`, `cspell.json`, and a license file named one of: `LICENSE.txt`,
-  `LICENCE.txt`, `LICENSE.html`, `LICENCE.html`, `LICENSE.md`, `LICENCE.md`, `LICENSE`, `LICENCE`.
+- Required files: `SKILL.md` and `cspell.json`.
+- Optional license file, named one of: `LICENSE.txt`, `LICENCE.txt`, `LICENSE.html`, `LICENCE.html`,
+  `LICENSE.md`, `LICENCE.md`, `LICENSE`, `LICENCE`.
 - `.markdownlint.json` is optional as a per-skill override; default rules come from
   `skill-review/assets/.markdownlint.json`.
 - Markdown ownership: lint top-level `SKILL.md`/`README.md` and references with
@@ -105,8 +106,8 @@ explicitly requested.
 - Context documentation belongs in `references/`.
 - Static files used as-is belong in `assets/`.
 - Starter code/scaffolds the AI should modify belong in `templates/`.
-- `LICENCE` filename is preferred (for example `LICENCE` or `LICENCE.txt`).
-- MIT license text is preferred, but other licenses are allowed.
+- If a license file is provided, the `LICENCE` filename is preferred (for example `LICENCE` or
+  `LICENCE.txt`), and MIT license text is preferred, but other licenses are allowed.
 - Optional files only when justified: `README.md`, `config.sh`, `templates/config.template.sh`,
   `test_skill.sh`.
 - If `config.sh` exists, require `templates/config.template.sh` with blank values and clear

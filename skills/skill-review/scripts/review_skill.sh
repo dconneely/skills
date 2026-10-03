@@ -63,10 +63,8 @@ check_layout() {
             break
         fi
     done
-    if [ -z "$LICENSE_FILE" ]; then
-        echo "  Missing required license file (LICENSE/LICENCE in supported formats)."
-        FAILED=1
-    else
+    # A license file is optional; when one exists, prefer LICENCE with MIT text.
+    if [ -n "$LICENSE_FILE" ]; then
         LICENSE_BASENAME=$(basename "$LICENSE_FILE")
         case "$LICENSE_BASENAME" in
             LICENCE|LICENCE.txt|LICENCE.md|LICENCE.html) : ;;
@@ -88,7 +86,8 @@ check_layout() {
     fi
 
     DOCS_OUTSIDE=$(find "$SKILL_DIR" -maxdepth 4 -type f -name "*.md" \
-        ! -path "$SKILL_DIR/references/*" ! -name "SKILL.md" ! -name "README.md")
+        ! -path "$SKILL_DIR/references/*" ! -name "SKILL.md" ! -name "README.md" \
+        ! -name "LICENCE.md" ! -name "LICENSE.md")
     if [ -n "$DOCS_OUTSIDE" ]; then
         printf '  Context docs outside references/ (move these into references/):\n%s\n' "$DOCS_OUTSIDE"
         FAILED=1
