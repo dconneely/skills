@@ -75,3 +75,17 @@ preview stack for a simple prose edit.
 
 Preserve user edits. Revert only your own unintended changes, using targeted edits rather than
 destructive Git commands. State any validation limitation accurately.
+
+## References
+
+Consult these only when the relevant syntax or tool behaviour is unclear. The project's renderer,
+configuration and pinned tool versions remain authoritative.
+
+- [CommonMark specification](https://spec.commonmark.org/0.31.2/) - Baseline parsing rules for
+  ambiguous Markdown; not a specification for every renderer extension.
+- [GitHub Flavoured Markdown specification](https://github.github.com/gfm/) - GitHub's extensions,
+  including tables, task lists and strikethrough.
+- [Prettier options](https://prettier.io/docs/options) - Formatting options, especially print width
+  and prose wrapping; print width is a target rather than a hard maximum.
+- [markdownlint rules](https://www.npmjs.com/package/markdownlint#rules) - Rule explanations and
+  examples. Check the version used by the repository before applying newer rules.

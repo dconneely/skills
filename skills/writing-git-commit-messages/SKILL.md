@@ -47,6 +47,11 @@ message that is specific enough to paste with minimal editing.
 5. Explain rationale and constraints; avoid repeating obvious diff details.
 6. Add `Refs:` for `feat` and `fix` when a primary issue is known.
 
+For breaking changes, mixed changes or repositories without issue identifiers, consult
+[message examples](references/message-examples.md). The issue-ID scope below is this skill's
+fallback preference, not a requirement of Conventional Commits; explicit repository conventions,
+including component scopes, take precedence.
+
 ## Commit Message Shape
 
 - Subject: `{type}({ISSUE_ID}): {subject}` for `feat` and `fix` with a known relevant issue;
@@ -86,6 +91,8 @@ validation
 
 ## References
 
+- [Message examples](references/message-examples.md) - Optional examples for breaking changes, mixed
+  intent and scope selection.
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) - Consult for message
   syntax, breaking-change notation and footer rules. Repository conventions take precedence.
 - [Git commit documentation](https://git-scm.com/docs/git-commit) - Consult for Git's commit options
