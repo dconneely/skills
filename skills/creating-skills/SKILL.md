@@ -41,6 +41,8 @@ Create a new agent skill skeleton that follows the current skill authoring guide
 4. Add `scripts/`, `references/`, `assets/`, and `templates/` only when each has a clear purpose.
 5. If runtime config is needed, add `config.sh` and `templates/config.template.sh`.
 6. Run `reviewing-skills` against the new skill and fix findings.
+7. If behavioural evaluation is useful, agree a small test set with the user. See
+   [evaluation examples](references/evaluation-examples.md); do not start agent runs automatically.
 
 ### Applying Quality Rules
 
@@ -100,6 +102,8 @@ are background-only and should be read only when the topic applies.
   reliably or is triggering too broadly.
 - [Using scripts in skills][scripts] — background guidance when a skill needs bundled scripts,
   one-off commands, or guidance on script interfaces.
+- [Evaluation examples](references/evaluation-examples.md) — optional starting points for testing
+  triggering, output quality and boundaries; not a mandatory scaffold component.
 
 [instructions]:
   https://github.com/github/awesome-copilot/blob/30472ecf0fe34cc561df958c08501ecc5ca80ea4/instructions/agent-skills.instructions.md

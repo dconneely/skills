@@ -42,6 +42,13 @@ explicitly requested.
 5. Stop and wait for user approval before changing files.
 6. If asked to fix, apply targeted edits and re-run `review_skill.sh`.
 
+### Optional Behavioural Evaluation
+
+When asked to assess triggering, reliability or output quality, use
+[behavioural evaluation](references/behavioural-evaluation.md). Structural checks alone do not
+establish these properties. Agree the test scope before running model-based evaluations; do not
+launch agents or contact live services merely to complete a baseline review.
+
 ## Gotchas
 
 - **Report-first only**: do not edit files during the first review pass.
@@ -127,6 +134,8 @@ Run automated review checks for one skill directory.
 ## References
 
 - [Agent skills instructions][instructions]
+- [Behavioural evaluation](references/behavioural-evaluation.md) — test design, evidence and
+  interpretation for optional output-quality and triggering reviews.
 
 [instructions]:
   https://github.com/github/awesome-copilot/blob/30472ecf0fe34cc561df958c08501ecc5ca80ea4/instructions/agent-skills.instructions.md
