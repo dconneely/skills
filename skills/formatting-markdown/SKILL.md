@@ -1,0 +1,77 @@
+---
+name: formatting-markdown
+description: >-
+  Create, edit, format or review Markdown files with 100-column prose wrapping, repository-aware
+  Prettier formatting and markdownlint-cli2 checks. Use for Markdown document tasks and combine
+  with writing-documentation for prose or writing-ste for requested Simplified Technical English.
+---
+
+# Formatting Markdown
+
+Use this skill for Markdown representation and checks. For substantive drafting or rewriting, also
+load `writing-documentation` if available. Add `writing-ste` only when requested. Do not change the
+meaning of prose to satisfy formatting or linting.
+
+## Discover The Project Conventions
+
+1. Read applicable instructions and the target files. Identify the Markdown dialect and renderer.
+   Prefer GitHub Flavoured Markdown and CommonMark-compatible constructs where the target permits.
+2. Inspect existing package scripts, hooks, formatter and linter configuration, ignore files and
+   documented commands. Check parent directories and configuration overrides affecting the files.
+3. Use repository commands and pinned tool versions. Do not introduce dependencies or configuration
+   merely to impose these defaults. Do not bypass ignore rules without understanding why they exist.
+4. If a required tool is missing, report it. Obtain permission before installing tools, downloading
+   packages or changing dependency manifests. Do not silently use an unpinned `npx` download.
+
+## Format The Source
+
+- Wrap ordinary prose at 100 columns unless the project specifies another width. Keep paragraphs
+  intact; a source newline is not a new paragraph.
+- Do not force-wrap headings, table rows, fenced code blocks or indivisible links and literal
+  tokens. Preserve explicit hard line breaks, code indentation, frontmatter and required renderer
+  syntax.
+- Use sentence case for ordinary headings unless a template or file convention requires otherwise.
+  Skill authoring can require title-style headings in `SKILL.md`.
+- Preserve link destinations, anchors, commands, identifiers, quoted text and code. Do not normalise
+  punctuation or characters inside literals for style alone.
+- Keep heading hierarchy, list indentation, fences and table delimiters valid. Use a language tag on
+  a code fence when the content and renderer support it.
+- Do not escape or rewrite renderer-specific content blindly, including documentation-site
+  directives, embedded templates or Markdown extensions. Follow the target's established syntax.
+
+## Format Then Check
+
+Use the repository's formatter command first, then its Markdown linter. Restrict both to the files
+in scope where their interfaces allow it. Do not run a repository-wide write command for a small
+edit.
+
+When installed and no project command overrides them, these commands illustrate the order:
+
+```sh
+prettier --write path/to/document.md
+markdownlint-cli2 path/to/document.md
+```
+
+Use existing configuration. If there is none and the user authorises running the installed tools,
+Prettier's `--prose-wrap always --print-width 100` options provide the source-wrap default. For
+markdownlint, use a temporary configuration outside the checkout if necessary to express 100-column
+prose with headings, tables and code blocks exempt. Do not commit a new configuration or disable
+unrelated rules without a request.
+
+Prettier's width is a formatting target, not an absolute maximum. Inspect the result and use
+markdownlint-cli2 to check the applicable line-length policy. A long URL need not be broken to
+satisfy a width target. Do not insert semantic line breaks inside code or change a table's data.
+
+Check that the commands actually processed the target files. "Zero files" or an ignored target is
+not a successful validation. Report tool failures and unresolved findings, rather than silently
+substituting a successful-looking result.
+
+## Inspect The Result
+
+Review the diff for changed content, broken links, altered lists, frontmatter changes and unrelated
+formatting. Formatting should not change code, examples or the document's claims. Use existing
+rendering or documentation tests when the task affects renderer-specific behaviour. Do not install a
+preview stack for a simple prose edit.
+
+Preserve user edits. Revert only your own unintended changes, using targeted edits rather than
+destructive Git commands. State any validation limitation accurately.

@@ -20,7 +20,7 @@ dry_run=0
 install_skills >/dev/null
 check "authored skills: absent Copilot left alone" [ ! -e "$skill_home/.copilot" ]
 check "authored skills: absent Claude left alone" [ ! -e "$skill_home/.claude" ]
-for skill in creating-skills reviewing-skills; do
+for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste; do
     check "authored skills: $skill discoverable through shared link" \
         [ "$skill_home/.agents/skills/$skill/SKILL.md" -ef "$repo_dir/skills/$skill/SKILL.md" ]
 done
@@ -37,7 +37,7 @@ install_skills >/dev/null
 check "authored skills: whole conflicting folder preserved outside discovery" \
     [ "$(cat "$skill_home/.copilot/skills.bak/creating-skills/extra.txt")" = private ]
 for agent in .agents .copilot .claude; do
-    for skill in creating-skills reviewing-skills; do
+    for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste; do
         check "authored skills: $agent/$skill linked" \
             [ "$skill_home/$agent/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     done
@@ -56,15 +56,25 @@ check "authored skills: rollback retains extra data" \
 
 # Copilot can share the common discovery directory rather than hold another copy.
 skill_home="$tmp/sharedhome"
-mkdir -p "$skill_home/.agents/skills/creating-skills" "$skill_home/.copilot"
-echo shared > "$skill_home/.agents/skills/creating-skills/SKILL.md"
+mkdir -p "$skill_home/.copilot"
+for skill in creating-skills writing-documentation formatting-markdown writing-ste; do
+    mkdir -p "$skill_home/.agents/skills/$skill"
+    echo shared > "$skill_home/.agents/skills/$skill/SKILL.md"
+done
 ln -s "$skill_home/.agents/skills" "$skill_home/.copilot/skills"
 install_skills >/dev/null
-check "authored skills: aliased discovery folder reaches the tracked skill" \
-    [ "$skill_home/.copilot/skills/creating-skills" -ef "$repo_dir/skills/creating-skills" ]
-check "authored skills: aliased original backed up once" \
-    [ "$(cat "$skill_home/.agents/skills.bak/creating-skills/SKILL.md")" = shared ]
+for skill in creating-skills writing-documentation formatting-markdown writing-ste; do
+    check "authored skills: aliased discovery folder reaches tracked $skill" \
+        [ "$skill_home/.copilot/skills/$skill" -ef "$repo_dir/skills/$skill" ]
+    check "authored skills: aliased original $skill backed up once" \
+        [ "$(cat "$skill_home/.agents/skills.bak/$skill/SKILL.md")" = shared ]
+done
 check "authored skills: no duplicate backup through directory alias" \
     [ ! -e "$skill_home/.copilot/skills.bak" ]
+install_skills >/dev/null
+for skill in writing-documentation formatting-markdown writing-ste; do
+    check "authored skills: repeated $skill install preserves a single backup" \
+        [ ! -e "$skill_home/.agents/skills.bak/$skill.1" ]
+done
 
 unit_finish
