@@ -10,6 +10,9 @@ unit_init "$0"
 # shellcheck source=installer/agents.sh
 . "$repo_dir/installer/agents.sh"
 
+# Every folder in skills/, which install_authored_skills() links
+authored_skills=$(cd "$repo_dir/skills" && for dir in */; do echo "${dir%/}"; done)
+
 instruction_home="$tmp/instructionhome"
 instruction_bin="$tmp/instruction-bin"
 mkdir -p "$instruction_bin"
@@ -116,7 +119,7 @@ check "authored skills: absent Claude CLI leaves its skills unlinked" \
     [ ! -e "$skill_home/.claude/skills" ]
 check "authored skills: absent Antigravity CLI leaves its skills unlinked" \
     [ ! -e "$skill_home/.gemini/antigravity-cli/skills" ]
-for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
+for skill in $authored_skills; do
     check "authored skills: $skill discoverable through shared link" \
         [ "$skill_home/.agents/skills/$skill/SKILL.md" -ef "$repo_dir/skills/$skill/SKILL.md" ]
 done
@@ -132,7 +135,7 @@ exit 0
 STUB
 chmod +x "$cli_bin/claude.exe" "$cli_bin/agy"
 install_skills >/dev/null
-for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
+for skill in $authored_skills; do
     check "authored skills: Claude CLI links $skill" \
         [ "$skill_home/.claude/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     check "authored skills: Antigravity CLI links $skill" \
@@ -152,7 +155,7 @@ install_skills >/dev/null
 check "authored skills: whole conflicting folder preserved outside discovery" \
     [ "$(cat "$skill_home/.claude/skills.bak/creating-skills/extra.txt")" = private ]
 for agent in .agents .claude .gemini/antigravity-cli; do
-    for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
+    for skill in $authored_skills; do
         check "authored skills: $agent/$skill linked" \
             [ "$skill_home/$agent/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     done
