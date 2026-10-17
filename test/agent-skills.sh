@@ -31,7 +31,7 @@ check "authored skills: absent Claude CLI leaves its skills unlinked" \
     [ ! -e "$skill_home/.claude/skills" ]
 check "authored skills: absent Antigravity CLI leaves its skills unlinked" \
     [ ! -e "$skill_home/.gemini/antigravity-cli/skills" ]
-for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste; do
+for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
     check "authored skills: $skill discoverable through shared link" \
         [ "$skill_home/.agents/skills/$skill/SKILL.md" -ef "$repo_dir/skills/$skill/SKILL.md" ]
 done
@@ -47,7 +47,7 @@ exit 0
 STUB
 chmod +x "$cli_bin/claude.exe" "$cli_bin/agy"
 install_skills >/dev/null
-for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste; do
+for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
     check "authored skills: Claude CLI links $skill" \
         [ "$skill_home/.claude/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     check "authored skills: Antigravity CLI links $skill" \
@@ -67,7 +67,7 @@ install_skills >/dev/null
 check "authored skills: whole conflicting folder preserved outside discovery" \
     [ "$(cat "$skill_home/.claude/skills.bak/creating-skills/extra.txt")" = private ]
 for agent in .agents .claude .gemini/antigravity-cli; do
-    for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste; do
+    for skill in creating-skills reviewing-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
         check "authored skills: $agent/$skill linked" \
             [ "$skill_home/$agent/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     done
@@ -87,13 +87,13 @@ check "authored skills: rollback retains extra data" \
 # Claude Code can share the common discovery directory rather than hold another copy.
 skill_home="$tmp/sharedhome"
 mkdir -p "$skill_home/.claude"
-for skill in creating-skills writing-documentation formatting-markdown writing-ste; do
+for skill in creating-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
     mkdir -p "$skill_home/.agents/skills/$skill"
     echo shared > "$skill_home/.agents/skills/$skill/SKILL.md"
 done
 ln -s "$skill_home/.agents/skills" "$skill_home/.claude/skills"
 install_skills >/dev/null
-for skill in creating-skills writing-documentation formatting-markdown writing-ste; do
+for skill in creating-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
     check "authored skills: aliased discovery folder reaches tracked $skill" \
         [ "$skill_home/.claude/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     check "authored skills: aliased original $skill backed up once" \
@@ -102,7 +102,7 @@ done
 check "authored skills: no duplicate backup through directory alias" \
     [ ! -e "$skill_home/.claude/skills.bak" ]
 install_skills >/dev/null
-for skill in writing-documentation formatting-markdown writing-ste; do
+for skill in writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
     check "authored skills: repeated $skill install preserves a single backup" \
         [ ! -e "$skill_home/.agents/skills.bak/$skill.1" ]
 done
