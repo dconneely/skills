@@ -1,6 +1,9 @@
 ---
 name: writing-git-commit-messages
-description: Generate a conventional commit message from the current git state.
+description: >-
+  Draft a Conventional Commits message from staged, local or branch changes, following repository
+  conventions. Use when asked to write, suggest or improve a commit message. Read-only: does not
+  stage files or commit unless explicitly asked.
 allowed-tools: shell Bash
 ---
 
