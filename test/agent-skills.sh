@@ -10,6 +10,91 @@ unit_init "$0"
 # shellcheck source=installer/agents.sh
 . "$repo_dir/installer/agents.sh"
 
+instruction_home="$tmp/instructionhome"
+instruction_bin="$tmp/instruction-bin"
+mkdir -p "$instruction_bin"
+install_instructions() {
+    (HOME="$instruction_home" PATH="$instruction_bin:/usr/bin:/bin" install_agent_instructions "$repo_dir")
+}
+dry_run=0
+install_instructions >/dev/null
+check "agent instructions: absent CLIs create no configuration" [ ! -e "$instruction_home" ]
+mkdir -p "$instruction_home/.agents" "$instruction_home/.copilot" \
+    "$instruction_home/.claude" "$instruction_home/.gemini"
+ln -s "$repo_dir/agents/AGENTS.md" "$instruction_home/.agents/AGENTS.md"
+install_instructions >/dev/null
+for entry in .copilot/copilot-instructions.md .claude/CLAUDE.md .gemini/GEMINI.md; do
+    check "agent instructions: existing directory alone does not install $entry" \
+        [ ! -e "$instruction_home/$entry" ]
+done
+for suffix in "" .exe; do
+    for cli in copilot claude agy; do
+        printf '#!/bin/sh\nexit 0\n' > "$instruction_bin/$cli$suffix"
+        chmod +x "$instruction_bin/$cli$suffix"
+    done
+    dry_run=1
+    preview=$(HOME="$tmp/fresh-instruction-home" PATH="$instruction_bin:/usr/bin:/bin" \
+        install_agent_instructions "$repo_dir")
+    check "agent instructions ($suffix): fresh dry run previews Copilot link" \
+        sh -c 'printf "%s\n" "$1" | grep -q "would link: .*copilot-instructions.md"' sh "$preview"
+    check "agent instructions ($suffix): fresh dry run previews Antigravity link" \
+        sh -c 'printf "%s\n" "$1" | grep -q "would link: .*GEMINI.md"' sh "$preview"
+    check "agent instructions ($suffix): fresh dry run creates no home" \
+        [ ! -e "$tmp/fresh-instruction-home" ]
+    install_instructions >/dev/null
+    for entry in .copilot/copilot-instructions.md .claude/CLAUDE.md .gemini/GEMINI.md; do
+        check "agent instructions ($suffix): dry run leaves $entry absent" \
+            [ ! -e "$instruction_home/$entry" ]
+        echo private > "$instruction_home/$entry"
+    done
+    dry_run=0
+    install_instructions >/dev/null
+    for entry in .copilot/copilot-instructions.md .gemini/GEMINI.md; do
+        check "agent instructions ($suffix): $entry is a symlink" \
+            [ -L "$instruction_home/$entry" ]
+        check "agent instructions ($suffix): $entry resolves to shared instructions" \
+            [ "$instruction_home/$entry" -ef "$instruction_home/.agents/AGENTS.md" ]
+    done
+    check "agent instructions ($suffix): Claude import is a regular file" \
+        is_real_file "$instruction_home/.claude/CLAUDE.md"
+    check "agent instructions ($suffix): Claude import matches the template" \
+        cmp -s "$instruction_home/.claude/CLAUDE.md" "$repo_dir/agents/CLAUDE.md"
+    install_instructions >/dev/null
+    for entry in .copilot/copilot-instructions.md .claude/CLAUDE.md .gemini/GEMINI.md; do
+        check "agent instructions ($suffix): existing $entry preserved" \
+            [ "$(cat "$instruction_home/$entry.bak")" = private ]
+        check "agent instructions ($suffix): repeated install makes no extra backup" \
+            [ ! -e "$instruction_home/$entry.bak.1" ]
+        rm "$instruction_home/$entry" "$instruction_home/$entry.bak"
+    done
+    for cli in copilot claude agy; do
+        rm "$instruction_bin/$cli$suffix"
+    done
+done
+
+for entry in .copilot/copilot-instructions.md .claude/CLAUDE.md .gemini/GEMINI.md; do
+    echo private > "$instruction_home/$entry"
+done
+install_instructions >/dev/null
+for entry in .copilot/copilot-instructions.md .claude/CLAUDE.md .gemini/GEMINI.md; do
+    check "agent instructions: absent CLI preserves existing $entry" \
+        [ "$(cat "$instruction_home/$entry")" = private ]
+done
+if (
+    agent_cli_available() { return 0; }
+    link_one() { return 1; }
+    template_one() { return 1; }
+    install_agent_instructions "$repo_dir"
+) > "$tmp/instruction-failure.log" 2>&1; then
+    check "agent instructions: optional failures do not abort installation" true
+else
+    check "agent instructions: optional failures do not abort installation" false
+fi
+for cli in "Copilot CLI" "Claude Code" "Antigravity CLI"; do
+    check "agent instructions: $cli installation failure warns" \
+        grep -q "warning: could not install $cli instructions" "$tmp/instruction-failure.log"
+done
+
 skill_home="$tmp/skillhome"
 cli_bin="$tmp/cli-bin"
 mkdir -p "$cli_bin"
