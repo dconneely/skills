@@ -1,7 +1,7 @@
 ---
 name: writing-git-commit-messages
 description: Generate a conventional commit message from the current git state.
-allowed-tools: shell
+allowed-tools: shell Bash
 ---
 
 # Writing Git Commit Messages

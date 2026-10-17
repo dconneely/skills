@@ -1,7 +1,7 @@
 ---
 name: reviewing-skills
 description: 'Review an agent skill directory for structure, naming, content quality, safety, and publish readiness. Use when asked to lint, review, check, or assess a skill before publishing or sharing.'
-allowed-tools: shell
+allowed-tools: shell Bash
 ---
 
 # reviewing-skills

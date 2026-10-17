@@ -1,7 +1,7 @@
 ---
 name: creating-skills
 description: Create or scaffold a new agent skill directory with valid frontmatter, clear discovery description, required files, and optional resources. Use when asked to create a new skill or bootstrap skill documentation.
-allowed-tools: shell
+allowed-tools: shell Bash
 ---
 
 # creating-skills
