@@ -1,19 +1,26 @@
 This skill is new material that adapts procedures, structure and ideas from four works, under their
 own licences, which are reproduced below. No file is copied from them.
 
-1. openai/skills, skill security-threat-model, at commit
+1. openai/skills, skills security-threat-model and security-best-practices, at commit
    49f948faa9258a0c61caceaf225e179651397431. Licensed under the Apache License, Version 2.0, below.
 
-   - SKILL.md and references/threat-modelling.md adapt its evidence anchors, attacker
-     non-capabilities, runtime and build separation, assumption check-in and Mermaid diagram
-     subset. references/defence-in-depth.md adapts its control categories and phrasing patterns.
+   - From security-threat-model: SKILL.md and references/threat-modelling.md adapt its evidence
+     anchors, attacker non-capabilities, runtime and build separation, assumption check-in and
+     Mermaid diagram subset. references/defence-in-depth.md adapts its control categories and
+     phrasing patterns. templates/threat-model.md adapts the columns of its threat table: source,
+     existing controls with evidence, gaps, mitigations and detection.
+   - From security-best-practices: references/acting-on-the-model.md adapts its guidance on fixing
+     one finding at a time, without breaking behaviour the project relies on, through the project's
+     own change and test flow.
 
 2. github/awesome-copilot, skill threat-model-analyst, at commit
    cb64ad12e32737ae764becd6885462e9b4c7cb00. Licensed under the MIT License, below.
 
    - references/threat-modelling.md adapts its element types, STRIDE scope rule and prerequisite
-     categories; references/defence-in-depth.md its treatment types; and
-     references/keeping-the-model-current.md its incremental update workflow.
+     categories; references/defence-in-depth.md its treatment types;
+     references/keeping-the-model-current.md its incremental update workflow; and
+     templates/threat-model.md its use of a fill-in skeleton for the output, and
+     references/acting-on-the-model.md its effort levels without durations.
 
 3. agamm/claude-code-owasp, skill owasp-security, at commit
    8ac7965caa212b4a850aff8d3df0081ab3fa9eed. Licensed under the MIT License, below.
@@ -25,7 +32,22 @@ own licences, which are reproduced below. No file is copied from them.
    aeac41d4d005999432bb7312f7ff06383a91d59d. Licensed under the MIT License, below.
 
    - references/defence-in-depth.md adapts its threat-model-first approach and layered hardening
-     controls.
+     controls, and references/threat-modelling.md its treatment of model output and context as
+     untrusted in AI and LLM features.
+
+Some design choices follow the ideas, not the text, of these further works, which are cited in
+SKILL.md. No text is taken from them, so their licences are not reproduced:
+
+- cloudflare/security-audit-skill at commit c1c8a8c1471069fb0e188eeaff69b8e8db6564a8 (MIT): a
+  guidance mode beside a full mode, coverage accounting, and verifying claims independently.
+- garrytan/gstack, skill cso, at commit 3a64ab8a1f6bfa613546a99522f144ac724771b5 (MIT): a
+  labelled sceptical pass when no independent reviewer is available, and two-user and two-tenant
+  negative tests.
+- anthropics/claude-plugins-official, plugin claude-security, at commit
+  ea10b213686c90bb1984b2016937310e05336cf3 (all rights reserved): accounting for every top-level
+  directory as scanned or set aside, and one reviewed change per finding.
+- trailofbits/skills, skill sharp-edges, at commit 5c99c03fb8a9ea568432ecbcba5d86e9f4ac2bf0
+  (CC BY-SA 4.0): asking whether the obvious use of an API or option is the secure one.
 
 SKILL.md quotes the four key questions of the Threat Modeling Manifesto
 (https://www.threatmodelingmanifesto.org/), licensed under the Creative Commons Attribution 4.0

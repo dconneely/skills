@@ -213,8 +213,10 @@ the ratings. Do not use DREAD for this, and do not give a threat a CVSS score; s
 
 - OpenAI, [`security-threat-model` skill][openai-tm]: evidence anchors, attacker non-capabilities,
   the assumption check-in, and the diagram subset, adapted here.
-- GitHub, [`threat-model-analyst` skill][github-tm]: element types and STRIDE scope, prerequisite
-  categories, and treatment types, adapted here.
+- GitHub, [`threat-model-analyst` skill][github-tm]: element types and STRIDE scope, and
+  prerequisite categories, adapted here.
+- Addy Osmani, [`security-and-hardening` skill][addy]: model output and context as untrusted input
+  in AI and LLM features, adapted here.
 - Microsoft, [STRIDE threats][stride]
 - KU Leuven DistriNet, [LINDDUN threat types][linddun-types]
 - OWASP, [Threat Modeling Cheat Sheet][owasp-tm]
@@ -231,3 +233,5 @@ the ratings. Do not use DREAD for this, and do not give a threat a CVSS score; s
 [llm-top10]: https://genai.owasp.org/llm-top-10/
 [maestro]:
   https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro
+[addy]:
+  https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/security-and-hardening

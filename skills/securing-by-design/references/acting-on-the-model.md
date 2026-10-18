@@ -126,3 +126,21 @@ Offer to turn actions into issues; do not create them unasked. Before creating a
 With the GitHub CLI, for example:
 `gh issue create --title "<title>" --body-file <file> --label security`. Create issues only after
 the user has confirmed the list.
+
+## Sources
+
+- OpenAI, [`security-best-practices` skill][openai-bp]: fixing one finding at a time without
+  breaking behaviour the project relies on, through its own change and test flow, adapted here.
+- GitHub, [`threat-model-analyst` skill][github-tm]: effort levels without durations, adapted here.
+- Anthropic, [`claude-security` plugin][claude-security]: one reviewed change per finding, followed
+  here.
+- GitHub, [Creating a repository security advisory][gh-advisory]
+
+[openai-bp]:
+  https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices
+[github-tm]:
+  https://github.com/github/awesome-copilot/tree/cb64ad12e32737ae764becd6885462e9b4c7cb00/skills/threat-model-analyst
+[claude-security]:
+  https://github.com/anthropics/claude-plugins-official/tree/ea10b213686c90bb1984b2016937310e05336cf3/plugins/claude-security
+[gh-advisory]:
+  https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/creating-a-repository-security-advisory

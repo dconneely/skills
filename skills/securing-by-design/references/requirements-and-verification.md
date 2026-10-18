@@ -142,6 +142,7 @@ cannot be verified at all, record it as an assumption, not an existing control.
   cites its identifiers and summarises its structure, and quotes none of its requirements.
 - NCSC, [Secure design principles][ncsc]
 - OpenSSF, [SLSA 1.2 specification][slsa] and [Build track levels][slsa-build]
+- Garry Tan, [gstack `cso` skill][gstack]: two-user and two-tenant negative tests, followed here.
 
 [agamm]:
   https://github.com/agamm/claude-code-owasp/tree/8ac7965caa212b4a850aff8d3df0081ab3fa9eed/.claude/skills/owasp-security
@@ -151,3 +152,4 @@ cannot be verified at all, record it as an assumption, not an existing control.
 [ncsc]: https://www.ncsc.gov.uk/collection/cyber-security-design-principles
 [slsa]: https://slsa.dev/spec/v1.2/
 [slsa-build]: https://slsa.dev/spec/v1.2/build-track-basics
+[gstack]: https://github.com/garrytan/gstack/tree/3a64ab8a1f6bfa613546a99522f144ac724771b5/cso

@@ -189,6 +189,8 @@ by source address" rather than "add rate limiting".
   adapted here.
 - NCSC, [Secure design principles][ncsc]
 - Bruce Schneier, [Attack Trees][attack-trees], Dr. Dobb's Journal, December 1999
+- Trail of Bits, [`sharp-edges` skill][sharp-edges]: whether the obvious use of an API or option is
+  the secure one, followed here.
 - Saltzer and Schroeder, [The Protection of Information in Computer Systems][saltzer] (1975)
 - OWASP, [Threat Modeling Process][owasp-tm-process]
 
@@ -202,3 +204,5 @@ by source address" rather than "add rate limiting".
 [saltzer]: https://www.cs.virginia.edu/~evans/cs551/saltzer/
 [attack-trees]: https://www.schneier.com/academic/archives/1999/12/attack_trees.html
 [owasp-tm-process]: https://owasp.org/www-community/Threat_Modeling_Process
+[sharp-edges]:
+  https://github.com/trailofbits/skills/tree/5c99c03fb8a9ea568432ecbcba5d86e9f4ac2bf0/plugins/sharp-edges/skills/sharp-edges
