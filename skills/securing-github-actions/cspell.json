@@ -1,0 +1,46 @@
+{
+  "language": "en-GB",
+  "words": [
+    "Flavored",
+    "gollum",
+    "linters",
+    "MSYS",
+    "overprovisioned",
+    "PATHCONV",
+    "pinact",
+    "rhysd",
+    "SARIF",
+    "urandom",
+    "zizmor"
+  ],
+  "overrides": [
+    {
+      "filename": [
+        "references/agentic-workflows.md",
+        "references/permissions-and-secrets.md",
+        "references/runners.md",
+        "references/scalability.md",
+        "references/supply-chain.md",
+        "references/untrusted-input.md"
+      ],
+      "language": "en-US",
+      "words": [
+        "blocklist",
+        "ECONNREFUSED",
+        "exfiltration",
+        "getaddrinfo",
+        "hostnames",
+        "intoto",
+        "metacharacters",
+        "octo",
+        "passwordless",
+        "repointed",
+        "securityscorecards",
+        "udevadm",
+        "unrequired",
+        "unreviewed",
+        "writable"
+      ]
+    }
+  ]
+}
