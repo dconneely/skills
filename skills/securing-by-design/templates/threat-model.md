@@ -1,10 +1,12 @@
 # Threat Model: <!-- system or feature name -->
 
 <!--
-Fill in every section. Replace each comment with content, or with "None" and a reason. Keep IDs
-stable across versions: never renumber, mark removed items as removed.
+Fill in every section the mode requires, and delete the rest in focused mode. Replace each comment,
+this one included, with content, or with "None" and a reason. Keep IDs stable across versions: never
+renumber, mark removed items as removed. Check the result with scripts/check_threat_model.py.
 -->
 
+- **Mode:** <!-- full or focused -->
 - **Revision modelled:** <!-- commit SHA, or design document and version -->
 - **Date:** <!-- YYYY-MM-DD -->
 - **ASVS level:** <!-- L1, L2 or L3, with the reason, and whether the owner confirmed it -->

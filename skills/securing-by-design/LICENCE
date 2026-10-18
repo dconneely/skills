@@ -31,7 +31,8 @@ SKILL.md quotes the four key questions of the Threat Modeling Manifesto
 (https://www.threatmodelingmanifesto.org/), licensed under the Creative Commons Attribution 4.0
 International License. references/threat-modelling.md summarises the LINDDUN threat types
 (https://linddun.org/). references/requirements-and-verification.md cites OWASP ASVS 5.0.0
-identifiers and summarises its structure without quoting its requirements.
+identifiers and summarises its structure without quoting its requirements, and
+assets/asvs-5.0.0-requirement-ids.txt lists the identifiers alone, without requirement text.
 
 --------------------------------------------------------------------------------
 

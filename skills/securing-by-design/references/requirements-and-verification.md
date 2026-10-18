@@ -43,7 +43,10 @@ shows a critical threat that only an L3 control addresses. Record those individu
 Cite requirements by their ASVS 5.0.0 identifier, with the version: `v5.0.0-8.2.2`, or `V8.2.2`
 where the version is stated once for the document. Read the requirement in the [pinned ASVS 5.0.0
 source][asvs-csv] before citing it; never cite one from memory, and never map an ASVS 4.0 identifier
-onto 5.0, since the chapters were renumbered.
+onto 5.0, since the chapters were renumbered. If the source cannot be read, cite the chapter only,
+such as `V8`, and say that the requirement was not checked. The skill's validator checks that every
+cited identifier exists in 5.0.0, from the list in `assets/asvs-5.0.0-requirement-ids.txt`, but not
+that it fits the control.
 
 The chapters, as a guide to where a control's requirement will be:
 

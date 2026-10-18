@@ -4,7 +4,7 @@ ownership: authored
 
 # Threat Modelling
 
-Read this when building or extending a threat model: steps 2 and 3 of the skill.
+Read this when building or extending a threat model: steps 2 and 4 of the skill.
 
 ## Contents
 

@@ -4,7 +4,7 @@ ownership: authored
 
 # Defence in Depth
 
-Read this when deciding what to do about threats, step 4 of the skill, and when reviewing whether a
+Read this when deciding what to do about threats, step 5 of the skill, and when reviewing whether a
 design has layered controls.
 
 ## Contents
@@ -90,8 +90,10 @@ draw an attack tree:
 
 Then mark each leaf with the controls that block it. The goal is reachable if any OR branch, or all
 of an AND branch, is unblocked. The two-control rule holds only if every path from a leaf to the
-root passes through at least two independent controls. A path with one control is a single point of
-failure even when the threat as a whole looks well defended.
+root passes through at least two independent controls, at least one of which prevents it. A
+detective or limiting control, such as an alert on bulk reads, may count on several paths at once. A
+path with one control is a single point of failure even when the threat as a whole looks well
+defended.
 
 Write the tree as an indented list under the threat, so it can be reviewed in a diff:
 
