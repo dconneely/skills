@@ -45,6 +45,10 @@ production code, not configuration.
 
 ## Steps
 
+If the skill is invoked with no task, review: the uncommitted changes to workflows, action
+definitions or `dependabot.yml` if there are any, and otherwise every workflow, action definition
+and `dependabot.yml` in the repository.
+
 If the request is only to review or audit, follow
 [references/reviewing-workflows.md](references/reviewing-workflows.md) instead, and change no files.
 Otherwise:
@@ -152,13 +156,21 @@ Before adopting a brand-new release, check that it has been available long enoug
 noticed if it were malicious, and read its release notes for breaking changes. Record a
 major-version bump and its behaviour implications in the pull request description.
 
-To pin or re-pin a whole repository, use a tool rather than editing by hand:
-[pinact](https://github.com/suzuki-shunsuke/pinact) or
-[ratchet](https://github.com/sethvargo/ratchet). Both rewrite `uses:` references to SHAs and keep
-the version comment. Both edit the files in place by default, so ask before running one and run it
-on a clean tree, then report the diff. When a confirmed write is not wanted, `pinact run -check` and
-`ratchet lint` report what is unpinned without changing anything. Do not add either tool to a
-repository's configuration without asking.
+Where [pinact](https://github.com/suzuki-shunsuke/pinact) v5 or later is installed, use it instead
+of the commands above. In one step it finds the newest release that clears the cooldown, resolves
+its SHA and writes the version comment, for every `uses:` in the files:
+
+```sh
+pinact run --check --update --min-age 7              # report changes; exit 1 if there are any
+pinact run --update --min-age 7                      # make them
+pinact run --check --verify-comment --min-age 7      # check existing pins and comments
+```
+
+By default it reads only `.github/workflows/`; pass an `action.yml` path as an argument to include
+it. It calls the GitHub API, so set `GH_TOKEN`, for example from `gh auth token`. Writing edits the
+files in place, so ask first, run it on a clean tree, and report the diff.
+[ratchet](https://github.com/sethvargo/ratchet) also rewrites `uses:` references to SHAs, but
+applies no cooldown. Do not add either tool to a repository's configuration without asking.
 
 ## Minimal Permissions
 

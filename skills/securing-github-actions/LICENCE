@@ -13,7 +13,9 @@ This skill combines modified versions of two works, under their own licences, wi
      review mode, further hardening rules and rules on writing to GITHUB_ENV and GITHUB_OUTPUT
      added, where actions/checkout stores the token updated for v6, the triage table and
      checklist extended, the zizmor version constraint and the actionlint instructions changed,
-     pushing a branch left to the user, and the versions pinned in examples stated as minimums.
+     pushing a branch left to the user, the versions pinned in examples stated as minimums, and
+     the pinning tool instructions rewritten for pinact v5, and a review set as the default when
+     no task is given.
 
 2. github/awesome-copilot, skill github-actions-hardening, at commit
    df566343b3a685e821f8ebe8ea70a2a8eb8b857b. Licensed under the MIT License, below.
