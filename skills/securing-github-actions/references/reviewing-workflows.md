@@ -1,5 +1,9 @@
 ---
 ownership: authored
+adaptedFrom: https://github.com/github/awesome-copilot/tree/df566343b3a685e821f8ebe8ea70a2a8eb8b857b/skills/github-actions-hardening
+license: MIT
+copyright: "GitHub, Inc."
+modified: "New text adapting the source's procedure and guidance. Full terms in ../LICENCE."
 ---
 
 # Reviewing Workflows

@@ -1,5 +1,8 @@
 ---
 sourceURL: https://github.com/konstruktoid/agent-instructions-skills/blob/15263453e17fbb3c887947c55a78292a996a3e78/skills/github/github-actions-security/references/permissions-and-secrets.md
+license: Apache-2.0
+copyright: "2016 Thomas Sjögren"
+modified: "Front matter added and reformatted to this repository's Markdown style; an example runner path replaced with a description of it. Full terms in ../LICENCE."
 ---
 
 # Permissions, Secrets, and OIDC
