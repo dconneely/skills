@@ -166,6 +166,12 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("owasp", rules(VALID + "\nLLM01 applies.\n"))
         self.assertNotIn("owasp", rules(VALID + "\nLLM01:2025 and ASI02 apply.\n"))
 
+    def test_cwe_identifiers(self):
+        self.assertNotIn("cwe", rules(VALID + "\nCWE-89 and CWE-863 apply.\n"))
+        self.assertIn("cwe", rules(VALID + "\nCWE-99999 applies.\n"))  # not an entry
+        self.assertIn("cwe", rules(VALID + "\nCWE-1003 applies.\n"))  # a view: prohibited
+        self.assertIn("cwe", rules(VALID + "\nCWE-284 applies.\n"))  # a pillar: discouraged
+
     def test_placeholders_and_secrets(self):
         self.assertIn("placeholder", rules(VALID + "\n<!-- fill in -->\n"))
         # Built at run time so that no key-shaped literal is committed for Gitleaks to flag.

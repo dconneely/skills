@@ -95,18 +95,25 @@ for threats that are about the business or the design as a whole, rather than fo
 The [CWE Top 25][cwe-top25] is a guide to the weaknesses that are most often exploited; it is not a
 checklist.
 
+MITRE marks each entry's [mapping usage][cwe-mapping]. Categories, views and deprecated entries are
+prohibited for mapping, and abstract weaknesses such as CWE-284, CWE-200 and CWE-400 are
+discouraged: use a child weakness instead. The validator reads the usage from
+`assets/cwe-4.20-mapping-usage.txt` and reports both.
+
 ## From STRIDE to a Category
 
 A first guide, not a rule; choose from the abuse path, not the STRIDE letter.
 
 | STRIDE                 | Usual Top 10:2025 categories | Common CWEs                        |
 | ---------------------- | ---------------------------- | ---------------------------------- |
-| Spoofing               | A07                          | CWE-287, CWE-290, CWE-345          |
-| Tampering              | A05, A08                     | CWE-89, CWE-78, CWE-502, CWE-345   |
+| Spoofing               | A07                          | CWE-290, CWE-306, CWE-347, CWE-384 |
+| Tampering              | A05, A08                     | CWE-89, CWE-78, CWE-502, CWE-494   |
 | Repudiation            | A09                          | CWE-778, CWE-117                   |
-| Information disclosure | A01, A02, A04                | CWE-200, CWE-209, CWE-311, CWE-22  |
-| Denial of service      | A06, A10                     | CWE-400, CWE-770                   |
-| Elevation of privilege | A01                          | CWE-639, CWE-862, CWE-863, CWE-269 |
+| Information disclosure | A01, A02, A04                | CWE-359, CWE-209, CWE-319, CWE-22  |
+| Denial of service      | A06, A10                     | CWE-770, CWE-1333                  |
+| Elevation of privilege | A01                          | CWE-639, CWE-862, CWE-863, CWE-250 |
+
+All of these are allowed, or allowed with review, for mapping in CWE 4.20.
 
 ## Sources
 
@@ -114,10 +121,11 @@ A first guide, not a rule; choose from the abuse path, not the STRIDE letter.
 - OWASP, [API Security Top 10:2023][api]
 - OWASP GenAI Security Project, [Top 10 for LLM Applications 2025][llm]
 - OWASP GenAI Security Project, [Top 10 for Agentic Applications 2026][agentic]
-- MITRE, [CWE Top 25][cwe-top25]
+- MITRE, [CWE Top 25][cwe-top25] and [CWE mapping guidance][cwe-mapping]
 
 [top10]: https://top10.owasp.org/2025
 [api]: https://api-security.owasp.org/editions/2023/en/0x11-t10
 [llm]: https://genai.owasp.org/llm-top-10/
 [agentic]: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
 [cwe-top25]: https://cwe.mitre.org/top25/
+[cwe-mapping]: https://cwe.mitre.org/documents/cwe_usage/guidance.html

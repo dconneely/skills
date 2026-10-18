@@ -17,6 +17,7 @@ from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 ASVS_IDS = SKILL_DIR / "assets" / "asvs-5.0.0-requirement-ids.txt"
+CWE_IDS = SKILL_DIR / "assets" / "cwe-4.20-mapping-usage.txt"
 
 # Section titles as in templates/threat-model.md and SKILL.md's Output list; keep the three in
 # sync.
@@ -62,6 +63,7 @@ TOP10 = re.compile(r"\bA(\d{2}):(\d{4})\b")
 API = re.compile(r"\bAPI(\d{1,2}):(\d{4})\b")
 LLM = re.compile(r"\bLLM(\d{2})(?::(\d{4}))?\b")
 ASI = re.compile(r"\bASI(\d{2})\b")
+CWE = re.compile(r"\bCWE-(\d+)\b")
 
 SECRETS = [
     ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
@@ -219,6 +221,16 @@ def load_asvs_ids() -> set[str]:
     return {line.strip()[1:] for line in lines if line.strip() and not line.startswith("#")}
 
 
+def load_cwe_usage() -> dict[str, tuple[str, str]]:
+    """CWE ID -> (type, mapping usage), for the CWEs that are not deprecated."""
+    usage = {}
+    for line in CWE_IDS.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            number, kind, use = line.split()
+            usage[number] = (kind, use)
+    return usage
+
+
 def check_text(text: str, repo: Path | None = None) -> list[Finding]:
     findings: list[Finding] = []
 
@@ -291,7 +303,7 @@ def check_text(text: str, repo: Path | None = None) -> list[Finding]:
         for threat_id in THREAT_ID.findall(column(row, "threat")):
             covering.setdefault(threat_id, []).append(row_id)
 
-    spof_text = parts.get("single points of failure", "")
+    single_points_text = parts.get("single points of failure", "")
     residual_text = parts.get("residual risk", "") + parts.get("action plan", "")
     trees = [block for block in fenced_blocks(text) if re.search(r"^\s*Goal:", block, re.MULTILINE)]
     for row in threats:
@@ -310,7 +322,7 @@ def check_text(text: str, repo: Path | None = None) -> list[Finding]:
             and "prevent" in functions
             and functions & {"detect", "limit", "recover"}
         )
-        if not two_controls and row_id not in spof_text:
+        if not two_controls and row_id not in single_points_text:
             fail(
                 "two-control-rule",
                 f"{row_id} is {priority} without a preventive and a detective, limiting or "
@@ -371,6 +383,20 @@ def check_identifiers(text: str) -> list[Finding]:
     for number in sorted(set(ASI.findall(text))):
         if not 1 <= int(number) <= 10:
             findings.append(Finding("owasp", f"ASI{number} is not an Agentic Top 10 2026 ID"))
+    # MITRE's mapping usage: a category, view or deprecated entry is prohibited, and an abstract
+    # weakness is discouraged, for mapping. references/owasp-categories.md asks for the most
+    # specific weakness that fits, or none.
+    cwe = load_cwe_usage()
+    for number in sorted(set(CWE.findall(text)), key=int):
+        kind, use = cwe.get(number, ("", ""))
+        if not kind:
+            findings.append(Finding("cwe", f"CWE-{number} is not a current CWE (4.20) entry"))
+        elif use == "prohibited":
+            findings.append(Finding("cwe", f"CWE-{number} is a {kind}; CWE prohibits it for mapping"))
+        elif use == "discouraged":
+            findings.append(
+                Finding("cwe", f"CWE-{number} is discouraged for mapping; use a more specific weakness")
+            )
     return findings
 
 

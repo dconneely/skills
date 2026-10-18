@@ -118,9 +118,10 @@ If the request is ambiguous, ask which mode is wanted before starting.
 [scripts/check_threat_model.py](scripts/check_threat_model.py) checks a written report mechanically:
 required sections for its mode, unique IDs and resolving references, the two-control rule or a
 single-point-of-failure entry for every high or critical threat, an attack tree for every critical
-threat, complete actions, valid ASVS 5.0.0, OWASP and CWE identifiers, evidence paths that exist,
-leftover template placeholders, and secret-shaped strings. It needs Python 3.9 or later and nothing
-else, and changes nothing.
+threat, complete actions, ASVS 5.0.0 and OWASP identifiers that exist, CWE identifiers that exist in
+CWE 4.20 and are not prohibited or discouraged for mapping, evidence paths that exist, leftover
+template placeholders, and secret-shaped strings. It needs Python 3.9 or later and nothing else, and
+changes nothing.
 
 ```sh
 python3 <skill-directory>/scripts/check_threat_model.py docs/threat-model.md --repo .
@@ -236,8 +237,8 @@ deleting it. For each critical threat, include its attack tree under the threats
       controls or is listed as a single point of failure
 - [ ] Every proposed control or design change has an action with where, done-when, effort and risk,
       and the summary names the first actions
-- [ ] Every control maps to an ASVS 5.0 requirement where one applies, and to a test or a stated
-      verification method
+- [ ] Every control maps to an ASVS 5.0 requirement, or for the supply chain a SLSA level, where one
+      applies, and to a test or a stated verification method
 - [ ] Every accepted or transferred threat names a reason and an owner
 - [ ] The assumption check-in happened, and the answers, or their absence, are reflected
 - [ ] No secret values appear in the document
@@ -247,8 +248,15 @@ deleting it. For each critical threat, include its attack tree under the threats
 
 - [references/threat-modelling.md](references/threat-modelling.md): building the system model,
   STRIDE per element, LINDDUN, abuse cases, AI and agent components, and rating threats.
+- [references/defence-in-depth.md](references/defence-in-depth.md): treatment options, control
+  layers and functions, the two-control rule, attack trees, the independence test, and design
+  principles.
+- [references/requirements-and-verification.md](references/requirements-and-verification.md):
+  choosing an ASVS level, mapping controls to ASVS 5.0 and SLSA, and turning controls into tests.
 - [references/acting-on-the-model.md](references/acting-on-the-model.md): the action plan, ordering
   actions, carrying one out, controls outside the code, tracking, and raising issues.
+- [references/keeping-the-model-current.md](references/keeping-the-model-current.md): what changes
+  require an update, how to update a model incrementally, and reviewing a change against it.
 - [references/owasp-categories.md](references/owasp-categories.md): the OWASP Top 10:2025, API
   Security Top 10:2023, LLM 2025 and agentic 2026 lists, CWE use, and a STRIDE-to-category guide.
 - [references/rating-schemes.md](references/rating-schemes.md): CVSS 4.0 for confirmed
@@ -257,14 +265,9 @@ deleting it. For each critical threat, include its attack tree under the threats
   for Java, Spring Boot, Kubernetes and Helm, and OAuth 2.0 with OpenID Connect and JWT.
 - [templates/threat-model.md](templates/threat-model.md): the output document to fill in.
 - [scripts/check_threat_model.py](scripts/check_threat_model.py): the report validator, with its
-  regression tests in `scripts/test_check_threat_model.py` and the ASVS 5.0.0 identifier list it
-  reads in `assets/asvs-5.0.0-requirement-ids.txt`.
-- [references/defence-in-depth.md](references/defence-in-depth.md): control layers and functions,
-  the independence test, treatment options, and the design principles to check a design against.
-- [references/requirements-and-verification.md](references/requirements-and-verification.md):
-  choosing an ASVS level, mapping controls to ASVS 5.0 chapters, and turning controls into tests.
-- [references/keeping-the-model-current.md](references/keeping-the-model-current.md): what changes
-  require an update, how to update a model incrementally, and reviewing a change against it.
+  regression tests in `scripts/test_check_threat_model.py`. It reads the ASVS 5.0.0 identifiers in
+  `assets/asvs-5.0.0-requirement-ids.txt` and the CWE 4.20 mapping usage in
+  `assets/cwe-4.20-mapping-usage.txt`.
 
 ### Normative
 
@@ -289,8 +292,8 @@ normative source wins.
 
 [manifesto]: https://www.threatmodelingmanifesto.org/
 [asvs]: https://github.com/OWASP/ASVS/tree/v5.0.0/5.0
-[top10]: https://owasp.org/Top10/2025/
-[api-top10]: https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+[top10]: https://top10.owasp.org/2025
+[api-top10]: https://api-security.owasp.org/editions/2023/en/0x11-t10
 [llm-top10]: https://genai.owasp.org/llm-top-10/
 [ncsc]: https://www.ncsc.gov.uk/collection/cyber-security-design-principles
 [linddun]: https://linddun.org/

@@ -56,7 +56,7 @@ may disable it; an application that mixes cookie sessions and APIs may not, for 
 ## Actuator and Management Endpoints
 
 By default only `health` is exposed over HTTP. Exposure is a configuration decision with a large
-blast radius (CWE-200, A02:2025):
+blast radius (CWE-497, A02:2025):
 
 - `heapdump` returns a copy of the process memory, including secrets, tokens and personal data in
   use. `env`, `configprops` and `loggers` reveal or change configuration; values of `env` and

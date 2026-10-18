@@ -33,6 +33,9 @@ International License. references/threat-modelling.md summarises the LINDDUN thr
 (https://linddun.org/). references/requirements-and-verification.md cites OWASP ASVS 5.0.0
 identifiers and summarises its structure without quoting its requirements, and
 assets/asvs-5.0.0-requirement-ids.txt lists the identifiers alone, without requirement text.
+assets/cwe-4.20-mapping-usage.txt lists CWE identifiers with their type and mapping usage, from
+MITRE's CWE 4.20 catalogue, and reproduces MITRE's copyright designation and CWE Terms of Use in
+its header, as those terms require.
 
 --------------------------------------------------------------------------------
 

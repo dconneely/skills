@@ -76,7 +76,7 @@ A05:2025).
 - `Cipher.getInstance("AES")` gives ECB mode on the default provider. Name the full transformation,
   such as `AES/GCM/NoPadding`, with a unique nonce per key (CWE-327).
 - Use `SecureRandom` for tokens, keys, nonces and identifiers that must not be guessed;
-  `java.util.Random` and `Math.random` are predictable (CWE-330).
+  `java.util.Random` and `Math.random` are predictable (CWE-338).
 - The JDK has no password-hashing algorithm suitable for storage; use Argon2id, scrypt or bcrypt
   from a maintained library, such as Spring Security's `PasswordEncoder` implementations (CWE-916).
 - A `TrustManager` that accepts every certificate, or a `HostnameVerifier` that always returns true,

@@ -1,5 +1,9 @@
-# OWASP ASVS 5.0.0 requirement identifiers, one per line, from the release CSV at
-# https://github.com/OWASP/ASVS/tree/v5.0.0. Used by scripts/check_threat_model.py.
+# OWASP ASVS 5.0.0 requirement identifiers, one per line, taken unchanged from the release CSV
+# at https://github.com/OWASP/ASVS/tree/v5.0.0. Used by scripts/check_threat_model.py.
+#
+# The OWASP Application Security Verification Standard is copyright (c) 2008-2025 The OWASP
+# Foundation, licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+# This file holds only the identifiers, not the requirement text.
 V1.1.1
 V1.1.2
 V1.2.1
