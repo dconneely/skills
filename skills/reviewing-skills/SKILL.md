@@ -17,7 +17,8 @@ explicitly requested.
 
 ## Prerequisites
 
-- `markdownlint-cli2` available in `PATH` (`npm install --global markdownlint-cli2`).
+- `markdownlint-cli2` in `PATH` (`npm install --global markdownlint-cli2`), or `npx`, through which
+  the review runs a pinned version instead.
 - `shellcheck` available in `PATH`.
 - Optional: `cspell` and `ruff` for additional checks.
 - Private marker checks: set `INTERNAL_MARKERS_REGEX` in the environment or copy
@@ -62,12 +63,12 @@ launch agents or contact live services merely to complete a baseline review.
 
 ## Troubleshooting
 
-| Issue                         | Solution                                                       |
-| ----------------------------- | -------------------------------------------------------------- |
-| `markdownlint-cli2` not found | Install `markdownlint-cli2` and re-run the review              |
-| `shellcheck` not found        | Install `shellcheck` and re-run the review                     |
-| `cspell` or `ruff` not found  | Treat as optional and continue baseline review                 |
-| Review output is noisy        | Prioritise failed checks, then high-confidence manual findings |
+| Issue                         | Solution                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| `markdownlint-cli2` not found | The review runs a pinned version through `npx`; install it, or `npx`, to avoid the download |
+| `shellcheck` not found        | Install `shellcheck` and re-run the review                                                  |
+| `cspell` or `ruff` not found  | Treat as optional and continue baseline review                                              |
+| Review output is noisy        | Prioritise failed checks, then high-confidence manual findings                              |
 
 ## Review Checklist
 

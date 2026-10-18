@@ -73,4 +73,33 @@ check "skill review: installed symlink runs Markdown checks" grep -q '^--- markd
 SPELL_STATUS=0
 check "skill review: installed symlink passes with successful tools" review_passes
 
+# A scaffold in templates/ is where the checklist puts it, not a misplaced doc
+mkdir -p "$fixture/templates" "$fixture/notes"
+printf '# Template\n' > "$fixture/templates/report.md"
+check "skill review: Markdown in templates/ is not a layout failure" review_passes
+printf '# Notes\n' > "$fixture/notes/context.md"
+if run_review; then
+    check "skill review: Markdown outside references/ and templates/ still fails" false
+else
+    check "skill review: Markdown outside references/ and templates/ still fails" true
+fi
+rm -r "$fixture/notes"
+
+# Without markdownlint-cli2, a pinned one runs through npx; without either, the run fails
+rm "$tools/markdownlint-cli2"
+printf '#!/bin/sh\nprintf "%%s\\n" "$@" > "$NPX_ARGS"\nexit 0\n' > "$tools/npx"
+chmod +x "$tools/npx"
+export NPX_ARGS="$tmp/npx-args"
+check "skill review: npx fallback passes" review_passes
+check "skill review: npx fallback runs the pinned version" \
+    grep -qx 'markdownlint-cli2@0.23.2' "$NPX_ARGS"
+rm "$tools/npx"
+if run_review; then
+    check "skill review: missing markdownlint and npx fails" false
+else
+    check "skill review: missing markdownlint and npx fails" true
+fi
+check "skill review: missing markdownlint and npx is reported" \
+    grep -q 'Markdown lint could not run' "$tmp/review.log"
+
 unit_finish

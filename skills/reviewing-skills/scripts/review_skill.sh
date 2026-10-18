@@ -93,8 +93,11 @@ check_layout() {
         failed=1
     fi
 
+    # Markdown under templates/ is a scaffold the agent fills in, not context to read, so it
+    # belongs there (see the Naming and Structure checklist in SKILL.md).
     docs_outside=$(find "$skill_dir" -maxdepth 4 -type f -name "*.md" \
-        ! -path "$skill_dir/references/*" ! -name "SKILL.md" ! -name "README.md" \
+        ! -path "$skill_dir/references/*" ! -path "$skill_dir/templates/*" \
+        ! -name "SKILL.md" ! -name "README.md" \
         ! -name "LICENCE.md" ! -name "LICENSE.md")
     if [ -n "$docs_outside" ]; then
         printf '  Context docs outside references/ (move these into references/):\n%s\n' "$docs_outside"
@@ -174,8 +177,23 @@ echo "=== Linting skill: $skill_name ==="
 collect_authored_markdown > "$markdown_file_list"
 if [ -s "$markdown_file_list" ]; then
     echo "--- markdownlint ---"
-    xargs -0 markdownlint-cli2 --config "$skill_tool_dir/assets/.markdownlint.json" -- \
-        < "$markdown_file_list" || failed=1
+    # Without an installed markdownlint-cli2, run a pinned one through npx. The version matches
+    # the markdownlint hook in this repository's .pre-commit-config.yaml; keep the two in sync.
+    if command -v markdownlint-cli2 >/dev/null 2>&1; then
+        markdownlint="markdownlint-cli2"
+    elif command -v npx >/dev/null 2>&1; then
+        echo "  markdownlint-cli2 not installed; running markdownlint-cli2@0.23.2 through npx."
+        markdownlint="npx --yes markdownlint-cli2@0.23.2"
+    else
+        markdownlint=""
+        echo "  markdownlint-cli2 and npx not installed; Markdown lint could not run."
+        failed=1
+    fi
+    if [ -n "$markdownlint" ]; then
+        # shellcheck disable=SC2086 # split "npx --yes ..." into its words
+        xargs -0 $markdownlint --config "$skill_tool_dir/assets/.markdownlint.json" -- \
+            < "$markdown_file_list" || failed=1
+    fi
 fi
 
 # CSpell — spell-check authored Markdown with the skill-specific dictionary
