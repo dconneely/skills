@@ -12,7 +12,7 @@ Use this skill for Markdown representation and checks. For substantive drafting 
 load `writing-documentation` if available. Add `writing-ste` only when requested. Do not change the
 meaning of prose to satisfy formatting or linting.
 
-## Discover The Project Conventions
+## Discover the Project Conventions
 
 1. Read applicable instructions and the target files. Identify the Markdown dialect and renderer.
    Prefer GitHub Flavoured Markdown and CommonMark-compatible constructs where the target permits.
@@ -23,7 +23,7 @@ meaning of prose to satisfy formatting or linting.
 4. If a required tool is missing, report it. Obtain permission before installing tools, downloading
    packages or changing dependency manifests. Do not silently use an unpinned `npx` download.
 
-## Format The Source
+## Format the Source
 
 - Wrap ordinary prose at 100 columns unless the project specifies another width. Keep paragraphs
   intact; a source newline is not a new paragraph.
@@ -84,7 +84,7 @@ Check that the commands actually processed the target files. "Zero files" or an 
 not a successful validation. Report tool failures and unresolved findings, rather than silently
 substituting a successful-looking result.
 
-## Inspect The Result
+## Inspect the Result
 
 Review the diff for changed content, broken links, altered lists, frontmatter changes and unrelated
 formatting. Formatting should not change code, examples or the document's claims. Use existing

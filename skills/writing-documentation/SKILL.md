@@ -12,7 +12,7 @@ description: >-
 Use this skill for document content and structure, not as a mandatory workflow for every chat reply.
 Follow applicable project instructions, templates, audience requirements and explicit user requests.
 
-## Establish The Task
+## Establish the Task
 
 1. Read the document and relevant evidence before editing. Identify its audience, purpose and scope.
 2. Distinguish an update, rewrite and summary. An update preserves relevant existing material. A
@@ -26,7 +26,7 @@ When the document's purpose or structure is unclear, consult
 [document purposes and reader checks](references/document-purposes.md). Use it selectively, not as a
 mandatory interview or template for every writing task.
 
-## Write The Useful Information
+## Write the Useful Information
 
 - Lead with the decision, result or action the reader needs, followed by its reason and limits.
 - Describe the current position rather than narrating how the author reached it. Include history
@@ -44,7 +44,7 @@ mandatory interview or template for every writing task.
 - Prefer short paragraphs. Use lists for genuinely separate items and tables for useful comparisons.
   Avoid headings that merely label a single obvious sentence.
 
-## Preserve Meaning And Evidence
+## Preserve Meaning and Evidence
 
 Keep facts, actors, quantities, units, conditions, exceptions, timing and scope intact. Preserve
 uncertainty and recommendation strength: a possibility is not a fact, and `should` is not `must`.
@@ -64,7 +64,7 @@ When updating a document, do not append a running account of the editing session
 changed" section unless requested or appropriate to the document type. Leave unrelated content
 alone.
 
-## Compose With Other Writing Skills
+## Compose with Other Writing Skills
 
 - Use `formatting-markdown` for Markdown syntax, source wrapping, formatter discovery and linting.
   This skill owns the prose; the Markdown skill owns its representation.

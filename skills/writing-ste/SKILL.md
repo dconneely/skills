@@ -21,7 +21,20 @@ This is a local adaptation of `nuelcyoung/asd-ste100`, not an official ASD produ
 requested technical writing and review, not as a mandatory style for every response. It is a writing
 aid, not a compliance validator. See [provenance](references/provenance.md).
 
-## Compose With Other Writing Skills
+## When to Use This Skill
+
+- Writing or rewriting a technical document, procedure or report in Simplified Technical English or
+  a plain, controlled technical style.
+- Reviewing a document against ASD-STE100, or for STE-style clarity.
+- A requested plain rewrite that must keep every fact, qualifier and literal string.
+
+## When Not to Use This Skill
+
+- As the default style for every response, or for a document nobody asked to simplify.
+- To certify ASD-STE100 conformance. Dictionary-backed review reports findings; it does not certify.
+- Non-technical prose, such as marketing or narrative text.
+
+## Compose with Other Writing Skills
 
 For document drafting or rewriting, also load `writing-documentation` if available. For Markdown,
 load `formatting-markdown` for representation and format checks. Do not reload a skill already in
@@ -31,7 +44,7 @@ adds meaning-first simplification and optional dictionary review.
 If a companion is unavailable, follow the project's applicable writing and format instructions. Do
 not override source accuracy, explicit user requirements or project conventions with a default.
 
-## Choose The Mode
+## Choose the Mode
 
 - **Clarity** is the default: STE-inspired prose with ordinary project terminology. Preserve
   necessary tense and modality. Do not describe the result as STE-compliant.
@@ -63,7 +76,7 @@ If a style rule conflicts with accuracy, restructure without changing the meanin
 keep the accurate wording and flag the unresolved point. Do not declare a draft compliant while such
 points remain open.
 
-## Rewrite Or Draft
+## Rewrite or Draft
 
 1. Identify whether the task is a rewrite, a new draft, or a summary. A rewrite preserves all
    propositions. A summary may omit detail, but must retain qualifiers that affect its conclusions.
@@ -87,7 +100,7 @@ points remain open.
 For strict review, also read [dictionary review](references/dictionary-review.md). Check each
 relevant word occurrence in context, not only unique spellings.
 
-## Run The Structural Check
+## Run the Structural Check
 
 Run the bundled, standard-library-only checker with Python 3.9 or later after a document rewrite.
 Resolve paths relative to this skill's directory, not the repository being edited:
@@ -110,7 +123,7 @@ context; a clean result proves none of those properties.
 Exit codes: `0` means no mechanical findings, `1` means findings, and `2` means an input or usage
 error. A missing file or decoding failure must not become a success result.
 
-## Review And Deliver
+## Review and Deliver
 
 Return the requested document first. Add only material unresolved issues or a requested change
 report. For a review, give the location, problematic wording, reason, proposed edit and evidence
@@ -123,7 +136,7 @@ limits without repeating a disclaimer after every paragraph.
 Do not add a WARNING or CAUTION, assign a hazard class, or invent precautions to satisfy style.
 Preserve supplied safety text and require the applicable safety convention for formal labels.
 
-## Maintain And Test
+## Maintain and Test
 
 Run the mechanical regression tests after changing the checker:
 
