@@ -119,9 +119,9 @@ If the request is ambiguous, ask which mode is wanted before starting.
 required sections for its mode, unique IDs and resolving references, the two-control rule or a
 single-point-of-failure entry for every high or critical threat, an attack tree for every critical
 threat, complete actions, ASVS 5.0.0 and OWASP identifiers that exist, CWE identifiers that exist in
-CWE 4.20 and are not prohibited or discouraged for mapping, evidence paths that exist, leftover
-template placeholders, and secret-shaped strings. It needs Python 3.9 or later and nothing else, and
-changes nothing.
+CWE 4.20 and are not prohibited or discouraged for mapping, evidence paths that are relative and
+exist inside the repository, leftover template placeholders, and secret-shaped strings. It needs
+Python 3.9 or later and nothing else, and changes nothing.
 
 ```sh
 python3 <skill-directory>/scripts/check_threat_model.py docs/threat-model.md --repo .

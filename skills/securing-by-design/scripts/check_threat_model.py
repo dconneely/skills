@@ -10,10 +10,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from dataclasses import asdict, dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 ASVS_IDS = SKILL_DIR / "assets" / "asvs-5.0.0-requirement-ids.txt"
@@ -216,6 +217,29 @@ def evidence_paths(text: str) -> list[str]:
     return paths
 
 
+def path_outside_repo(repo: Path, path: str) -> str:
+    """Why an evidence path is not a path inside the repository, or "" if it is.
+
+    `repo / path` would discard the repository root for an absolute path, and `..` can climb out
+    of it, so both are checked. Absolute paths in either OS's form are refused, since a report
+    may be checked on another OS. The containment check is lexical: a link inside the repository
+    is evidence of the repository's own content, wherever it points.
+    """
+    if PurePosixPath(path).is_absolute() or PureWindowsPath(path).drive or PureWindowsPath(path).root:
+        return "is absolute; give it relative to the repository root"
+    root = os.path.abspath(repo)
+    candidate = os.path.normpath(os.path.join(root, path))
+    try:
+        inside = os.path.commonpath([root, candidate]) == root
+    except ValueError:  # different drives on Windows
+        inside = False
+    if not inside:
+        return "is outside the repository"
+    if not os.path.exists(candidate):
+        return f"does not exist in {repo}"
+    return ""
+
+
 def load_asvs_ids() -> set[str]:
     lines = ASVS_IDS.read_text(encoding="utf-8").splitlines()
     return {line.strip()[1:] for line in lines if line.strip() and not line.startswith("#")}
@@ -355,8 +379,9 @@ def check_text(text: str, repo: Path | None = None) -> list[Finding]:
         evidence = " ".join(column(row, "evidence") for row in controls)
         evidence += parts.get("system model", "")
         for path in sorted(set(evidence_paths(evidence))):
-            if not (repo / path).exists():
-                fail("evidence-path", f"evidence path '{path}' does not exist in {repo}")
+            reason = path_outside_repo(repo, path)
+            if reason:
+                fail("evidence-path", f"evidence path '{path}' {reason}")
     for name, pattern in SECRETS:
         if pattern.search(text):
             fail("secret", f"text shaped like a {name}; describe the credential, not its value")

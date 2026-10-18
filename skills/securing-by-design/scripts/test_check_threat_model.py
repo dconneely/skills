@@ -108,6 +108,26 @@ class ValidatorTest(unittest.TestCase):
             (repo / "src" / "orders" / "OrderController.java").write_text("", encoding="utf-8")
             self.assertEqual(rules(VALID, repo), [])
 
+    def test_evidence_paths_must_stay_in_repo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            (repo / "src" / "orders").mkdir(parents=True)
+            (repo / "src" / "orders" / "OrderController.java").write_text("", encoding="utf-8")
+            outside = Path(tmp) / "outside.yml"
+            outside.write_text("", encoding="utf-8")
+            # An existing file outside the repository, named absolutely and by "..", fails.
+            for path in (outside.as_posix(), "../outside.yml", "src/../../outside.yml"):
+                with self.subTest(path=path):
+                    text = VALID.replace("`src/orders/OrderController.java` |", f"`{path}` |", 1)
+                    self.assertIn("evidence-path", rules(text, repo))
+            # A ".." that stays inside the repository is fine.
+            inside = VALID.replace(
+                "`src/orders/OrderController.java` |",
+                "`src/orders/../orders/OrderController.java` |",
+                1,
+            )
+            self.assertEqual(rules(inside, repo), [])
+
     def test_mode_and_sections(self):
         self.assertIn("mode", rules(VALID.replace("**Mode:** full", "**Mode:** ")))
         self.assertIn("section", rules(VALID.replace("## Coverage", "## Scope notes")))
