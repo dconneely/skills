@@ -128,6 +128,58 @@ class ValidatorTest(unittest.TestCase):
             )
             self.assertEqual(rules(inside, repo), [])
 
+    def test_evidence_paths_portable_and_specific(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / "src" / "orders").mkdir(parents=True)
+            (repo / "src" / "orders" / "OrderController.java").write_text("", encoding="utf-8")
+
+            def evidence(path):
+                text = VALID.replace("`src/orders/OrderController.java` |", f"`{path}` |", 1)
+                return [f.message for f in check_text(text, repo) if f.rule == "evidence-path"]
+
+            # Routes, media types and labels are not paths, in evidence or in prose.
+            for token in ("/orders/{id}", "application/json", "pod-security.kubernetes.io/enforce"):
+                with self.subTest(token=token):
+                    self.assertEqual(evidence(token), [])
+            prose = VALID.replace(
+                "## Assets and Actors", "Serves `/orders/{id}` as `application/json`.\n\n## Assets and Actors"
+            )
+            self.assertEqual(rules(prose, repo), [])
+            # Backslashes are accepted as separators, so a Windows-written path passes everywhere.
+            self.assertEqual(evidence("src\\orders\\OrderController.java"), [])
+            # Letter case must match, as it must on Linux.
+            self.assertIn("differs in case", " ".join(evidence("src/Orders/OrderController.java")))
+            self.assertIn("differs in case", " ".join(evidence("src/orders/ordercontroller.JAVA")))
+            # An absolute path without an extension that exists here is still refused.
+            outside = Path(tmp).parent / "outside-dir-for-test"
+            outside.mkdir(exist_ok=True)
+            try:
+                self.assertIn("is absolute", " ".join(evidence(outside.as_posix())))
+            finally:
+                outside.rmdir()
+            # Home-relative paths and patterns are named for what they are.
+            self.assertIn("starts with ~", " ".join(evidence("~/app.yml")))
+            self.assertIn("is a pattern", " ".join(evidence("src/**/*.java")))
+
+    def test_unreadable_inputs_are_usage_errors(self):
+        import check_threat_model as validator
+
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = Path(tmp) / "report.md"
+            binary.write_bytes(b"\xff\xfe not UTF-8")
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(main([str(binary)]), 2)
+            good = Path(tmp) / "good.md"
+            good.write_text(VALID, encoding="utf-8")
+            saved = validator.CWE_IDS
+            validator.CWE_IDS = Path(tmp) / "missing.txt"
+            try:
+                with redirect_stderr(io.StringIO()):
+                    self.assertEqual(main([str(good)]), 2)
+            finally:
+                validator.CWE_IDS = saved
+
     def test_mode_and_sections(self):
         self.assertIn("mode", rules(VALID.replace("**Mode:** full", "**Mode:** ")))
         self.assertIn("section", rules(VALID.replace("## Coverage", "## Scope notes")))

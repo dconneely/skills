@@ -200,32 +200,59 @@ def is_removed(row: dict[str, str]) -> bool:
     return any(re.search(r"\bremoved\b", value.lower()) for value in row.values())
 
 
-def looks_like_path(token: str) -> bool:
-    if " " in token or "=" in token or "://" in token or token.startswith("$"):
-        return False
-    base = re.sub(r"(?::\d+(?:-\d+)?|#L\d+(?:-L?\d+)?)$", "", token)
-    name = base.rstrip("/").rsplit("/", 1)[-1]
-    return "/" in base or name in PATH_NAMES or name.rsplit(".", 1)[-1] in PATH_EXTENSIONS and "." in name
+LINE_SUFFIX = re.compile(r"(?::\d+(?:-\d+)?|#L\d+(?:-L?\d+)?)$")
 
 
-def evidence_paths(text: str) -> list[str]:
+def is_absolute(path: str) -> bool:
+    """Absolute in either OS's form, since a report may be checked on another OS."""
+    return PurePosixPath(path).is_absolute() or bool(PureWindowsPath(path).drive)
+
+
+def evidence_paths(text: str, repo: Path) -> list[str]:
+    """The backticked tokens in evidence text that name files, normalised to forward slashes.
+
+    A token is a path if its last segment has a known file extension or name, if it ends with "/",
+    if it is relative and its first segment exists in the repository, if it climbs out with "..",
+    or if it is absolute and exists on this machine. Other tokens with a slash,
+    such as routes (`/orders/{id}`), media types (`application/json`) and Kubernetes labels
+    (`pod-security.kubernetes.io/enforce`), are left alone. Backslashes become slashes, so a path
+    written on Windows is checked the same way everywhere.
+    """
     paths = []
     for token in re.findall(r"`([^`\n]+)`", text):
-        token = token.strip()
-        if looks_like_path(token):
-            paths.append(re.sub(r"(?::\d+(?:-\d+)?|#L\d+(?:-L?\d+)?)$", "", token))
+        path = LINE_SUFFIX.sub("", token.strip().replace("\\", "/"))
+        if not path or " " in path or "=" in path or "://" in path or path.startswith("$"):
+            continue
+        name = path.rstrip("/").rsplit("/", 1)[-1]
+        known = name in PATH_NAMES or ("." in name and name.rsplit(".", 1)[-1].lower() in PATH_EXTENSIONS)
+        first = path.split("/", 1)[0]
+        if (
+            known
+            or path.startswith("~")
+            or (path.endswith("/") and not is_absolute(path))
+            or ("/" in path and not is_absolute(path) and first not in ("", ".", "..")
+                and (repo / first).exists())
+            or ("/" in path and path.startswith(".."))
+            # An absolute token that exists here is a path, not a route, and is refused later.
+            or (is_absolute(path) and os.path.exists(path))
+        ):
+            paths.append(path)
     return paths
 
 
 def path_outside_repo(repo: Path, path: str) -> str:
-    """Why an evidence path is not a path inside the repository, or "" if it is.
+    """Why an evidence path is not a file or directory inside the repository, or "" if it is.
 
     `repo / path` would discard the repository root for an absolute path, and `..` can climb out
-    of it, so both are checked. Absolute paths in either OS's form are refused, since a report
-    may be checked on another OS. The containment check is lexical: a link inside the repository
-    is evidence of the repository's own content, wherever it points.
+    of it, so both are checked. The containment check is lexical: a link inside the repository is
+    evidence of the repository's own content, wherever it points. Letter case is checked exactly,
+    since a path that differs only in case passes on Windows and macOS but not on Linux.
     """
-    if PurePosixPath(path).is_absolute() or PureWindowsPath(path).drive or PureWindowsPath(path).root:
+    if any(c in path for c in "*?["):
+        return "is a pattern; name a file or directory"
+    if path.startswith("~"):
+        return "starts with ~; give it relative to the repository root"
+    if is_absolute(path):
         return "is absolute; give it relative to the repository root"
     root = os.path.abspath(repo)
     candidate = os.path.normpath(os.path.join(root, path))
@@ -235,8 +262,17 @@ def path_outside_repo(repo: Path, path: str) -> str:
         inside = False
     if not inside:
         return "is outside the repository"
-    if not os.path.exists(candidate):
+    if not (os.path.isfile(candidate) or os.path.isdir(candidate)):
         return f"does not exist in {repo}"
+    current = root
+    for part in os.path.relpath(candidate, root).split(os.sep):
+        if part in (".", ""):
+            continue
+        entries = os.listdir(current)
+        if part not in entries:
+            actual = next((e for e in entries if e.lower() == part.lower()), part)
+            return f"differs in case from '{actual}' in the repository"
+        current = os.path.join(current, part)
     return ""
 
 
@@ -376,9 +412,11 @@ def check_text(text: str, repo: Path | None = None) -> list[Finding]:
 
     findings.extend(check_identifiers(text))
     if repo is not None:
+        # Only evidence cells are checked: prose elsewhere names routes and media types too.
         evidence = " ".join(column(row, "evidence") for row in controls)
-        evidence += parts.get("system model", "")
-        for path in sorted(set(evidence_paths(evidence))):
+        for table in tables(parts.get("system model", "")):
+            evidence += " " + " ".join(column(row, "evidence") for row in table.rows)
+        for path in sorted(set(evidence_paths(evidence, repo))):
             reason = path_outside_repo(repo, path)
             if reason:
                 fail("evidence-path", f"evidence path '{path}' {reason}")
@@ -433,9 +471,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         text = args.file.read_text(encoding="utf-8")
-    except OSError as error:
-        print(f"error: {error}", file=sys.stderr)
+    except (OSError, UnicodeDecodeError) as error:
+        print(f"error: cannot read {args.file} as UTF-8: {error}", file=sys.stderr)
         return 2
+    for data in (ASVS_IDS, CWE_IDS):
+        if not data.is_file():
+            print(f"error: {data} is missing; reinstall the skill", file=sys.stderr)
+            return 2
     if args.repo is not None and not args.repo.is_dir():
         print(f"error: {args.repo} is not a directory", file=sys.stderr)
         return 2
