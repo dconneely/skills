@@ -1,0 +1,30 @@
+{
+  // Fallback for a project with no markdownlint configuration: the default
+  // rules, with two changes. The file name must end in
+  // .markdownlint-cli2.jsonc for markdownlint-cli2's --config to accept it.
+  //
+  // MD013: a 100-column line length, which must match printWidth in
+  // prettierrc.json beside this file. Code blocks, tables and headings are
+  // exempt, since none can be wrapped. `stern` also flags a prose line whose
+  // last word runs past the limit; a line that is one long word, such as a
+  // bare URL, still passes.
+  //
+  // MD024: the same heading is allowed under different parent headings, as
+  // in a changelog's repeated "### Added".
+  //
+  // No "globs": with one set, markdownlint-cli2 lints those files as well as
+  // the ones named on the command line.
+  "config": {
+    "default": true,
+    "MD013": {
+      "line_length": 100,
+      "code_blocks": false,
+      "tables": false,
+      "headings": false,
+      "stern": true
+    },
+    "MD024": {
+      "siblings_only": true
+    }
+  }
+}

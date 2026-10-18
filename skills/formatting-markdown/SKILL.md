@@ -41,22 +41,40 @@ meaning of prose to satisfy formatting or linting.
 
 ## Format Then Check
 
-Use the repository's formatter command first, then its Markdown linter. Restrict both to the files
-in scope where their interfaces allow it. Do not run a repository-wide write command for a small
-edit.
+Use the repository's formatter command first, then its Markdown linter. Prettier must run first:
+markdownlint-cli2 reports long lines but cannot rewrap them. Restrict both to the files in scope
+where their interfaces allow it. Do not run a repository-wide write command for a small edit.
 
-When installed and no project command overrides them, these commands illustrate the order:
+Choose the command in this order:
 
-```sh
-prettier --write path/to/document.md
-markdownlint-cli2 path/to/document.md
-```
+1. **Project hooks.** If `.pre-commit-config.yaml` defines Prettier and markdownlint hooks, run them
+   on the files in scope with `prek run --files path/to/document.md`, or `pre-commit run --files`
+   where prek is not installed. The hooks carry the project's pinned versions and arguments.
+2. **Project configuration without hooks.** Run the tools directly. They find the project's
+   `.prettierrc*` and `.markdownlint-cli2.*` files themselves:
 
-Use existing configuration. If there is none and the user authorises running the installed tools,
-Prettier's `--prose-wrap always --print-width 100` options provide the source-wrap default. For
-markdownlint, use a temporary configuration outside the checkout if necessary to express 100-column
-prose with headings, tables and code blocks exempt. Do not commit a new configuration or disable
-unrelated rules without a request.
+   ```sh
+   npx --yes prettier@3.9.6 --write path/to/document.md
+   npx --yes markdownlint-cli2@0.23.2 path/to/document.md
+   ```
+
+   Use the project's pinned versions where it states them; these versions are a starting point. An
+   `npx` download needs the user's permission (see "Discover The Project Conventions").
+
+3. **No project configuration.** Point both tools at this skill's fallback configuration, which
+   wraps prose at 100 columns and exempts headings, tables and code blocks:
+
+   ```sh
+   npx --yes prettier@3.9.6 --config <SKILL_DIR>/assets/prettierrc.json --write path/to/document.md
+   npx --yes markdownlint-cli2@0.23.2 --config <SKILL_DIR>/assets/default.markdownlint-cli2.jsonc path/to/document.md
+   ```
+
+   Do not copy these files into the project or disable unrelated rules without a request.
+
+Prettier's `printWidth` and markdownlint's MD013 `line_length` must match, or markdownlint flags
+lines that Prettier wrapped. A `globs` key in a markdownlint-cli2 configuration adds those files to
+every run, so a command naming one file can lint the whole tree; read the configuration before
+trusting the file list.
 
 Prettier's width is a formatting target, not an absolute maximum. Inspect the result and use
 markdownlint-cli2 to check the applicable line-length policy. A long URL need not be broken to

@@ -1,5 +1,15 @@
 {
   "version": "0.2",
   "language": "en-GB",
-  "words": ["CommonMark", "frontmatter", "markdownlint", "npx", "Prettier"]
+  "words": [
+    "CommonMark",
+    "frontmatter",
+    "globs",
+    "markdownlint",
+    "npx",
+    "prek",
+    "Prettier",
+    "prettierrc",
+    "rewrap"
+  ]
 }
