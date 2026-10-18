@@ -1,5 +1,7 @@
 SYNTHETIC REWRITE REGRESSION CASES
-Source and licence: see references/provenance.md, relative to the skill directory.
+Source and licence: see references/provenance.md, relative to the skill directory. T1's sentence
+is copied from nuelcyoung/asd-ste100 at commit 3fe2ccb51b1a (MIT, copyright (c) 2026 Nuel Young
+Chukwunalu); every other case is locally authored.
 
 D1 - Snapshots and intent. Description and conditional instruction.
 The recorder stores committed snapshots, not each intermediate edit or the reason for a command.
