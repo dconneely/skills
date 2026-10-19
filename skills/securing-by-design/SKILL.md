@@ -92,10 +92,11 @@ the assumption check-in in step 3.
 7. **Plan the actions.** Turn the proposed controls and design changes into an ordered action plan,
    as in [references/acting-on-the-model.md](references/acting-on-the-model.md): one change per
    action, each with where, done-when, effort and the risk of the change.
-8. **Review the result** (did we do a good enough job?). Write the threat model, filled in from
+8. **Review the result** (did we do a good enough job?). Write the threat model as in
+   [references/writing-the-report.md](references/writing-the-report.md), filled in from
    [templates/threat-model.md](templates/threat-model.md), to the repository's existing location for
-   it; where there is none, propose `docs/threat-model.md` and ask before creating it. Then run the
-   validator below and the verification checklist, and fix every failure. Then offer to carry out
+   it; where there is none, propose `docs/threat-model.md` and ask before creating it. Then run that
+   reference's validator and verification checklist, and fix every failure. Then offer to carry out
    the first action, or to raise the actions as issues.
 
 ## Scale to the Request
@@ -112,23 +113,6 @@ Match the effort to the question, and record the mode at the top of the document
   its scope records it as an assumption to check, and recommends a full model if there are several.
 
 If the request is ambiguous, ask which mode is wanted before starting.
-
-## Validating the Report
-
-[scripts/check_threat_model.py](scripts/check_threat_model.py) checks a written report mechanically:
-required sections for its mode, unique IDs and resolving references, the two-control rule or a
-single-point-of-failure entry for every high or critical threat, an attack tree for every critical
-threat, complete actions, ASVS 5.0.0 and OWASP identifiers that exist, CWE identifiers that exist in
-CWE 4.20 and are not prohibited or discouraged for mapping, evidence paths that are relative and
-exist inside the repository with matching letter case, leftover template placeholders, and
-secret-shaped strings. It needs Python 3.9 or later and nothing else, and changes nothing.
-
-```sh
-python3 <skill-directory>/scripts/check_threat_model.py docs/threat-model.md --repo .
-```
-
-It exits 0 when every check passes, 1 when any fails, and 2 on a usage error. It cannot judge
-whether threats are real or controls are independent; that is what the challenge step is for.
 
 ## Acting on the Report
 
@@ -184,66 +168,6 @@ rests on one control is reported as a single point of failure, whatever its rati
 control. [references/defence-in-depth.md](references/defence-in-depth.md) gives the layers, the
 independence test, and the design principles behind them.
 
-## Output
-
-A single Markdown document, filled in from [templates/threat-model.md](templates/threat-model.md),
-with these sections in this order:
-
-1. **Summary** - the top risk themes, the single points of failure, and the first three to five
-   actions to take.
-2. **Scope and assumptions** - in-scope and out-of-scope parts, assumptions, open questions, and the
-   commit or design revision the model describes.
-3. **Coverage** - each top-level directory, deployable unit and integration, as modelled or set
-   aside with a reason.
-4. **System model** - components, data flows and trust boundaries, with a Mermaid data-flow diagram.
-5. **Assets and actors** - assets with their security objectives, and actors with their capabilities
-   and non-capabilities.
-6. **Threats** - one table: ID, element or flow, STRIDE or LINDDUN category, OWASP category and CWE,
-   abuse path, likelihood, impact, priority, treatment.
-7. **Controls** - one table: ID, threats addressed, layer, function, existing or proposed, evidence,
-   ASVS requirement, test.
-8. **Single points of failure** - each high or critical threat with fewer than two independent
-   controls.
-9. **Residual risk** - each accepted or transferred threat, with the reason and who accepted it.
-10. **Action plan** - one row per action, in order: what, closes, where, done when, effort, risk,
-    depends on, status.
-11. **Challenge log** - what the challenge in step 6 checked, how, and what it changed.
-
-In focused mode, only sections 1, 2, 4, 6, 7, 8 and 10 are required.
-
-Threat (`TM-001`), control (`C-001`) and action (`ACT-001`) IDs are stable: never renumber them, so
-later updates, issues and code review can refer to them. Mark an obsolete item as removed instead of
-deleting it. For each critical threat, include its attack tree under the threats table, as in
-[references/defence-in-depth.md](references/defence-in-depth.md#attack-trees-for-critical-threats).
-
-## Verification Checklist
-
-- [ ] Every component, flow and existing control has an evidence anchor or is listed as an
-      assumption
-- [ ] Runtime, build and release, and test or example code are modelled separately
-- [ ] Every top-level directory, deployable unit and integration is modelled or set aside with a
-      reason
-- [ ] Every trust boundary appears in at least one threat
-- [ ] Every element received each applicable STRIDE category; elements that hold or move personal
-      data also received LINDDUN
-- [ ] Every entry point found is either covered by a threat or stated as out of scope
-- [ ] Each threat has likelihood and impact with a one-sentence reason, and a treatment
-- [ ] Each threat has an OWASP category and a CWE where one fits, with the edition year
-- [ ] The challenge pass re-checked every existing control, high or critical rating, and claimed
-      pair of independent controls, and its result is recorded
-- [ ] Every high or critical threat has at least two independent controls, or appears under single
-      points of failure
-- [ ] Every critical threat has an attack tree, and every path through it meets two independent
-      controls or is listed as a single point of failure
-- [ ] Every proposed control or design change has an action with where, done-when, effort and risk,
-      and the summary names the first actions
-- [ ] Every control maps to an ASVS 5.0 requirement, or for the supply chain a SLSA level, where one
-      applies, and to a test or a stated verification method
-- [ ] Every accepted or transferred threat names a reason and an owner
-- [ ] The assumption check-in happened, and the answers, or their absence, are reflected
-- [ ] No secret values appear in the document
-- [ ] Threat and control IDs from any earlier version are preserved
-
 ## References
 
 - [references/threat-modelling.md](references/threat-modelling.md): building the system model,
@@ -263,6 +187,8 @@ deleting it. For each critical threat, include its attack tree under the threats
   vulnerabilities, bug bars, and a note on DREAD.
 - [references/technologies/](references/technologies/): design-level threats, controls and evidence
   for Java, Spring Boot, Kubernetes and Helm, and OAuth 2.0 with OpenID Connect and JWT.
+- [references/writing-the-report.md](references/writing-the-report.md): the document's sections and
+  IDs, the report validator, and the verification checklist.
 - [templates/threat-model.md](templates/threat-model.md): the output document to fill in.
 - [scripts/check_threat_model.py](scripts/check_threat_model.py): the report validator, with its
   regression tests in `scripts/check_threat_model_tests.py`. It reads the ASVS 5.0.0 identifiers in

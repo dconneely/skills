@@ -20,8 +20,8 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 ASVS_IDS = SKILL_DIR / "assets" / "asvs-5.0.0-requirement-ids.txt"
 CWE_IDS = SKILL_DIR / "assets" / "cwe-4.20-mapping-usage.txt"
 
-# Section titles as in templates/threat-model.md and SKILL.md's Output list; keep the three in
-# sync.
+# Section titles as in templates/threat-model.md and the list in
+# references/writing-the-report.md; keep the three in sync.
 FULL_SECTIONS = [
     "summary",
     "scope and assumptions",
