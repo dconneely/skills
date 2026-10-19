@@ -141,7 +141,7 @@ Preserve supplied safety text and require the applicable safety convention for f
 Run the mechanical regression tests after changing the checker:
 
 ```bash
-python3 -B scripts/test_ste_check.py
+python3 -B scripts/ste_check_tests.py
 ```
 
 Use the 12 synthetic cases in `assets/regression_input.txt` for manual rewrite regression. Follow

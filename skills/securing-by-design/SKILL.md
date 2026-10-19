@@ -265,7 +265,7 @@ deleting it. For each critical threat, include its attack tree under the threats
   for Java, Spring Boot, Kubernetes and Helm, and OAuth 2.0 with OpenID Connect and JWT.
 - [templates/threat-model.md](templates/threat-model.md): the output document to fill in.
 - [scripts/check_threat_model.py](scripts/check_threat_model.py): the report validator, with its
-  regression tests in `scripts/test_check_threat_model.py`. It reads the ASVS 5.0.0 identifiers in
+  regression tests in `scripts/check_threat_model_tests.py`. It reads the ASVS 5.0.0 identifiers in
   `assets/asvs-5.0.0-requirement-ids.txt` and the CWE 4.20 mapping usage in
   `assets/cwe-4.20-mapping-usage.txt`.
 

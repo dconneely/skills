@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Regression tests for the threat model validator."""
+"""Regression tests for the threat model validator.
+
+Named *_tests.py, not test_*.py, which pytest and unittest discovery would
+collect when run over any directory that contains the skill.
+"""
 
 import io
 import json
