@@ -1,5 +1,15 @@
 ---
 ownership: authored
+adaptedFrom:
+  - https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model
+  - https://github.com/github/awesome-copilot/tree/cb64ad12e32737ae764becd6885462e9b4c7cb00/skills/threat-model-analyst
+  - https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/security-and-hardening
+license: Apache-2.0 AND MIT
+copyright:
+  - "The OpenAI skill states no copyright holder; its licence retains an unfilled copyright template."
+  - "GitHub, Inc."
+  - "2025 Addy Osmani"
+modified: "Adapted evidence anchors, attacker non-capabilities, assumption checks, diagram rules, element types, STRIDE scope and untrusted model context into a combined security and privacy modelling procedure. Full terms in ../LICENCE."
 ---
 
 # Threat Modelling

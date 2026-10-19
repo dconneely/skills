@@ -10,7 +10,7 @@ description: >-
   when reviewing workflow permissions, secrets, OIDC, action pinning or versions, triggers such as
   pull_request_target or workflow_run, self-hosted runners, caching, or a workflow that runs an AI
   coding agent. Not for other CI systems.
-license: Apache-2.0 AND MIT. Complete terms, and the changes made to the sources, in LICENCE.
+license: Apache-2.0 AND MIT
 metadata:
   adaptedFrom: https://github.com/konstruktoid/agent-instructions-skills/tree/15263453e17fbb3c887947c55a78292a996a3e78/skills/github/github-actions-security
   copyright: "2016 Thomas Sjögren"

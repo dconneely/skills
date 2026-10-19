@@ -1,5 +1,9 @@
 ---
 ownership: authored
+adaptedFrom: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model
+license: Apache-2.0
+copyright: "The upstream skill states no copyright holder; its licence retains an unfilled copyright template."
+modified: "Adapted report structure and evidence requirements into section, identifier and verification guidance for the local threat-model template and validator. Full terms in ../LICENCE."
 ---
 
 # Writing the Report

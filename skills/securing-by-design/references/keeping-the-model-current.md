@@ -1,5 +1,9 @@
 ---
 ownership: authored
+adaptedFrom: https://github.com/github/awesome-copilot/tree/cb64ad12e32737ae764becd6885462e9b4c7cb00/skills/threat-model-analyst
+license: MIT
+copyright: "GitHub, Inc."
+modified: "Adapted the incremental update workflow, component change classes and threat status values, adding drift-only reporting and control-independence checks. Full terms in ../LICENCE."
 ---
 
 # Keeping the Model Current

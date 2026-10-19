@@ -11,6 +11,11 @@ description: >-
   by design or has defence in depth; to assess privacy by design; to update an existing threat
   model; or to act on one, by implementing a control or raising its actions as issues. Not for
   hunting bugs in a diff.
+license: Apache-2.0 AND MIT AND CC-BY-4.0
+metadata:
+  adaptedFrom: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model
+  copyright: "The upstream skill states no copyright holder; its licence retains an unfilled copyright template."
+  modified: "Adapted the evidence anchors, attacker capabilities, runtime and build separation, assumption check-in and diagram rules into a STRIDE and LINDDUN design workflow. Full terms and quotation attribution are in LICENCE."
 ---
 
 # Securing by Design

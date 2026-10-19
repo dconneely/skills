@@ -1,5 +1,13 @@
 ---
 ownership: authored
+adaptedFrom:
+  - https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices
+  - https://github.com/github/awesome-copilot/tree/cb64ad12e32737ae764becd6885462e9b4c7cb00/skills/threat-model-analyst
+license: Apache-2.0 AND MIT
+copyright:
+  - "The OpenAI skill states no copyright holder; its licence retains an unfilled copyright template."
+  - "GitHub, Inc."
+modified: "Adapted the incremental remediation procedure and effort levels into a design-action workflow with verification and issue-creation safeguards. Full terms in ../LICENCE."
 ---
 
 # Acting on the Model

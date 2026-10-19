@@ -1,5 +1,9 @@
 ---
 ownership: authored
+adaptedFrom: https://github.com/agamm/claude-code-owasp/tree/8ac7965caa212b4a850aff8d3df0081ab3fa9eed/.claude/skills/owasp-security
+license: MIT
+copyright: "2026; the source copyright notice names no holder."
+modified: "Adapted the ASVS 5.0 and OWASP Top 10:2025 mapping approach, adding requirement selection and evidence-based control verification. Full terms in ../LICENCE."
 ---
 
 # Requirements and Verification

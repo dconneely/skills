@@ -9,6 +9,8 @@ own licences, which are reproduced below. No file is copied from them.
      Mermaid diagram subset. references/defence-in-depth.md adapts its control categories and
      phrasing patterns. templates/threat-model.md adapts the columns of its threat table: source,
      existing controls with evidence, gaps, mitigations and detection.
+     references/writing-the-report.md adapts the report structure and evidence requirements into
+     section, identifier and verification guidance for the local template and validator.
    - From security-best-practices: references/acting-on-the-model.md adapts its guidance on fixing
      one finding at a time, without breaking behaviour the project relies on, through the project's
      own change and test flow.
@@ -51,7 +53,9 @@ SKILL.md. No text is taken from them, so their licences are not reproduced:
 
 SKILL.md quotes the four key questions of the Threat Modeling Manifesto
 (https://www.threatmodelingmanifesto.org/), licensed under the Creative Commons Attribution 4.0
-International License. references/threat-modelling.md summarises the LINDDUN threat types
+International License (https://creativecommons.org/licenses/by/4.0/). The questions are quoted
+unchanged from the Threat Modeling Manifesto working group, whose site credits Adam Shostack's
+four-question frame. references/threat-modelling.md summarises the LINDDUN threat types
 (https://linddun.org/). references/requirements-and-verification.md cites OWASP ASVS 5.0.0
 identifiers and summarises its structure without quoting its requirements, and
 assets/asvs-5.0.0-requirement-ids.txt lists the identifiers alone, without requirement text.

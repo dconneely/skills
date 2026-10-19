@@ -1,5 +1,9 @@
 ---
 ownership: authored
+adaptedFrom: https://github.com/nuelcyoung/asd-ste100/tree/3fe2ccb51b1a98fb8d40aa88ec448575b8439ddb
+license: MIT
+copyright: "2026 Nuel Young Chukwunalu"
+modified: "Rewritten from the source's dictionary-backed review workflow, requiring a legitimately obtained official source and explicit evidence status rather than assumed lexical compliance. Full terms in ../LICENCE."
 ---
 
 # Dictionary-backed review

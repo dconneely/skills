@@ -35,8 +35,10 @@ The local adaptation provides:
 - A read-only structural checker with separate procedural and descriptive sentence budgets.
 - Generic semantic regression cases and focused automated checker tests.
 
-The reference files are locally authored adaptations, not copies of the ASD specification. The
-checker is local code, not an upstream checker.
+`dictionary-review.md` and `meaning-and-terminology.md` are locally maintained adaptations of the
+upstream workflow, with source, licence and modification notices in their own YAML headers.
+`regression-review.md` and this provenance register are original local material. No reference is
+copied from the ASD specification. The checker is local code, not an upstream checker.
 
 ## Regression Fixture Sources
 
