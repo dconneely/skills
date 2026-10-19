@@ -1,14 +1,13 @@
----
-ownership: authored
-adaptedFrom:
-  - https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model
-  - https://github.com/github/awesome-copilot/tree/cb64ad12e32737ae764becd6885462e9b4c7cb00/skills/threat-model-analyst
-license: Apache-2.0 AND MIT
-copyright:
-  - "The OpenAI skill states no copyright holder; its licence retains an unfilled copyright template."
-  - "GitHub, Inc."
-modified: "Adapted the threat-table columns and fill-in report skeleton, adding control mappings, coverage, residual risk, challenge and action records. Full terms in ../LICENCE."
----
+<!--
+Template provenance; delete this comment from the filled-in document, which is the user's own work.
+Adapted from
+https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model
+(Apache-2.0; the source states no copyright holder) and
+https://github.com/github/awesome-copilot/tree/cb64ad12e32737ae764becd6885462e9b4c7cb00/skills/threat-model-analyst
+(MIT, GitHub, Inc.): the threat-table columns and fill-in report skeleton, with control mappings,
+coverage, residual risk, challenge and action records added. Full terms in the skill's LICENCE.
+Front matter is not used here because an agent filling in the template would copy it.
+-->
 
 # Threat Model: <!-- system or feature name -->
 
