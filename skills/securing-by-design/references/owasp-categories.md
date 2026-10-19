@@ -71,7 +71,7 @@ Use these for any component that calls a model, retrieves context for one, or ac
 ## OWASP Top 10 for Agentic Applications 2026
 
 Use these, as well as the LLM list, when a model plans and calls tools, keeps memory, or talks to
-other agents. Published December 2025.
+other agents. Published December 2025; the names are as in OWASP's PDF of the list.
 
 | ID    | Name                                 |
 | ----- | ------------------------------------ |
@@ -79,8 +79,8 @@ other agents. Published December 2025.
 | ASI02 | Tool Misuse and Exploitation         |
 | ASI03 | Identity and Privilege Abuse         |
 | ASI04 | Agentic Supply Chain Vulnerabilities |
-| ASI05 | Unexpected Code Execution            |
-| ASI06 | Memory and Context Poisoning         |
+| ASI05 | Unexpected Code Execution (RCE)      |
+| ASI06 | Memory & Context Poisoning           |
 | ASI07 | Insecure Inter-Agent Communication   |
 | ASI08 | Cascading Failures                   |
 | ASI09 | Human-Agent Trust Exploitation       |
@@ -120,12 +120,13 @@ All of these are allowed, or allowed with review, for mapping in CWE 4.20.
 - OWASP, [Top 10:2025][top10]
 - OWASP, [API Security Top 10:2023][api]
 - OWASP GenAI Security Project, [Top 10 for LLM Applications 2025][llm]
-- OWASP GenAI Security Project, [Top 10 for Agentic Applications 2026][agentic]
+- OWASP GenAI Security Project, [Top 10 for Agentic Applications 2026][agentic] ([PDF][agentic-pdf])
 - MITRE, [CWE Top 25][cwe-top25] and [CWE mapping guidance][cwe-mapping]
 
 [top10]: https://top10.owasp.org/2025
 [api]: https://api-security.owasp.org/editions/2023/en/0x11-t10
 [llm]: https://genai.owasp.org/llm-top-10/
 [agentic]: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+[agentic-pdf]: https://genai.owasp.org/download/52117/
 [cwe-top25]: https://cwe.mitre.org/top25/
 [cwe-mapping]: https://cwe.mitre.org/documents/cwe_usage/guidance.html
