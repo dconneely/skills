@@ -131,6 +131,10 @@ Run automated review checks for one skill directory.
 - **Command**: `<SKILL_DIR>/scripts/review_skill.sh`
 - **Usage**: `review_skill.sh <skill-directory>`
 - **Example**: `review_skill.sh <TARGET_SKILL_DIR>`
+- **Checks**: frontmatter fields and limits, Markdown lint and spelling, ShellCheck and Ruff,
+  layout, broken links and unclosed code fences, unreferenced bundled files, symbolic links out of
+  the skill, load-time commands, collectable test files, and heuristic scans for private data. A
+  pass does not replace the manual checklist.
 
 ## References
 

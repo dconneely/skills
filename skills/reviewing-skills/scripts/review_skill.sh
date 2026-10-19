@@ -15,8 +15,9 @@ skill_dir="$(cd "$skill_dir" && pwd -P)"
 skill_name="$(basename "$skill_dir")"
 
 failed=0
-markdown_file_list=$(mktemp)
-trap 'rm -f "$markdown_file_list"' EXIT HUP INT TERM
+work_dir=$(mktemp -d)
+trap 'rm -rf "$work_dir"' EXIT HUP INT TERM
+markdown_file_list="$work_dir/markdown"
 
 # Lists script files under $1, to depth 3, with any further find tests
 # given after it.
@@ -169,7 +170,300 @@ check_config_template() {
     fi
 }
 
+# Prints SKILL.md's top-level frontmatter keys as "key<TAB>value", with block
+# scalars (>- and |) and continuation lines joined by single spaces and outer
+# quotes removed, then "BODY<TAB>lines<TAB>characters" for the rest of the file.
+# Prints "NO-FRONTMATTER" or "UNCLOSED-FRONTMATTER" instead when either applies.
+parse_skill_md() {
+    awk '
+        function flush() {
+            if (key == "") return
+            v = val
+            first = substr(v, 1, 1)
+            if (length(v) >= 2 && (first == q || first == "\"") && substr(v, length(v)) == first)
+                v = substr(v, 2, length(v) - 2)
+            printf "%s\t%s\n", key, v
+            key = ""
+        }
+        BEGIN { q = sprintf("%c", 39) }
+        NR == 1 { if ($0 != "---") { print "NO-FRONTMATTER"; done = 1; exit } next }
+        state == "body" { lines++; chars += length($0) + 1; next }
+        /^---[ \t]*$/ { flush(); state = "body"; next }
+        /^[A-Za-z][A-Za-z0-9_-]*:/ {
+            flush()
+            key = substr($0, 1, index($0, ":") - 1)
+            val = substr($0, index($0, ":") + 1)
+            sub(/^[ \t]+/, "", val)
+            sub(/[ \t]+$/, "", val)
+            if (val ~ /^[>|][-+]?$/) val = ""
+            next
+        }
+        /^[ \t]/ && key != "" {
+            line = $0
+            sub(/^[ \t]+/, "", line)
+            if (line != "") val = (val == "" ? line : val " " line)
+        }
+        END {
+            if (done) exit
+            if (state != "body") { flush(); print "UNCLOSED-FRONTMATTER"; exit }
+            printf "BODY\t%d\t%d\n", lines, chars
+        }
+    ' "$1"
+}
+
+# The limits are the Agent Skills specification's (agentskills.io); the size
+# warnings are its advice to keep SKILL.md under 500 lines and about 5,000
+# tokens, estimated here as four characters a token.
+check_frontmatter() {
+    echo "--- Frontmatter ---"
+    frontmatter_failed=0
+    if [ ! -f "$skill_dir/SKILL.md" ]; then
+        echo "  Missing required file: SKILL.md"
+        failed=1
+        return
+    fi
+    parse_skill_md "$skill_dir/SKILL.md" > "$work_dir/frontmatter"
+    if grep -qx -e NO-FRONTMATTER -e UNCLOSED-FRONTMATTER "$work_dir/frontmatter"; then
+        echo "  SKILL.md must start with YAML frontmatter between two --- lines."
+        failed=1
+        return
+    fi
+    name="" description="" has_name=0 has_description=0
+    while IFS="$(printf '\t')" read -r key value rest; do
+        case "$key" in
+            name) name=$value has_name=1 ;;
+            description) description=$value has_description=1 ;;
+            license|metadata|allowed-tools) : ;;
+            compatibility)
+                if [ "${#value}" -gt 500 ]; then
+                    echo "  compatibility is ${#value} characters (at most 500)."
+                    frontmatter_failed=1
+                fi
+                ;;
+            hooks)
+                echo "  WARNING: hooks run commands without the agent choosing to; check each one."
+                ;;
+            BODY)
+                if [ "$value" -gt 500 ]; then
+                    echo "  WARNING: SKILL.md body is $value lines (keep it under 500; move detail to references/)."
+                fi
+                if [ "$rest" -gt 20000 ]; then
+                    echo "  WARNING: SKILL.md body is about $((rest / 4)) tokens (keep it under about 5,000)."
+                fi
+                ;;
+            *)
+                echo "  WARNING: $key is not a specification field; only some agents read it."
+                ;;
+        esac
+    done < "$work_dir/frontmatter"
+
+    if [ "$has_name" -eq 0 ] || [ -z "$name" ]; then
+        echo "  Missing required field: name"
+        frontmatter_failed=1
+    else
+        if [ "$name" != "$skill_name" ]; then
+            echo "  name ($name) does not match the directory name ($skill_name)."
+            frontmatter_failed=1
+        fi
+        if [ "${#name}" -gt 64 ] ||
+            ! printf '%s\n' "$name" | grep -Eqx '[a-z0-9]+(-[a-z0-9]+)*'; then
+            echo "  name must be 1-64 lower-case letters, digits and single inner hyphens."
+            frontmatter_failed=1
+        fi
+        case "$name" in
+            *anthropic*|*claude*)
+                echo "  name contains a reserved word (anthropic or claude)."
+                frontmatter_failed=1
+                ;;
+        esac
+    fi
+    if [ "$has_description" -eq 0 ] || [ -z "$description" ]; then
+        echo "  Missing required field: description"
+        frontmatter_failed=1
+    else
+        if [ "${#description}" -gt 1024 ]; then
+            echo "  description is ${#description} characters (at most 1,024)."
+            frontmatter_failed=1
+        fi
+        case "$description" in
+            *[\<\>]*)
+                echo "  description contains < or >, which some agents reject."
+                frontmatter_failed=1
+                ;;
+        esac
+    fi
+    if [ "$frontmatter_failed" -eq 0 ]; then
+        echo "  Passed (name, description and field limits)."
+    else
+        failed=1
+    fi
+}
+
+# Prints "line<TAB>target" for each link in a Markdown file outside code, and
+# "line<TAB>UNCLOSED-FENCE" for a code fence that is never closed. Reference
+# definitions whose target wraps onto the next line, as Prettier writes long
+# ones, are followed there.
+extract_links() {
+    awk '
+        {
+            s = $0
+            t = s
+            sub(/^ +/, "", t)
+            indent = length(s) - length(t)
+            if (in_fence) {
+                if (substr(t, 1, 1) == fence_char) {
+                    n = 0
+                    while (substr(t, n + 1, 1) == fence_char) n++
+                    if (n >= fence_len && substr(t, n + 1) ~ /^[ \t]*$/) in_fence = 0
+                }
+                next
+            }
+            if (indent <= 3 && (substr(t, 1, 3) == "```" || substr(t, 1, 3) == "~~~")) {
+                fence_char = substr(t, 1, 1)
+                fence_len = 0
+                while (substr(t, fence_len + 1, 1) == fence_char) fence_len++
+                in_fence = 1
+                fence_line = NR
+                next
+            }
+            gsub(/`[^`]*`/, "", s)
+            if (pending) {
+                pending = 0
+                sub(/^[ \t]+/, "", s)
+                if (s != "") print NR "\t" s
+                next
+            }
+            if (s ~ /^ *\[[^]]*\]:/) {
+                sub(/^ *\[[^]]*\]:[ \t]*/, "", s)
+                if (s == "") pending = 1
+                else print NR "\t" s
+                next
+            }
+            while (match(s, /\]\([^)]*\)/)) {
+                print NR "\t" substr(s, RSTART + 2, RLENGTH - 3)
+                s = substr(s, RSTART + RLENGTH)
+            }
+        }
+        END { if (in_fence) print fence_line "\tUNCLOSED-FENCE" }
+    ' "$1"
+}
+
+# Checks relative links in authored Markdown, which is the Markdown an agent
+# follows. A link that leaves the skill directory works only while the skill
+# it points into is installed beside this one.
+check_links() {
+    echo "--- Links and code fences ---"
+    links_failed=0
+    tr '\0' '\n' < "$markdown_file_list" > "$work_dir/markdown-lines"
+    while IFS= read -r file; do
+        file_dir=$(dirname "$file")
+        extract_links "$file" > "$work_dir/links"
+        while IFS="$(printf '\t')" read -r line target; do
+            if [ "$target" = UNCLOSED-FENCE ]; then
+                echo "  $file:$line: code fence is never closed."
+                links_failed=1
+                continue
+            fi
+            target=${target%% *}
+            target=${target#<}
+            target=${target%>}
+            case "$target" in
+                ''|'#'*|*://*|mailto:*) continue ;;
+            esac
+            target=${target%%#*}
+            if [ ! -e "$file_dir/$target" ]; then
+                echo "  $file:$line: broken link: $target"
+                links_failed=1
+                continue
+            fi
+            target_dir=$(dirname "$file_dir/$target")
+            target_dir=$(cd "$target_dir" && pwd -P)
+            case "$target_dir/" in
+                "$skill_dir"/*) : ;;
+                *) echo "  WARNING: $file:$line: link leaves the skill directory: $target" ;;
+            esac
+        done < "$work_dir/links"
+    done < "$work_dir/markdown-lines"
+    if [ "$links_failed" -eq 0 ]; then
+        echo "  Passed (relative links resolve; code fences are closed)."
+    else
+        failed=1
+    fi
+}
+
+# A bundled file that no other file names is never loaded or run. Matching on
+# the file name alone can miss an orphan, but does not report a used file.
+check_unreferenced_files() {
+    echo "--- Unreferenced files ---"
+    for dir in references scripts assets templates; do
+        [ -d "$skill_dir/$dir" ] || continue
+        find "$skill_dir/$dir" -type f ! -path '*/__pycache__/*' ! -path '*/.ruff_cache/*' \
+            ! -name .DS_Store
+    done > "$work_dir/bundled"
+    unreferenced=
+    while IFS= read -r file; do
+        base=$(basename "$file")
+        if ! grep -rlF --exclude-dir=__pycache__ --exclude-dir=.ruff_cache -e "$base" "$skill_dir" |
+            grep -vxF "$file" | grep -q .; then
+            unreferenced="$unreferenced  $file
+"
+        fi
+    done < "$work_dir/bundled"
+    if [ -n "$unreferenced" ]; then
+        printf '  WARNING: files no other file in the skill names (link them or remove them):\n%s' \
+            "$unreferenced"
+    else
+        echo "  Passed (every bundled file is named elsewhere in the skill)."
+    fi
+}
+
+# Risks particular to skills: links out of the skill expose files the reviewer
+# never saw, !`command` lines in Claude Code skills run when the skill loads,
+# and test runners collect test files they find under the working directory.
+check_agent_risks() {
+    echo "--- Agent-specific risks ---"
+    risks_found=0
+    find "$skill_dir" -type l > "$work_dir/symlinks"
+    while IFS= read -r link; do
+        target=$(readlink "$link")
+        case "$target" in
+            /*) target_path=$target ;;
+            *) target_path="$(dirname "$link")/$target" ;;
+        esac
+        target_dir=$(cd "$(dirname "$target_path")" 2>/dev/null && pwd -P) || target_dir=
+        case "$target_dir/" in
+            "$skill_dir"/*) : ;;
+            *)
+                echo "  Symbolic link points outside the skill: $link -> $target"
+                failed=1 risks_found=1
+                ;;
+        esac
+    done < "$work_dir/symlinks"
+
+    # A ! inside a code span, as in `!`, is text rather than a command.
+    # shellcheck disable=SC2016 # the backticks are literal
+    preprocess_hits=$(grep -rnE --include='*.md' '(^|[^`])!`' "$skill_dir" || true)
+    if [ -n "$preprocess_hits" ]; then
+        # shellcheck disable=SC2016 # the backticks are literal
+        printf '  WARNING: !`command` lines run when the skill loads; check each one:\n%s\n' \
+            "$preprocess_hits"
+        risks_found=1
+    fi
+
+    test_files=$(find "$skill_dir" -type f \( -name 'conftest.py' -o -name 'test_*.py' \
+        -o -name '*_test.py' -o -name '*.test.[jt]s' -o -name '*.spec.[jt]s' \))
+    if [ -n "$test_files" ]; then
+        printf '  WARNING: test runners collect these automatically from a working directory that contains the skill:\n%s\n' \
+            "$test_files"
+        risks_found=1
+    fi
+    if [ "$risks_found" -eq 0 ]; then
+        echo "  No symbolic links out, load-time commands or collectable test files."
+    fi
+}
+
 echo "=== Linting skill: $skill_name ==="
+check_frontmatter
 
 # markdownlint-cli2 — the shared config is the base; markdownlint-cli2 finds a
 # skill's own .markdownlint.json itself and applies it on top. `--` makes it
@@ -239,6 +533,9 @@ fi
 
 check_config_template
 check_layout
+check_links
+check_unreferenced_files
+check_agent_risks
 
 # Heuristic scan for hardcoded identifiers (informational only)
 echo "--- Heuristic scan ---"
