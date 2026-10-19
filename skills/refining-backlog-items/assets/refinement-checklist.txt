@@ -1,0 +1,46 @@
+BACKLOG REFINEMENT CHECKLIST
+
+Original asset authored for refining-backlog-items; not copied from another checklist.
+SPDX-License-Identifier: MIT
+Copyright (c) 2026 refining-backlog-items contributors
+Full terms: ../LICENCE. Keep this notice with redistributed copies.
+
+OUTCOME
+[ ] Identify the consumer, observable change and reason it is useful.
+[ ] Distinguish stories from capability groups, bugs, research and implementation tasks.
+[ ] Explain the chosen story boundary; do not optimise for a target ticket count.
+[ ] Clarify missing value before splitting; retain a useful small item without splitting.
+
+COVERAGE
+[ ] Give every source behaviour and mandatory rule a destination.
+[ ] Identify anything deferred, excluded, duplicated, contradictory or unverified.
+[ ] Keep required validation, authorisation, integrity and audit capture in each slice.
+[ ] Check acceptance examples, not just titles and source-ticket references.
+[ ] Give concrete starting states, actions and observable results without inventing rules.
+[ ] Check applicable empty states, permissions, lifecycle and failure behaviour.
+[ ] Trace proposed criteria back to sources or mark them explicitly as proposals.
+
+INVEST - USE EVIDENCE, NOT A SCORE
+[ ] Independent: expose unfinished dependencies and distinguish existing prerequisites.
+[ ] Negotiable: preserve solution choices without weakening mandatory requirements.
+[ ] Valuable: describe a useful change for the consumer or beneficiary.
+[ ] Estimable: identify questions the delivery team needs answered before sizing.
+[ ] Small: ask the team to confirm scope fits its delivery and feedback cadence.
+[ ] Testable: give observable success, rejection and relevant boundary examples.
+
+TASKS AND DECISIONS
+[ ] Establish outcome-based stories before deriving provisional implementation tasks.
+[ ] Use INVEST for story boundaries, not as a standalone-value test for developer tasks.
+[ ] Nest specific, checkable tasks beneath the story they support.
+[ ] Link each task to acceptance or a shared Done obligation, evidence and prerequisites.
+[ ] Check implementation and verification coverage; remove unjustified or duplicated work.
+[ ] Keep mandatory constraints distinct from tasks developers can replace or regroup.
+[ ] Revisit story scope when task planning exposes excessive work, uncertainty or coupling.
+[ ] Include verification and the team's Definition of Done, not a later quality handover.
+[ ] Leave estimates, sequencing and ownership to the delivery team.
+[ ] State assumptions and decisions requiring product or team agreement.
+[ ] Record what each blocking answer changes, with a known role/date or "for agreement".
+[ ] Identify necessary compatibility, migration, recovery and consumer-coordination work.
+[ ] Do not publish to a live tracker without explicit authorisation.
+
+Unknown is not a pass. This checklist supports conversation; it does not certify readiness.
