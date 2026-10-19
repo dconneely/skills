@@ -65,6 +65,10 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 - A licence file is optional. If provided, name it one of: `LICENCE`, `LICENSE`, `LICENCE.txt`,
   `LICENSE.txt`, `LICENCE.md`, `LICENSE.md`, `LICENCE.html`, `LICENSE.html`.
 - Prefer the `LICENCE` filename and MIT licence text; other licences are allowed.
+- A skill that copies or adapts another project's material says so in `SKILL.md`: the `license`
+  field, and under `metadata` either `sourceURL` (a copy) or `adaptedFrom` (an adaptation), pinned
+  to a commit, then `copyright` and `modified`. A vendored reference carries the same keys in its
+  own frontmatter.
 
 ### Markdown Ownership
 

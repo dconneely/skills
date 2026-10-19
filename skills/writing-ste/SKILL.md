@@ -10,7 +10,7 @@ metadata:
   version: "1.0.0"
   upstream: nuelcyoung/asd-ste100
   upstream-version: "0.5.0"
-  source: https://github.com/nuelcyoung/asd-ste100/tree/3fe2ccb51b1a98fb8d40aa88ec448575b8439ddb
+  adaptedFrom: https://github.com/nuelcyoung/asd-ste100/tree/3fe2ccb51b1a98fb8d40aa88ec448575b8439ddb
   copyright: "2026 Nuel Young Chukwunalu"
   modified: "Rewritten locally from the source's meaning-first workflow. One example sentence is copied into assets/regression_input.txt; see references/provenance.md."
 ---
