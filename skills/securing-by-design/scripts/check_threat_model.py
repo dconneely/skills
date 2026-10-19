@@ -262,17 +262,21 @@ def path_outside_repo(repo: Path, path: str) -> str:
         inside = False
     if not inside:
         return "is outside the repository"
-    if not (os.path.isfile(candidate) or os.path.isdir(candidate)):
-        return f"does not exist in {repo}"
     current = root
     for part in os.path.relpath(candidate, root).split(os.sep):
         if part in (".", ""):
             continue
+        if not os.path.isdir(current):
+            return f"does not exist in {repo}"
         entries = os.listdir(current)
         if part not in entries:
-            actual = next((e for e in entries if e.lower() == part.lower()), part)
-            return f"differs in case from '{actual}' in the repository"
+            actual = next((e for e in entries if e.lower() == part.lower()), None)
+            if actual is not None:
+                return f"differs in case from '{actual}' in the repository"
+            return f"does not exist in {repo}"
         current = os.path.join(current, part)
+    if not (os.path.isfile(candidate) or os.path.isdir(candidate)):
+        return f"does not exist in {repo}"
     return ""
 
 

@@ -7,8 +7,9 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
-from check_threat_model import check_text, main
+from check_threat_model import check_text, main, path_outside_repo
 
 VALID = """\
 # Threat Model: Orders API
@@ -152,15 +153,33 @@ class ValidatorTest(unittest.TestCase):
             self.assertIn("differs in case", " ".join(evidence("src/Orders/OrderController.java")))
             self.assertIn("differs in case", " ".join(evidence("src/orders/ordercontroller.JAVA")))
             # An absolute path without an extension that exists here is still refused.
-            outside = Path(tmp).parent / "outside-dir-for-test"
-            outside.mkdir(exist_ok=True)
-            try:
-                self.assertIn("is absolute", " ".join(evidence(outside.as_posix())))
-            finally:
-                outside.rmdir()
+            with tempfile.TemporaryDirectory() as outside:
+                self.assertIn("is absolute", " ".join(evidence(Path(outside).as_posix())))
             # Home-relative paths and patterns are named for what they are.
             self.assertIn("starts with ~", " ".join(evidence("~/app.yml")))
             self.assertIn("is a pattern", " ".join(evidence("src/**/*.java")))
+
+    def test_case_mismatch_before_full_path_existence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / "src" / "orders").mkdir(parents=True)
+            (repo / "src" / "orders" / "OrderController.java").write_text("", encoding="utf-8")
+            # On a case-sensitive filesystem, the full misspelt file path is not a file.
+            with patch("check_threat_model.os.path.isfile", return_value=False):
+                for path in ("src/Orders/OrderController.java", "src/orders/ordercontroller.JAVA"):
+                    with self.subTest(path=path):
+                        self.assertIn("differs in case", path_outside_repo(repo, path))
+
+    def test_missing_or_non_directory_path_components(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo / "src").mkdir()
+            (repo / "src" / "file.java").write_text("", encoding="utf-8")
+            for path in ("src/missing.java", "src/missing/file.java", "src/file.java/child.java"):
+                with self.subTest(path=path):
+                    self.assertIn("does not exist", path_outside_repo(repo, path))
+            self.assertEqual(path_outside_repo(repo, "src/file.java"), "")
+            self.assertEqual(path_outside_repo(repo, "src"), "")
 
     def test_unreadable_inputs_are_usage_errors(self):
         import check_threat_model as validator
