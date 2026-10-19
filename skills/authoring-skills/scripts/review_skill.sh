@@ -542,9 +542,21 @@ echo "--- Heuristic scan ---"
 ticket_hits=$(grep -rEn '[A-Z]{2,10}-[0-9]{3,}' "$skill_dir" \
     --include='*.md' --include='*.sh' --include='*.py' 2>/dev/null \
     | grep -vE 'XXXX|<KEY>' || true)
+# Digits inside a full commit hash or sha256 digest, as in a pinned source URL,
+# are not an identifier, so those are removed before matching.
 id_hits=$(grep -rEn '[0-9]{7,}' "$skill_dir" \
     --include='*.md' --include='*.sh' --include='*.py' 2>/dev/null \
-    | grep -vE '^[^:]+:[0-9]+:sourceURL:' || true)
+    | grep -vE '^[^:]+:[0-9]+:sourceURL:' \
+    | awk '{
+        rest = $0
+        text = ""
+        while (match(rest, /[0-9a-f]+/)) {
+            text = text substr(rest, 1, RSTART - 1) \
+                (RLENGTH >= 40 ? " " : substr(rest, RSTART, RLENGTH))
+            rest = substr(rest, RSTART + RLENGTH)
+        }
+        if ((text rest) ~ /[0-9][0-9][0-9][0-9][0-9][0-9][0-9]/) print
+    }' || true)
 absolute_path_hits=$(grep -rEn '(^|[^[:alnum:]_])(~\/|\/(Users|home)\/)' "$skill_dir" \
     --include='*.md' --include='*.sh' --include='*.py' --include='*.json' 2>/dev/null \
     | grep -vE '```|example|Example|README' \

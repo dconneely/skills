@@ -77,34 +77,43 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 
 ### Content
 
-- Keep the description specific, and keep content factual, concise and actionable.
-- Keep core instructions in `SKILL.md` and move detail to `references/`.
+- Write the description and body as [writing guidance](references/writing-guidance.md) describes:
+  triggers without a summary of the steps, steps that end on checkable conditions, and only what the
+  agent would not do or know without the skill.
+- Keep content factual, concise and actionable.
 - Treat CSpell as a quality gate: fix likely typos first, then add only justified domain terms to
   `cspell.json`.
 - Do not present the `commit` or `push` Git commands as automatic workflow steps.
 
 ## Creating a Skill
 
-1. Create `skills/<name>/` with `SKILL.md` frontmatter (`name`, `description`) and sections for
-   discovery and reliable use.
-2. Add `cspell.json` and, optionally, a licence file.
-3. Add `.markdownlint.json`, `scripts/`, `references/`, `assets/`, `templates/` or `config.sh` only
+1. Check that no skill in the collection already covers the request or claims its triggers. Done
+   when the new skill's cases are distinct from every existing description; otherwise extend the
+   existing skill.
+2. Copy `templates/skill.template.md` to `skills/<name>/SKILL.md` and fill it in, following
+   [writing guidance](references/writing-guidance.md). Done when no placeholder or template comment
+   remains.
+3. Add `cspell.json` and, optionally, a licence file.
+4. Add `.markdownlint.json`, `scripts/`, `references/`, `assets/`, `templates/` or `config.sh` only
    as the [collection rules](#files-and-layout) allow.
-4. Review the new skill with the steps below and fix the findings. A scaffold is not complete until
-   the review passes.
-5. If behavioural evaluation is useful, agree a small test set with the user (see
+5. Review the new skill with the steps below and fix the findings. Done when `review_skill.sh`
+   passes and the review checklist raises no P0 or P1 finding.
+6. If behavioural evaluation is useful, agree a small test set with the user (see
    [Evaluating Behaviour](#evaluating-behaviour)); do not start agent runs automatically.
 
 ## Reviewing a Skill
 
-1. Run `scripts/review_skill.sh <skill-directory>`.
-2. Report automated failures and warnings.
+1. Run `sh scripts/review_skill.sh <skill-directory>`.
+2. Note its failures and warnings.
 3. Classify Markdown ownership before applying style findings. For a reference without frontmatter,
    show its path and a concise content hint, then ask whether it is authored or vendored. If the
    user confirms it is authored, add `ownership: authored` frontmatter before linting it.
-4. Apply the collection rules above and the [review checklist](references/review-checklist.md).
-5. Stop and wait for user approval before changing files.
-6. If asked to fix, apply targeted edits and re-run `review_skill.sh`.
+4. Apply the collection rules above and every section of the
+   [review checklist](references/review-checklist.md).
+5. Report the findings in the checklist's shape, most severe first, then stop and wait for user
+   approval before changing files.
+6. If asked to fix, apply targeted edits and re-run `review_skill.sh`. Done when it passes and each
+   fixed finding's check succeeds.
 
 ## Evaluating Behaviour
 
@@ -138,9 +147,9 @@ contact live services merely to complete a baseline review.
 
 Run automated review checks for one skill directory.
 
-- **Command**: `<SKILL_DIR>/scripts/review_skill.sh`
-- **Usage**: `review_skill.sh <skill-directory>`
-- **Example**: `review_skill.sh <TARGET_SKILL_DIR>`
+- **Command**: `sh <SKILL_DIR>/scripts/review_skill.sh`
+- **Usage**: `sh review_skill.sh <skill-directory>`
+- **Example**: `sh review_skill.sh <TARGET_SKILL_DIR>`
 - **Checks**: frontmatter fields and limits, Markdown lint and spelling, ShellCheck and Ruff,
   layout, broken links and unclosed code fences, unreferenced bundled files, symbolic links out of
   the skill, load-time commands, collectable test files, and heuristic scans for private data. A
@@ -152,8 +161,10 @@ The agent-skills instructions are the baseline for structure and layout. Read th
 their topic applies.
 
 - [Agent skills instructions][instructions] — baseline skill structure and layout rules.
-- [Review checklist](references/review-checklist.md) — manual checks for private data, secrets and
-  content quality.
+- [Writing guidance](references/writing-guidance.md) — when writing or reviewing a description,
+  steps, or what a skill should include.
+- [Review checklist](references/review-checklist.md) — every review: private data, secrets, safety,
+  the skill as a contract, and how to report findings.
 - [Evaluation](references/evaluation.md) — test design, example cases, evidence and interpretation
   for triggering and output-quality reviews.
 - [Best practices][practices] — shaping a skill from real domain knowledge, or deciding what to

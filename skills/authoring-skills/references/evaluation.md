@@ -46,6 +46,21 @@ Use fake data outside personal directories. Keep credentials, real service ident
 documents out of fixtures. Use isolated scratch repositories for Git examples; never test staging,
 commits or mutations against the real checkout.
 
+## Trigger test sets
+
+To measure whether the description loads the skill, use a larger set than the starting cases:
+
+- 8-10 prompts that should load the skill, phrased differently (formal, casual, terse), including
+  ones that never name the skill or its file types, and ones where it competes with another skill
+  and should win.
+- 8-10 prompts that should not, chosen as near-misses: prompts that share words or concepts with the
+  skill but need something else. An unrelated prompt tests nothing.
+- Realistic prompts, as a user would type them: specific file names, some context, and the odd
+  abbreviation or typo.
+
+Show the set to the user before running it. Run each prompt more than once, since one run of a
+variable model output proves little, and record how many runs loaded the skill.
+
 ## Compare like with like
 
 Use the same prompt, fixtures, tool access and model settings with the skill and without it, or
@@ -93,3 +108,11 @@ what was not exercised. A few successful examples do not prove general reliabili
 
 Recommend the smallest justified change. Do not rewrite a skill simply to resemble a popular
 catalogue entry, and do not label a numeric pass rate as independent certification.
+
+## Sources
+
+The trigger test set follows the method of Anthropic's [skill-creator][skill-creator] (Apache-2.0);
+no text is copied.
+
+[skill-creator]:
+  https://github.com/anthropics/skills/blob/b0cbd3df1533b396d281a6886d5132f623393a9c/skills/skill-creator/SKILL.md

@@ -103,6 +103,18 @@ check "skill review: symbolic link out of the skill fails"     review_fails_with
 rm -r "$fixture/references"
 cp "$tmp/SKILL.md.good" "$fixture/SKILL.md"
 
+# A pinned commit hash is not an identifier; a bare long number may be
+echo 'Source: https://example.invalid/blob/0123456789abcdef0123456789abcdef01234567/x.md' \
+    >> "$fixture/SKILL.md"
+run_review || true
+check "skill review: pinned commit hash not reported as an identifier" \
+    sh -c '! grep -q "long numeric literals" "$1"' sh "$tmp/review.log"
+echo 'Account 123456789012' >> "$fixture/SKILL.md"
+run_review || true
+check "skill review: long number reported as a possible identifier" \
+    grep -q 'long numeric literals' "$tmp/review.log"
+cp "$tmp/SKILL.md.good" "$fixture/SKILL.md"
+
 ln -s "$fixture" "$tmp/linked-fixture"
 fixture="$tmp/linked-fixture"
 SPELL_STATUS=1
