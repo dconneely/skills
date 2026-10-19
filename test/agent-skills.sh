@@ -142,18 +142,18 @@ for skill in $authored_skills; do
         [ "$skill_home/.gemini/antigravity-cli/skills/$skill" -ef "$repo_dir/skills/$skill" ]
 done
 
-rm "$skill_home/.claude/skills/creating-skills"
-mkdir -p "$skill_home/.claude/skills/creating-skills"
-echo fixture > "$skill_home/.claude/skills/creating-skills/SKILL.md"
-echo private > "$skill_home/.claude/skills/creating-skills/extra.txt"
+rm "$skill_home/.claude/skills/authoring-skills"
+mkdir -p "$skill_home/.claude/skills/authoring-skills"
+echo fixture > "$skill_home/.claude/skills/authoring-skills/SKILL.md"
+echo private > "$skill_home/.claude/skills/authoring-skills/extra.txt"
 dry_run=1
 install_skills >/dev/null
 check "authored skills: conflicting folder survives dry run" \
-    [ "$(cat "$skill_home/.claude/skills/creating-skills/extra.txt")" = private ]
+    [ "$(cat "$skill_home/.claude/skills/authoring-skills/extra.txt")" = private ]
 dry_run=0
 install_skills >/dev/null
 check "authored skills: whole conflicting folder preserved outside discovery" \
-    [ "$(cat "$skill_home/.claude/skills.bak/creating-skills/extra.txt")" = private ]
+    [ "$(cat "$skill_home/.claude/skills.bak/authoring-skills/extra.txt")" = private ]
 for agent in .agents .claude .gemini/antigravity-cli; do
     for skill in $authored_skills; do
         check "authored skills: $agent/$skill linked" \
@@ -162,26 +162,26 @@ for agent in .agents .claude .gemini/antigravity-cli; do
 done
 install_skills >/dev/null
 check "authored skills: repeated install makes no extra backup" \
-    [ ! -e "$skill_home/.claude/skills.bak/creating-skills.1" ]
+    [ ! -e "$skill_home/.claude/skills.bak/authoring-skills.1" ]
 
 # Roll back only the tested skill; the original folder includes all private data.
-rm "$skill_home/.claude/skills/creating-skills"
-mv "$skill_home/.claude/skills.bak/creating-skills" "$skill_home/.claude/skills/creating-skills"
+rm "$skill_home/.claude/skills/authoring-skills"
+mv "$skill_home/.claude/skills.bak/authoring-skills" "$skill_home/.claude/skills/authoring-skills"
 check "authored skills: rollback restores original content" \
-    [ "$(cat "$skill_home/.claude/skills/creating-skills/SKILL.md")" = fixture ]
+    [ "$(cat "$skill_home/.claude/skills/authoring-skills/SKILL.md")" = fixture ]
 check "authored skills: rollback retains extra data" \
-    [ "$(cat "$skill_home/.claude/skills/creating-skills/extra.txt")" = private ]
+    [ "$(cat "$skill_home/.claude/skills/authoring-skills/extra.txt")" = private ]
 
 # Claude Code can share the common discovery directory rather than hold another copy.
 skill_home="$tmp/sharedhome"
 mkdir -p "$skill_home/.claude"
-for skill in creating-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
+for skill in authoring-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
     mkdir -p "$skill_home/.agents/skills/$skill"
     echo shared > "$skill_home/.agents/skills/$skill/SKILL.md"
 done
 ln -s "$skill_home/.agents/skills" "$skill_home/.claude/skills"
 install_skills >/dev/null
-for skill in creating-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
+for skill in authoring-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
     check "authored skills: aliased discovery folder reaches tracked $skill" \
         [ "$skill_home/.claude/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     check "authored skills: aliased original $skill backed up once" \
@@ -194,5 +194,33 @@ for skill in writing-documentation formatting-markdown writing-ste writing-git-c
     check "authored skills: repeated $skill install preserves a single backup" \
         [ ! -e "$skill_home/.agents/skills.bak/$skill.1" ]
 done
+
+# A skill removed from skills/ leaves a dangling link, which the next
+# install removes; a dangling link to anywhere else is the user's and stays.
+# A scratch repository stands in for this one, whose skills must not change.
+fake_repo="$tmp/fakerepo"
+skill_home="$tmp/prunehome"
+mkdir -p "$fake_repo/skills/old-skill" "$fake_repo/skills/kept-skill" \
+    "$tmp/elsewhere" "$skill_home/.claude"
+echo old > "$fake_repo/skills/old-skill/SKILL.md"
+echo kept > "$fake_repo/skills/kept-skill/SKILL.md"
+install_fake_skills() {
+    (HOME="$skill_home" PATH="$cli_bin:/usr/bin:/bin" install_authored_skills "$fake_repo")
+}
+install_fake_skills >/dev/null
+ln -s "$tmp/elsewhere" "$skill_home/.agents/skills/user-skill"
+rm -r "$fake_repo/skills/old-skill" "$tmp/elsewhere"
+dry_run=1
+install_fake_skills >/dev/null
+check "authored skills: dry run keeps a stale link" [ -L "$skill_home/.agents/skills/old-skill" ]
+dry_run=0
+install_fake_skills >/dev/null
+for agent in .agents .claude .gemini/antigravity-cli; do
+    check "authored skills: stale $agent link removed" [ ! -L "$skill_home/$agent/skills/old-skill" ]
+    check "authored skills: current $agent link kept" \
+        [ "$skill_home/$agent/skills/kept-skill" -ef "$fake_repo/skills/kept-skill" ]
+done
+check "authored skills: dangling link outside the repository kept" \
+    [ -L "$skill_home/.agents/skills/user-skill" ]
 
 unit_finish

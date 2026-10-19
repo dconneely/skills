@@ -1,5 +1,5 @@
 #!/bin/sh
-# test_skill.sh - Smoke tests for the reviewing-skills skill
+# test_skill.sh - Smoke tests for the authoring-skills skill
 
 set -eu
 
@@ -33,5 +33,5 @@ if [ "$MISSING" -ne 0 ]; then
 fi
 
 echo
-echo "Smoke test: reviewing reviewing-skills itself..."
+echo "Smoke test: reviewing authoring-skills itself..."
 "$SCRIPT_DIR/review_skill.sh" "$SKILL_DIR"

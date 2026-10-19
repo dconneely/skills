@@ -1,0 +1,171 @@
+---
+name: authoring-skills
+description: >-
+  Create, restructure and review agent skill directories against the Agent Skills specification and
+  this collection's naming, layout, licensing and safety rules, with an automated review script.
+  Use when asked to create, scaffold or rewrite a skill or split it into references, or to lint,
+  review, check or assess a skill before publishing or sharing it.
+allowed-tools: shell Bash
+---
+
+# Authoring Skills
+
+Create skills that follow the collection rules below, and review skills against the same rules in
+report-first mode. One set of rules serves both, so a skill created here passes its own review.
+
+## When to Use This Skill
+
+- User asks to create a new skill, or to scaffold a publish-ready skill directory.
+- User asks to rewrite an existing skill to meet current standards, or to split large skill detail
+  into `references/`.
+- User asks to lint, review or check a skill directory, or whether a skill is ready to publish.
+- User asks whether a skill triggers reliably or improves output (see
+  [Evaluating Behaviour](#evaluating-behaviour)).
+
+## Prerequisites
+
+- Access to the target skills directory.
+- `markdownlint-cli2` in `PATH` (`npm install --global markdownlint-cli2`), or `npx`, through which
+  the review runs a pinned version instead.
+- `shellcheck` available in `PATH`.
+- Optional: `cspell` and `ruff` for additional checks.
+- Private marker checks: set `INTERNAL_MARKERS_REGEX` in the environment or copy
+  `templates/config.template.sh` to a local file and pass its path through `SKILL_REVIEW_CONFIG`.
+  Never publish populated local configuration.
+
+## Collection Rules
+
+Follow the linked agent-skills instructions as the baseline, plus these stricter rules.
+`scripts/review_skill.sh` checks the mechanical ones.
+
+### Naming
+
+- The directory name matches the frontmatter `name`.
+- Gerund form (verb + -ing, for example `processing-pdfs`), consistently across the collection. No
+  vague or generic names (`helper`, `utils`, `documents`), and no reserved words `anthropic` or
+  `claude`.
+- `snake_case` for shell and Python scripts.
+- Title-style headings in `SKILL.md` (for example, `## When to Use This Skill`).
+
+### Files and Layout
+
+- Required files: `SKILL.md` and `cspell.json`.
+- Executable scripts belong in `scripts/`, context documentation in `references/`, static files used
+  as-is in `assets/`, and starter code or scaffolds the agent should modify in `templates/`. Add
+  each directory only when it has a clear purpose; `templates/` is not a dump folder.
+- `.markdownlint.json` is optional: it overrides the rules it names, on top of the shared
+  `authoring-skills/assets/.markdownlint.json`. Add one only when the skill needs custom rules.
+- Optional files only when justified: `README.md`, `config.sh`, `templates/config.template.sh`,
+  `test_skill.sh`.
+- If `config.sh` exists, require `templates/config.template.sh` with blank values, a comment for
+  each variable, and a note to copy it to `config.sh`. No `config.template.sh` at the skill root.
+
+### Licence
+
+- A licence file is optional. If provided, name it one of: `LICENCE`, `LICENSE`, `LICENCE.txt`,
+  `LICENSE.txt`, `LICENCE.md`, `LICENSE.md`, `LICENCE.html`, `LICENSE.html`.
+- Prefer the `LICENCE` filename and MIT licence text; other licences are allowed.
+
+### Markdown Ownership
+
+- `SKILL.md` and `README.md` are authored.
+- `ownership: authored` frontmatter marks an authored reference. Add it to locally maintained
+  Markdown under `references/`.
+- Other Markdown with YAML frontmatter is vendored: preserve a third-party source's frontmatter
+  (including `sourceURL`) and do not reformat the file.
+- A reference without frontmatter is unclassified until the user says which it is.
+
+### Content
+
+- Keep the description specific, and keep content factual, concise and actionable.
+- Keep core instructions in `SKILL.md` and move detail to `references/`.
+- Treat CSpell as a quality gate: fix likely typos first, then add only justified domain terms to
+  `cspell.json`.
+- Do not present the `commit` or `push` Git commands as automatic workflow steps.
+
+## Creating a Skill
+
+1. Create `skills/<name>/` with `SKILL.md` frontmatter (`name`, `description`) and sections for
+   discovery and reliable use.
+2. Add `cspell.json` and, optionally, a licence file.
+3. Add `.markdownlint.json`, `scripts/`, `references/`, `assets/`, `templates/` or `config.sh` only
+   as the [collection rules](#files-and-layout) allow.
+4. Review the new skill with the steps below and fix the findings. A scaffold is not complete until
+   the review passes.
+5. If behavioural evaluation is useful, agree a small test set with the user (see
+   [Evaluating Behaviour](#evaluating-behaviour)); do not start agent runs automatically.
+
+## Reviewing a Skill
+
+1. Run `scripts/review_skill.sh <skill-directory>`.
+2. Report automated failures and warnings.
+3. Classify Markdown ownership before applying style findings. For a reference without frontmatter,
+   show its path and a concise content hint, then ask whether it is authored or vendored. If the
+   user confirms it is authored, add `ownership: authored` frontmatter before linting it.
+4. Apply the collection rules above and the [review checklist](references/review-checklist.md).
+5. Stop and wait for user approval before changing files.
+6. If asked to fix, apply targeted edits and re-run `review_skill.sh`.
+
+## Evaluating Behaviour
+
+When asked to assess triggering, reliability or output quality, or when designing tests for a new
+skill, use [evaluation](references/evaluation.md). Structural checks alone do not establish these
+properties. Agree the test scope before running model-based evaluations; do not launch agents or
+contact live services merely to complete a baseline review.
+
+## Gotchas
+
+- **Report-first only**: do not edit files during the first review pass.
+- **Do not over-compress skills**: shortening docs must preserve unique rules, edge cases, and
+  operational guidance.
+- **Do not treat public technical terms as sensitive** unless they expose private internal detail.
+- **Allow installation-location comparison examples** when they compare supported directories such
+  as `~/.agents`, `~/.claude`, `~/.copilot`, and `~/.gemini`.
+
+## Troubleshooting
+
+| Issue                         | Solution                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| `markdownlint-cli2` not found | The review runs a pinned version through `npx`; install it, or `npx`, to avoid the download |
+| `shellcheck` not found        | Install `shellcheck` and re-run the review                                                  |
+| `cspell` or `ruff` not found  | Treat as optional and continue baseline review                                              |
+| Review output is noisy        | Prioritise failed checks, then high-confidence manual findings                              |
+| Config template is flagged    | Check `templates/config.template.sh` exists, values are blank, and comments explain each    |
+
+## Available Tools
+
+### review_skill
+
+Run automated review checks for one skill directory.
+
+- **Command**: `<SKILL_DIR>/scripts/review_skill.sh`
+- **Usage**: `review_skill.sh <skill-directory>`
+- **Example**: `review_skill.sh <TARGET_SKILL_DIR>`
+- **Checks**: frontmatter fields and limits, Markdown lint and spelling, ShellCheck and Ruff,
+  layout, broken links and unclosed code fences, unreferenced bundled files, symbolic links out of
+  the skill, load-time commands, collectable test files, and heuristic scans for private data. A
+  pass does not replace the manual checklist.
+
+## References
+
+The agent-skills instructions are the baseline for structure and layout. Read the others only when
+their topic applies.
+
+- [Agent skills instructions][instructions] — baseline skill structure and layout rules.
+- [Review checklist](references/review-checklist.md) — manual checks for private data, secrets and
+  content quality.
+- [Evaluation](references/evaluation.md) — test design, example cases, evidence and interpretation
+  for triggering and output-quality reviews.
+- [Best practices][practices] — shaping a skill from real domain knowledge, or deciding what to
+  include in `SKILL.md`.
+- [Optimising skill descriptions][descriptions] — when a skill triggers unreliably or too broadly.
+- [Using scripts in skills][scripts] — bundled scripts, one-off commands and script interfaces.
+
+[instructions]:
+  https://github.com/github/awesome-copilot/blob/30472ecf0fe34cc561df958c08501ecc5ca80ea4/instructions/agent-skills.instructions.md
+[practices]:
+  https://github.com/agentskills/agentskills/blob/38a2ff82958afee88dadf4831509e6f7e9d8ef4e/docs/skill-creation/best-practices.mdx
+[descriptions]:
+  https://github.com/agentskills/agentskills/blob/38a2ff82958afee88dadf4831509e6f7e9d8ef4e/docs/skill-creation/optimizing-descriptions.mdx
+[scripts]:
+  https://github.com/agentskills/agentskills/blob/38a2ff82958afee88dadf4831509e6f7e9d8ef4e/docs/skill-creation/using-scripts.mdx

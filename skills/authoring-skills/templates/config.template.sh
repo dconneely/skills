@@ -1,4 +1,4 @@
-# config.template.sh - Template configuration for reviewing-skills.
+# config.template.sh - Template configuration for authoring-skills.
 # shellcheck shell=sh
 #
 # Copy this file outside the skill directory and set SKILL_REVIEW_CONFIG to it.

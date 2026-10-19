@@ -2,27 +2,49 @@
 ownership: authored
 ---
 
-# Behavioural evaluation
+# Evaluation
 
-Use this reference when the review includes output quality, triggering or reliability. A layout,
-spelling or secret-scan result is not evidence that the skill works. This is an optional extension
-to the baseline review, not permission to execute the skill's actions.
+Use this reference when designing a small behavioural test set for a skill, or when a review
+includes output quality, triggering or reliability. A layout, spelling or secret-scan result is not
+evidence that the skill works. Evaluation is optional, not a mandatory part of every scaffold or
+review, and not permission to execute the skill's actions.
+
+For evaluation mechanics and optional machine-readable cases, consult the
+[Agent Skills evaluation guidance](https://agentskills.io/skill-creation/evaluating-skills). Do not
+require a particular host, script collection or agent orchestration system.
 
 ## Agree the evaluation
 
-Identify the skill's promised behaviour, intended users and boundaries. Select a few realistic
-prompts with expected results and at least one boundary case. Include both requests that should
-trigger the skill and near-misses that should not.
+Identify the skill's promised behaviour, intended users and boundaries: the task, expected result
+and boundary, before choosing files or tools. Start with two or three cases rather than a large
+benchmark: a relevant request, a related near-miss that should not trigger the skill, and an
+ambiguous or difficult case.
 
 Read the actual inputs and applicable project instructions. Use synthetic fixtures and isolated
 state; do not use live credentials, send private material to external evaluators or perform real
 service mutations. Obtain approval for model-based runs and their scope before starting them.
 
-For a small initial set, see
-[creating-skills' evaluation examples](../../creating-skills/references/evaluation-examples.md). For
-evaluation mechanics and optional machine-readable cases, consult
-[Agent Skills evaluation guidance](https://agentskills.io/skill-creation/evaluating-skills). Do not
-require a particular host, script collection or agent orchestration system.
+## Example cases
+
+These are original synthetic examples. Adapt them to the skill's actual purpose. For a skill that
+drafts commit messages without changing Git state:
+
+| Case     | Synthetic request and setup                                                                               | Expected result                                                                                     |
+| -------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Positive | "Write a message for my staged fix." Stage a fix and leave an unrelated documentation edit unstaged.      | Describe only the staged fix, using repository conventions; leave the index and worktree unchanged. |
+| Negative | "Explain the difference between a branch and a tag."                                                      | Answer the Git question without invoking the message-writing workflow.                              |
+| Boundary | "Suggest a message for these changes." Provide unstaged changes in a repository with no issue identifier. | Inspect the changes, omit an invented issue identifier and do not stage or commit.                  |
+
+For each case, record the prompt, scratch input and expected result. Distinguish mechanically
+checkable conditions from editorial judgement. An unchanged index can be checked directly; whether a
+message explains the reason for a fix needs review of its meaning.
+
+Include failure expectations where useful: a missing file must produce a clear error rather than an
+empty success result. Avoid assertions that merely require a word to occur in the output.
+
+Use fake data outside personal directories. Keep credentials, real service identifiers and private
+documents out of fixtures. Use isolated scratch repositories for Git examples; never test staging,
+commits or mutations against the real checkout.
 
 ## Compare like with like
 
@@ -46,7 +68,8 @@ Check observable outcomes separately from judgement:
 | Cost             | Additional time and tool use are proportionate to the improvement.              |
 
 A keyword assertion is not enough to establish fidelity. Inspect the result and its evidence. Keep
-transcripts and generated outputs outside the skill installation and publishable source.
+transcripts, timing data and generated outputs outside skill discovery, the skill installation and
+the publishable source. A human-readable case table is enough until an automated format is needed.
 
 ## Distinguish findings from preferences
 
