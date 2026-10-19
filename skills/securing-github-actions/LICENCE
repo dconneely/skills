@@ -14,8 +14,9 @@ This skill combines modified versions of two works, under their own licences, wi
      added, where actions/checkout stores the token updated for v6, the triage table and
      checklist extended, the zizmor version constraint and the actionlint instructions changed,
      pushing a branch left to the user, the versions pinned in examples stated as minimums, and
-     the pinning tool instructions rewritten for pinact v5, and a review set as the default when
-     no task is given.
+     the pinning tool instructions rewritten for pinact v5, a review set as the default when
+     no task is given, the triage table and reference list merged into one list, and the verify
+     loop and verification checklist moved to references/verifying.md, which also states this.
 
 2. github/awesome-copilot, skill github-actions-hardening, at commit
    df566343b3a685e821f8ebe8ea70a2a8eb8b857b. Licensed under the MIT License, below.

@@ -52,8 +52,9 @@ Work through every workflow and action definition in scope, in this order:
    `insecure-external-code-execution` in `dependabot.yml`.
 8. **Check the settings**, where you have access, as listed in
    [hardening-additions.md](hardening-additions.md). Otherwise list them as not checked.
-9. **Run the checks read-only.** Run `actionlint` and `zizmor` as in the skill's Verify section, but
-   without `zizmor --fix`. Merge their findings with your own, and say which check found each one.
+9. **Run the checks read-only.** Run `actionlint` and `zizmor` as in [verifying.md](verifying.md),
+   but without `zizmor --fix`. Merge their findings with your own, and say which check found each
+   one.
 10. **Report** in the format below.
 
 Read the other references when a workflow uses what they cover: runners, caches and artifacts, OIDC,
