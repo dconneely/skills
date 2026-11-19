@@ -40,4 +40,4 @@ metadata:
 
 ## References
 
-- [{Reference title}](references/{file}.md) — read when {the condition that makes it relevant}.
+- [{Reference title}](references/{file}.md) - read when {the condition that makes it relevant}.

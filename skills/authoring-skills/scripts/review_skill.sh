@@ -465,7 +465,7 @@ check_agent_risks() {
 echo "=== Linting skill: $skill_name ==="
 check_frontmatter
 
-# markdownlint-cli2 — the shared config is the base; markdownlint-cli2 finds a
+# markdownlint-cli2 - the shared config is the base; markdownlint-cli2 finds a
 # skill's own .markdownlint.json itself and applies it on top. `--` makes it
 # take the paths literally rather than as globs.
 collect_authored_markdown > "$markdown_file_list"
@@ -490,7 +490,7 @@ if [ -s "$markdown_file_list" ]; then
     fi
 fi
 
-# CSpell — spell-check authored Markdown with the skill-specific dictionary
+# CSpell - spell-check authored Markdown with the skill-specific dictionary
 if [ -s "$markdown_file_list" ] && command -v cspell >/dev/null 2>&1; then
     echo "--- cspell ---"
     xargs -0 cspell lint --dot --no-progress \

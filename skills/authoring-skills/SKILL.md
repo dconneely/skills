@@ -164,17 +164,17 @@ Run automated review checks for one skill directory.
 The agent-skills instructions are the baseline for structure and layout. Read the others only when
 their topic applies.
 
-- [Agent skills instructions][instructions] — baseline skill structure and layout rules.
-- [Writing guidance](references/writing-guidance.md) — when writing or reviewing a description,
+- [Agent skills instructions][instructions] - baseline skill structure and layout rules.
+- [Writing guidance](references/writing-guidance.md) - when writing or reviewing a description,
   steps, or what a skill should include.
-- [Review checklist](references/review-checklist.md) — every review: private data, secrets, safety,
+- [Review checklist](references/review-checklist.md) - every review: private data, secrets, safety,
   the skill as a contract, and how to report findings.
-- [Evaluation](references/evaluation.md) — test design, example cases, evidence and interpretation
+- [Evaluation](references/evaluation.md) - test design, example cases, evidence and interpretation
   for triggering and output-quality reviews.
-- [Best practices][practices] — shaping a skill from real domain knowledge, or deciding what to
+- [Best practices][practices] - shaping a skill from real domain knowledge, or deciding what to
   include in `SKILL.md`.
-- [Optimising skill descriptions][descriptions] — when a skill triggers unreliably or too broadly.
-- [Using scripts in skills][scripts] — bundled scripts, one-off commands and script interfaces.
+- [Optimising skill descriptions][descriptions] - when a skill triggers unreliably or too broadly.
+- [Using scripts in skills][scripts] - bundled scripts, one-off commands and script interfaces.
 
 [instructions]:
   https://github.com/github/awesome-copilot/blob/30472ecf0fe34cc561df958c08501ecc5ca80ea4/instructions/agent-skills.instructions.md
