@@ -41,7 +41,7 @@ Work from evidence. Read the repository, or the design document, for:
 - **What protects it**: authentication, session or token handling, authorisation checks, validation
   and schema enforcement, encryption, sandboxing, rate limits, and logging. Note where each is
   enforced; it is often central, in middleware or a gateway, rather than per route.
-- **How it is built and released**: pipelines, dependency management, artifact signing and
+- **How it is built and released**: pipelines, dependency management, artefact signing and
   publishing, and who can change each.
 
 Record a component only if it crosses a trust boundary, holds or moves an asset, or enforces a
@@ -96,7 +96,7 @@ flowchart LR
 it matters and its security objective: confidentiality, integrity, availability, or privacy. Typical
 assets: personal data and user content; credentials, sessions and tokens; signing and encryption
 keys; authorisation state such as roles and policies; integrity-critical records such as money,
-orders and audit logs; configuration; source code and build artifacts; model weights and prompts;
+orders and audit logs; configuration; source code and build artefacts; model weights and prompts;
 and availability-critical resources such as queues and compute budgets.
 
 **Actors** are the threat sources. For each, state what they can reach and do, and what they cannot.

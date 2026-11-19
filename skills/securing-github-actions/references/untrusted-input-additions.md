@@ -45,7 +45,7 @@ change what those steps run.
   value, and to write the value to a file instead. Untrusted event data is arbitrary.
 - To hand an untrusted value to a later step, give that step its own `env:` entry for the same
   expression. To hand it to a later job, write it to a file under `$RUNNER_TEMP` and pass the file
-  as an artifact, then read the file as data.
+  as an artefact, then read the file as data.
 - For a multi-line value the workflow produces itself, such as a command's output, use a random
   delimiter rather than a fixed word such as `EOF`:
 

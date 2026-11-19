@@ -40,7 +40,7 @@ Run, in this order:
    Windows).
 
 2. **`zizmor`**, over workflows and action definitions. This is the security audit: template
-   injection, unpinned actions, excessive permissions, credential persistence, artifact poisoning,
+   injection, unpinned actions, excessive permissions, credential persistence, artefact poisoning,
    and dangerous triggers.
 
    ```sh
@@ -130,5 +130,5 @@ suppression to reach a clean run.
 - [ ] Cloud access uses OIDC with an exact-match trust condition, or the reason for a static
       credential is stated
 - [ ] No user or system information published: no environment dumps or `set -x`, and no runner path,
-      hostname, or account name left in logs, artifacts, or output a step commits back
+      hostname, or account name left in logs, artefacts, or output a step commits back
 - [ ] Every reference file matched in the triage list in SKILL.md was read and applied

@@ -57,7 +57,7 @@ Work through every workflow and action definition in scope, in this order:
    one.
 10. **Report** in the format below.
 
-Read the other references when a workflow uses what they cover: runners, caches and artifacts, OIDC,
+Read the other references when a workflow uses what they cover: runners, caches and artefacts, OIDC,
 reusable workflows, or an AI coding agent.
 
 ## Severity

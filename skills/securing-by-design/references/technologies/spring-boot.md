@@ -80,7 +80,7 @@ blast radius (CWE-497, A02:2025):
 
 ## Configuration and Secrets
 
-- Credentials in `application.yml` or `application.properties` are in the artifact and the
+- Credentials in `application.yml` or `application.properties` are in the artefact and the
   repository. Load them from the environment or a secrets manager, and keep the committed files to
   placeholders (A02:2025, ASVS V13).
 - Profiles change security behaviour. Record which profile production runs, and check that

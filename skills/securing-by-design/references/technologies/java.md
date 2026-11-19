@@ -81,7 +81,7 @@ A05:2025).
   from a maintained library, such as Spring Security's `PasswordEncoder` implementations (CWE-916).
 - A `TrustManager` that accepts every certificate, or a `HostnameVerifier` that always returns true,
   removes TLS authentication for every connection that uses it (CWE-295). Treat any such class as a
-  finding, including in code described as test-only that ships in the same artifact.
+  finding, including in code described as test-only that ships in the same artefact.
 
 ## Files and Archives
 
@@ -95,9 +95,9 @@ A05:2025).
 
 - The build is a trust boundary: Maven and Gradle run plugins and build scripts with the developer's
   or CI's privileges. Pin plugin and dependency versions, and use Gradle dependency verification or
-  Maven checksum policies so that a changed artifact fails the build (A03:2025).
+  Maven checksum policies so that a changed artefact fails the build (A03:2025).
 - Produce a software bill of materials, such as CycloneDX, at build time so that a newly published
-  vulnerability can be matched to the deployed artifacts.
+  vulnerability can be matched to the deployed artefacts.
 
 ## Sources
 

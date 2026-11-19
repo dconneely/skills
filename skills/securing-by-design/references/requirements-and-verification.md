@@ -91,12 +91,12 @@ track has four levels:
 | Level | Name                  | Requires                                                                 | Addresses                                         |
 | ----- | --------------------- | ------------------------------------------------------------------------ | ------------------------------------------------- |
 | L0    | No guarantees         | Nothing                                                                  | Nothing                                           |
-| L1    | Provenance exists     | Provenance recording who built the artifact, how, and from which inputs  | Release mistakes, such as an unreviewed commit    |
+| L1    | Provenance exists     | Provenance recording who built the artefact, how, and from which inputs  | Release mistakes, such as an unreviewed commit    |
 | L2    | Hosted build platform | A hosted build platform that generates and signs the provenance          | Tampering after the build                         |
 | L3    | Hardened builds       | Isolated builds, with the signing secret out of reach of the build steps | Tampering during the build, including by insiders |
 
 Propose a target level from the threat model, as for ASVS: L2 for most services, L3 where a tampered
-artifact would reach many users or a privileged environment. A control such as "verify provenance at
+artefact would reach many users or a privileged environment. A control such as "verify provenance at
 deployment" is the consumer side of the same level: producing provenance protects nothing unless
 something checks it. SLSA also has a Source track for the integrity of source history; cite it where
 threats to the repository itself, such as an unreviewed push to the release branch, are in scope.

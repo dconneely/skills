@@ -194,7 +194,7 @@ Start from nothing and add only what a step actually calls. The common cases:
 | Push to GitHub Packages or GHCR                         | `packages: write`                           |
 | Request an OIDC token for a cloud provider              | `id-token: write`                           |
 | Deploy a GitHub Pages site                              | `pages: write` and `id-token: write`        |
-| Publish an artifact attestation                         | `attestations: write` and `id-token: write` |
+| Publish an artefact attestation                         | `attestations: write` and `id-token: write` |
 
 No scope implies another. List every scope the job uses, including `contents: read` alongside a
 write scope when the job also checks out code. Keep a job that needs a write scope separate from the
@@ -222,9 +222,9 @@ list.
   block referencing any `github.event` value; a step that writes to `$GITHUB_ENV`, `$GITHUB_OUTPUT`
   or `$GITHUB_PATH`, or an untrusted value passed to an action input.
 - [supply-chain.md](references/supply-chain.md), on pinning, Dependabot, allowed-actions policy,
-  cache and artifact poisoning, and attestations: adding, upgrading or pinning an action or a
+  cache and artefact poisoning, and attestations: adding, upgrading or pinning an action or a
   reusable workflow; Dependabot configuration, action allowlists, immutable releases;
-  `actions/cache`, artifact upload or download between workflows; build provenance, artifact
+  `actions/cache`, artefact upload or download between workflows; build provenance, artefact
   attestations, release publishing.
 - [runners.md](references/runners.md), on runner selection, self-hosted hardening, egress control
   and diagnosing a blocked connection, and device access: `runs-on` with a self-hosted or custom
