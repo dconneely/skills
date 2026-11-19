@@ -58,7 +58,7 @@ including component scopes, take precedence.
 ## Commit Message Shape
 
 - Subject: `{type}({ISSUE_ID}): {subject}` for `feat` and `fix` with a known relevant issue;
-  otherwise `{type}: {subject}`.
+  otherwise `{type}: {subject}`. The subject is in sentence case.
 - Types: `feat`, `fix`, `chore`, `refactor`, `test`, `docs`, `ci`, `infra`, `spike`.
 - Scope: use an issue identifier only when the change is feature- or bug-related.
 - Body: blank line after the subject, `-` bullets, sentence case, 72-char wrapping, and concise

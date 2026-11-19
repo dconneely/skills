@@ -13,7 +13,7 @@ files, committing or changing repository policy.
 Do not fabricate an issue or insert an empty scope:
 
 ```text
-fix: preserve filters when advancing to the next page
+fix: Preserve filters when advancing to the next page
 
 - Keep the selected filters in the pagination request.
 ```
@@ -21,7 +21,7 @@ fix: preserve filters when advancing to the next page
 If the repository uses component scopes, derive one from its conventions and the actual change:
 
 ```text
-fix(search): preserve filters when advancing to the next page
+fix(search): Preserve filters when advancing to the next page
 ```
 
 Conventional Commits permits optional scopes; it does not require issue identifiers or restrict
@@ -32,7 +32,7 @@ scopes to particular change types. The skill's fallback message shape is a local
 Suppose a supported configuration key is removed without backward compatibility:
 
 ```text
-feat!: remove the legacy cache configuration key
+feat!: Remove the legacy cache configuration key
 
 BREAKING CHANGE: Replace cache_timeout with cache.ttl in configuration.
 ```
@@ -47,7 +47,7 @@ A fix, its regression test and documentation of the corrected behaviour can form
 Describe the fix's intent rather than list each file:
 
 ```text
-fix: reject invalid ranges before writing export output
+fix: Reject invalid ranges before writing export output
 
 - Validate both bounds before opening the output file.
 - Leave existing output unchanged when validation fails.
