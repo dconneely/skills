@@ -1,9 +1,9 @@
 ---
 name: formatting-markdown
 description: >-
-  Create, edit, format or review Markdown files with 100-column prose wrapping, repository-aware
-  Prettier formatting and markdownlint-cli2 checks. Use for Markdown document tasks and combine
-  with writing-documentation for prose or writing-ste for requested Simplified Technical English.
+  Format and lint Markdown files to the repository's conventions, with fallback defaults where it
+  has none. Use when creating, editing or reviewing a Markdown file. Combine with
+  writing-documentation for prose or writing-ste for requested Simplified Technical English.
 ---
 
 # Formatting Markdown

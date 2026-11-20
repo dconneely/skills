@@ -4,8 +4,8 @@ description: >-
   Elicit implementation decisions for an already-scoped software change. Use when asked to
   resolve architecture, persistence, API, access or operational details before coding, or to
   review a proposed implementation design with unresolved decisions. Not for business-story
-  slicing, fully specified routine edits, or security architecture and threat-modelling reviews
-  (use securing-by-design).
+  slicing (use refining-backlog-items), fully specified routine edits, or security architecture
+  and threat-modelling reviews (use securing-by-design).
 license: MIT
 metadata:
   adaptedFrom: https://github.com/obra/superpowers/blob/2ce8aa15d05bd57213e6f746f953aafb7ded7a8b/skills/brainstorming/SKILL.md

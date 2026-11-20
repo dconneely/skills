@@ -3,8 +3,8 @@ name: authoring-skills
 description: >-
   Create, restructure and review agent skill directories against the Agent Skills specification and
   this collection's naming, layout, licensing and safety rules, with an automated review script.
-  Use when asked to create, scaffold or rewrite a skill or split it into references, or to lint,
-  review, check or assess a skill before publishing or sharing it.
+  Use when asked to create, restructure or split a skill into references, to review one before
+  publishing, or to evaluate whether it triggers reliably or improves output.
 allowed-tools: shell Bash
 ---
 
