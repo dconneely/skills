@@ -1,15 +1,12 @@
 ---
 name: securing-github-actions
 description: >-
-  Authors, reviews, and hardens GitHub Actions workflows, reusable workflows, and composite actions
-  with least-privilege GITHUB_TOKEN permissions, action references pinned by commit SHA to the
-  latest published release, injection-safe handling of untrusted event data, and safe trigger and
-  runner choices, verified with actionlint and zizmor in a bounded loop. Use when creating or
-  editing anything under .github/workflows/, an action.yml or action.yaml, or a dependabot.yml
-  covering actions; when asked to review, audit, or harden a workflow, or whether one is safe; and
-  when reviewing workflow permissions, secrets, OIDC, action pinning or versions, triggers such as
-  pull_request_target or workflow_run, self-hosted runners, caching, or a workflow that runs an AI
-  coding agent. Not for other CI systems.
+  Author, review and harden GitHub Actions workflows, reusable workflows and composite actions.
+  Use when creating or editing anything under .github/workflows/, an action.yml or action.yaml,
+  or a dependabot.yml covering actions; when asked to review, audit or harden a workflow, or
+  whether one is safe; and when reviewing workflow permissions, secrets, OIDC, action pinning or
+  versions, triggers such as pull_request_target or workflow_run, self-hosted runners, caching, or
+  a workflow that runs an AI coding agent. Not for other CI systems.
 license: Apache-2.0 AND MIT
 metadata:
   adaptedFrom: https://github.com/konstruktoid/agent-instructions-skills/tree/15263453e17fbb3c887947c55a78292a996a3e78/skills/github/github-actions-security

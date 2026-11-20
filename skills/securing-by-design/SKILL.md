@@ -1,16 +1,12 @@
 ---
 name: securing-by-design
 description: >-
-  Threat-models a system, feature or design and turns the result into defence in depth: an
-  evidence-grounded data-flow model with trust boundaries, STRIDE per element, LINDDUN where
-  personal data is processed, at least two independent controls for every high or critical threat,
-  and security requirements mapped to OWASP ASVS 5.0 with tests that prove them, ending in an
-  ordered action plan it can help carry out. Use when asked to threat model a repository, service,
-  feature or design document; to design or review security architecture, trust boundaries or
-  controls; to decide security requirements or an ASVS level; to check whether a design is secure
-  by design or has defence in depth; to assess privacy by design; to update an existing threat
-  model; or to act on one, by implementing a control or raising its actions as issues. Not for
-  hunting bugs in a diff.
+  Threat-model a system, feature or design and turn the result into layered controls, security
+  requirements and an action plan. Use when asked to threat model a repository, service, feature
+  or design document; to design or review security architecture, trust boundaries or controls; to
+  decide security requirements or an ASVS level; to assess defence in depth or privacy by design;
+  to update an existing threat model; or to act on one, by implementing a control or raising its
+  actions as issues. Not for hunting bugs in a diff.
 license: Apache-2.0 AND MIT AND CC-BY-4.0
 metadata:
   adaptedFrom: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model

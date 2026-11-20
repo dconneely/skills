@@ -42,13 +42,11 @@ message that is specific enough to paste with minimal editing.
 
 ### Applying Message Quality Rules
 
-1. Use subject format `{type}({ISSUE_ID}): {subject}` for `feat` and `fix` when a relevant issue
-   identifier is known; otherwise use `{type}: {subject}`.
-2. Keep subject imperative, specific, and concise.
-3. Use body bullets with a blank line after the subject and 72-char wrapping.
-4. Prefer one-line bullets where practical and group related details together.
-5. Explain rationale and constraints; avoid repeating obvious diff details.
-6. Add `Refs:` for `feat` and `fix` when a primary issue is known.
+Follow the [commit message shape](#commit-message-shape), and:
+
+1. Keep the subject imperative, specific and concise.
+2. Group related details together in the body.
+3. Explain rationale and constraints; avoid repeating obvious diff details.
 
 For breaking changes, mixed changes or repositories without issue identifiers, consult
 [message examples](references/message-examples.md). The issue-ID scope below is this skill's
