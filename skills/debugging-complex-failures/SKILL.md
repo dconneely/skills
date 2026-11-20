@@ -1,5 +1,5 @@
 ---
-name: debugging-systematically
+name: debugging-complex-failures
 description: >-
   Investigate complex software failures. Use for intermittent tests, multi-component faults,
   concurrency or timing failures, or repeated fixes that have not resolved the issue. Not for
@@ -11,7 +11,7 @@ metadata:
   modified: Standalone evidence-led debugging; removes companion-skill requirements, unredacted diagnostics, scripts and unsupported failure-rate claims.
 ---
 
-# Debugging Systematically
+# Debugging Complex Failures
 
 Locate the cause before selecting a fix. Keep an observation, a hypothesis, a confirmed cause and a
 verified resolution distinct; a plausible explanation is not a demonstrated result.

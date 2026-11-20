@@ -1,5 +1,5 @@
 ---
-name: eliciting-implementation-details
+name: eliciting-implementation-decisions
 description: >-
   Elicit implementation decisions for an already-scoped software change. Use when asked to
   resolve architecture, persistence, API, access or operational details before coding, or to
@@ -13,7 +13,7 @@ metadata:
   modified: Standalone software-design elicitation; removes automatic skill chaining, commits, browser scripts and mandatory subagent review.
 ---
 
-# Eliciting Implementation Details
+# Eliciting Implementation Decisions
 
 Produce a bounded implementation design that distinguishes existing decisions, user selections,
 delegated choices, proposals and unknowns. Preserve the user's stopping point: approval of a design
