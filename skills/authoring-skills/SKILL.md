@@ -43,7 +43,8 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 - The directory name matches the frontmatter `name`.
 - Gerund form (verb + -ing, for example `processing-pdfs`), consistently across the collection. No
   vague or generic names (`helper`, `utils`, `documents`), and no reserved words `anthropic` or
-  `claude`.
+  `claude`. These follow Anthropic's [skill authoring best practices][naming], which recommend the
+  gerund form without requiring it.
 - `snake_case` for shell and Python scripts.
 - Title-style headings in `SKILL.md` (for example, `## When to Use This Skill`).
 
@@ -177,6 +178,7 @@ their topic applies.
 
 [instructions]:
   https://github.com/github/awesome-copilot/blob/30472ecf0fe34cc561df958c08501ecc5ca80ea4/instructions/agent-skills.instructions.md
+[naming]: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
 [practices]:
   https://github.com/agentskills/agentskills/blob/38a2ff82958afee88dadf4831509e6f7e9d8ef4e/docs/skill-creation/best-practices.mdx
 [descriptions]:
