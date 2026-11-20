@@ -2,10 +2,11 @@
 name: updating-gradle-and-github-dependencies
 description: >-
   Update Gradle dependencies, plugins, the wrapper, temporary overrides and pinned GitHub Actions
-  versions across a repository. Use when asked to update, bump or refresh dependencies, plugins or
-  actions; when asked to fix Dependabot or code-scanning dependency alerts by changing versions;
-  when asked whether dependency updates are due. Not for writing or hardening workflow definitions
-  (use securing-github-actions) or for application code changes.
+  versions across a repository. Use when asked to update, bump or refresh a Gradle build's
+  dependencies, plugins or wrapper, or a repository's pinned actions; when asked to fix Dependabot or
+  code-scanning dependency alerts by changing versions; when asked whether dependency updates are
+  due. Not for other build systems' dependencies, writing or hardening workflow definitions (use
+  securing-github-actions), or application code changes.
 ---
 
 # Updating Gradle and GitHub Dependencies
