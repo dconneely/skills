@@ -1,10 +1,9 @@
 ---
 name: writing-documentation
 description: >-
-  Draft, update or review technical documentation, decision records, reports and guides.
-  Use for document-writing tasks to produce concise, decision-first UK English, preserve
-  evidence and qualifications, and avoid unnecessary narration. Combine with formatting-markdown
-  for Markdown and writing-ste when Simplified Technical English is requested.
+  Draft, update or review technical documentation, decision records, reports and guides. Use for
+  document-writing tasks, not ordinary chat replies. Combine with formatting-markdown for Markdown
+  and writing-ste when Simplified Technical English is requested.
 ---
 
 # Writing Documentation

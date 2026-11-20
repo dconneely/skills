@@ -2,9 +2,8 @@
 name: writing-ste
 description: >-
   Write, rewrite or review technical documents using meaning-first Simplified Technical English.
-  Use for ASD-STE100, STE, controlled language, or a requested plain technical rewrite.
-  Provides STE-inspired clarity and dictionary-backed review modes, a local structural checker,
-  and explicit preservation of uncertainty, obligations, technical terms and literal content.
+  Use for ASD-STE100, STE, controlled language, or a requested plain technical rewrite. Not the
+  default style for ordinary documentation or replies.
 license: MIT
 metadata:
   version: "1.0.0"
