@@ -65,13 +65,6 @@ including component scopes, take precedence.
   one-line bullets where possible.
 - Trailer: add `Refs:` for `feat` and `fix` when a primary issue is known.
 
-## Gotchas
-
-- **Do not** include unstaged changes in a message for staged changes.
-- **Do not** use `feat`/`fix` scope when the change is `chore`/`docs`/`ci`.
-- **Do not** restate obvious diff details instead of rationale.
-- **Do not** emit a message when the selected scope contains no changes.
-
 ## Troubleshooting
 
 | Issue                           | Solution                                                                |

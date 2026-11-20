@@ -42,8 +42,7 @@ configuration propagation, transaction visibility and ownership as well as paylo
 Prefer existing diagnostic facilities. If instrumentation is needed, obtain the required permission
 and keep it scoped and temporary. Use policy-approved correlation metadata, presence/type
 information and sanitised errors, not full bodies, environment dumps, credentials, tokens or
-personal fields. Do not expand credential/keychain access merely because an upstream example used
-it.
+personal fields. Do not widen credential or keychain access to gather diagnostics.
 
 ## Phase 2: Explain the Difference
 
@@ -65,16 +64,15 @@ coordinate the relevant interleaving with deterministic barriers; an arbitrary s
 final count alone does not prove intermediate consistency.
 
 After the probe, record whether the hypothesis was supported, disproved or still unresolved.
-Repeated failed attempts require revisiting the evidence and assumptions before another fix. A fixed
-number of failures does not prove the architecture is wrong; a broader redesign needs its own
-evidence and approval.
+Repeated failed attempts require revisiting the evidence and assumptions before another fix. A
+broader redesign needs its own evidence and approval.
 
 ## Phase 4: Fix and Verify
 
 Only enter this phase when the cause is supported and implementation is authorised.
 
 1. Capture a focused regression case that fails for the demonstrated reason. Use the existing runner
-   or an explicitly approved reproduction harness; no companion skill is required.
+   or an explicitly approved reproduction harness.
 2. Fix the originating defect and tightly coupled effects. Add independent boundary guards only
    where the requirement justifies them, not to hide the incorrect source value.
 3. Run the smallest relevant tests and required format/analysis checks. Inspect actual output and

@@ -48,8 +48,8 @@ integration test; an API-only E2E client must seed and observe through approved 
 
 ## Boot 4 and Framework 7 Details
 
-- Use the actual technology-specific test starters; do not copy Maven snippets as an instruction to
-  change a Gradle build. Check the [Boot 4 migration guide][migration] for module/package moves.
+- Use the actual technology-specific test starters. Check the [Boot 4 migration guide][migration]
+  for module/package moves.
 - Use `@MockitoBean` for relevant context overrides. Boot 4 removed `@MockBean`; a context mock is
   not a substitute for a real dependency test.
 - MockMvcTester offers AssertJ-style MVC assertions. It is not a real-network test client.
@@ -86,10 +86,9 @@ Keep configured security filters in relevant tests. Do not bypass them just to t
 A mock JWT may isolate permission rules, but it does not prove signature, issuer, audience, expiry,
 ID-token rejection or real provider integration.
 
-Use synthetic fixtures, scenario-local identities and the approved data-admission path for E2E. Do
-not install a generator because an object has an arbitrary number of fields. Never retain full
-request/response printing, authentication headers, token-endpoint bodies, credentials or personal
-fields in diagnostics or test reports.
+Use synthetic fixtures, scenario-local identities and the approved data-admission path for E2E.
+Never retain full request/response printing, authentication headers, token-endpoint bodies,
+credentials or personal fields in diagnostics or test reports.
 
 Do not change global Testcontainers properties, expose diagnostic endpoints or add persistent
 instrumentation without the required approval.

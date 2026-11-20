@@ -59,7 +59,7 @@ Choose the command in this order:
    ```
 
    Use the project's pinned versions where it states them; these versions are a starting point. An
-   `npx` download needs the user's permission (see "Discover The Project Conventions").
+   `npx` download needs the user's permission (see "Discover the Project Conventions").
 
 3. **No project configuration.** Point both tools at this skill's fallback configuration, which
    wraps prose at 100 columns and exempts headings, tables and code blocks:
