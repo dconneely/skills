@@ -31,8 +31,10 @@ message that is specific enough to paste with minimal editing.
      context, then inspect `git diff <base>...HEAD` and `git log <base>..HEAD`. Do not assume the
      base is named `main` or `master`.
 4. If there are no changes in the selected scope, explain that there is nothing to generate.
-5. Use repository commit conventions and the message rules below. Do not invent an issue identifier
-   or infer one solely from an unrelated identifier in the branch name.
+5. Find the repository's commit conventions in its commit-msg hook or commitlint configuration,
+   contributor docs and recent `git log` subjects, and follow them with the message rules below. Do
+   not invent an issue identifier or infer one solely from an unrelated identifier in the branch
+   name.
 6. Return the suggested message. Do not stage files or commit unless explicitly asked.
 
 ### Applying Message Quality Rules
@@ -51,7 +53,8 @@ conventions, including the types a commit-msg hook allows and component scopes, 
 
 - Subject: `{type}({ISSUE_ID}): {subject}` for `feat` and `fix` with a known relevant issue;
   otherwise `{type}: {subject}`. The subject is in sentence case.
-- Types: `feat`, `fix`, `chore`, `refactor`, `test`, `docs`, `ci`, `infra`, `spike`.
+- Types, when the repository defines none: `feat`, `fix`, `chore`, `refactor`, `test`, `docs`, `ci`,
+  `infra`, `spike`.
 - Scope: use an issue identifier only when the change is feature- or bug-related.
 - Body: blank line after the subject, `-` bullets, sentence case, 72-char wrapping, and concise
   one-line bullets where possible.
