@@ -43,9 +43,9 @@ Follow the [commit message shape](#commit-message-shape), and:
 2. Explain rationale and constraints in the body rather than restating the diff.
 
 For breaking changes, mixed changes or repositories without issue identifiers, consult
-[message examples](references/message-examples.md). The issue-ID scope below is this skill's
-fallback preference, not a requirement of Conventional Commits; explicit repository conventions,
-including component scopes, take precedence.
+[message examples](references/message-examples.md). The type list and issue-ID scope below are this
+skill's fallback preferences, not requirements of Conventional Commits; explicit repository
+conventions, including the types a commit-msg hook allows and component scopes, take precedence.
 
 ## Commit Message Shape
 
