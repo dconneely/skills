@@ -25,8 +25,8 @@ report-first mode. One set of rules serves both, so a skill created here passes 
 ## Prerequisites
 
 - Access to the target skills directory.
-- `markdownlint-cli2` in `PATH` (`npm install --global markdownlint-cli2`), or `npx`, through which
-  the review runs a pinned version instead.
+- `markdownlint-cli2` in `PATH`. Without it, the review downloads a pinned version through `npx`;
+  ask the user before running the review that way.
 - `shellcheck` available in `PATH`.
 - Optional: `cspell` and `ruff` for additional checks.
 - Private marker checks: set `INTERNAL_MARKERS_REGEX` in the environment or copy
@@ -136,13 +136,13 @@ contact live services merely to complete a baseline review.
 
 ## Troubleshooting
 
-| Issue                         | Solution                                                                                    |
-| ----------------------------- | ------------------------------------------------------------------------------------------- |
-| `markdownlint-cli2` not found | The review runs a pinned version through `npx`; install it, or `npx`, to avoid the download |
-| `shellcheck` not found        | Install `shellcheck` and re-run the review                                                  |
-| `cspell` or `ruff` not found  | Treat as optional and continue baseline review                                              |
-| Review output is noisy        | Prioritise failed checks, then high-confidence manual findings                              |
-| Config template is flagged    | Check `templates/config.template.sh` exists, values are blank, and comments explain each    |
+| Issue                         | Solution                                                                                 |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| `markdownlint-cli2` not found | The review downloads a pinned version through `npx`; ask the user before running it      |
+| `shellcheck` not found        | Report it, and ask the user before installing it                                         |
+| `cspell` or `ruff` not found  | Treat as optional and continue baseline review                                           |
+| Review output is noisy        | Prioritise failed checks, then high-confidence manual findings                           |
+| Config template is flagged    | Check `templates/config.template.sh` exists, values are blank, and comments explain each |
 
 ## Available Tools
 

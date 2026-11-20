@@ -20,22 +20,20 @@ message that is specific enough to paste with minimal editing.
 
 ### Generating a Commit Message
 
-1. Identify the relevant repository from the session context first.
-2. Run read-only Git commands in that repository. Use `git status --short --branch` to establish the
-   current state. Disable pagers with `git --no-pager` when reading diffs or logs.
-3. Honour the scope the user requested. Otherwise, prefer staged changes:
+1. Run read-only Git commands in the relevant repository, starting with
+   `git status --short --branch`. Disable pagers with `git --no-pager` when reading diffs or logs.
+2. Honour the scope the user requested. Otherwise, prefer staged changes:
    - If changes are staged, read `git diff --cached` and draft from those changes only.
    - If nothing is staged but local changes exist, read `git diff` and relevant untracked files.
-     `git diff` does not include untracked files.
    - For a branch-wide message, identify the appropriate base from repository or pull-request
      context, then inspect `git diff <base>...HEAD` and `git log <base>..HEAD`. Do not assume the
      base is named `main` or `master`.
-4. If there are no changes in the selected scope, explain that there is nothing to generate.
-5. Find the repository's commit conventions in its commit-msg hook or commitlint configuration,
+3. If there are no changes in the selected scope, explain that there is nothing to generate.
+4. Find the repository's commit conventions in its commit-msg hook or commitlint configuration,
    contributor docs and recent `git log` subjects, and follow them with the message rules below. Do
    not invent an issue identifier or infer one solely from an unrelated identifier in the branch
    name.
-6. Return the suggested message. Do not stage files or commit unless explicitly asked.
+5. Return the suggested message. Do not stage files or commit unless explicitly asked.
 
 ### Applying Message Quality Rules
 
