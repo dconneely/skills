@@ -46,12 +46,11 @@ with the user, and run the project's unit, integration and E2E tests or report t
    resolved `productionRuntimeClasspath` before acting.
 3. List available updates: run `./gradlew dependencyUpdates`. For GitHub Actions, load
    `securing-github-actions` for the pinning rules and preview with
-   `actions-up --dir .github -r --include-branches --min-age 7 --dry-run`. If `actions-up` is
-   missing, use `pinact run --check --update --min-age 7` if it is available. If neither tool is
-   installed, ask the user before installing one. Then check what these miss, including hard-coded
-   BOMs, tools such as Checkstyle `toolVersion`, pre-commit hook revisions and the wrapper. Done
-   when every applicable location from step 1 has a current and a latest version and no workflow
-   file has changed (`git diff --stat .github`).
+   `pinact run --check --update --min-age 7`, passing any `action.yml` paths as arguments. If pinact
+   is not installed, ask the user before installing it. Then check what these miss, including
+   hard-coded BOMs, tools such as Checkstyle `toolVersion`, pre-commit hook revisions and the
+   wrapper. Done when every applicable location from step 1 has a current and a latest version and
+   no workflow file has changed (`git diff --stat .github`).
 4. Apply the version rules below. Look up each candidate's release date (`last-modified` header on
    the Maven Central POM, the plugin portal, or the upstream release). Done when every candidate is
    recorded as apply, wait (with its eligible date), or ask (major, minor, or a pre-release that
@@ -76,11 +75,11 @@ with the user, and run the project's unit, integration and E2E tests or report t
      has confirmed the exact set.
 6. Edit the files. Use `./gradlew wrapper` for wrapper updates and, for Boot-managed artefacts, the
    project's existing override location, keeping its comment style for each override's reason and
-   removal condition. For actions, choose between re-running the tool without `--dry-run` (with
-   `--mode` and `--yes` to match the approved set) and editing the pins by hand, whichever applies
-   exactly the approved set. Remove overrides that a managing BOM now supplies. Done when every
-   change corresponds to the confirmed set, and `dependencies` or `dependencyInsight` shows each
-   changed Gradle dependency resolved at its intended version.
+   removal condition. For actions, apply exactly the approved set: run
+   `pinact run --update --min-age 7` when the set is every update pinact reported, and otherwise
+   edit the pins by hand. Remove overrides that a managing BOM now supplies. Done when every change
+   corresponds to the confirmed set, and `dependencies` or `dependencyInsight` shows each changed
+   Gradle dependency resolved at its intended version.
 7. Verify, in order: generation tasks (for example `openApiGenerate`), `test`, `integrationTest`,
    `check` (including Checkstyle and coverage), then E2E once, after the last edit. Check that
    Docker is running (`docker info`) before integration or local E2E tests; if it is not, ask the
