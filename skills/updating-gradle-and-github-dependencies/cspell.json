@@ -1,0 +1,18 @@
+{
+  "version": "0.2",
+  "language": "en-GB",
+  "useGitignore": false,
+  "words": [
+    "artefacts",
+    "BOM",
+    "classpath",
+    "Dependabot",
+    "E2E",
+    "Gotchas",
+    "gradlew",
+    "Gradle",
+    "logback",
+    "pinact",
+    "Testcontainers"
+  ]
+}
