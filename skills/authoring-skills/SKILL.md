@@ -84,7 +84,6 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 - Write the description and body as [writing guidance](references/writing-guidance.md) describes:
   triggers without a summary of the steps, steps that end on checkable conditions, and only what the
   agent would not do or know without the skill.
-- Keep content factual, concise and actionable.
 - Treat CSpell as a quality gate: fix likely typos first, then add only justified domain terms to
   `cspell.json`.
 - Do not present the `commit` or `push` Git commands as automatic workflow steps.

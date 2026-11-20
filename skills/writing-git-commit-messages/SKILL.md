@@ -65,11 +65,9 @@ including component scopes, take precedence.
 
 ## Troubleshooting
 
-| Issue                           | Solution                                                                |
-| ------------------------------- | ----------------------------------------------------------------------- |
-| Not in a git repository         | Run Git commands in the repository identified from the session context. |
-| Unsure which changes to include | Check the user's requested scope and `git status --short --branch`.     |
-| Issue/PR scope is unclear       | Use `gh issue view <ISSUE_ID>` or `gh pr view <PR_NUMBER>`.             |
+| Issue                     | Solution                                                    |
+| ------------------------- | ----------------------------------------------------------- |
+| Issue/PR scope is unclear | Use `gh issue view <ISSUE_ID>` or `gh pr view <PR_NUMBER>`. |
 
 ## Example
 
