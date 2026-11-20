@@ -31,7 +31,7 @@ with the user, and run the project's unit, integration and E2E tests or report t
 
 ## Steps
 
-1. Read the repository's Gradle instructions, `README.md` override section and recent
+1. Read the repository's Gradle instructions and `README.md`, where present, and recent
    `chore: Update ...` commits (`git log --grep`) to learn where versions live. Inspect the actual
    build structure for plugin management, version catalogs, platforms and BOMs, dependency
    constraints, `buildSrc`, convention plugins, included builds, module build files and the wrapper.
@@ -74,20 +74,20 @@ with the user, and run the project's unit, integration and E2E tests or report t
      the proposed set changes, present the revised tables and obtain confirmation before applying
      the additional changes. Done when both tables account for every available update and the user
      has confirmed the exact set.
-6. Edit the files. Use `./gradlew wrapper` for wrapper updates, the overrides file for Boot-managed
-   artefacts, and the existing comment style for each override's reason and removal condition. For
-   actions, choose between re-running the tool without `--dry-run` (with `--mode` and `--yes` to
-   match the approved set) and editing the pins by hand, whichever applies exactly the approved set.
-   Remove overrides the shared BOM now supplies. Done when every change corresponds to the confirmed
-   set, and `dependencies` or `dependencyInsight` shows each changed Gradle dependency resolved at
-   its intended version.
+6. Edit the files. Use `./gradlew wrapper` for wrapper updates and, for Boot-managed artefacts, the
+   project's existing override location, keeping its comment style for each override's reason and
+   removal condition. For actions, choose between re-running the tool without `--dry-run` (with
+   `--mode` and `--yes` to match the approved set) and editing the pins by hand, whichever applies
+   exactly the approved set. Remove overrides that a managing BOM now supplies. Done when every
+   change corresponds to the confirmed set, and `dependencies` or `dependencyInsight` shows each
+   changed Gradle dependency resolved at its intended version.
 7. Verify, in order: generation tasks (for example `openApiGenerate`), `test`, `integrationTest`,
    `check` (including Checkstyle and coverage), then E2E once, after the last edit. Check that
    Docker is running (`docker info`) before integration or local E2E tests; if it is not, ask the
-   user to start it. Run E2E only as the repository's E2E README directs: start the app locally, use
-   dummy local credentials and the local fixture, never a shared environment. Done when each command
-   is reported with its result, each skipped command is reported with the reason, and any app
-   started for E2E has been stopped (its health endpoint no longer responds).
+   user to start it. Run E2E only as the repository documents it: locally, with dummy credentials
+   and local fixtures, never against a shared environment. Done when each command is reported with
+   its result, each skipped command is reported with the reason, and any app started for E2E has
+   been stopped (its health endpoint no longer responds).
 8. Report the changes, test results, items waiting for cooling-off with their eligible dates, and
    alerts that remain open with the reason. Offer to commit the changes, using
    `writing-git-commit-messages` for the message. Done when the user has answered the offer. Commit
@@ -107,8 +107,8 @@ with the user, and run the project's unit, integration and E2E tests or report t
 - **Pre-releases**: skip alpha, beta, milestone and release-candidate versions. When a pre-release
   is the only fix for a critical or high alert, ask about it as for a major or minor bump.
 - **Boot-managed artefacts**: override through the Spring Boot BOM property (for example
-  `jackson-bom.version`, `logback.version`, `oracle-database.version`) after the shared plugin, not
-  with a direct dependency version. Check the property name in the BOM POM.
+  `jackson-bom.version`, `logback.version`, `oracle-database.version`), set after the plugin that
+  applies the BOM, not with a direct dependency version. Check the property name in the BOM POM.
 - **Related families**: keep related artefacts aligned (Jackson 2 and 3 use separate BOMs).
 - **Dependency locks and verification**: preserve them; never disable them to make a build pass.
 
@@ -123,5 +123,5 @@ with the user, and run the project's unit, integration and E2E tests or report t
 
 ## References
 
-- Repository `gradle.instructions.md` and `README.md` — read first in step 1; they hold
-  repository-specific override procedure and test commands.
+- The repository's Gradle instructions and `README.md`, where present - read first in step 1 for its
+  override procedure and test commands.

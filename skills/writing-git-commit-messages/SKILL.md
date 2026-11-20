@@ -16,11 +16,6 @@ message that is specific enough to paste with minimal editing.
 
 - User asks for a conventional commit message from local or branch changes.
 
-## Prerequisites
-
-- `git` is available and the current directory is a git repository.
-- Optional: `gh` for issue/PR lookups when confirming scope.
-
 ## Step-by-Step Workflows
 
 ### Generating a Commit Message
@@ -44,9 +39,8 @@ message that is specific enough to paste with minimal editing.
 
 Follow the [commit message shape](#commit-message-shape), and:
 
-1. Keep the subject imperative, specific and concise.
-2. Group related details together in the body.
-3. Explain rationale and constraints; avoid repeating obvious diff details.
+1. Write the subject in the imperative mood.
+2. Explain rationale and constraints in the body rather than restating the diff.
 
 For breaking changes, mixed changes or repositories without issue identifiers, consult
 [message examples](references/message-examples.md). The issue-ID scope below is this skill's
