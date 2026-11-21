@@ -65,8 +65,8 @@ the supporting source or what evidence would resolve the uncertainty.
    automatically assigning one story to each workflow step or architectural layer.
 4. Add concise acceptance examples that make the outcome observable, including relevant failure
    cases. Given/When/Then is optional. Retain validation, authorisation, integrity, compatibility
-   and required audit capture in each applicable slice; do not defer them just to make a story
-   small.
+   and required audit capture in each applicable slice, even when audit-history retrieval is a
+   separate story; do not defer them just to make a story small.
 5. Review INVEST, dependencies and source coverage. Show omissions and unresolved contradictions
    explicitly. The delivery team must confirm size and feasibility; the product decision-maker
    confirms value, priority and scope.
@@ -145,10 +145,8 @@ though they would not independently be valuable stories. Avoid generic "backend"
 "documentation" labels with no scope.
 
 Include the work needed to meet acceptance criteria and the Definition of Done. Tests can be named
-tasks, but quality is part of completing the story, not a later testing story or handover. Preserve
-required audit recording when introducing mutations even if audit-history retrieval is delivered
-separately. Developers refine task size, sequencing and ownership; do not mandate a fixed number of
-tasks.
+tasks, but quality is part of completing the story, not a later testing story or handover.
+Developers refine task size, sequencing and ownership; do not mandate a fixed number of tasks.
 
 Derive tasks from acceptance and delivery obligations, not a universal layer checklist. For each
 task, identify its parent story, the acceptance labels or shared Done obligation it supports, its
