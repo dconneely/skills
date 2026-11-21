@@ -75,6 +75,19 @@ class SkippedTextTest(unittest.TestCase):
     def test_curly_quotations_are_skipped(self):
         self.assertEqual(check_text(chr(0x201C) + "A robust tool" + chr(0x201D) + " he said.\n"), [])
 
+    def test_wrapped_links_quotes_and_reference_definitions_are_skipped(self):
+        text = (
+            "Read [the\nguide](references/robust-guide.md) and [the ref][REF].\n\n"
+            'She wrote "a very\nrobust system" in the note.\n\n'
+            "| Command | Use |\n"
+            "| --- | --- |\n"
+            "| `tool [-a\\|-b --robust]` | Run the tool. |\n\n"
+            "[REF]: docs/robust-guide.md\n"
+            "[WRAPPED]:\n"
+            "  docs/seamless-guide.md\n"
+        )
+        self.assertEqual(check_text(text), [])
+
     def test_unterminated_fence_is_an_error(self):
         with self.assertRaises(ValueError):
             check_text("```\ncode\n")
@@ -111,6 +124,10 @@ class BoldLabelTest(unittest.TestCase):
         text = "- **One:** a\n- two\n- **Three:** c\n"
         self.assertEqual(rules(text), [])
 
+    def test_code_fence_resets_bold_run(self):
+        text = "- **One:** a\n- **Two:** b\n\n```text\nx\n```\n\n- **Three:** c\n"
+        self.assertEqual(rules(text), [])
+
 
 class LinkTest(unittest.TestCase):
     def test_relative_links_resolve_against_base(self):
@@ -123,6 +140,10 @@ class LinkTest(unittest.TestCase):
                 "old page](old.md). See [a site](https://example.com/x.md),\n"
                 "[a section](#usage), ![a picture](missing%20image.png) and `[x](gone.md)`.\n\n"
                 "[ref]: removed.md\n"
+                "[wrapped]:\n"
+                "  also-removed.md\n"
+                "[ok]:\n"
+                "  guide.md\n"
             )
             findings = check_text(text, base=base)
             self.assertEqual(
@@ -131,6 +152,7 @@ class LinkTest(unittest.TestCase):
                     ("broken-link", 2, "old.md"),
                     ("broken-link", 3, "missing%20image.png"),
                     ("broken-link", 5, "removed.md"),
+                    ("broken-link", 7, "also-removed.md"),
                 ],
             )
 

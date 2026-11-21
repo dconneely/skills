@@ -25,6 +25,8 @@ FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 LIST_ITEM = re.compile(r"^\s*(?:[-+*]|\d+[.)])\s+")
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+")
 TABLE_SEPARATOR = re.compile(r"\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*")
+REF_DEF = re.compile(r"^ {0,3}\[[^]]+\]:\s*(?:<([^>\n]+)>|([^\s>]+))?")
+REF_TARGET = re.compile(r"^\s*(?:<([^>\n]+)>|([^\s>]+))")
 BOLD_LABEL = re.compile(r"^\s*(?:[-+*]|\d+[.)])\s+\*\*[^*]+\*\*")
 ABBREVIATION = re.compile(r"\b[A-Z][A-Z0-9]{1,5}(?=s?\b)")
 # A curly-quoted span, written by code point so this file stays ASCII.
@@ -192,26 +194,64 @@ class Finding:
     message: str
 
 
+def _blank(match: re.Match[str]) -> str:
+    return " " * len(match[0])
+
+
+def _keep_group1(match: re.Match[str]) -> str:
+    prefix = match.start(1) - match.start(0)
+    suffix = match.end(0) - match.end(1)
+    return (" " * prefix) + match[1] + (" " * suffix)
+
+
 def clean_inline(text: str) -> str:
-    """Blank out literals and quotations, keeping offsets close enough for line mapping."""
-    text = re.sub(r"(`+)(.+?)\1", " ", text)
-    text = re.sub(r"!?\[([^]]*)\]\([^)]*\)", r"\1", text)
-    text = re.sub(r"!?\[([^]]*)\]\[[^]]*\]", r"\1", text)
-    text = re.sub(r"(?:https?://|www\.)[^\s<>]+", " ", text)
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r'"[^"]*"|' + CURLY_QUOTE, " ", text)
+    """Blank out literals and quotations with equal-length spaces to preserve offsets."""
+    text = re.sub(r"(`+)(.+?)\1", _blank, text)
+    text = re.sub(r"!?\[([^]]*)\]\([^)]*\)", _keep_group1, text)
+    text = re.sub(r"!?\[([^]]*)\]\[[^]]*\]", _keep_group1, text)
+    text = re.sub(r"(?:https?://|www\.)[^\s<>]+", _blank, text)
+    text = re.sub(r"<[^>]+>", _blank, text)
+    text = re.sub(r'"[^"]*"|' + CURLY_QUOTE, _blank, text)
     return text
 
 
+def table_cells(stripped: str) -> list[str]:
+    """Split a Markdown table row into cells, ignoring escaped pipes and pipes in inline code."""
+    inner = stripped.strip("|")
+    cells: list[str] = []
+    start = 0
+    ticks = 0
+    i = 0
+    while i < len(inner):
+        ch = inner[i]
+        if ch == "\\" and ticks == 0 and i + 1 < len(inner):
+            i += 2
+            continue
+        if ch == "`":
+            run = 1
+            while i + run < len(inner) and inner[i + run] == "`":
+                run += 1
+            if ticks == 0:
+                ticks = run
+            elif run == ticks:
+                ticks = 0
+            i += run
+            continue
+        if ch == "|" and ticks == 0:
+            cells.append(inner[start:i])
+            start = i + 1
+        i += 1
+    cells.append(inner[start:])
+    return cells
+
+
 def link_targets(raw: str) -> list[str]:
-    """Return inline link and image targets, and a reference definition's target.
+    """Return inline link and image targets.
 
     Matching from "](" finds a link whose text Prettier wrapped onto an earlier line.
     """
     raw = re.sub(r"(`+)(.+?)\1", " ", raw)
-    targets = re.findall(r"\]\(\s*<?([^)\s>]+)", raw)
-    definition = re.match(r"^ {0,3}\[[^]]+\]:\s*<?([^\s>]+)", raw)
-    return targets + ([definition[1]] if definition else [])
+    return [a or b for a, b in re.findall(r"\]\(\s*(?:<([^>\n]+)>|([^)\s>]+))", raw)]
 
 
 def broken_link(target: str, base: Path) -> bool:
@@ -227,7 +267,7 @@ def paragraphs(text: str):
     and ("link", (line, target))."""
     block: list[tuple[int, str]] = []
     fence_char, fence_length = "", 0
-    frontmatter = comment = False
+    frontmatter = comment = pending_ref = False
     bold_run: list[int] = []
 
     def flush(kind: str = "prose"):
@@ -249,6 +289,8 @@ def paragraphs(text: str):
             continue
         if fence and not comment:
             yield from flush()
+            bold_run = []
+            pending_ref = False
             fence_char, fence_length = fence[1][0], len(fence[1])
             continue
         while comment or "<!--" in raw:
@@ -263,6 +305,13 @@ def paragraphs(text: str):
             raw = before + raw.split("-->", 1)[1]
             comment = False
         stripped = raw.strip()
+        if pending_ref:
+            pending_ref = False
+            if stripped and not REF_DEF.match(raw):
+                target_match = REF_TARGET.match(raw)
+                if target_match:
+                    yield ("link", (number, target_match[1] or target_match[2]))
+                    continue
         if LIST_ITEM.match(raw):
             bold_run = bold_run + [number] if BOLD_LABEL.match(raw) else []
             if len(bold_run) == 3:
@@ -276,23 +325,32 @@ def paragraphs(text: str):
         if indented_code or re.fullmatch(r"\s*(?:-{3,}|\*{3,}|_{3,})\s*", raw):
             yield from flush()
             continue
+        if not block:
+            ref = REF_DEF.match(raw)
+            if ref:
+                target = ref[1] or ref[2]
+                if target:
+                    yield ("link", (number, target))
+                else:
+                    pending_ref = True
+                continue
         for target in link_targets(raw):
             yield ("link", (number, target))
         if HEADING.match(raw):
             yield from flush()
-            block.append((number, clean_inline(HEADING.sub("", raw))))
+            block.append((number, HEADING.sub("", raw).strip()))
             yield from flush("heading")
             continue
         if stripped.startswith("|"):
             yield from flush()
-            for cell in stripped.strip("|").split("|"):
-                block.append((number, clean_inline(cell)))
+            for cell in table_cells(stripped):
+                block.append((number, cell.strip()))
                 yield from flush()
             continue
         if LIST_ITEM.match(raw):
             yield from flush()
             raw = LIST_ITEM.sub("", raw, count=1)
-        block.append((number, clean_inline(raw.strip())))
+        block.append((number, raw.strip()))
     yield from flush()
     if frontmatter:
         raise ValueError("Unterminated YAML front matter.")
@@ -331,7 +389,7 @@ def check_text(
         for _, content in item:
             starts.append(offset)
             offset += len(content) + 1
-        joined = " ".join(content for _, content in item)
+        joined = clean_inline(" ".join(content for _, content in item))
 
         def line_of(position: int, item=item, starts=starts) -> int:
             return item[max(0, bisect_right(starts, position) - 1)][0]
