@@ -39,6 +39,22 @@ meaning of prose to satisfy formatting or linting.
 - Do not escape or rewrite renderer-specific content blindly, including documentation-site
   directives, embedded templates or Markdown extensions. Follow the target's established syntax.
 
+## Keep It Accessible
+
+markdownlint's default rules already flag skipped heading levels (MD001), a second top-level heading
+(MD025), bare URLs (MD034), bold text used as a heading (MD036), images without alt text (MD045) and
+generic link text such as "here" (MD059). Where the project's configuration disables any of these,
+apply them by hand. Lint cannot judge the rest:
+
+- Write link text that names the destination and makes sense read alone. Do not give the same text
+  to links with different destinations.
+- Write alt text that says what the image shows, including any text in it, not a file name or
+  "image". Use empty alt text only for a decorative image. If you cannot see the image, report that
+  its alt text needs the author rather than inventing one.
+- Use list syntax for lists, not emoji or symbols as bullets.
+- Describe a navigation path in words ("open Settings, then select Preferences"). An icon name or
+  symbol can follow in brackets, but not replace the words.
+
 ## Format Then Check
 
 Use the repository's formatter command first, then its Markdown linter. Prettier must run first:
@@ -107,3 +123,8 @@ configuration and pinned tool versions remain authoritative.
   and prose wrapping; print width is a target rather than a hard maximum.
 - [markdownlint rules](https://www.npmjs.com/package/markdownlint#rules) - Rule explanations and
   examples. Check the version used by the repository before applying newer rules.
+- [Markdown accessibility guidelines][accessibility] - Awesome Copilot's review checklist, the
+  source of "Keep It Accessible", with its own sources on link text, alt text and headings.
+
+[accessibility]:
+  https://github.com/github/awesome-copilot/blob/f10fdb8b2660ce85c98f220b2f1ca24653768a5c/instructions/markdown-accessibility.instructions.md
