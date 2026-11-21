@@ -4,6 +4,15 @@ ownership: authored
 
 # Rewrite regression review
 
+Run the mechanical regression tests from the skill directory after changing the checker:
+
+```bash
+python3 -B scripts/ste_check_tests.py
+```
+
+Passing checker tests does not establish rewrite fidelity. Do not install dependencies or replace
+this local adaptation with upstream content automatically.
+
 Use the 12 synthetic cases in `assets/regression_input.txt`. They exercise evidence scope, technical
 distinctions and writing rules without requiring a private report or a particular software project.
 They are not an official STE test suite.
