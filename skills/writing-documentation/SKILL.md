@@ -4,6 +4,11 @@ description: >-
   Draft, update or review technical documentation, decision records, reports and guides. Use for
   document-writing tasks, not ordinary chat replies. Combine with formatting-markdown for Markdown
   and writing-ste when Simplified Technical English is requested.
+license: MIT
+metadata:
+  adaptedFrom: https://github.com/blader/humanizer/blob/a32f24407364c74c812b43c15926d638bee1e072/SKILL.md
+  copyright: "2025 Siqi Chen"
+  modified: "Copied eleven examples into references/prose-patterns.md and adapted its pattern catalogue in scripts/prose_check.py; the rest of the skill is original. Full terms in LICENCE."
 ---
 
 # Writing Documentation
@@ -110,8 +115,9 @@ alone.
 
 ## Review Before Delivery
 
-Run the bundled, standard-library-only checker with Python 3.9 or later on the edited prose files.
-Resolve the path relative to this skill's directory, not the repository being edited:
+Run the bundled, standard-library-only checker with Python 3.9 or later on the edited prose files
+(its regression tests are in `scripts/prose_check_tests.py`). Resolve the path relative to this
+skill's directory, not the repository being edited:
 
 ```bash
 python3 scripts/prose_check.py path/to/document.md

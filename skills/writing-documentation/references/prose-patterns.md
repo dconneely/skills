@@ -3,7 +3,7 @@ ownership: authored
 adaptedFrom: https://github.com/blader/humanizer/blob/a32f24407364c74c812b43c15926d638bee1e072/SKILL.md
 license: MIT
 copyright: "2025 Siqi Chen"
-modified: "Selected eleven technical before/after examples from humanizer's catalogue, unchanged, under new grouping and explanations; added locally written plain-word and abbreviation examples. Full terms in ../LICENCE."
+modified: "Selected eleven technical before/after examples from humanizer's catalogue, unchanged, under new grouping and explanations; added locally written jargon, plain-word and abbreviation examples. Full terms in ../LICENCE."
 ---
 
 # Prose Patterns
@@ -243,8 +243,9 @@ After:
 ## Sources of the local examples
 
 The jargon examples are written for this skill. Their rules draw on the ideas of
-[avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing/tree/a5d6bae7c0d7) (synonym
-cycling), [claude-style-patch](https://github.com/andrewroxby/claude-style-patch/tree/c67476d0d8cb)
+[avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing/blob/a5d6bae7c0d762dbcff74ca86c17a7ac9fee4151/SKILL.md)
+(synonym cycling),
+[claude-style-patch](https://github.com/andrewroxby/claude-style-patch/blob/c67476d0d8cba9a8f6fd968f2afddae0e04684f8/STYLE.md)
 (stacked compression) and
-[Vercel's writing guidelines](https://github.com/vercel-labs/writing-guidelines) (vague quantities,
-metaphor verbs, personified artefacts). No text is copied from them.
+[Vercel's writing guidelines](https://github.com/vercel-labs/writing-guidelines/blob/83e2316b034cf572400513538e4e4da01c4cc742/command.md)
+(vague quantities, metaphor verbs, personified artefacts). No text is copied from them.
