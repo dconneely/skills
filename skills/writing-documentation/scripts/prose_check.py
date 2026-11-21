@@ -2,12 +2,12 @@
 # Phrase families and several watch-list phrases adapted from humanizer's SKILL.md:
 # https://github.com/blader/humanizer/blob/a32f24407364c74c812b43c15926d638bee1e072/SKILL.md
 # SPDX-License-Identifier: MIT. Copyright (c) 2025 Siqi Chen. Modified: rewritten as
-# regular expressions, with local plain-word, abbreviation and bold-label checks added.
+# regular expressions, with local plain-word, abbreviation, bold-label and link checks added.
 # Full terms in ../LICENCE.
 """Read-only checks for filler, inflated words and unexpanded abbreviations in prose.
 
-Each finding is a phrase to fix or defend, not proof of a fault. Code, quotations,
-link targets and front matter are skipped.
+Each finding is a phrase to fix or defend, not proof of a fault. Code, quotations
+and front matter are skipped. Relative link targets in a named file are checked to exist.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ import sys
 from bisect import bisect_right
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from urllib.parse import unquote
 
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 LIST_ITEM = re.compile(r"^\s*(?:[-+*]|\d+[.)])\s+")
@@ -26,6 +27,8 @@ HEADING = re.compile(r"^ {0,3}#{1,6}\s+")
 TABLE_SEPARATOR = re.compile(r"\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*")
 BOLD_LABEL = re.compile(r"^\s*(?:[-+*]|\d+[.)])\s+\*\*[^*]+\*\*")
 ABBREVIATION = re.compile(r"\b[A-Z][A-Z0-9]{1,5}(?=s?\b)")
+# A curly-quoted span, written by code point so this file stays ASCII.
+CURLY_QUOTE = chr(0x201C) + "[^" + chr(0x201D) + "]*" + chr(0x201D)
 
 # Pattern families follow references/prose-patterns.md; keep the two in step.
 PHRASES: dict[str, tuple[str, list[str]]] = {
@@ -90,7 +93,8 @@ PHRASES: dict[str, tuple[str, list[str]]] = {
     ),
     "dash": (
         "Dash as a connector. Use a full stop, comma, colon or brackets.",
-        [r"[–—]", r"\s--\s"],
+        # En and em dash, written by code point so this file stays ASCII.
+        ["[" + chr(0x2013) + chr(0x2014) + "]", r"\s--\s"],
     ),
 }
 
@@ -186,12 +190,32 @@ def clean_inline(text: str) -> str:
     text = re.sub(r"!?\[([^]]*)\]\[[^]]*\]", r"\1", text)
     text = re.sub(r"(?:https?://|www\.)[^\s<>]+", " ", text)
     text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r'"[^"]*"|“[^”]*”', " ", text)
+    text = re.sub(r'"[^"]*"|' + CURLY_QUOTE, " ", text)
     return text
 
 
+def link_targets(raw: str) -> list[str]:
+    """Return inline link and image targets, and a reference definition's target.
+
+    Matching from "](" finds a link whose text Prettier wrapped onto an earlier line.
+    """
+    raw = re.sub(r"(`+)(.+?)\1", " ", raw)
+    targets = re.findall(r"\]\(\s*<?([^)\s>]+)", raw)
+    definition = re.match(r"^ {0,3}\[[^]]+\]:\s*<?([^\s>]+)", raw)
+    return targets + ([definition[1]] if definition else [])
+
+
+def broken_link(target: str, base: Path) -> bool:
+    """True for a relative link whose file or directory does not exist under base."""
+    if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//|#|/)", target, re.IGNORECASE):
+        return False
+    path = unquote(re.split(r"[#?]", target, maxsplit=1)[0])
+    return bool(path) and not (base / path).exists()
+
+
 def paragraphs(text: str):
-    """Yield ("prose" | "heading", [(line, text), ...]) per block, and ("bold-run", line)."""
+    """Yield ("prose" | "heading", [(line, text), ...]) per block, ("bold-run", line)
+    and ("link", (line, target))."""
     block: list[tuple[int, str]] = []
     fence_char, fence_length = "", 0
     frontmatter = comment = False
@@ -243,6 +267,8 @@ def paragraphs(text: str):
         if indented_code or re.fullmatch(r"\s*(?:-{3,}|\*{3,}|_{3,})\s*", raw):
             yield from flush()
             continue
+        for target in link_targets(raw):
+            yield ("link", (number, target))
         if HEADING.match(raw):
             yield from flush()
             block.append((number, clean_inline(HEADING.sub("", raw))))
@@ -267,11 +293,25 @@ def paragraphs(text: str):
         raise ValueError("Unterminated HTML comment.")
 
 
-def check_text(text: str, filename: str = "<stdin>", known: set[str] | None = None) -> list[Finding]:
+def check_text(
+    text: str,
+    filename: str = "<stdin>",
+    known: set[str] | None = None,
+    base: Path | None = None,
+) -> list[Finding]:
+    """Check text; with base, the directory relative links resolve against, check those too."""
     known = KNOWN | (known or set())
     findings: list[Finding] = []
     seen: set[str] = set()
     for kind, item in paragraphs(text):
+        if kind == "link":
+            line, target = item
+            if base is not None and broken_link(target, base):
+                findings.append(
+                    Finding(filename, line, "broken-link", target,
+                            "Relative link target does not exist.")
+                )
+            continue
         if kind == "bold-run":
             findings.append(
                 Finding(filename, item, "bold-labels", "**...**",
@@ -317,8 +357,12 @@ def main(argv: list[str] | None = None) -> int:
     findings: list[Finding] = []
     for filename in args.paths:
         try:
-            text = sys.stdin.read() if filename == "-" else Path(filename).read_text(encoding="utf-8")
-            findings.extend(check_text(text, filename, known))
+            if filename == "-":
+                findings.extend(check_text(sys.stdin.read(), filename, known))
+            else:
+                path = Path(filename)
+                text = path.read_text(encoding="utf-8")
+                findings.extend(check_text(text, filename, known, path.parent))
         except (OSError, UnicodeError, ValueError) as error:
             print(f"{filename}: {error}", file=sys.stderr)
             return 2

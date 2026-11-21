@@ -26,6 +26,8 @@ mandatory interview or template for every writing task.
 
 ## Write the Useful Information
 
+- Before drafting, name the fact, source or decision each planned section carries. Cut a section
+  that has none rather than padding it.
 - Describe the current position rather than narrating how the author reached it. Include history
   only when it explains a constraint, rejected alternative, obligation or decision the reader needs
   to understand. Preserve history when the document's purpose requires it, such as a chronology.
@@ -78,6 +80,9 @@ alone.
 - Run every command and example the document shows, in its order and from the starting state it
   declares, and check that the result matches what the document says. Do not run a command that is
   destructive or changes live state merely to verify it; report it as unverified instead.
+- When a change renames, removes or alters documented behaviour, search every documentation surface
+  (READMEs, docs, examples, configuration samples, help text, changelog) for the old name or
+  behaviour, and update each in the same change.
 - Leave out what you cannot verify, or report it in the reply. Do not present it as checked.
 - Do not leave placeholders, questions or notes to the maintainer in the document, such as `TODO` or
   `[VERIFY]`. Raise what needs the user's judgement in the reply. A document type that records open
@@ -104,11 +109,17 @@ python3 scripts/prose_check.py path/to/document.md
 python3 scripts/prose_check.py --known ADR,STE --format json path/to/document.md
 ```
 
-It flags filler phrases, inflated and overused words, dashes, bold-labelled lists and abbreviations
-not expanded on first use. It skips code, quotations, link targets and front matter. Fix each
-finding or keep the wording when it is accurate and plain; a finding is not proof of a fault, and a
-clean result does not show the document is clear. Pass `--known` for abbreviations every intended
-reader knows. Exit codes: `0` no findings, `1` findings, `2` an input or usage error.
+It flags filler phrases, inflated and overused words, dashes, bold-labelled lists, abbreviations not
+expanded on first use and relative links whose target does not exist. It skips code, quotations and
+front matter. Fix each finding or keep the wording when it is accurate and plain; a finding is not
+proof of a fault, and a clean result does not show the document is clear. Pass `--known` for
+abbreviations every intended reader knows. Exit codes: `0` no findings, `1` findings, `2` an input
+or usage error.
+
+Do not over-edit. Leave a natural, accurate sentence alone, including one that only resembles a
+pattern, and prefer a few edits that matter to many small substitutions. When editing an author's
+finished draft, limit changes to errors and clear filler, and list each sentence you deleted or
+rewrote.
 
 Compare the result with the source and evidence. Check for missing qualifications, invented facts,
 changed literals, contradictory statements, duplicate explanations, unnecessary history, unneeded

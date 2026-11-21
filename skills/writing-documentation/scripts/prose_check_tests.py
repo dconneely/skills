@@ -27,7 +27,7 @@ class PhraseTest(unittest.TestCase):
             "closer": "Retries hide outages. That is the real win.",
             "residue": "The flag is on. I hope this helps.",
             "hedge": "The change could potentially slow start-up.",
-            "dash": "The cache — when warm — serves reads.",
+            "dash": "The cache " + chr(0x2014) + " when warm " + chr(0x2014) + " serves reads.",
             "plain-word": "We utilise the cache in order to save time.",
             "overused-word": "A robust and seamless installer.",
         }
@@ -67,6 +67,9 @@ class SkippedTextTest(unittest.TestCase):
         )
         self.assertEqual(check_text(text), [])
 
+    def test_curly_quotations_are_skipped(self):
+        self.assertEqual(check_text(chr(0x201C) + "A robust tool" + chr(0x201D) + " he said.\n"), [])
+
     def test_unterminated_fence_is_an_error(self):
         with self.assertRaises(ValueError):
             check_text("```\ncode\n")
@@ -102,6 +105,32 @@ class BoldLabelTest(unittest.TestCase):
     def test_mixed_list_is_not_flagged(self):
         text = "- **One:** a\n- two\n- **Three:** c\n"
         self.assertEqual(rules(text), [])
+
+
+class LinkTest(unittest.TestCase):
+    def test_relative_links_resolve_against_base(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            Path(base, "guide.md").write_text("x\n", encoding="utf-8")
+            Path(base, "docs").mkdir()
+            text = (
+                "Read [the guide](guide.md#setup), [the docs](docs/) and [an\n"
+                "old page](old.md). See [a site](https://example.com/x.md),\n"
+                "[a section](#usage), ![a picture](missing%20image.png) and `[x](gone.md)`.\n\n"
+                "[ref]: removed.md\n"
+            )
+            findings = check_text(text, base=base)
+            self.assertEqual(
+                [(f.rule, f.line, f.text) for f in findings],
+                [
+                    ("broken-link", 2, "old.md"),
+                    ("broken-link", 3, "missing%20image.png"),
+                    ("broken-link", 5, "removed.md"),
+                ],
+            )
+
+    def test_links_are_not_checked_without_a_base(self):
+        self.assertEqual(check_text("See [the page](old.md).\n"), [])
 
 
 class CommandLineTest(unittest.TestCase):
