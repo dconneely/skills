@@ -1,6 +1,7 @@
 ---
-status: "proposed"
+status: "accepted"
 date: 2026-11-21
+decision-makers: David Conneely
 ---
 
 # 2. Where the research behind a skill is kept
