@@ -9,9 +9,10 @@ decision-makers: David Conneely
 ## Context and Problem Statement
 
 Several skills under `skills/` were designed by surveying published skills, style guides and
-tools: which ideas to adopt, which to reject, and why. No research notes are kept; a
-finding goes in the decision record or plan entry that rests on it. A skill survey fits neither. It holds
-dozens of findings rather than one choice, and it stays useful after any plan entry is deleted.
+tools: which ideas to adopt, which to reject, and why. Before this decision, there were no
+research notes; each finding went in the decision record or plan entry that rested on it. A skill
+survey fits neither. It holds dozens of findings rather than one choice, and it stays useful after
+any plan entry is deleted.
 
 `refining-backlog-items` kept its 50-skill comparison in its own `references/`, and it was deleted
 because a skill's files are product, installed on every machine and loaded by agents for the task,
