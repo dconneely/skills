@@ -92,7 +92,7 @@ with the user, and run the project's unit, integration and E2E tests or report t
    only after the user agrees, unless the user has said in this session that you may commit freely;
    leave pushing to the user.
 
-## Version rules
+## Version Rules
 
 - **Cooling-off**: adopt versions released at least 7 days before today, preferring the newest
   eligible version. Apply this to dependencies, plugins, actions and overrides. If a critical or

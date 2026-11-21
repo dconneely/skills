@@ -80,7 +80,7 @@ Use independent expected timelines and state; do not derive the assertion from t
 checked. Coordinate concurrent actions explicitly instead of relying on sleeps. Finish when the
 required committed outcome and unchanged unrelated state are observed.
 
-## Security, Fixtures And Diagnostics
+## Security, Fixtures and Diagnostics
 
 Keep configured security filters in relevant tests. Do not bypass them just to turn a failure green.
 A mock JWT may isolate permission rules, but it does not prove signature, issuer, audience, expiry,
