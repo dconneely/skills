@@ -38,8 +38,12 @@ message that is specific enough to paste with minimal editing.
 
 Follow the [commit message shape](#commit-message-shape), and:
 
-1. Write the subject in the imperative mood.
-2. Explain rationale and constraints in the body rather than restating the diff.
+1. Write the subject in the imperative mood, so that it completes "If applied, this commit will
+   ...".
+2. Write each body bullet that describes a change the same way. Write a bullet that reports evidence
+   in its natural tense: the past for what was tried or measured, the present for a fact that stays
+   true. An imperative cannot report a measurement truthfully.
+3. Explain rationale and constraints in the body rather than restating the diff.
 
 For breaking changes, mixed changes or repositories without issue identifiers, consult
 [message examples](references/message-examples.md). The type list and issue-ID scope below are this
@@ -49,7 +53,8 @@ conventions, including the types a commit-msg hook allows and component scopes, 
 ## Commit Message Shape
 
 - Subject: `{type}({ISSUE_ID}): {subject}` for `feat` and `fix` with a known relevant issue;
-  otherwise `{type}: {subject}`. The subject is in sentence case.
+  otherwise `{type}: {subject}`. The subject starts in lower case, unless its first word has its own
+  case, such as a proper name or an identifier.
 - Types, when the repository defines none: `feat`, `fix`, `chore`, `refactor`, `test`, `docs`, `ci`,
   `infra`, `spike`.
 - Scope: use an issue identifier only when the change is feature- or bug-related.
@@ -66,7 +71,7 @@ conventions, including the types a commit-msg hook allows and component scopes, 
 ## Example
 
 ```text
-feat(ISSUE-XXXX): Add validation for child record updates
+feat(ISSUE-XXXX): add validation for child record updates
 
 - Reject requests that omit the parent reference
 - Keep existing state unchanged when validation fails
@@ -83,3 +88,7 @@ validation
   syntax, breaking-change notation and footer rules. Repository conventions take precedence.
 - [Git commit documentation](https://git-scm.com/docs/git-commit) - Consult for Git's commit options
   and message handling; this reference does not authorise creating a commit.
+- [How to Write a Git Commit Message](https://cbea.ms/git-commit/) and Git's
+  [SubmittingPatches](https://git-scm.com/docs/SubmittingPatches) - the sources of the imperative
+  subject and change bullets; consult when a repository's convention is unclear. The lower-case
+  subject follows Git and commitlint's `config-conventional` preset.
