@@ -4,7 +4,7 @@ description: >-
   Create, restructure and review skill directories against the Agent Skills specification and this
   collection's rules. Use when asked to create or restructure a skill, to review one before
   publishing, or to evaluate whether it triggers reliably or improves output.
-allowed-tools: shell Bash
+allowed-tools: shell Bash PowerShell
 ---
 
 # Authoring Skills

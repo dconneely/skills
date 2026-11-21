@@ -3,7 +3,7 @@ name: writing-git-commit-messages
 description: >-
   Draft a commit message from staged, local or branch changes, in Conventional Commits form unless
   the repository uses another convention. Use when asked to write or improve a commit message.
-allowed-tools: shell Bash
+allowed-tools: shell Bash(git *) PowerShell(git *)
 ---
 
 # Writing Git Commit Messages
