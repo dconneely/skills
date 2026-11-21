@@ -1,5 +1,5 @@
 {
   "version": "0.2",
   "language": "en-GB",
-  "words": ["Diataxis"]
+  "words": ["Diataxis", "Siqi", "humanizer", "memoization", "idempotent"]
 }

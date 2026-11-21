@@ -38,9 +38,14 @@ mandatory interview or template for every writing task.
   - bold or title case applied to every item rather than to what needs emphasis;
   - inflated words and claims of importance ("pivotal", "robust", "seamless", "comprehensive");
   - progress reports and conversational openings.
+- Write for a named reader. Define on first use any term that reader would not use daily, or replace
+  it with plain words. Expand an abbreviation on first use unless every intended reader knows it.
+  Prefer the plain word ("use", not "leverage" or "utilise"), and break up stacks of three or more
+  nouns.
 - Avoid headings that merely label a single obvious sentence.
 
-These patterns draw on [humanizer](https://github.com/blader/humanizer/blob/a32f24407364/SKILL.md).
+[Prose patterns](references/prose-patterns.md) shows each pattern with a fix. Read it when a pattern
+or a checker finding is unclear.
 
 ## Preserve Meaning and Evidence
 
@@ -90,6 +95,20 @@ alone.
 - Do not copy companion rules into the document or add process commentary about skill activation.
 
 ## Review Before Delivery
+
+Run the bundled, standard-library-only checker with Python 3.9 or later on the edited prose files.
+Resolve the path relative to this skill's directory, not the repository being edited:
+
+```bash
+python3 scripts/prose_check.py path/to/document.md
+python3 scripts/prose_check.py --known ADR,STE --format json path/to/document.md
+```
+
+It flags filler phrases, inflated and overused words, dashes, bold-labelled lists and abbreviations
+not expanded on first use. It skips code, quotations, link targets and front matter. Fix each
+finding or keep the wording when it is accurate and plain; a finding is not proof of a fault, and a
+clean result does not show the document is clear. Pass `--known` for abbreviations every intended
+reader knows. Exit codes: `0` no findings, `1` findings, `2` an input or usage error.
 
 Compare the result with the source and evidence. Check for missing qualifications, invented facts,
 changed literals, contradictory statements, duplicate explanations, unnecessary history, unneeded
