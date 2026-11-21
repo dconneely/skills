@@ -89,7 +89,5 @@ task count is not proof of size, feasibility or completeness.
 Obtain the review the user requested and record its exact scope. Distinguish approval of selected
 directions from approval of the complete design, and both from implementation acceptance.
 
-Finish with the selected decisions and the remaining gates. Do not automatically invoke another
-skill or workflow, start a server, install dependencies, create product code or version documents.
-Subsequent implementation follows the user's authorisation, not an automatic hand-off from this
-skill.
+Finish with the selected decisions and the remaining gates, then stop. Implementation, committing
+the design, and any other skill or workflow start only when the user authorises it.
