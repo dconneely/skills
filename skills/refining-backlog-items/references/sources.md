@@ -38,21 +38,18 @@ Done.
 
 ## Comparable public skills
 
-The [50-skill comparison](skill-comparison.md) records the selection method, rubric, individual
-findings and pinned source files; read it only when changing this skill, not to refine an item. It
-compares relevant instructions, not catalogue rankings or measured model performance. Attribution is
-to the public repositories and copyright holders below; citations do not imply their endorsement.
+The public skill repositories in the [register below](#public-skill-attribution-and-terms) were read
+for comparison, not copied. Attribution is to those repositories and copyright holders; citations do
+not imply their endorsement.
 
 Discovery includes GitHub repository search, the [SkillsMP backlog-refinement listing][skillsmp] and
 the [LobeHub backlog-refinement listing][lobehub]. Catalogue descriptions are not evidence of the
-upstream licence or the correctness of a practice. The exact upstream instructions are the
-comparison evidence.
+upstream licence or the correctness of a practice.
 
 [Ethanwithtech/AI-Product-Manager-Agent: user-story-splitting][splitting] is an additional
-reference, not one of the 50 comparison entries. It offers split examples and coverage reasoning,
-but multiple acceptance scenarios, shared benefits or dependencies do not alone prove a bad story.
-Related repositories may contain similar approaches; file count is not evidence of independent
-consensus.
+reference. It offers split examples and coverage reasoning, but multiple acceptance scenarios,
+shared benefits or dependencies do not alone prove a bad story. Related repositories may contain
+similar approaches; file count is not evidence of independent consensus.
 
 The skill uses no scoring script: identifying an outcome and assessing INVEST require contextual
 judgement and team evidence. Deterministic checks could verify a supplied coverage structure, but
@@ -71,9 +68,8 @@ The conceptual attribution is:
   Scrum Guide places sizing and implementation planning with developers.
 - Humanizing Work informs comparison of useful story boundaries; GOV.UK informs needs and
   outcome-based acceptance. None supplies the fictional requirements or task plan.
-- Comparison entries 1, 5, 11, 21, 22, 34, 38, 48 and 49 inform the assessment of story value,
-  splitting, acceptance and technical impact. Their pinned files, repository attribution and licence
-  boundaries remain in the comparison and register below.
+- Story, splitting and acceptance skills from the public repositories in the register below inform
+  the assessment of story value, splitting, acceptance and technical impact.
 - Bidirectional task coverage, explicit shared-work placement and the complete example are this
   skill's original synthesis. Similar terminology in a journey map does not establish that it
   describes developer implementation tasks.
@@ -100,34 +96,34 @@ any third-party material.
 | Scrum Guide 2020                       | CC-BY-SA-4.0, declared in the guide.                                        | Link and original commentary only. A copied or adapted guide would need its attribution, licence and applicable share-alike conditions.  |
 | GOV.UK user-story guide                | File-specific reuse terms not verified.                                     | Link and original discussion only; verify applicable terms and exceptions before copying.                                                |
 | Humanizing Work splitting guide        | No redistribution grant verified for article text or downloadable diagrams. | Link and original discussion only; no flowchart or downloadable asset bundled.                                                           |
-| Public skills in the comparison        | Exact revisions, root licence texts and attribution are recorded below.     | Research and original commentary only; no skill instructions, scripts, diagrams or templates imported.                                   |
+| Public skill repositories              | Exact revisions, root licence texts and attribution are recorded below.     | Research and original commentary only; no skill instructions, scripts, diagrams or templates imported.                                   |
 | Ethanwithtech/AI-Product-Manager-Agent | [CC-BY-NC-SA-4.0 at the reviewed revision][splitting-license].              | Research only. Do not import its skill into this MIT bundle; non-commercial and share-alike restrictions require separate consideration. |
 | SkillsMP and LobeHub listings          | No redistribution grant verified for catalogue content.                     | Discovery and comparison links only; upstream licence statements require upstream verification.                                          |
 
 ### Public-skill attribution and terms
 
-Checked on 2026-10-19 against the root `LICENSE` at each pinned revision. The comparison links each
-file to that same revision. No more specific licence file was found in the selected files' ancestor
-directories; this is not a legal clearance of every linked reference or repository asset. The
-attribution column distinguishes an explicit copyright notice from repository ownership.
+Checked on 2026-10-19 against the root `LICENSE` at each pinned revision. No more specific licence
+file was found in the selected files' ancestor directories; this is not a legal clearance of every
+linked reference or repository asset. The attribution column distinguishes an explicit copyright
+notice from repository ownership.
 
 The selected main files have no conflicting file-level terms: `product-on-purpose` declares
 Apache-2.0 and `borghei` declares MIT plus Commons Clause; the others do not state a different
 file-level licence. Their linked references and assets can still require separate checks.
 
-| Comparison entries | Source repository                 | Attribution from source                                                                         | Verified root terms                                                   | Reuse boundary                                                                                                                                         |
-| ------------------ | --------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1-10               | deanpeters/Product-Manager-Skills | Public repository owner: `deanpeters`; root licence text has no work-specific copyright notice. | [CC-BY-NC-SA-4.0][dean-license]                                       | Reference and original analysis only. Do not import material into this MIT bundle without resolving non-commercial and share-alike conditions.         |
-| 11-20              | phuryn/pm-skills                  | Copyright (c) 2026 Pawel Huryn.                                                                 | [MIT][phuryn-license]                                                 | Research only. A later copy or substantial portion must retain the copyright and permission notice.                                                    |
-| 21-32              | product-on-purpose/pm-skills      | Copyright 2026 Jonathan Prisant.                                                                | [Apache-2.0][purpose-license]                                         | Research only. A later import needs the full licence, retained applicable notices and notices identifying modified files; check any applicable NOTICE. |
-| 33-40              | borghei/Claude-Skills             | Copyright (c) 2025-2026 Amin Borghei; licensor identified as Amin Borghei (borghei).            | [MIT plus Commons Clause v1.0][borghei-license], not unqualified MIT. | Research only. Do not omit the restriction on selling the software or its required attribution and condition notice.                                   |
-| 41-46              | aj-geddes/useful-ai-prompts       | Copyright (c) 2025 AJ Geddes.                                                                   | [MIT][geddes-license]                                                 | Research only. A later copy or substantial portion must retain the copyright and permission notice.                                                    |
-| 47-50              | a53ali/ai-dev                     | Copyright (c) 2026 Adil Ali.                                                                    | [MIT][a53ali-license]                                                 | Research only. A later copy or substantial portion must retain the copyright and permission notice.                                                    |
+| Source repository                 | Attribution from source                                                                         | Verified root terms                                                   | Reuse boundary                                                                                                                                         |
+| --------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| deanpeters/Product-Manager-Skills | Public repository owner: `deanpeters`; root licence text has no work-specific copyright notice. | [CC-BY-NC-SA-4.0][dean-license]                                       | Reference and original analysis only. Do not import material into this MIT bundle without resolving non-commercial and share-alike conditions.         |
+| phuryn/pm-skills                  | Copyright (c) 2026 Pawel Huryn.                                                                 | [MIT][phuryn-license]                                                 | Research only. A later copy or substantial portion must retain the copyright and permission notice.                                                    |
+| product-on-purpose/pm-skills      | Copyright 2026 Jonathan Prisant.                                                                | [Apache-2.0][purpose-license]                                         | Research only. A later import needs the full licence, retained applicable notices and notices identifying modified files; check any applicable NOTICE. |
+| borghei/Claude-Skills             | Copyright (c) 2025-2026 Amin Borghei; licensor identified as Amin Borghei (borghei).            | [MIT plus Commons Clause v1.0][borghei-license], not unqualified MIT. | Research only. Do not omit the restriction on selling the software or its required attribution and condition notice.                                   |
+| aj-geddes/useful-ai-prompts       | Copyright (c) 2025 AJ Geddes.                                                                   | [MIT][geddes-license]                                                 | Research only. A later copy or substantial portion must retain the copyright and permission notice.                                                    |
+| a53ali/ai-dev                     | Copyright (c) 2026 Adil Ali.                                                                    | [MIT][a53ali-license]                                                 | Research only. A later copy or substantial portion must retain the copyright and permission notice.                                                    |
 
 This register records source credit and permission boundaries, not ownership of the cited authors'
-ideas. The original comparison and bundled guidance do not reproduce third-party instructional text,
-code, diagrams or templates. A source citation alone would not satisfy the terms for importing such
-material. No separate permissions or endorsements have been obtained.
+ideas. The bundled guidance does not reproduce third-party instructional text, code, diagrams or
+templates. A source citation alone would not satisfy the terms for importing such material. No
+separate permissions or endorsements have been obtained.
 
 For any future copied or adapted asset, record its exact source URL pinned to a revision or release
 where available, source copyright notice, licence identifier and full terms, any separate permission
