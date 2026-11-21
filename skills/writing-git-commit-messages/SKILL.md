@@ -59,8 +59,8 @@ conventions, including the types a commit-msg hook allows and component scopes, 
 - Types, when the repository defines none: `feat`, `fix`, `chore`, `refactor`, `test`, `docs`, `ci`,
   `infra`, `spike`.
 - Scope: use an issue identifier only when the change is feature- or bug-related.
-- Body: blank line after the subject, `-` bullets, sentence case, 72-char wrapping, and concise
-  one-line bullets where possible.
+- Body: blank line after the subject, `-` bullets in sentence case with no full stop at the end,
+  72-char wrapping, and concise one-line bullets where possible.
 - Trailer: add `Refs:` for `feat` and `fix` when a primary issue is known.
 
 ## Troubleshooting

@@ -15,7 +15,7 @@ Do not fabricate an issue or insert an empty scope:
 ```text
 fix: preserve filters when advancing to the next page
 
-- Keep the selected filters in the pagination request.
+- Keep the selected filters in the pagination request
 ```
 
 If the repository uses component scopes, derive one from its conventions and the actual change:
@@ -49,8 +49,8 @@ Describe the fix's intent rather than list each file:
 ```text
 fix: reject invalid ranges before writing export output
 
-- Validate both bounds before opening the output file.
-- Leave existing output unchanged when validation fails.
+- Validate both bounds before opening the output file
+- Leave existing output unchanged when validation fails
 ```
 
 If the diff also contains an unrelated colour-theme update, recommend separate commits. Draft one
