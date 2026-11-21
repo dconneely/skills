@@ -201,3 +201,50 @@ After:
 
 > Record it in an architecture decision record (ADR). The harness that tests when the skill loads
 > reports that it now loads less often.
+
+### Vague quantities and pressure words
+
+Give the figure, or say what the task takes.
+
+Before:
+
+> Caching significantly reduces start-up time, and setup is easy.
+
+After:
+
+> Caching cuts start-up from 4 s to 1 s. Setup is one command.
+
+### Compressed sentences
+
+Put the action in a verb, explain or drop the metaphor, and name what acts.
+
+Before:
+
+> Performing the migration of the configuration unlocks drift-free deploys, and the lock file
+> decides which version wins.
+
+After:
+
+> Move the settings into the new file, and each deploy then uses the same settings. The installer
+> reads the lock file to choose a version.
+
+### Varied terms for one concept
+
+Keep one term. A second word reads as a second thing.
+
+Before:
+
+> Add the profile to the manifest. The installer reads the config file at start-up.
+
+After:
+
+> Add the profile to the manifest. The installer reads the manifest at start-up.
+
+## Sources of the local examples
+
+The jargon examples are written for this skill. Their rules draw on the ideas of
+[avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing/tree/a5d6bae7c0d7) (synonym
+cycling), [claude-style-patch](https://github.com/andrewroxby/claude-style-patch/tree/c67476d0d8cb)
+(stacked compression) and
+[Vercel's writing guidelines](https://github.com/vercel-labs/writing-guidelines) (vague quantities,
+metaphor verbs, personified artefacts). No text is copied from them.

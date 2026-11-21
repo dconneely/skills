@@ -35,6 +35,11 @@ class PhraseTest(unittest.TestCase):
             with self.subTest(rule=rule):
                 self.assertIn(rule, rules(text))
 
+    def test_recap_transitions_and_vague_words(self):
+        self.assertEqual(rules("Now that we have a cache, add a queue."), ["opener"])
+        self.assertEqual(rules("With this in place, restart."), ["opener"])
+        self.assertEqual(rules("Moreover, it is significantly faster."), ["plain-word"] * 2)
+
     def test_plain_prose_is_clean(self):
         text = (
             "The installer links each file into the home directory.\n"

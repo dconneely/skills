@@ -43,7 +43,13 @@ mandatory interview or template for every writing task.
 - Write for a named reader. Define on first use any term that reader would not use daily, or replace
   it with plain words. Expand an abbreviation on first use unless every intended reader knows it.
   Prefer the plain word ("use", not "leverage" or "utilise"), and break up stacks of three or more
-  nouns.
+  nouns. Replace a vague quantity ("significantly", "typically") with a figure, and a pressure word
+  ("easy", "simply") with what the task takes.
+- Keep each sentence readable on the first pass. Put the action in a verb ("install", not "perform
+  the installation"). Explain a metaphor at once or use the literal action. Do not give software
+  intentions ("the counter decides"); name what acts. Start a paragraph from what the previous one
+  established, and keep a pronoun close to its noun. Rewrite a sentence that needs a second reading
+  with a named subject, action and result.
 - Avoid headings that merely label a single obvious sentence.
 
 [Prose patterns](references/prose-patterns.md) shows each pattern with a fix. Read it when a pattern
@@ -57,7 +63,8 @@ Distinguish proposals, observed experimental results and deployed behaviour.
 
 Do not invent a cause, actor, measurement, threshold, obligation or explanation to make text
 simpler. Keep different technical concepts distinct even when a general thesaurus treats them as
-synonyms. Prefer authoritative sources and link to them rather than duplicating extensive
+synonyms. Conversely, use one term for each concept and keep it; a term varied for style reads as a
+second concept. Prefer authoritative sources and link to them rather than duplicating extensive
 background.
 
 State verified facts plainly. Before qualifying or cutting a sentence, name the fact in it that is
@@ -83,6 +90,8 @@ alone.
 - When a change renames, removes or alters documented behaviour, search every documentation surface
   (READMEs, docs, examples, configuration samples, help text, changelog) for the old name or
   behaviour, and update each in the same change.
+- Link a new document from the index, README or documentation map readers start from, so it can be
+  found.
 - Leave out what you cannot verify, or report it in the reply. Do not present it as checked.
 - Do not leave placeholders, questions or notes to the maintainer in the document, such as `TODO` or
   `[VERIFY]`. Raise what needs the user's judgement in the reply. A document type that records open
