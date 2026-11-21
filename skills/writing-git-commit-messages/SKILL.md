@@ -54,7 +54,8 @@ conventions, including the types a commit-msg hook allows and component scopes, 
 
 - Subject: `{type}({ISSUE_ID}): {subject}` for `feat` and `fix` with a known relevant issue;
   otherwise `{type}: {subject}`. The subject starts in lower case, unless its first word has its own
-  case, such as a proper name or an identifier.
+  case, such as a proper name or an identifier. A message Git generates, such as a merge or a
+  revert, keeps Git's own form.
 - Types, when the repository defines none: `feat`, `fix`, `chore`, `refactor`, `test`, `docs`, `ci`,
   `infra`, `spike`.
 - Scope: use an issue identifier only when the change is feature- or bug-related.
