@@ -2,7 +2,7 @@
 sourceURL: https://github.com/konstruktoid/agent-instructions-skills/blob/15263453e17fbb3c887947c55a78292a996a3e78/skills/github/github-actions-security/references/supply-chain.md
 license: Apache-2.0
 copyright: "2016 Thomas Sjögren"
-modified: "Front matter added and reformatted to this repository's Markdown style; the explanation of cache poisoning corrected, since a pull request's cache cannot be restored by the default branch. Full terms in ../LICENCE."
+modified: "Front matter added and reformatted to this repository's Markdown style; the explanation of cache poisoning corrected, since a pull request's cache cannot be restored by the default branch; pinact given the cooldown, and ratchet's lack of one noted. Full terms in ../LICENCE."
 ---
 
 # Action Supply Chain
@@ -83,11 +83,12 @@ gh api repos/OWNER/REPO/commits/<tag> --jq .sha
   workflow depends on, state the reason in a comment on the line, so it is not read later as
   neglect.
 
-`pinact run -update` and `ratchet update` re-resolve every pinned reference to the current release,
-and are the practical way to apply this across a repository. Both rewrite the files in place, so run
-them on a clean tree and review the resulting diff; do not merge it unread. `pinact run -check`
-reports what is unpinned without editing anything, which is the form to use in CI or when a
-confirmed write is not wanted.
+`pinact run --update --min-age 7` re-resolves every pinned reference to the newest release that
+clears the cooldown, and is the practical way to apply this across a repository. `ratchet update`
+does the same without a cooldown, so prefer pinact. Both rewrite the files in place, so run them on
+a clean tree and review the resulting diff; do not merge it unread.
+`pinact run --check --update --min-age 7` reports what would change without editing anything, which
+is the form to use in CI or when a confirmed write is not wanted.
 
 ## Pinning does not stop at `uses:`
 

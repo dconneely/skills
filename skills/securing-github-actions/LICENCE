@@ -8,7 +8,8 @@ This skill combines modified versions of two works, under their own licences, wi
      reformatted to this repository's Markdown style. In permissions-and-secrets.md, an example
      runner path is replaced with a description of it. In supply-chain.md, the explanation of cache
      poisoning is corrected, since a pull request's cache cannot be restored by the default
-     branch. In agentic-workflows.md, where actions/checkout stores the token is updated for v6.
+     branch, and pinact is given the seven-day cooldown, with ratchet's lack of one noted. In
+     agentic-workflows.md, where actions/checkout stores the token is updated for v6.
    - SKILL.md: renamed, headings retitled, plugin-specific front matter and references removed, a
      review mode, further hardening rules and rules on writing to GITHUB_ENV and GITHUB_OUTPUT
      added, where actions/checkout stores the token updated for v6, the triage table and
