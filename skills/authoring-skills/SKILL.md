@@ -56,7 +56,7 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 - `.markdownlint.json` is optional: it overrides the rules it names, on top of the shared
   `authoring-skills/assets/.markdownlint.json`. Add one only when the skill needs custom rules.
 - Optional files only when justified: `README.md`, `config.sh`, `templates/config.template.sh`,
-  `test_skill.sh`.
+  `scripts/test_skill.sh`.
 - If `config.sh` exists, require `templates/config.template.sh` with blank values, a comment for
   each variable, and a note to copy it to `config.sh`. No `config.template.sh` at the skill root.
 
