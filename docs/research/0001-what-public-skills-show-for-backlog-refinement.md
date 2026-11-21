@@ -3,45 +3,79 @@
 **Confidence:** medium - each of the 50 skill files was read at a pinned revision, but whether a
 practice improves refinement is judged against primary Agile guidance, not measured.
 
-This is a content review of 50 relevant public skill instructions, not a league table or evidence of
-model performance. It supports decisions about the scope and guidance of
-[`refining-backlog-items`](../../skills/refining-backlog-items/SKILL.md). The skill's
+## Finding
+
+As of 2026-10-19, a content review of 50 public backlog-refinement and adjacent skill files across
+six GitHub repositories supported keeping
+[`refining-backlog-items`](../../skills/refining-backlog-items/SKILL.md) focused on
+refinement rather than expanding it into a broad product-management suite. The skill's existing
+treatment of API consumers, behaviour-level traceability, mandatory safeguards and team-confirmed
+sizing already addressed the main failure modes in the reviewed instructions; the survey supplied
+concrete splitting prompts, acceptance-writing steps, evidence-status labels, decision-impact
+fields, delivery-safety prompts and fallback guidance. Read the skill for its current guidance.
+
+The skill's
 [source register](../../skills/refining-backlog-items/references/sources.md#public-skill-attribution-and-terms)
 supplies repository attribution, verified licence texts and reuse boundaries. No third-party skill
-text or supporting assets are bundled.
+text or supporting assets are bundled. This is an assessment of written coverage, not a league table
+or proof of model performance.
 
-The treatments below describe the skill when the comparison was made, on 2026-10-19; read the skill
-for its current guidance.
+| Finding                                                                            | Supporting entries                                                     | Treatment in the skill                                                                                                            |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Split choices need more concrete prompts when a drafter is stuck.                  | 2, 5, 34, 38, 48                                                       | Optional dimension menu and explicit permission not to split; missing value calls for clarification first.                        |
+| Acceptance guidance needs concrete states, results and applicable case categories. | 14, 22, 23, 37, 49                                                     | Explicit procedure, locally labelled examples and a fictional date-boundary example; no invented thresholds or scenario quotas.   |
+| Unknowns need distinguishable status and a resolution path.                        | 7, 17, 19, 28, 30, 32                                                  | Agreed requirement, assumption, proposal and question labels, tied to sources or missing evidence rather than confidence guesses. |
+| Open decisions need to say what changes depending on the answer.                   | 20, 24, 25, 36                                                         | Decision impact, known accountable role and agreed review date, with missing ownership explicitly for agreement.                  |
+| A useful slice can still need migration, compatibility or release work.            | 40, 48                                                                 | Proportionate delivery-safety prompts without absorbing detailed rollout planning or treating a flag as proof of completion.      |
+| Acceptance is not evidence that the intended benefit occurred.                     | 6, 27                                                                  | Optional feedback or existing-measure prompt; no manufactured metric or mandatory instrumentation.                                |
+| Source coverage needs a reverse check as well as an omission check.                | Target's traceability principle; 22 and 28 inform evidence discipline. | Check that proposed criteria have a source or a proposal label, and that deferral/exclusion is proposed or approved explicitly.   |
+| Unavailable companion skills should not prevent a bounded draft.                   | 30                                                                     | Draft from supplied evidence and disclose retrieval or formatting limits; do not guess commands or missing requirements.          |
 
-## Selection and limits
+### Business stories followed by developer tasks
 
-The selection date is 2026-10-19. Discovery uses GitHub repository searches for product-management
-and Agile skills, together with the public catalogues linked in the source register. Selection
-favours direct story-writing, slicing, acceptance and refinement skills, then adjacent requirements,
-risk and delivery skills that can expose missing refinement practices. Generic coding, marketing,
-career and installation skills are excluded.
+Of the 50 files, 16 were direct comparators and 34 were adjacent. Mentioning INVEST or journey-map
+"tasks" did not establish a complete method connecting business stories to implementation tasks.
 
-The set comprises 10 files from `deanpeters/Product-Manager-Skills`, 10 from `phuryn/pm-skills`, 12
+| Focused finding                                                                           | Supporting comparison evidence                                                                                                                                          | Guidance in the skill                                                                                                                                                                   |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Business goals must define story boundaries before technical work is enumerated.          | 1, 5, 11 and 21 describe value and user goals; 34 offers splitting choices.                                                                                             | Two-level procedure with explicit consumer benefit; INVEST concerns lead to boundary or evidence decisions.                                                                             |
+| INVEST should not require each implementation task to be independently business-valuable. | 38 includes task breakdown but also prescriptive sizing; 48 distinguishes technical tasks from useful slices. Wake's primary guidance distinguishes stories from tasks. | Technical tasks can have dependencies and no standalone value; developers retain control of the plan.                                                                                   |
+| Acceptance must connect to both implementation and verification contributions.            | 22 and 49 supply observable acceptance mechanisms; 48 grounds technical impact. These main files do not establish the complete traceability chain used here.            | Original many-to-many source, story, acceptance and task coverage, with completion evidence and actual prerequisites.                                                                   |
+| Task discoveries must feed back into INVEST rather than hide oversized stories.           | Splitting alternatives in 5, 34 and 48 inform boundary choices, not automatic sizing.                                                                                   | Reopen scope, unknowns and coupling when task planning exposes them; keep shared enabling work once and visible.                                                                        |
+| A complete example must distinguish business value, test isolation and delivery order.    | Mapping files 3, 4 and 35 concern journeys; dependency and test guidance in 36 and 37 concern adjacent disciplines.                                                     | Original fictional example compares boundaries, assesses all six INVEST criteria, nests developer tasks and retains the shared-schema delivery dependency despite independent fixtures. |
+
+The detailed example and coverage mechanism are original synthesis, not copied from a comparator or
+evidence of a measured advantage over it. See
+[story-to-task provenance](../../skills/refining-backlog-items/references/sources.md#story-to-task-guidance-and-example-provenance)
+for conceptual attribution and the unchanged upstream licensing boundaries.
+
+## Evidence
+
+### Selection and limits
+
+Selection took place on 2026-10-19 using GitHub repository searches for product-management and Agile
+skills together with the public catalogues linked in the source register. Selection favoured direct
+story-writing, slicing, acceptance and refinement skills, then adjacent requirements, risk and
+delivery skills that could expose missing refinement practices. Generic coding, marketing, career
+and installation skills were excluded.
+
+The set comprised 10 files from `deanpeters/Product-Manager-Skills`, 10 from `phuryn/pm-skills`, 12
 from `product-on-purpose/pm-skills`, eight from `borghei/Claude-Skills`, six from
 `aj-geddes/useful-ai-prompts` and four from `a53ali/ai-dev`. Each numbered entry below is a distinct
-`SKILL.md`, linked to its exact 40-character Git revision. Repository popularity helps discover
-candidates but does not determine quality or the order of this list. No authoritative "top 50"
-ranking is claimed.
+`SKILL.md`, linked to its exact 40-character Git revision. Repository popularity helped discover
+candidates but did not determine quality or list order. No authoritative "top 50" ranking is
+claimed.
 
-This is a purposive sample from six repositories, not 50 independent projects or a representative
-survey of every skill catalogue. Related wording and shared frameworks do not count as independent
-validation. Direct comparators concern stories, refinement or acceptance; adjacent comparators cover
-a related part of delivery and are judged only on relevant mechanisms.
+This was a purposive sample from six repositories, not 50 independent projects or a representative
+survey of every skill catalogue. Direct comparators concerned stories, refinement or acceptance;
+adjacent comparators covered a related part of delivery and were judged only on relevant mechanisms.
+Only the 50 main instruction files were reviewed; no upstream tools were executed and no comparative
+model runs, triggering trials, live tracker changes or private-requirement uploads were run.
 
-The complete 50 main instruction files are the comparison evidence. Linked templates, scripts,
-references and author claims about test results are not independently evaluated here. No upstream
-tools are executed and no comparative model runs, triggering trials, live tracker changes or
-private-requirement uploads are part of this review.
+### Review rubric
 
-## Review rubric
-
-Apply each dimension where relevant. Record a concrete mechanism, its limitation and the appropriate
-response in this skill. Do not turn feature presence into an aggregate quality score.
+Each file was assessed on the applicable dimensions below, recording a concrete mechanism, its
+limitation and the response in the skill rather than an aggregate quality score.
 
 | Dimension              | Evidence sought                                                                               |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
@@ -54,14 +88,14 @@ response in this skill. Do not turn feature presence into an aggregate quality s
 | Usability              | Appropriate output detail, reusable structure and tasks subordinate to outcomes.              |
 | Safety and attribution | Bounded tool use, authorised mutations and accurate provenance and licence boundaries.        |
 
-## Individual comparisons
+### Individual comparisons
 
-An instruction can supply a useful mechanism while making claims that should not be adopted.
-"Retain" means the target already covers the point; "add" identifies a useful explicit treatment;
-"omit" rejects the prescription, not the whole source. Each observation is original analysis, not an
-adaptation of the source file.
+An instruction can supply a useful mechanism while making claims that were not adopted. "Retain"
+means the skill already covered the point on 2026-10-19; "add" identifies an explicit treatment
+added from the review; "omit" rejects the prescription, not the whole source. Each observation is
+original analysis, not an adaptation of the source file.
 
-### deanpeters/Product-Manager-Skills
+#### deanpeters/Product-Manager-Skills
 
 | Entry and source                      | Relevance | Useful mechanism and evidence                                                                       | Limitation and response                                                                                                  |
 | ------------------------------------- | --------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -76,7 +110,7 @@ adaptation of the source file.
 | 9. [jobs-to-be-done][s09]             | Adjacent  | Repeatedly examining the reason for a request can separate motivation from the requested mechanism. | Keep detailed discovery outside scope; do not invent motives while refining supplied requirements.                       |
 | 10. [prioritization-advisor][s10]     | Adjacent  | Its anti-dogmatic framing recognises that framework choice depends on context.                      | Retain team-specific judgement; examples of scoring are not real inputs or authority to rank the user's backlog.         |
 
-### phuryn/pm-skills
+#### phuryn/pm-skills
 
 | Entry and source                         | Relevance | Useful mechanism and evidence                                                                                 | Limitation and response                                                                                                                            |
 | ---------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -91,7 +125,7 @@ adaptation of the source file.
 | 19. [create-prd][s19]                    | Adjacent  | Completion is framed around decision-blocking gaps, with targeted clarification rather than document padding. | Retain questions that materially affect the split; omit an arbitrary question quota or compulsory PRD production.                                  |
 | 20. [pre-mortem][s20]                    | Adjacent  | Risk action plans connect potential failure with mitigation, accountable function and decision timing.        | Add decision impact and agreed roles/dates. Omit fixed launch horizons, automatic post-launch deferral and guessed owners or deadlines.            |
 
-### product-on-purpose/pm-skills
+#### product-on-purpose/pm-skills
 
 | Entry and source                           | Relevance | Useful mechanism and evidence                                                                                           | Limitation and response                                                                                                                      |
 | ------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -108,7 +142,7 @@ adaptation of the source file.
 | 31. [define-problem-statement][s31]        | Adjacent  | The quality checklist separates the problem from a prescribed implementation.                                           | Retain outcome/task separation; a full problem-framing exercise is not always needed for an established requirement.                         |
 | 32. [discover-journey-map][s32]            | Adjacent  | Research absence is explicitly labelled instead of presented as observed user behaviour.                                | Add evidence-status labels without invented confidence. Keep detailed research synthesis and emotional journeys separate.                    |
 
-### borghei/Claude-Skills
+#### borghei/Claude-Skills
 
 | Entry and source                 | Relevance | Useful mechanism and evidence                                                                               | Limitation and response                                                                                                                 |
 | -------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -121,7 +155,7 @@ adaptation of the source file.
 | 39. [scrum-master][s39]          | Adjacent  | Caveats qualify team-health measures as contextual heuristics.                                              | Retain contextual judgement; forecasting, coaching and team analytics are not item refinement.                                          |
 | 40. [feature-flag-strategy][s40] | Adjacent  | Flag categories and lifecycle distinctions expose rollout and removal obligations.                          | Add proportionate delivery-safety prompts; a flag does not establish that partial behaviour is safe or Done.                            |
 
-### aj-geddes/useful-ai-prompts
+#### aj-geddes/useful-ai-prompts
 
 | Entry and source                     | Relevance | Useful mechanism and evidence                                                                                                | Limitation and response                                                                                                                                                     |
 | ------------------------------------ | --------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -132,7 +166,7 @@ adaptation of the source file.
 | 45. [project-estimation][s45]        | Adjacent  | Quick Start demonstrates a three-point estimation calculation that requires supplied estimates.                              | Do not import an estimation workflow into refinement. The method is not intrinsically fabrication, but numbers cannot be inferred from ticket prose or imposed on the team. |
 | 46. [agile-sprint-planning][s46]     | Adjacent  | Practice lists reject using story points as employee performance measures or treating a vote as a substitute for discussion. | Retain team judgement; capacity and ceremony planning require separate inputs and are not compulsory refinement outputs.                                                    |
 
-### a53ali/ai-dev
+#### a53ali/ai-dev
 
 | Entry and source                         | Relevance | Useful mechanism and evidence                                                                                                                                | Limitation and response                                                                                                                                                               |
 | ---------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -141,52 +175,26 @@ adaptation of the source file.
 | 49. [acceptance-criteria][s49]           | Direct    | AC Writing Checklist and Scenario Coverage Template make initial state, action and observable success, rejection, permission and state transitions explicit. | Add an explicit acceptance-writing procedure. Omit scenario-count splitting thresholds, invented example limits and a universal Definition of Ready.                                  |
 | 50. [technical-debt-prioritization][s50] | Adjacent  | Identify the Debt and Frame for Stakeholders connect technical work to observable engineering or business consequences.                                      | Retain distinct technical items and evidence of value. Omit default capacity allocation, additive priority scores and unsupported claims about incident or productivity improvements. |
 
-## Evaluation and design decisions
+## Dead ends
 
-The comparison supports keeping the skill focused on refinement rather than copying the breadth of
-product-management suites. The target explicitly covers API consumers, behaviour-level traceability,
-mandatory safeguards and team-confirmed sizing; these address important failure modes in the
-reviewed instructions. This is an assessment of written coverage, not proof of more reliable output.
+- **Fixed ceilings, quotas and automatic scores.** Several comparators prescribe fixed story-point
+  ceilings, scenario-count splitting thresholds, universal meeting cadences, automatic INVEST
+  readiness scores or default tracker mutations. These were rejected: estimation and prioritisation
+  require appropriate inputs, team ownership and a separate request, and a worked example's numbers
+  are not evidence about the current team's work.
+- **Treating file count as independent consensus.** The 50 files came from six repositories that
+  share wording and frameworks, so repeated prescriptions across files do not count as independent
+  validation.
+- **Equating journey-map "tasks" with developer tasks.** Journey activities describe what a user
+  does, whereas developer tasks describe how the team proposes to deliver accepted behaviour.
 
-| Finding                                                                            | Supporting entries                                                     | Treatment in this skill                                                                                                           |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Split choices need more concrete prompts when a drafter is stuck.                  | 2, 5, 34, 38, 48                                                       | Optional dimension menu and explicit permission not to split; missing value calls for clarification first.                        |
-| Acceptance guidance needs concrete states, results and applicable case categories. | 14, 22, 23, 37, 49                                                     | Explicit procedure, locally labelled examples and a fictional date-boundary example; no invented thresholds or scenario quotas.   |
-| Unknowns need distinguishable status and a resolution path.                        | 7, 17, 19, 28, 30, 32                                                  | Agreed requirement, assumption, proposal and question labels, tied to sources or missing evidence rather than confidence guesses. |
-| Open decisions need to say what changes depending on the answer.                   | 20, 24, 25, 36                                                         | Decision impact, known accountable role and agreed review date, with missing ownership explicitly for agreement.                  |
-| A useful slice can still need migration, compatibility or release work.            | 40, 48                                                                 | Proportionate delivery-safety prompts without absorbing detailed rollout planning or treating a flag as proof of completion.      |
-| Acceptance is not evidence that the intended benefit occurred.                     | 6, 27                                                                  | Optional feedback or existing-measure prompt; no manufactured metric or mandatory instrumentation.                                |
-| Source coverage needs a reverse check as well as an omission check.                | Target's traceability principle; 22 and 28 inform evidence discipline. | Check that proposed criteria have a source or a proposal label, and that deferral/exclusion is proposed or approved explicitly.   |
-| Unavailable companion skills should not prevent a bounded draft.                   | 30                                                                     | Draft from supplied evidence and disclose retrieval or formatting limits; do not guess commands or missing requirements.          |
+## Open questions
 
-Do not adopt fixed point ceilings, fixed scenario counts, universal meeting cadences, automatic
-readiness scores or default tracker mutations. Formal estimation and prioritisation methods are not
-inherently invalid: they require appropriate inputs, team ownership and a separate request. A worked
-example's numbers are not evidence about the current team's work.
-
-The example prompts and failure patterns are manual review aids, not executed behavioural tests.
-Triggering accuracy, requirement retention and output quality still require separately scoped
-comparative runs before any claim of measured improvement.
-
-### Business stories followed by developer tasks
-
-Of the 50 files, 16 are classified above as direct comparators and 34 as adjacent. A skill
-mentioning INVEST or journey-map "tasks" is not automatically evidence of a complete method
-connecting business stories to implementation tasks. Journey activities describe what a user does;
-developer tasks describe how the team proposes to deliver accepted behaviour.
-
-| Focused finding                                                                           | Supporting comparison evidence                                                                                                                                          | Guidance in this skill                                                                                                                                                                  |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Business goals must define story boundaries before technical work is enumerated.          | 1, 5, 11 and 21 describe value and user goals; 34 offers splitting choices.                                                                                             | Two-level procedure with explicit consumer benefit; INVEST concerns lead to boundary or evidence decisions.                                                                             |
-| INVEST should not require each implementation task to be independently business-valuable. | 38 includes task breakdown but also prescriptive sizing; 48 distinguishes technical tasks from useful slices. Wake's primary guidance distinguishes stories from tasks. | Technical tasks can have dependencies and no standalone value; developers retain control of the plan.                                                                                   |
-| Acceptance must connect to both implementation and verification contributions.            | 22 and 49 supply observable acceptance mechanisms; 48 grounds technical impact. These main files do not establish the complete traceability chain used here.            | Original many-to-many source, story, acceptance and task coverage, with completion evidence and actual prerequisites.                                                                   |
-| Task discoveries must feed back into INVEST rather than hide oversized stories.           | Splitting alternatives in 5, 34 and 48 inform boundary choices, not automatic sizing.                                                                                   | Reopen scope, unknowns and coupling when task planning exposes them; keep shared enabling work once and visible.                                                                        |
-| A complete example must distinguish business value, test isolation and delivery order.    | Mapping files 3, 4 and 35 concern journeys; dependency and test guidance in 36 and 37 concern adjacent disciplines.                                                     | Original fictional example compares boundaries, assesses all six INVEST criteria, nests developer tasks and retains the shared-schema delivery dependency despite independent fixtures. |
-
-The detailed example and coverage mechanism are original synthesis, not copied from a comparator or
-evidence of a measured advantage over it. See
-[story-to-task provenance](../../skills/refining-backlog-items/references/sources.md#story-to-task-guidance-and-example-provenance)
-for conceptual attribution and the unchanged upstream licensing boundaries.
+- **Measured skill behaviour.** The skill's example prompts and failure patterns are manual review
+  aids, not executed behavioural tests. Triggering accuracy, requirement retention and output
+  quality still require separately scoped comparative runs before any claim of measured improvement.
+- **Unread upstream companions.** Only the 50 main `SKILL.md` files were evaluated; their linked
+  templates, scripts, references and author test claims were not read or executed.
 
 [s01]:
   https://github.com/deanpeters/Product-Manager-Skills/blob/cfcb697f14b8891d8b3ec43c16c3547df3e70e13/skills/user-story/SKILL.md
