@@ -1,13 +1,29 @@
-# Research: documentation skills
+# What published documentation skills offer
 
-A survey of published documentation, prose and Markdown skills, made on 2026-11-21 to decide what
-[`writing-documentation`](../../skills/writing-documentation/SKILL.md),
-[`formatting-markdown`](../../skills/formatting-markdown/SKILL.md) and
-[`writing-ste`](../../skills/writing-ste/SKILL.md) should add, keep or drop. Each source is
-pinned to the revision read. The treatments describe the skills after the survey; read the skills
-for their current guidance.
+**Confidence:** medium - each candidate's main file was read at the pinned revision, but whether a
+rule changes an agent's output is judged, not measured.
 
-## Scope and method
+## Finding
+
+As of 2026-11-21, no published skill does the job of
+[`formatting-markdown`](../../skills/formatting-markdown/SKILL.md) or
+[`writing-ste`](../../skills/writing-ste/SKILL.md) better.
+[`writing-documentation`](../../skills/writing-documentation/SKILL.md) gained most from
+published skills: verifying examples against the source, a mechanical prose check, and rules against
+filler and compressed jargon. The table under Evidence says what each candidate contributed; read
+the skills for their current guidance.
+
+- `formatting-markdown`: published Markdown skills run `markdownlint-cli2 --fix` over a whole tree;
+  none handles hook discovery, running Prettier before markdownlint, matching the two widths, or a
+  run that processes no files.
+- `writing-ste`: other STE skills are translations or forks, or apply STE to all output by default.
+  Its upstream had not changed since its pinned revision.
+- `writing-documentation`: before the survey it partly restated the owner's global agent instructions (tone, UK
+  English, ASCII, heading case) and model defaults (read first, lead with the result, short
+  paragraphs), and lacked rules to verify examples against the source, a guard against unneeded
+  qualifiers, and a checker.
+
+## Evidence
 
 Candidates came from Anthropic's skills repository, the skills.sh leaderboard, Awesome Copilot, the
 awesome lists named by agentskillsmarketplace.dev (VoltAgent, BehiSecc, hesreallyhim, sickn33), and
@@ -22,20 +38,6 @@ model or the owner's global agent instructions already make it do? The same test
 The marketplaces checked (skills.sh, Anthropic's and OpenAI's catalogues, Awesome Copilot, SkillsMP,
 Skills Directory, Tessl, Agensi, ClawHub) index the same GitHub sources and have no documentation
 category, so they added candidates only through the lists above.
-
-## Findings for the existing skills
-
-- `formatting-markdown` had no better published equivalent. Published Markdown skills run
-  `markdownlint-cli2 --fix` over a whole tree; none handles hook discovery, running Prettier before
-  markdownlint, matching the two widths, or a run that processes no files.
-- `writing-ste` had no better published equivalent, and its upstream had not changed since its
-  pinned revision. Other STE skills are translations or forks, or apply STE to all output by
-  default.
-- `writing-documentation` partly restated the owner's global agent instructions (tone, UK English, ASCII, heading case)
-  and model defaults (read first, lead with the result, short paragraphs). It lacked rules to verify
-  examples against the source and a guard against unneeded qualifiers, and had no checker or evals.
-
-## Candidates
 
 | Candidate                                                 | Licence                       | What it does                                                                            | Taken                                                                                                       |
 | --------------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
@@ -56,7 +58,14 @@ category, so they added candidates only through the lists above.
 | [cw-mom][cw-mom]                                          | not stated                    | Reads a draft as a non-specialist and lists lost terms                                  | Nothing new; the optional reader test covers it                                                             |
 | [simplified-technical-english][ste-alt]                   | MIT, ASD's word list excepted | STE applied to all technical output, with the ASD word list                             | Nothing; see below                                                                                          |
 
-## Rejected, and why
+## Dead ends
+
+- Marketplace and directory pages, including agentskillsmarketplace.dev, are vendor pages; their
+  rankings and descriptions are not evidence of what a skill says. Only the source files were used.
+- GitHub reports no licence for claude-style-patch, but its `LICENSE` file is CC0. Read a
+  repository's licence file, not the API's summary.
+
+Candidates rejected, and why:
 
 - **doc-coauthoring.** Its interview and curation stages repeat what plan mode and the question tool
   already do, the reason `eliciting-implementation-decisions` was removed. Its reader test is
@@ -76,7 +85,7 @@ category, so they added candidates only through the lists above.
 - **Vale.** Mature and used by several candidates, but another optional tool to install, and
   its stock rule sets are noisy. `prose_check.py` is standard-library Python.
 
-## Open question
+## Open questions
 
 No evals measure whether `writing-documentation`'s rules change output. developer-docs' evals (87%
 of assertions passed with the skill, 56% for a skill the model wrote from memory, 46% with none)

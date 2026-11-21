@@ -1,4 +1,7 @@
-# Research: refining-backlog-items
+# What public skills show for backlog refinement
+
+**Confidence:** medium - each of the 50 skill files was read at a pinned revision, but whether a
+practice improves refinement is judged against primary Agile guidance, not measured.
 
 This is a content review of 50 relevant public skill instructions, not a league table or evidence of
 model performance. It supports decisions about the scope and guidance of
