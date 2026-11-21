@@ -40,9 +40,10 @@ Follow the [commit message shape](#commit-message-shape), and:
 
 1. Write the subject in the imperative mood, so that it completes "If applied, this commit will
    ...".
-2. Write each body bullet that describes a change the same way. Write a bullet that reports evidence
-   in its natural tense: the past for what was tried or measured, the present for a fact that stays
-   true. An imperative cannot report a measurement truthfully.
+2. Write each body bullet that describes a change the same way, with any reason for it as a clause
+   ("..., because ..."). Write a bullet that reports evidence - what was tried, including what did
+   not work, and what was measured, which the diff cannot show - in the past tense, and a fact that
+   stays true in the present. An imperative cannot report a measurement truthfully.
 3. Explain rationale and constraints in the body rather than restating the diff.
 
 For breaking changes, mixed changes or repositories without issue identifiers, consult
