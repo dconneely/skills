@@ -39,9 +39,9 @@ Done.
 ## Comparable public skills
 
 The [50-skill comparison](skill-comparison.md) records the selection method, rubric, individual
-findings and pinned source files. It compares relevant instructions, not catalogue rankings or
-measured model performance. Attribution is to the public repositories and copyright holders below;
-citations do not imply their endorsement.
+findings and pinned source files; read it only when changing this skill, not to refine an item. It
+compares relevant instructions, not catalogue rankings or measured model performance. Attribution is
+to the public repositories and copyright holders below; citations do not imply their endorsement.
 
 Discovery includes GitHub repository search, the [SkillsMP backlog-refinement listing][skillsmp] and
 the [LobeHub backlog-refinement listing][lobehub]. Catalogue descriptions are not evidence of the
