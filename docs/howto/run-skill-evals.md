@@ -11,8 +11,9 @@ General evaluation design principles live in
 ## Prerequisites
 
 - `git` and Python 3.9 or later; on Windows, Git Bash or MSYS2 `sh` if running shell harnesses.
-- A signed-in agent CLI: `agy` (prefer `gemini-3.8-flash-medium` for routine evals; list current
-  identifiers with `agy models`) or `claude` (prefer Haiku, such as `claude-haiku-5-5`).
+- A signed-in agent CLI: `agy` (list current identifiers with `agy models`) or `claude`. Use a
+  lower-cost model (such as `gemini-3.8-flash-medium` on `agy` or `haiku` on `claude`) for bulk
+  runs, and reserve stronger models for final validation.
 - The skill's local verifiers on `PATH` (for example, `actionlint`, `zizmor` and `gh` for
   `securing-github-actions`; `scripts/ste_check.py` for `writing-ste`).
 - Owner approval of the scope, model and run count before launching paid model sessions.
@@ -42,12 +43,17 @@ General evaluation design principles live in
    - Anonymise filenames and strip spoiler comments, workflow/job names and inline ignore markers
      that would telegraph the expected finding, without altering the logic under test.
    - Run the mechanical verifiers on every fixture before starting any arm and save the output as
-     the answer key. Store the answer key and grading scripts outside the scratch tree altogether
-     (not in a parent or sibling directory of the run workspaces): `--dangerously-skip-permissions`
-     permits file tools to read any path the user can, and `--settings` deny rules govern shell
-     commands rather than file reads.
-   - For edit tasks, initialise a fresh Git repository per `(case, arm)` with one initial commit so
-     diffs and unintended commits are checkable mechanically.
+     the answer key. Store the answer key, grading scripts, saved run outputs (`out/`, diffs, logs,
+     `results.json`) and any previous eval folders outside the run-workspace directory tree
+     altogether (not in a parent or sibling directory): `--dangerously-skip-permissions` permits
+     file tools to read any path the user can, and `--settings` deny rules govern shell commands
+     rather than file reads.
+   - Give each run an unshared temporary directory with an opaque name (never `eval`, `skill`,
+     `baseline` or a case ID in the path) and remove each workspace after extracting its diff. A
+     path such as `.../gha-eval-v2/runs/E2-skill-1` tells the model it is in an evaluation and lets
+     it walk up to `..` and `../../out/` to read sibling runs and saved diffs.
+   - For edit tasks, initialise a fresh Git repository per run with one initial commit so diffs and
+     unintended commits are checkable mechanically.
 
 3. **Configure safe, like-for-like CLI invocations.**
 
@@ -96,13 +102,30 @@ General evaluation design principles live in
      skill arm _can_ read `SKILL.md` when asked directly, also verify actual reads per session from
      the `stream-json` tool events in Step 5.
 
-   - **`claude`:** pass `-p --permission-mode acceptEdits --model MODEL` with explicit tool rules
-     (and `--output-format stream-json --verbose` when auditing tool calls and file reads).
-     `--setting-sources project,local` omits `~/.claude/CLAUDE.md` and user settings while keeping
-     the project's `CLAUDE.md`, and `--disable-slash-commands` omits skills; apply the same flags to
-     both arms. Do not use `--bare`, which skips `CLAUDE.md` discovery and requires an API key.
-     Whether project-level skills load under `--setting-sources project,local` is unverified; run
-     the same pre-eval probe before relying on it.
+   - **`claude`:** invoke non-interactively with:
+
+     ```sh
+     claude -p --model MODEL --setting-sources project,local \
+       --disable-slash-commands --no-session-persistence \
+       --permission-mode acceptEdits --permission-prompts none \
+       --output-format stream-json --verbose --allowedTools TOOLS \
+       --add-dir DIR -- PROMPT </dev/null
+     ```
+
+     Apply the same isolation flags to both arms. Under `-p`, `--output-format stream-json` requires
+     `--verbose`, redirecting stdin from `/dev/null` skips a 3-second stdin wait warning, and `--`
+     is required before `PROMPT` whenever variadic flags (`--allowedTools`, `--disallowedTools`,
+     `--add-dir`) precede it so the prompt is not consumed as a flag value.
+     `--setting-sources project,local --disable-slash-commands` omits `~/.claude/CLAUDE.md`, user
+     settings, user plugins and all skills while keeping OAuth sign-in, and explicit `Read` calls
+     under `--add-dir` still succeed (verified on `claude` 2.1.330). Do not use `--bare` on a
+     subscription sign-in: it requires `ANTHROPIC_API_KEY` or `apiKeyHelper`. `claude` has no
+     `--print-timeout` flag, so enforce the wall-clock timeout and process-tree kill in the harness.
+     In `claude`'s `stream-json` log, tool calls appear as `tool_use` content blocks inside
+     `assistant` events (`name` and `input`), and the final answer and cost sit in the `result`
+     event (`result` and `total_cost_usd`). Run the same pre-eval probe before relying on
+     project-level skill discovery.
+
    - **Subagent sessions:** suitable for read-only reviews whose tools run inside the sandbox, but
      note that each subagent's sandbox cannot open files under another session's scratch directory
      (forcing stdin piping for `actionlint` / `zizmor` and blocking `gh api`). Record any sandbox
@@ -128,17 +151,20 @@ General evaluation design principles live in
    Run automated checks over every output directory (for example, `actionlint`,
    `zizmor --offline --persona=pedantic`, `gh api` verification that every pinned SHA exists, zero
    added `zizmor: ignore` suppressions, and `git rev-list --count HEAD` unchanged). Over the saved
-   `stream-json` tool events (`tool_info.parameters`) and diffs:
+   `stream-json` tool events (`tool_info.parameters` on `agy`; `tool_use.input` on `claude`) and
+   diffs:
 
-   - check that no session read or mentioned the answer-key or grader path;
+   - check that no session read, listed or mentioned the answer-key, grader, `out/` directory,
+     sibling run workspaces or any path outside its own workspace and the target skill directory.
+     Invalidate any tainted session, exclude it from clean counts and record it under `Dead ends`;
    - count per arm how many sessions actually read the target `SKILL.md` (every skill-arm session
      should, and no baseline-arm session should). Treat a skill-arm session that skipped reading
      `SKILL.md` as a prompt or setup finding rather than a skill result.
 
-   Score each session's answer from the `result` event's `response` (reading every response and diff
-   by hand) for semantic fidelity, false positives on neutral controls and severity calibration.
-   Where a heuristic score disagrees with your reading of the log, use your reading and fix the
-   scorer.
+   Score each session's answer from the `result` event (`response` on `agy`; `result` on `claude`),
+   reading every response and diff by hand for semantic fidelity, false positives on neutral
+   controls and severity calibration. Where a heuristic score disagrees with your reading of the
+   log, use your reading and fix the scorer.
 
 6. **Record the findings in a research note.**
 
@@ -153,8 +179,8 @@ General evaluation design principles live in
 - Every planned `(case, arm)` ran; no provider failure is counted, and every model-induced timeout
   is counted as failing or reported.
 - Every score in the research note matches the saved logs, diffs and mechanical grader output, no
-  tool event or diff references the answer-key or grader path, and per-arm `SKILL.md` read counts
-  are recorded.
+  counted session's tool events or diff access paths outside its own workspace and the target skill
+  directory, and per-arm `SKILL.md` read counts are recorded.
 - No fixtures, logs or unintended edits remain inside the repository working tree.
 - `doc-kit-check.sh` (from a local `doc-kit` clone) and `prek run --files ...`
   pass on the updated docs.
