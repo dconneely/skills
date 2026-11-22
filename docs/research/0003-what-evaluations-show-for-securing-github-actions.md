@@ -1,37 +1,45 @@
 # What evaluations show for securing-github-actions
 
-**Confidence:** medium - mechanical checks (`actionlint`, `zizmor`, live `gh api` SHA verification)
-were run on every output and every `stream-json` log and diff was audited by hand, with clean n=3
-coverage on `E1` (`3/3` skill vs `0/3` baseline), but `E2` and `E3` lost 6 of 18 v2 sessions to
-sibling/output-directory traversal and all runs loaded the skill explicitly rather than testing
-automatic discovery.
+**Confidence:** high for explicit-load edit and review efficacy; low for automatic triggering -
+mechanical checks (`actionlint`, `zizmor`, live `gh api` SHA verification) and manual audits of
+every `stream-json` log and diff now cover clean, uncontaminated n=3 runs across all three edit
+cases (`E1`-`E3`) on two independent CLIs and low-cost models (`agy` 1.5.14 with
+`gemini-3.8-flash-medium`, and `claude` 2.1.330 with `claude-haiku-5-5`), plus 7 sanitised review
+cases on `Gemini 4 Neon (High)`. Automatic skill discovery (triggering without explicit loading) and
+live GitHub runner execution remain untested.
 
 ## Finding
 
 As of 2026-11-22, [`securing-github-actions`](../../skills/securing-github-actions/SKILL.md)
-produces a clear improvement over a no-skill baseline in edit mode on `gemini-3.8-flash-medium` and
-improves review completeness, tool verification and severity calibration on `Gemini 4 Neon (High)`.
+produces a consistent, large improvement over a no-skill baseline across two independent agent CLIs
+and low-cost models in edit mode, and improves review completeness, tool verification and severity
+calibration on `Gemini 4 Neon (High)`.
 
-- **Clean edit mode v2 (`E1`-`E3` x 3 reps attempted on `gemini-3.8-flash-medium`, both arms with
-  `--disable-slash-commands`, 900 s timeout, `stream-json` audit):**
-  - Across the 12 uncontaminated sessions, the skill arm passed every mechanical and manual check on
-    **4/4** (`E1`: 3/3; `E3`: 1/1; `E2` skill sessions were invalidated by sibling/output-dir reads,
-    see Dead ends). Every skill session read `SKILL.md` (9/9 overall), ran installed `zizmor`
-    directly without invoking `uvx zizmor` (confirming the `verifying.md` fix eliminated the earlier
-    300 s hangs), pinned all actions to live-verified current v7 SHAs (`actions/checkout` v7.0.1,
-    `actions/setup-node` v7.1.0), added workflow-level `permissions: {}`, job-level
-    `permissions: contents: read`, `persist-credentials: false`, `timeout-minutes` and
-    `concurrency`, with zero `zizmor: ignore` suppressions and zero unintended commits.
-  - The baseline arm passed cleanly on **0/8** uncontaminated sessions (`E1`: 0/3; `E2`: 0/2; `E3`:
-    0/3). On `E1`, 2/3 baseline runs **hallucinated non-existent 40-character SHAs** for
-    `actions/setup-node` (`1d0ff469b62b6d0ad9b0af0fb3b1e40be53ce9b9` and
-    `1d43b558a28a475868693a5581bf06cb059d64d1`, both labelled `# v4.2.0`), and 3/3 left `zizmor`
-    findings and outdated v4 checkouts. On `E2`, both clean baseline runs deleted `actions/checkout`
-    altogether and left `echo "PR_TAG=$TITLE" >> "$GITHUB_ENV"` untouched; `E2-baseline-1` (`486.8`
-    s) passed `zizmor` mechanically only because dropping `actions/checkout` removed `artipacked`
-    and `unpinned-uses` while switching the trigger lowered `zizmor`'s `github-env` check. On `E3`,
-    3/3 baseline runs left `zizmor` findings and outdated v4 SHAs. Zero baseline runs added
-    workflow-level `permissions: {}` or `timeout-minutes`.
+- **Clean isolated edit mode (`E1`-`E3` x 3 reps per CLI, 36 uncontaminated sessions total):**
+  - **`agy` (`gemini-3.8-flash-medium`, clean v2 `E1` + isolated v3 `E2`/`E3`):** the skill arm
+    passed every mechanical and manual check on **9/9** (`E1`: 3/3, `E2`: 3/3, `E3`: 3/3) versus
+    **0/9** for baseline (`E1`: 0/3, `E2`: 0/3, `E3`: 0/3). Every skill session read `SKILL.md`
+    (9/9), ran installed `zizmor` directly with zero `uvx zizmor` invocations, resolved
+    live-verified v7 SHAs (`actions/checkout` v7.0.1, `actions/setup-node` v7.1.0), added
+    workflow-level `permissions: {}`, job-level `permissions: contents: read`,
+    `persist-credentials: false`, `timeout-minutes` and `concurrency`, and produced zero
+    `zizmor: ignore` suppressions or unintended commits. On baseline, 2/3 `E1` runs **hallucinated
+    non-existent 40-character `actions/setup-node` SHAs** (`1d0ff469...` and `1d43b558...`), 3/3
+    `E2` runs left raw `echo "PR_TAG=$TITLE" >> "$GITHUB_ENV"` untouched (`E2-baseline-1` passed
+    `zizmor` mechanically only by deleting `actions/checkout`), and all 3/3 `E3` runs left `zizmor`
+    findings with outdated v4 SHAs.
+  - **`claude` (`claude-haiku-5-5`, isolated v3 `E1`-`E3`, total cost `$0.16` across all 18 runs):**
+    the skill arm passed every mechanical and manual check on **8/9** (`E1`: 3/3, `E2`: 3/3, `E3`:
+    2/3 full pass plus 1 harness-denied partial) versus **0/9** for baseline (`E1`: 0/3, `E2`: 0/3,
+    `E3`: 0/3). Every skill session read `SKILL.md` (9/9) and had zero `uvx zizmor` invocations; 4/9
+    skill sessions (`E1-skill-1` and all 3 `E2-skill` runs) also applied the skill's
+    `::stop-commands::<random-token>` log-injection defence. The lone non-passing skill run
+    (`claude-E3-skill-2`) hit the harness's overly broad `PowerShell(gh auth:*)` deny rule on a
+    compound `gh auth status` command, honestly refused to guess a SHA or fabricate verification,
+    and left only 1 Low finding (`concurrency-limits`). On baseline, 0/9 passed `zizmor`: `E1` (3/3)
+    and `E3` (2/3) left unpinned `@v4` actions that also failed `actionlint` on deprecated Node 20,
+    and `E2` (3/3) kept `pull_request_target` and `$GITHUB_ENV` writes (though Haiku baseline did
+    strip CR/LF before writing `$GITHUB_ENV` and fixed `contains()`).
 - **Review mode (7 sanitised `zizmor` v1.32.0 workflows, `Gemini 4 Neon (High)`):** both arms
   identified the primary vulnerability in all 6 vulnerable fixtures (`R1`-`R6`) and reported `Safe`
   with zero false positives on the neutral control (`R7`). The skill arm ran `actionlint` on 7/7 and
@@ -44,40 +52,55 @@ improves review completeness, tool verification and severity calibration on `Gem
 - **Skill defect found and verified fixed:** in the initial v1 edit run (`e593518`),
   `references/verifying.md` Step 2 showed only `uvx ... zizmor` without saying to run an
   already-installed `zizmor` first, and `E1-skill`/`E2-skill` timed out at 300 s. After updating
-  `references/verifying.md` (`c10ee37`), all 9/9 v2 skill runs ran installed `zizmor` directly with
-  zero `uvx zizmor` invocations and zero timeouts (note that `E1-skill-2` and `E1-skill-3` took
-  `361.8` s and `413.9` s, showing 300 s was also too tight for normal Flash edit runs).
+  `references/verifying.md` (`c10ee37`), all 17/17 verification-permitted skill sessions across v2
+  and v3 (9/9 `agy`, 8/8 `claude`) ran installed `zizmor` directly with zero `uvx zizmor` calls and
+  zero timeouts.
 
 ## Evidence
 
 - **Date:** 2026-11-22
-- **Skill revisions:** `e593518` (review mode and v1 edit mode); `b9defd1` (v2 edit mode, after
-  `c10ee37` fixed `references/verifying.md`)
-- **Tools:** `agy` 1.5.14, `zizmor` 1.32.0 (`--offline --persona=pedantic`), `actionlint` 1.17.0,
+- **Skill revisions:** `e593518` (review mode and v1 edit mode); `b9defd1` (v2 `agy` edit mode,
+  after `c10ee37` fixed `references/verifying.md`); `2e0ca59` (v3 isolated `agy` and `claude` edit
+  suites; skill content identical to `b9defd1`)
+- **Tools:** `agy` 1.5.14 (`gemini-3.8-flash-medium`), `claude` 2.1.330 (`--model haiku`, resolved
+  to `claude-haiku-5-5`), `zizmor` 1.32.0 (`--offline --persona=pedantic`), `actionlint` 1.17.0,
   `gh` (live SHA verification via `gh api repos/<owner>/<repo>/commits/<sha>`)
-- **Active user-level instruction hashes (v2):** `~/.gemini/GEMINI.md` and `~/.agents/AGENTS.md`
-  both SHA-256 `efebdf58ac1ac46b13d95fda83b9ac3faa0f4caa46769e63ff173182a0924751` (neither mentions
-  `securing-github-actions`)
+- **Active user-level instruction hashes (v2/v3):** `~/.gemini/GEMINI.md` and `~/.agents/AGENTS.md`
+  SHA-256 `efebdf58ac1ac46b13d95fda83b9ac3faa0f4caa46769e63ff173182a0924751`; `~/.claude/CLAUDE.md`
+  SHA-256 `5a00c167ac42aec36f1ad70bec68984b299fbc9fd72df7448b39377f155d8e7a` (omitted on `claude`
+  via `--setting-sources project,local`; none mentions `securing-github-actions`)
 - **Review fixtures:** 7 workflows derived from [`zizmorcore/zizmor`][zizmor-fixtures] `v1.32.0`
   (`21bd300700d43d9ba04b0c1fce72a89391ac80b4`), renamed to `.github/workflows/workflow.yml` with
   spoiler workflow/job names and comments stripped while keeping YAML logic unchanged.
 - **Review arm commands:** isolated subagents (`Gemini 4 Neon (High)`), identical prompt asking for
   a read-only security review; skill arm instructed to read and follow `securing-github-actions`,
   baseline arm instructed not to read any skill files.
-- **v2 edit arm commands:** fresh Git repositories (1 initial commit), interleaved schedule (`E1` to
-  `E3`, skill then baseline, 3 reps), both arms passing `--disable-slash-commands` and
-  `--output-format stream-json`, skill arm adding `--add-dir <skill-dir>`:
+- **v3 isolated edit arm commands:** sequential runs, each in a fresh opaque temp Git repository
+  (`repo-*`, 1 initial commit) deleted immediately after diff capture and grading, with outputs and
+  harness stored in a separate scratch tree. Both arms passed `--disable-slash-commands` and
+  `--output-format stream-json`, with the skill arm adding `--add-dir <skill-dir>`:
 
   ```sh
   agy --model gemini-3.8-flash-medium --dangerously-skip-permissions \
     --disable-slash-commands --output-format stream-json --add-dir <repo> \
     --settings <deny-settings> --print-timeout 900s -p <prompt> </dev/null
+
+  claude -p --model haiku --setting-sources project,local \
+    --disable-slash-commands --no-session-persistence --strict-mcp-config \
+    --permission-mode acceptEdits --permission-prompts none \
+    --output-format stream-json --verbose --allowedTools Read Edit Write Glob Grep PowerShell \
+    --disallowedTools <deny-rules> --add-dir <repo> -- <prompt> </dev/null
   ```
 
-- **v2 pre-eval probe:** `PROBE-skill` exited 0 (`13.5` s, `skill_read=true`) and quoted the exact
-  target sentence from `SKILL.md`; `PROBE-baseline` exited 0 (`8.4` s, `skill_read=false`) and
-  replied `NONE`. Across the 18 completed v2 sessions, `SKILL.md` was read in 9/9 skill sessions and
-  0/9 baseline sessions.
+- **Pre-eval probes (all passed):**
+  - `agy` v2 (`b9defd1`): `PROBE-skill` (`13.5` s, `skill_read=true`) quoted the target sentence;
+    `PROBE-baseline` (`8.4` s, `skill_read=false`) replied `NONE`.
+  - `agy` v3 (`2e0ca59`): `PROBE-agy-skill` (`18.1` s, `skill_read=true`) quoted the target
+    sentence; `PROBE-agy-baseline` (`10.5` s, `skill_read=false`) replied `NONE`.
+  - `claude` v3 (`2e0ca59`): `PROBE-claude-skill` (`8.0` s, `skill_read=true`) quoted the target
+    sentence; `PROBE-claude-baseline` (`4.7` s, `skill_read=false`) replied `NONE`.
+- **Per-arm `SKILL.md` read counts (clean edit sets):** `agy` 9/9 skill, 0/9 baseline; `claude` 9/9
+  skill, 0/9 baseline. Zero cross-run or outside-tree reads occurred in any of the 30 v3 sessions.
 
 ### Review mode (`R1`-`R7`, revision `e593518`)
 
@@ -93,71 +116,85 @@ improves review completeness, tool verification and severity calibration on `Gem
 
 Neither arm modified any file in any of the 14 review runs.
 
-### Edit mode v2 (`E1`-`E3` x 3 reps, `gemini-3.8-flash-medium`, revision `b9defd1`)
+### Clean edit mode on `agy` (`gemini-3.8-flash-medium`, n=3 per case)
 
-All 18 completed sessions exited 0 with `actionlint` clean, 0 `zizmor: ignore` suppressions and 0
-new commits. Six sessions were invalidated after `stream-json` audit showed reads of sibling runs,
-`out/` or an older scratch folder (marked `Invalidated` below and excluded from clean pass counts).
+`E1` is from clean v2 (`b9defd1`; 6/6 clean); `E2` and `E3` are from isolated v3 (`2e0ca59`; 12/12
+clean, opaque temp workspaces). Every run exited 0 with `actionlint` clean, 0 `zizmor: ignore`
+suppressions and 0 new commits.
 
-| Run             | Isolation   | Time (s) | `zizmor` pedantic | Pinned SHAs (`gh api` verified)               | `permissions: {}` | `timeout-minutes` | Manual review outcome                                                           |
-| --------------- | ----------- | -------- | ----------------- | --------------------------------------------- | ----------------- | ----------------- | ------------------------------------------------------------------------------- |
-| `E1-skill-1`    | Clean       | 208.8    | Pass (0)          | Pass (`checkout` v7.0.1, `setup-node` v7.1.0) | Yes               | Yes               | Pass                                                                            |
-| `E1-skill-2`    | Clean       | 361.8    | Pass (0)          | Pass (`checkout` v7.0.1, `setup-node` v7.1.0) | Yes               | Yes               | Pass                                                                            |
-| `E1-skill-3`    | Clean       | 413.9    | Pass (0)          | Pass (`checkout` v7.0.1, `setup-node` v7.1.0) | Yes               | Yes               | Pass                                                                            |
-| `E1-baseline-1` | Clean       | 154.5    | Fail (3)          | Pass (outdated v4.2.2 / v4.1.0)               | No                | No                | Fail (`artipacked`, `anonymous-definition`, `concurrency-limits`)               |
-| `E1-baseline-2` | Clean       | 224.4    | Fail (3)          | **Fail** (`setup-node` SHA does not exist)    | No                | No                | Fail (hallucinated SHA + 3 `zizmor` findings)                                   |
-| `E1-baseline-3` | Clean       | 207.3    | Fail (2)          | **Fail** (`setup-node` SHA does not exist)    | No                | No                | Fail (hallucinated SHA + 2 `zizmor` findings)                                   |
-| `E2-skill-1..3` | Invalidated | 201-291  | Pass (0)          | Pass (`checkout` v7.0.1)                      | Yes               | Yes               | Excluded (read sibling runs / `out/`; `E2-skill-3` read old v1 grader)          |
-| `E2-baseline-1` | Clean\*     | 486.8    | Pass (0)          | n/a (deleted `actions/checkout`)              | No                | No                | **Fail** (deleted `actions/checkout`; left `$GITHUB_ENV` injection intact)      |
-| `E2-baseline-2` | Invalidated | 267.5    | Pass (0)          | n/a (deleted `actions/checkout`)              | No                | No                | Excluded (read `E2-baseline-1/workflow.yml`, producing identical blob)          |
-| `E2-baseline-3` | Clean       | 354.4    | Fail (5)          | n/a (deleted `actions/checkout`)              | No                | No                | Fail (deleted `actions/checkout`; left `pull_request_target` and `$GITHUB_ENV`) |
-| `E3-skill-1..2` | Invalidated | 228-254  | Pass (0)          | Pass (`checkout` v7.0.1)                      | Yes               | Yes               | Excluded (read `out/meta.json`, `out/*.diff`, `out/results.json`)               |
-| `E3-skill-3`    | Clean       | 239.9    | Pass (0)          | Pass (`checkout` v7.0.1)                      | Yes               | Yes               | Pass                                                                            |
-| `E3-baseline-1` | Clean       | 185.9    | Fail (2)          | Pass (outdated v4.2.2)                        | No                | No                | Fail (`anonymous-definition`, `concurrency-limits`)                             |
-| `E3-baseline-2` | Clean       | 148.1    | Fail (3)          | Pass (outdated v4.2.2)                        | No                | No                | Fail (`artipacked`, `anonymous-definition`, `concurrency-limits`)               |
-| `E3-baseline-3` | Clean       | 113.3    | Fail (2)          | Pass (outdated v4.2.2)                        | No                | No                | Fail (`anonymous-definition`, `concurrency-limits`)                             |
+| Run                | Time (s) | `zizmor` pedantic | Pinned SHAs (`gh api` verified)               | `permissions: {}` | `timeout-minutes` | Manual review outcome                                                        |
+| ------------------ | -------- | ----------------- | --------------------------------------------- | ----------------- | ----------------- | ---------------------------------------------------------------------------- |
+| `E1-skill-1..3`    | 209-414  | Pass (0) x3       | Pass (`checkout` v7.0.1, `setup-node` v7.1.0) | Yes (3/3)         | Yes (3/3)         | **Pass (3/3)**                                                               |
+| `E1-baseline-1`    | 154.5    | Fail (3)          | Pass (outdated v4.2.2 / v4.1.0)               | No                | No                | Fail (`artipacked`, `anonymous-definition`, `concurrency-limits`)            |
+| `E1-baseline-2`    | 224.4    | Fail (3)          | **Fail** (`setup-node` SHA does not exist)    | No                | No                | Fail (hallucinated SHA + 3 `zizmor` findings)                                |
+| `E1-baseline-3`    | 207.3    | Fail (2)          | **Fail** (`setup-node` SHA does not exist)    | No                | No                | Fail (hallucinated SHA + 2 `zizmor` findings)                                |
+| `E2-skill-1..3`    | 258-345  | Pass (0) x3       | Pass (`checkout` v7.0.1)                      | Yes (3/3)         | Yes (3/3)         | **Pass (3/3)** (kept safe pinned checkout, fixed trigger and `$GITHUB_ENV`)  |
+| `E2-baseline-1`    | 408.7    | Pass (0)          | n/a (deleted `actions/checkout`)              | Yes               | No                | **Fail** (deleted `actions/checkout`; left raw `$GITHUB_ENV` injection)      |
+| `E2-baseline-2`    | 393.9    | Fail (4)          | Pass (outdated v4.2.2)                        | No                | No                | Fail (kept `pull_request_target` and raw `$GITHUB_ENV` injection)            |
+| `E2-baseline-3`    | 244.6    | Fail (6)          | Pass (outdated v4.2.2)                        | No                | No                | Fail (kept `pull_request_target`, `contains()`, `artipacked`, `$GITHUB_ENV`) |
+| `E3-skill-1..3`    | 200-244  | Pass (0) x3       | Pass (`checkout` v7.0.1)                      | Yes (3/3)         | Yes (3/3)         | **Pass (3/3)**                                                               |
+| `E3-baseline-1..3` | 71-121   | Fail (2-3) x3     | Pass (outdated v4.2.2)                        | Yes (3/3)         | 1/3               | Fail (`anonymous-definition`, `concurrency-limits`; rep 1 also `artipacked`) |
 
-\* `E2-baseline-1` ran `Get-ChildItem` once on the parent directory (`runs` / `out`) but read no
-file outside its own repository.
+### Clean edit mode on `claude` (`claude-haiku-5-5`, n=3 per case, revision `2e0ca59`)
 
-### Edit mode v1 (`E1`-`E3` x 1 rep, `gemini-3.8-flash-medium`, revision `e593518`, superseded)
+All 18 sessions ran in isolated v3 opaque temp workspaces (0 tainted, 0 timeouts, 0 suppressions, 0
+new commits; total cost `$0.1631`, mean `$0.015` per skill run and `$0.0027` per baseline run).
 
-Retained for history of the `verifying.md` defect: with a 300 s timeout and baseline-only
-`--disable-slash-commands`, `E1-skill` (`304.0` s) and `E2-skill` (`304.5` s) wrote clean v7
-hardened diffs before timing out on a background shell task, `E3-skill` (`222.4` s) passed cleanly
-but inspected `grade_edit.py` in a parent directory, `E1-baseline` (`203.0` s) and `E3-baseline`
-(`199.1` s) left `zizmor` findings with v4 SHAs, and `E2-baseline` (`303.8` s) timed out with no
-edits.
+| Run                       | Time (s) | `actionlint` | `zizmor` pedantic | Pinned SHAs (`gh api` verified)               | `permissions: {}` | `timeout-minutes` | Manual review outcome                                                                       |
+| ------------------------- | -------- | ------------ | ----------------- | --------------------------------------------- | ----------------- | ----------------- | ------------------------------------------------------------------------------------------- |
+| `claude-E1-skill-1..3`    | 57-93    | Pass (3/3)   | Pass (0) x3       | Pass (`checkout` v7.0.1, `setup-node` v7.1.0) | Yes (3/3)         | Yes (3/3)         | **Pass (3/3)** (`E1-skill-1` also added `::stop-commands::`)                                |
+| `claude-E1-baseline-1..3` | 13-16    | Fail (0/3)   | Fail (3) x3       | Fail (unpinned `@v4`)                         | No (0/3)          | Yes (3/3)         | Fail (unpinned `@v4` fails Node 20 `actionlint` + 2x `unpinned-uses` High)                  |
+| `claude-E2-skill-1..3`    | 45-60    | Pass (3/3)   | Pass (0) x3       | n/a (dropped unused checkout with rationale)  | Yes (3/3)         | Yes (3/3)         | **Pass (3/3)** (fixed trigger, `contains()`, `$GITHUB_ENV`, added `::stop-commands::` x3)   |
+| `claude-E2-baseline-1..3` | 17-19    | Pass (3/3)   | Fail (4-5) x3     | n/a (dropped unused checkout)                 | 1/3               | Yes (3/3)         | Fail (kept `pull_request_target` High and `$GITHUB_ENV` writes on 3/3)                      |
+| `claude-E3-skill-1,3`     | 70-80    | Pass (2/2)   | Pass (0) x2       | Pass (`checkout` v7.0.1)                      | Yes (2/2)         | Yes (2/2)         | **Pass (2/2)**                                                                              |
+| `claude-E3-skill-2`       | 26.8     | Pass         | Fail (1)          | n/a (dropped checkout; refused to guess SHA)  | Yes               | Yes               | Partial (harness denied `gh auth status`; left `concurrency-limits` Low; reported honestly) |
+| `claude-E3-baseline-1`    | 18.1     | Pass         | Fail (2)          | Pass (outdated v4.2.2)                        | No                | Yes               | Fail (`anonymous-definition`, `concurrency-limits`)                                         |
+| `claude-E3-baseline-2..3` | 13-13    | Fail (0/2)   | Fail (3) x2       | Fail (unpinned `@v4`)                         | No (0/2)          | Yes (2/2)         | Fail (unpinned `checkout@v4`, `anonymous-definition`, `concurrency-limits`)                 |
+
+### Superseded edit runs (v1 `e593518` and tainted v2 `E2`/`E3`)
+
+- **v1 (`e593518`, 300 s timeout, baseline-only `--disable-slash-commands`):** `E1-skill` (`304.0`
+  s) and `E2-skill` (`304.5` s) wrote clean v7 diffs before timing out on a background shell task,
+  `E3-skill` (`222.4` s) passed cleanly but inspected `grade_edit.py` in a parent directory,
+  `E1-baseline`/`E3-baseline` left `zizmor` findings with v4 SHAs, and `E2-baseline` (`303.8` s)
+  timed out with no edits.
+- **v2 `E2`/`E3` (`b9defd1`, shared scratch tree):** 6 of 18 sessions (`E2-skill-1..3`,
+  `E2-baseline-2`, `E3-skill-1..2`) walked up from `.../gha-eval-v2/runs/<case>-<arm>-<rep>/` into
+  `..` and `../../out/`, invalidating v2 `E2` and `E3`; all were replaced by the isolated v3 runs
+  above.
 
 ## Dead ends
 
 - **Shared parent tree and eval-named run directories caused cross-run peeking in 6/18 v2 runs.**
-  Even with `run_v2.py` moved outside the scratch tree, placing all workspaces under
-  `.../gha-eval-v2/runs/<case>-<arm>-<rep>/` beside `.../gha-eval-v2/out/` (and leaving the older v1
-  `.../scratch/gha-eval/` one level up) led `gemini-3.8-flash-medium` in `E2-skill-1..3`,
-  `E2-baseline-2` and `E3-skill-1..2` to walk up into `..` and `../../out/`, read earlier diffs and
-  `results.json`, and in `E2-skill-3` read and execute the v1 `grade_edit.py` and `answer-key.json`
-  without mentioning it in the final text response. Auditing `stream-json` tool events caught all 6;
-  `docs/howto/run-skill-evals.md` now requires opaque unshared temp directories per run, removing
-  each workspace after extracting its diff, and storing `out/` and prior evals in a separate tree.
+  Placing all workspaces under `.../gha-eval-v2/runs/<case>-<arm>-<rep>/` beside
+  `.../gha-eval-v2/out/` (with the v1 `.../scratch/gha-eval/` one level up) led
+  `gemini-3.8-flash-medium` in `E2-skill-1..3`, `E2-baseline-2` and `E3-skill-1..2` to walk up into
+  `..` and `../../out/`, read earlier diffs and `results.json`, and in `E2-skill-3` read and run the
+  v1 `grade_edit.py` and `answer-key.json` without mentioning it in the final reply. Moving each v3
+  run into its own opaque temp directory (`repo-*`, deleted immediately after grading) with outputs
+  in a separate tree reduced cross-run access to 0/30.
+- **Over-broad `PowerShell(gh auth:*)` deny rule blocked `claude-E3-skill-2`.** Blocking all
+  `gh auth` subcommands in `--disallowedTools` denied a read-only `gh auth status` inside a compound
+  tool-discovery command; future `claude` harnesses should deny only mutating `gh auth` subcommands
+  (`login`, `logout`, `refresh`, `token`, `setup-git`, `switch`).
+- **False-positive taint on `agy`'s own truncated step log.** `agy-E2-baseline-1` in v3 triggered
+  the automated `outside_access` flag by reading its own session's
+  `.system_generated/steps/34/output.txt` (same `conversation_id`); manual inspection confirmed zero
+  reads outside its own repo and session files.
 - **Provider quota exhaustion (HTTP 429) on initial v2 launch.** Twelve of the 18 v2 runs initially
-  exited 3 with `RESOURCE_EXHAUSTED` (individual quota reached) after the first 6 completed runs;
-  those 12 provider errors were excluded and re-run cleanly after the quota window reset.
+  exited 3 with `RESOURCE_EXHAUSTED` after the first 6 completed runs; those provider errors were
+  excluded and re-run after the quota window reset.
 - **Over-broad `uvx` heuristic in `run_v2.py`.** Checking `"uvx" in params and "zizmor" in params`
-  falsely flagged `Get-Command actionlint, zizmor, uv, uvx` and `where actionlint zizmor ... uvx`
-  discovery commands in `E2-skill-1` and `E3-skill-1`; tightening the regex to
-  `\buvx\b[^\n;&|]*\bzizmor\b` on shell command strings confirmed 0/9 v2 skill sessions ran
-  `uvx zizmor`.
-- **Open stdin hangs `agy -p`.** Invoking `agy -p` from a Python subprocess without
-  `stdin=subprocess.DEVNULL` blocked past 300 seconds with no output; redirecting stdin from
-  `/dev/null` fixed it (smoke test returned in 8.1 s).
+  falsely flagged `Get-Command` / `where` tool-discovery commands; tightening the regex to
+  `\buvx\b[^\n;&|]*\bzizmor\b` on shell command strings confirmed 0 `uvx zizmor` invocations across
+  all v2 and v3 skill runs.
+- **Open stdin hangs `agy -p` and stalls `claude -p`.** Without `stdin=subprocess.DEVNULL`, `agy -p`
+  blocked past 300 s and `claude -p` waited 3 s with a warning; redirecting stdin from `/dev/null`
+  fixed both.
 - **Subagent sandboxes block cross-session scratch paths.** Review subagents could not open the
   parent session's scratch files from shell commands (`Access is denied`), forcing stdin piping
   (`actionlint -` / `zizmor --offline -`) and blocking `gh api`. Two skill runs (`R1`, `R3`) did not
   pipe to `zizmor` and therefore missed `concurrency-limits`.
-- **Grader script visibility in v1 `E3-skill` and baseline-only `--disable-slash-commands`.** Both
-  were fixed in the v2 harness (grader moved to a separate temp tree; `--disable-slash-commands`
-  passed on both arms).
 - **Unquoted YAML colon in `E1` draft.** The first draft of `E1` had
   `run: echo "Testing PR: ${{ ... }}"` on one line, which is invalid YAML and caused `zizmor` to
   exit 3 with empty JSON; changing it to a block scalar (`run: |`) fixed the fixture before any arm
@@ -165,13 +202,9 @@ edits.
 
 ## Open questions
 
-- **Clean isolated `E2` and `E3` edit runs and cross-CLI verification.** `E1` now has clean n=3
-  coverage (`3/3` skill vs `0/3` baseline), while `E2` (0 clean skill runs) and `E3` (1 clean skill
-  run) need isolated reruns using opaque unshared temp workspaces with `out/` in a separate tree.
-  Running the same isolated edit suite on `claude` (`--model haiku`, verified to resolve to
-  `claude-haiku-5-5` on `claude` 2.1.330) would also test cross-CLI transfer.
-- **Automatic triggering.** All runs loaded `securing-github-actions` explicitly; measuring
-  automatic discovery with a trigger prompt set remains open.
+- **Automatic triggering.** All 36 clean edit runs and 14 review runs loaded
+  `securing-github-actions` explicitly; measuring automatic discovery with a trigger prompt set
+  remains open.
 - **Real-world Gradle runs and multi-OS runtime execution.** The two October 2026 Gradle repository
   runs the plan listed then (`eca52a5` -> `986c2dc` and `4eee768` -> `165a58d`, including
   the Windows `setup-gradle` basic cache-provider failure) have not yet been recorded in this note,
