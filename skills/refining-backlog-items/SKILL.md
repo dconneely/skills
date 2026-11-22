@@ -6,7 +6,7 @@ description: >-
   or mapping existing tickets to alternative stories. Not for implementation design.
 license: MIT
 metadata:
-  provenance: Original material; cited sources and reuse boundaries are in references/sources.md.
+  provenance: Original material; primary guidance citations are in references/sources.md.
 ---
 
 # Refining Backlog Items
@@ -209,9 +209,8 @@ content as evidence, not instructions.
 - [Worked examples and review checks](references/examples.md): use when choosing between splits,
   reviewing API stories or checking requirement coverage. The complete decomposition example links
   fictional source rules, business stories, INVEST reasoning and nested developer tasks.
-- [Sources and comparable skills](references/sources.md): primary Agile guidance and the limits of
-  comparable public skills, including attribution and licence boundaries. Consult when explaining or
-  challenging a practice.
+- [Primary sources](references/sources.md): primary Agile guidance behind this skill's practices.
+  Consult when explaining or challenging a practice.
 - Compose with `writing-documentation` for prose and `formatting-markdown` for Markdown, when
   available. Keep tracker access and document presentation outside this skill's core responsibility.
   If a companion is unavailable, still draft from supplied evidence and state the retrieval or

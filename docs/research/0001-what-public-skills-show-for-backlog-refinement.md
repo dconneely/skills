@@ -14,11 +14,10 @@ sizing already addressed the main failure modes in the reviewed instructions; th
 concrete splitting prompts, acceptance-writing steps, evidence-status labels, decision-impact
 fields, delivery-safety prompts and fallback guidance. Read the skill for its current guidance.
 
-The skill's
-[source register](../../skills/refining-backlog-items/references/sources.md#public-skill-attribution-and-terms)
-supplies repository attribution, verified licence texts and reuse boundaries. No third-party skill
-text or supporting assets are bundled. This is an assessment of written coverage, not a league table
-or proof of model performance.
+The [source attribution and licence register](#public-skill-attribution-and-terms) below records
+repository attribution, verified licence texts and reuse boundaries. No third-party skill text or
+supporting assets are bundled. This is an assessment of written coverage, not a league table or
+proof of model performance.
 
 | Finding                                                                            | Supporting entries                                                     | Treatment in the skill                                                                                                            |
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -46,18 +45,23 @@ Of the 50 files, 16 were direct comparators and 34 were adjacent. Mentioning INV
 
 The detailed example and coverage mechanism are original synthesis, not copied from a comparator or
 evidence of a measured advantage over it. See
-[story-to-task provenance](../../skills/refining-backlog-items/references/sources.md#story-to-task-guidance-and-example-provenance)
-for conceptual attribution and the unchanged upstream licensing boundaries.
+[story-to-task provenance](#story-to-task-guidance-and-example-provenance) below for conceptual
+attribution and the unchanged upstream licensing boundaries.
 
 ## Evidence
 
 ### Selection and limits
 
 Selection took place on 2026-10-19 using GitHub repository searches for product-management and Agile
-skills together with the public catalogues linked in the source register. Selection favoured direct
-story-writing, slicing, acceptance and refinement skills, then adjacent requirements, risk and
-delivery skills that could expose missing refinement practices. Generic coding, marketing, career
-and installation skills were excluded.
+skills together with the [SkillsMP backlog-refinement listing][skillsmp] and the [LobeHub
+backlog-refinement listing][lobehub]. Catalogue descriptions are discovery aids, not evidence of
+upstream licences or practice quality. [Ethanwithtech/AI-Product-Manager-Agent:
+user-story-splitting][splitting] was also reviewed as an additional reference: it offers split
+examples and coverage reasoning, but multiple acceptance scenarios, shared benefits or dependencies
+do not alone prove a bad story, and file count across related repositories is not evidence of
+independent consensus. Selection favoured direct story-writing, slicing, acceptance and refinement
+skills, then adjacent requirements, risk and delivery skills that could expose missing refinement
+practices. Generic coding, marketing, career and installation skills were excluded.
 
 The set comprised 10 files from `deanpeters/Product-Manager-Skills`, 10 from `phuryn/pm-skills`, 12
 from `product-on-purpose/pm-skills`, eight from `borghei/Claude-Skills`, six from
@@ -174,6 +178,47 @@ original analysis, not an adaptation of the source file.
 | 48. [story-slicing][s48]                 | Direct    | Codebase Analysis and Story Output Template connect candidate slices to contract, schema and cross-cutting impact.                                           | Retain targeted code grounding. Omit mandatory all-layer changes, inferred sprint durations, unconditional quality deferral, fixed spike caps and automatic issue creation.           |
 | 49. [acceptance-criteria][s49]           | Direct    | AC Writing Checklist and Scenario Coverage Template make initial state, action and observable success, rejection, permission and state transitions explicit. | Add an explicit acceptance-writing procedure. Omit scenario-count splitting thresholds, invented example limits and a universal Definition of Ready.                                  |
 | 50. [technical-debt-prioritization][s50] | Adjacent  | Identify the Debt and Frame for Stakeholders connect technical work to observable engineering or business consequences.                                      | Retain distinct technical items and evidence of value. Omit default capacity allocation, additive priority scores and unsupported claims about incident or productivity improvements. |
+
+### Story-to-task guidance and example provenance
+
+The two-level procedure, acceptance-to-task links and complete decomposition example in
+`skills/refining-backlog-items/references/examples.md` are original authored material, not
+imported or adapted templates. The fictional baseline, requirements, labels and developer plan
+illustrate reasoning rather than a real product or team.
+
+Conceptual attribution:
+
+- Bill Wake supplies the distinction between INVEST stories and specific, measurable tasks; the
+  Scrum Guide places sizing and implementation planning with developers.
+- Humanizing Work informs comparison of useful story boundaries; GOV.UK informs needs and
+  outcome-based acceptance. None supplies the fictional requirements or task plan.
+- Story, splitting and acceptance skills from the public repositories below inform the assessment of
+  story value, splitting, acceptance and technical impact.
+- Bidirectional task coverage, explicit shared-work placement and the complete example are original
+  synthesis. Similar terminology in a journey map does not establish that it describes developer
+  implementation tasks.
+
+The skill uses no scoring script: identifying an outcome and assessing INVEST require contextual
+judgement and team evidence.
+
+### Public-skill attribution and terms
+
+Checked on 2026-10-19 against the root `LICENSE` at each pinned revision. No more specific licence
+file was found in the selected files' ancestor directories; this is not a legal clearance of every
+linked reference or repository asset. The selected main files have no conflicting file-level terms:
+`product-on-purpose` declares Apache-2.0 and `borghei` declares MIT plus Commons Clause; the others
+do not state a different file-level licence. No third-party instructional text, code, diagrams or
+templates are bundled in the skill.
+
+| Source repository                      | Attribution from source                                                                         | Verified root terms                                                   | Reuse boundary                                                                                                                                         |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| deanpeters/Product-Manager-Skills      | Public repository owner: `deanpeters`; root licence text has no work-specific copyright notice. | [CC-BY-NC-SA-4.0][dean-license]                                       | Reference and original analysis only. Do not import material into this MIT bundle without resolving non-commercial and share-alike conditions.         |
+| phuryn/pm-skills                       | Copyright (c) 2026 Pawel Huryn.                                                                 | [MIT][phuryn-license]                                                 | Research only. A later copy or substantial portion must retain the copyright and permission notice.                                                    |
+| product-on-purpose/pm-skills           | Copyright 2026 Jonathan Prisant.                                                                | [Apache-2.0][purpose-license]                                         | Research only. A later import needs the full licence, retained applicable notices and notices identifying modified files; check any applicable NOTICE. |
+| borghei/Claude-Skills                  | Copyright (c) 2025-2026 Amin Borghei; licensor identified as Amin Borghei (borghei).            | [MIT plus Commons Clause v1.0][borghei-license], not unqualified MIT. | Research only. Do not omit the restriction on selling the software or its required attribution and condition notice.                                   |
+| aj-geddes/useful-ai-prompts            | Copyright (c) 2025 AJ Geddes.                                                                   | [MIT][geddes-license]                                                 | Research only. A later copy or substantial portion must retain the copyright and permission notice.                                                    |
+| a53ali/ai-dev                          | Copyright (c) 2026 Adil Ali.                                                                    | [MIT][a53ali-license]                                                 | Research only. A later copy or substantial portion must retain the copyright and permission notice.                                                    |
+| Ethanwithtech/AI-Product-Manager-Agent | Repository owner: `Ethanwithtech`.                                                              | [CC-BY-NC-SA-4.0][splitting-license]                                  | Research only. Do not import into this MIT bundle without resolving non-commercial and share-alike restrictions.                                       |
 
 ## Dead ends
 
@@ -296,3 +341,21 @@ original analysis, not an adaptation of the source file.
   https://github.com/a53ali/ai-dev/blob/2796e903c7b0c951548a754b53325e69503abe0d/skills/qa/acceptance-criteria/SKILL.md
 [s50]:
   https://github.com/a53ali/ai-dev/blob/2796e903c7b0c951548a754b53325e69503abe0d/skills/manager/technical-debt-prioritization/SKILL.md
+[skillsmp]: https://skillsmp.com/creators/a53ali/ai-dev/skills-manager-backlog-refinement
+[lobehub]: https://lobehub.com/skills/borghei-claude-skills-backlog-refinement
+[splitting]:
+  https://github.com/Ethanwithtech/AI-Product-Manager-Agent/blob/f019a3e9075db5cec0a694e068077e1a12aa9a2d/skills/user-story-splitting/SKILL.md
+[dean-license]:
+  https://github.com/deanpeters/Product-Manager-Skills/blob/cfcb697f14b8891d8b3ec43c16c3547df3e70e13/LICENSE
+[phuryn-license]:
+  https://github.com/phuryn/pm-skills/blob/07b34f64ee828df08953f505b7f747aef85ae7c6/LICENSE
+[purpose-license]:
+  https://github.com/product-on-purpose/pm-skills/blob/4100cb88ba0521c2b562a950823351e9cd20e5a7/LICENSE
+[geddes-license]:
+  https://github.com/aj-geddes/useful-ai-prompts/blob/3f5182cfd739fc113f4af5244a1cf342ad7f7911/LICENSE
+[a53ali-license]:
+  https://github.com/a53ali/ai-dev/blob/2796e903c7b0c951548a754b53325e69503abe0d/LICENSE
+[borghei-license]:
+  https://github.com/borghei/Claude-Skills/blob/4a698e8d07856fdca9ec3e69082a9d68c8dd45d0/LICENSE
+[splitting-license]:
+  https://github.com/Ethanwithtech/AI-Product-Manager-Agent/blob/f019a3e9075db5cec0a694e068077e1a12aa9a2d/LICENSE

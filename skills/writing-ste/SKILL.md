@@ -11,7 +11,7 @@ metadata:
   upstream-version: "0.5.0"
   adaptedFrom: https://github.com/nuelcyoung/asd-ste100/tree/3fe2ccb51b1a98fb8d40aa88ec448575b8439ddb
   copyright: "2026 Nuel Young Chukwunalu"
-  modified: "Rewritten locally from the source's meaning-first workflow. One example sentence is copied into assets/regression_input.txt; see references/provenance.md."
+  modified: "Rewritten locally from the source's meaning-first workflow; see references/provenance.md."
 ---
 
 # Writing STE
@@ -138,5 +138,8 @@ Preserve supplied safety text and require the applicable safety convention for f
 
 ## Maintain and Test
 
-When changing this skill or its checker, follow
-[regression review](references/regression-review.md).
+When changing the structural checker, run its regression tests from the skill directory:
+
+```bash
+python3 -B scripts/ste_check_tests.py
+```
