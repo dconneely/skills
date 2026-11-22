@@ -41,7 +41,8 @@ Run, in this order:
 
 2. **`zizmor`**, over workflows and action definitions. This is the security audit: template
    injection, unpinned actions, excessive permissions, credential persistence, artefact poisoning,
-   and dangerous triggers.
+   and dangerous triggers. Run `zizmor --persona=pedantic .` directly if `zizmor` is installed and
+   at least version `1.30.0`. Otherwise run it through `uvx`:
 
    ```sh
    uvx --exclude-newer "7 days" --from "zizmor>=1.30.0" zizmor --persona=pedantic .
