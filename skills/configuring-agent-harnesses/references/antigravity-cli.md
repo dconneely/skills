@@ -38,8 +38,16 @@ or wrong.
   observed)
 - Changes to command allow rules took effect without a restart. (agy 1.5.15, Windows, 2026-11-23;
   observed)
-- Deny and ask rules that match the whole line, with `.*` before and after the command, have not yet
-  been seen to fire. (agy 1.5.15, Windows, 2026-11-23; unverified)
+- Deny and ask rules took effect only after agy was restarted. A whole-line deny rule,
+  `regex:(.*[;&| ])?git(\.exe)?( -[Cc] [^ ]+)* push( .*)?`, refused `git push --help`,
+  `Write-Output probe; git push --help` and `git -C . push --help`, the last of which no literal
+  `command(git push)` rule can match. The refusal reads
+  `Permission denied for command(<command>). Matches user-configured deny rule.` and does not name
+  the rule. An ask rule of the same form prompted for `Write-Output probe; ri -WhatIf <file>`, which
+  no literal rule in the list matched; before it was added, `Remove-Item -WhatIf <file>` ran without
+  a prompt. (agy 1.5.15, Windows, 2026-11-24; observed)
+- Declining an approval prompt cancels the command and ends the agent's turn; the agent waits for
+  new input. (agy 1.5.15, Windows, 2026-11-24; observed)
 
 ## Sandbox file access
 
