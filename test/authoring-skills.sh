@@ -146,7 +146,7 @@ chmod +x "$tools/npx"
 export NPX_ARGS="$tmp/npx-args"
 check "skill review: npx fallback passes" review_passes
 check "skill review: npx fallback runs the pinned version" \
-    grep -qx 'markdownlint-cli2@0.23.2' "$NPX_ARGS"
+    grep -qx 'markdownlint-cli2@0.24.2' "$NPX_ARGS"
 rm "$tools/npx"
 if run_review; then
     check "skill review: missing markdownlint and npx fails" false

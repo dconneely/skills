@@ -70,8 +70,8 @@ Choose the command in this order:
    `.prettierrc*` and `.markdownlint-cli2.*` files themselves:
 
    ```sh
-   npx --yes prettier@3.9.6 --write path/to/document.md
-   npx --yes markdownlint-cli2@0.23.2 path/to/document.md
+   npx --yes prettier@3.10.1 --write path/to/document.md
+   npx --yes markdownlint-cli2@0.24.2 path/to/document.md
    ```
 
    Use the project's pinned versions where it states them; these versions are a starting point. An
@@ -81,8 +81,8 @@ Choose the command in this order:
    wraps prose at 100 columns and exempts headings, tables and code blocks:
 
    ```sh
-   npx --yes prettier@3.9.6 --config <SKILL_DIR>/assets/prettierrc.json --write path/to/document.md
-   npx --yes markdownlint-cli2@0.23.2 --config <SKILL_DIR>/assets/default.markdownlint-cli2.jsonc path/to/document.md
+   npx --yes prettier@3.10.1 --config <SKILL_DIR>/assets/prettierrc.json --write path/to/document.md
+   npx --yes markdownlint-cli2@0.24.2 --config <SKILL_DIR>/assets/default.markdownlint-cli2.jsonc path/to/document.md
    ```
 
    Do not copy these files into the project or disable unrelated rules without a request.
