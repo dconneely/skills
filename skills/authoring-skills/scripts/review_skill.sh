@@ -472,7 +472,8 @@ collect_authored_markdown > "$markdown_file_list"
 if [ -s "$markdown_file_list" ]; then
     echo "--- markdownlint ---"
     # Without an installed markdownlint-cli2, run a pinned one through npx. The version matches
-    # the markdownlint hook in this repository's .pre-commit-config.yaml; keep the two in sync.
+    # the one the owner's hooks repository pins for its lint-markdown hook (v0.2.0); keep the two
+    # in sync.
     if command -v markdownlint-cli2 >/dev/null 2>&1; then
         markdownlint="markdownlint-cli2"
     elif command -v npx >/dev/null 2>&1; then

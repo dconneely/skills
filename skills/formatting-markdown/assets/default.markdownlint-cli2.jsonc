@@ -2,6 +2,8 @@
   // Fallback for a project with no markdownlint configuration: the default
   // rules, with two changes. The file name must end in
   // .markdownlint-cli2.jsonc for markdownlint-cli2's --config to accept it.
+  // The owner's hooks repository ships the same rules for its lint-markdown
+  // hook, in config/; keep the two the same.
   //
   // MD013: a 100-column line length, which must match printWidth in
   // prettierrc.json beside this file. Code blocks, tables and headings are
