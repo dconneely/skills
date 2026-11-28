@@ -10,16 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Adopt doc-kit
-
-**Type:** docs - **Importance:** high - **Effort:** low
-
-The skills, their research notes, their evaluation how-to and the record of where research is kept
-came from the owner's dotfiles with their history. Give them doc-kit's structure (v0.13.0): the map,
-the core documents, an adoption record and the agent instructions, then migrate what came across.
-The migration worksheet is [`adopt-doc-kit.md`](adopt-doc-kit.md). Everything below files into the
-structure this creates.
-
 ## Licence the authored skills
 
 **Type:** docs - **Importance:** high - **Effort:** low
