@@ -1,7 +1,7 @@
 ---
-status: "proposed"
+status: "accepted"
 date: 2026-11-28
-decision-makers: {the owner - required once the status is not "proposed"}
+decision-makers: David Conneely
 ---
 
 # 3. How the skills are licensed
