@@ -1,0 +1,7 @@
+# LF everywhere, whatever core.autocrlf says. A CR breaks a shebang, and sh
+# reads it as part of every command (ShellCheck SC1017). Python and
+# PowerShell read LF fine.
+* text=auto eol=lf
+
+# Show the enclosing heading in diff hunk headers
+*.md diff=markdown
