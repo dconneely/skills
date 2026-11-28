@@ -58,6 +58,28 @@ for skill in $skills; do
         [ "$skill_home/.agents/skills/$skill/SKILL.md" -ef "$repo_dir/skills/$skill/SKILL.md" ]
 done
 
+# Every file a skill bundles reaches the agent through its link, and a
+# script tracked as executable stays runnable there. Without Git (an export
+# rather than a clone) there is no list to check against.
+if git -C "$repo_dir" rev-parse --git-dir > /dev/null 2>&1; then
+    git -C "$repo_dir" ls-files -s skills > "$tmp/tracked"
+    missing=0
+    not_executable=0
+    while read -r mode _ _ path; do
+        installed="$skill_home/.agents/${path}"
+        [ -f "$installed" ] || { missing=$((missing + 1)); echo "not installed: $path"; }
+        if [ "$mode" = 100755 ] && [ ! -x "$installed" ]; then
+            not_executable=$((not_executable + 1))
+            echo "not executable: $path"
+        fi
+    done < "$tmp/tracked"
+    check "skills: every tracked file is reachable through its skill's link" [ "$missing" -eq 0 ]
+    check "skills: every tracked executable is executable through its link" \
+        [ "$not_executable" -eq 0 ]
+    check "skills: the executable scripts were found" \
+        grep -q '^100755 .*scripts/' "$tmp/tracked"
+fi
+
 mkdir -p "$skill_home/.claude" "$skill_home/.gemini"
 printf '#!/bin/sh\nexit 0\n' > "$cli_bin/claude.exe"
 printf '#!/bin/sh\nexit 0\n' > "$cli_bin/agy"
