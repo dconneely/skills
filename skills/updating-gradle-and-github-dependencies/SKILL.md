@@ -31,8 +31,8 @@ with the user, and run the project's unit, integration and E2E tests or report t
 ## Steps
 
 1. Read the repository's Gradle instructions and `README.md`, where present, and recent
-   `chore: Update ...` commits (`git log --grep`) to learn where versions live. Inspect the actual
-   build structure for plugin management, version catalogs, platforms and BOMs, dependency
+   `chore: update ...` commits (`git log -i --grep`) to learn where versions live. Inspect the
+   actual build structure for plugin management, version catalogs, platforms and BOMs, dependency
    constraints, `buildSrc`, convention plugins, included builds, module build files and the wrapper.
    Include pre-commit revisions and pinned actions when they are in scope. Done when every version
    source present in the project is identified and its management path is understood.
