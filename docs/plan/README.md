@@ -10,15 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Licence the authored skills
-
-**Type:** docs - **Importance:** high - **Effort:** low
-
-The owner chose one MIT `LICENCE` at the root, naming the owner, for everything written here, to be
-recorded as a decision. Skills written here then carry no licence of their own, so
-`refining-backlog-items` loses its `LICENCE` and its "contributors" notices; skills adapted from
-others keep theirs, as their sources' terms require. Blocks publishing.
-
 ## Install the skills
 
 **Type:** feature - **Importance:** high - **Effort:** low
@@ -42,5 +33,5 @@ hooks) and CI on Ubuntu, macOS and Windows.
 **Type:** feature - **Importance:** medium - **Effort:** low
 
 The owner chose to make the repository public once its files and its whole history pass
-`check-pii-files` and `check-pii-history`. Blocked on the licence, and on everything else above
-being committed, so that what is published is complete.
+`check-pii-files` and `check-pii-history`. Blocked on everything else above being committed, so that
+what is published is complete.

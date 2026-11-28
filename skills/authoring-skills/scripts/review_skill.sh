@@ -74,7 +74,8 @@ check_layout() {
             break
         fi
     done
-    # A licence file is optional; when one exists, prefer LICENCE with MIT text.
+    # Only a skill adapted from another project's material has a licence file,
+    # holding its sources' terms, so the text is whatever they require.
     if [ -n "$license_file" ]; then
         license_basename=$(basename "$license_file")
         case "$license_basename" in
@@ -83,9 +84,6 @@ check_layout() {
                 echo "  WARNING: Prefer using LICENCE as the filename."
                 ;;
         esac
-        if ! grep -Eq 'MIT License|Permission is hereby granted, free of charge' "$license_file"; then
-            echo "  WARNING: MIT licence text is preferred, but other licences are allowed."
-        fi
     fi
 
     exec_scripts_outside=$(find_scripts "$skill_dir" -perm -111 ! -path "$skill_dir/scripts/*")

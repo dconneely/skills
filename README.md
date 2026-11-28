@@ -31,5 +31,5 @@ See [`DOC-MAP.md`](DOC-MAP.md) for what each document is for and where a given f
 
 ## Licence
 
-Skills adapted from others carry their own `LICENCE`, naming their sources and terms. A licence for
-the rest is not yet in place.
+MIT; see [`LICENCE`](LICENCE). Skills adapted from others carry their own `LICENCE` instead, naming
+their sources and terms.

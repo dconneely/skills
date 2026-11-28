@@ -1,7 +1,5 @@
 ---
 ownership: authored
-license: MIT
-copyright: 2026 refining-backlog-items contributors
 provenance: Original examples and checks; source ideas are cited in sources.md.
 ---
 

@@ -1,14 +1,12 @@
 ---
 ownership: authored
-license: MIT
-copyright: 2026 refining-backlog-items contributors
 provenance: Original prose citing primary Agile guidance; no third-party files bundled.
 ---
 
 # Primary sources
 
-This skill is original MIT-licensed prose ([LICENCE](../LICENCE)) informed by the primary Agile
-guidance below, not a copy or adaptation of external files, templates or diagrams.
+This skill is original prose informed by the primary Agile guidance below, not a copy or adaptation
+of external files, templates or diagrams.
 
 - [Bill Wake: INVEST in Good Stories, and SMART Tasks][wake]. Treats stories as negotiable
   conversations and tasks as specific, measurable contributions to a story. Independence is

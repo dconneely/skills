@@ -62,9 +62,11 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 
 ### Licence
 
-- A licence file is optional. If provided, name it one of: `LICENCE`, `LICENSE`, `LICENCE.txt`,
-  `LICENSE.txt`, `LICENCE.md`, `LICENSE.md`, `LICENCE.html`, `LICENSE.html`.
-- Prefer the `LICENCE` filename and MIT licence text; other licences are allowed.
+- A skill written for this collection carries no licence file: the collection's root `LICENCE`
+  covers it.
+- A skill that copies or adapts another project's material keeps a licence file holding its sources'
+  terms. Name it one of: `LICENCE`, `LICENSE`, `LICENCE.txt`, `LICENSE.txt`, `LICENCE.md`,
+  `LICENSE.md`, `LICENCE.html`, `LICENSE.html`, preferring `LICENCE`.
 - A skill that copies or adapts another project's material says so in `SKILL.md`: the `license`
   field, and under `metadata` either `sourceURL` (a copy) or `adaptedFrom` (an adaptation), pinned
   to a commit, then `copyright` and `modified`. A vendored reference carries the same keys in its
@@ -96,7 +98,8 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 2. Copy `templates/skill.template.md` to `skills/<name>/SKILL.md` and fill it in, following
    [writing guidance](references/writing-guidance.md). Done when no placeholder or template comment
    remains.
-3. Add `cspell.json` and, optionally, a licence file.
+3. Add `cspell.json`, and a licence file only if the skill copies or adapts another project's
+   material.
 4. Add `.markdownlint.json`, `scripts/`, `references/`, `assets/`, `templates/` or `config.sh` only
    as the [collection rules](#files-and-layout) allow.
 5. Review the new skill with the steps below and fix the findings. Done when `review_skill.sh`

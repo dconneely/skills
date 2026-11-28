@@ -8,8 +8,8 @@ name: verb-ing-object
 description: >-
   {What the skill does, in one sentence.} Use when {first distinct case}; when {second distinct
   case}. Not for {the nearest case it does not cover}.
-# license and metadata: only when the skill has a licence file, or copies or adapts another
-# project's material. Use sourceURL for a copy or adaptedFrom for an adaptation, pinned to a commit.
+# license and metadata: only when the skill copies or adapts another project's material. Use
+# sourceURL for a copy or adaptedFrom for an adaptation, pinned to a commit.
 license: "{SPDX identifier}"
 metadata:
   adaptedFrom: "{URL pinned to a commit}"

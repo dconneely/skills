@@ -1,9 +1,6 @@
 BACKLOG REFINEMENT CHECKLIST
 
 Original asset authored for refining-backlog-items; not copied from another checklist.
-SPDX-License-Identifier: MIT
-Copyright (c) 2026 refining-backlog-items contributors
-Full terms: ../LICENCE. Keep this notice with redistributed copies.
 
 OUTCOME
 [ ] Identify the consumer, observable change and reason it is useful.
