@@ -10,23 +10,14 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Install the skills
-
-**Type:** feature - **Importance:** high - **Effort:** low
-
-Until this lands, only the dotfiles install the skills. Add an `install.sh` that links each skill
-into `~/.agents/skills/`, and into Claude Code's and Antigravity CLI's folders when they are
-installed, backing up anything in the way and pruning links left by removed skills. It comes from
-the dotfiles' installer, which loses those steps when the skills leave it. It must run under MSYS2
-on Windows.
-
 ## Test and check the repository
 
 **Type:** debt - **Importance:** high - **Effort:** medium
 
-The skill tests came across but nothing runs them here yet. Add a test runner, the installed-files
-check, the `.pre-commit-config.yaml` hooks (the owner's shared hooks, pinned, and the per-skill test
-hooks) and CI on Ubuntu, macOS and Windows.
+The test suites run by hand but nothing runs them automatically. Add a test runner, a check that the
+installed skills keep their scripts executable and their licences, the `.pre-commit-config.yaml`
+hooks (the owner's shared hooks, pinned, and the per-skill test hooks) and CI on Ubuntu, macOS and
+Windows.
 
 ## Publish the repository
 

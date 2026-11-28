@@ -20,10 +20,14 @@ follows the [Agent Skills](https://agentskills.io) format, so one copy serves ev
 
 ## Install
 
-There is no installer yet. Link or copy a skill's directory into your agent's skills folder:
-`~/.agents/skills/` for Copilot CLI, `~/.claude/skills/` for Claude Code, or
-`~/.gemini/antigravity-cli/skills/` for Antigravity CLI. Some skills' scripts need Python 3.9 or
-later; each `SKILL.md` says which.
+Clone the repository and run `sh install.sh` (`-n` previews). It links every skill into
+`~/.agents/skills/`, which Copilot CLI reads, and into Claude Code's and Antigravity CLI's skills
+folders when `claude` or `agy` is on `PATH`. It runs on macOS, Linux and Windows (MSYS2 or Git Bash,
+with Developer Mode on for symbolic links). Re-run it after pulling, or after moving the clone.
+
+Anything already in the way is moved to a `skills.bak` folder beside its skills folder. To roll a
+skill back, delete its link and move the folder back. Some skills' scripts need Python 3.9 or later;
+each `SKILL.md` says which.
 
 ## Documentation
 

@@ -5,10 +5,11 @@ The test strategy, and - the part that only lives here - what is deliberately **
 ## What is verified
 
 - **Skill scripts.** `test/` holds a regression suite for each skill whose scripts check documents
-  (`writing-ste`, `writing-documentation`, `securing-by-design`), one for `authoring-skills`' review
-  script, and one for installing the skills. They came from the owner's dotfiles and still source a
-  helper that did not come with them, so none runs here yet; the plan's "Test and check the
-  repository" entry covers it.
+  (`writing-ste`, `writing-documentation`, `securing-by-design`) and one for `authoring-skills`'
+  review script.
+- **Installation.** `test/install.sh` installs into scratch homes, with stub agent commands on
+  `PATH`, and checks every rule in the specification's "Installation": which folders get links,
+  backups and their rollback, dangling links, pruning and dry runs. It never touches the real home.
 - **Skill behaviour.** Whether a skill improves an agent's output over a baseline is measured by
   hand, with [`howto/run-skill-evals.md`](howto/run-skill-evals.md), and recorded in a research
   note.
@@ -25,4 +26,6 @@ at one time, not a guarantee. Each research note states its confidence.
 
 ## Running them
 
-Nothing runs automatically yet. Evaluations follow the how-to.
+Run each suite with `sh`, for example `sh test/install.sh`; each needs only POSIX sh, and the
+checker suites Python 3.9 or later. Nothing runs them automatically yet. Evaluations follow the
+how-to.

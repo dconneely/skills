@@ -6,8 +6,8 @@ them decoratively.
 
 ## 1. Scope
 
-What a skill in this repository is, and the rules every skill here keeps. What each skill does is in
-its own `SKILL.md`, not here. Installing the skills is not yet covered: there is no installer.
+What a skill in this repository is, the rules every skill here keeps, and how `install.sh` installs
+them. What each skill does is in its own `SKILL.md`, not here.
 
 ## 2. Terms
 
@@ -21,6 +21,20 @@ and templates it uses. An **adapted** skill copies or adapts a third party's mat
 - A skill's scripts MUST run on Windows, macOS and Linux.
 - An adapted skill MUST carry its sources' terms in its own `LICENCE`, and each copied or adapted
   file MUST say where it came from (`AGENTS.md`).
+
+### 3.1 Installation
+
+- `install.sh` links every directory under `skills/` into `~/.agents/skills/`, and into
+  `~/.claude/skills/` and `~/.gemini/antigravity-cli/skills/` when `claude` or `agy` (or the same
+  name with `.exe`) is on `PATH`. It MUST NOT create an agent's folder otherwise.
+- It MUST NOT destroy anything. A correct link is left alone; anything else in the way is moved to a
+  `skills.bak` folder beside the skills folder, never over an earlier backup, since an agent loads
+  everything inside its skills folder. A dangling link holds nothing, so it is replaced without a
+  backup.
+- It removes a dangling link that points into this clone's `skills/`, left by a skill since renamed
+  or removed, and leaves every other link alone.
+- `-n` or `--dry-run` previews every change and makes none. Any other argument is refused.
+- On Windows it MUST make native symbolic links, not copies; a failed link stops the install.
 
 ## 4. Interfaces
 
