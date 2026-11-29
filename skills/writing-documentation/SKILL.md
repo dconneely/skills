@@ -72,6 +72,11 @@ synonyms. Conversely, use one term for each concept and keep it; a term varied f
 second concept. Prefer authoritative sources and link to them rather than duplicating extensive
 background.
 
+Cite a commit by what it changed, and a release by its tag or version number, not by commit ID,
+which a rebase or amend replaces and which tells the reader nothing without a lookup. Keep an ID
+only where it is the mechanism, such as a dependency pinned to a commit or a provenance URL pinned
+to an upstream commit.
+
 State verified facts plainly. Before qualifying or cutting a sentence, name the fact in it that is
 false or unverified; if there is none, leave it as written. Do not add how narrow the evidence was
 ("in our testing", "should work") unless that changes what the reader can do.

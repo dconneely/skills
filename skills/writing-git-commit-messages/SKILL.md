@@ -45,6 +45,9 @@ Follow the [commit message shape](#commit-message-shape), and:
    not work, and what was measured, which the diff cannot show - in the past tense, and a fact that
    stays true in the present. An imperative cannot report a measurement truthfully.
 3. Explain rationale and constraints in the body rather than restating the diff.
+4. Refer to another commit by what it changed, and to a release by its tag, not by commit ID: an ID
+   changes when history is rewritten, and a commit amended before it was pushed never reaches the
+   reader. A message Git generates, such as a revert's "This reverts commit ...", keeps its ID.
 
 For breaking changes, mixed changes or repositories without issue identifiers, consult
 [message examples](references/message-examples.md). The type list and issue-ID scope below are this

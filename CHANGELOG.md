@@ -11,3 +11,9 @@ or `Security` - never internal refactors.
 
 - `collaborating-with-other-agents`, a skill for a lead-developer/lead-reviewer protocol with
   model-and-repository identities, Herdr transport, untrusted review input and reasoned pushback.
+
+### Changed
+
+- `writing-git-commit-messages` and `writing-documentation` refer to a commit by what it changed and
+  to a release by its tag, not by commit ID, except where the ID is the mechanism (a pinned
+  dependency or a provenance URL).
