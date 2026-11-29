@@ -18,7 +18,7 @@ install_skills_here() {
     (HOME="$skill_home" PATH="$cli_bin:/usr/bin:/bin" install_skills "$repo_dir")
 }
 # For check, which takes one command. -e alone misses a dangling link, so
-# both use present() from installer/skills.sh.
+# absent uses present() from installer/skills.sh.
 is_dangling() { [ -L "$1" ] && [ ! -e "$1" ]; }
 absent() { ! present "$1"; }
 
