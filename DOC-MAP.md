@@ -32,22 +32,20 @@ README.md                orientation, one screen, links outward
 AGENTS.md                orientation for coding agents - routes here
 CHANGELOG.md             what shipped
 docs/
-  spec.md                the behaviour contract - one file
+  spec.md                the behaviour contract - an index once it grows
   plan/README.md         single ranked backlog, entries tagged bug/debt/feature/docs
   plan/*.md              per-entry plan notes
   decisions/*.md         decisions, numbered, accepted only by the owner
   research/*.md          sourced findings with confidence levels
   testing.md             test strategy, and what is deliberately not covered
-  howto/*.md             step-by-step procedures that recur across several places
+  howto/*.md             step-by-step procedures that recur
 skills/                  product: the skills, one directory each
 ```
 
 A directory's index, if it has one, is its `README.md`. A `docs/name.md` that outgrows one file
 moves to `docs/name/README.md`, with its parts beside it and every link to it fixed in the same
-commit; `docs/name.md` never sits beside `docs/name/`.
-
-`skills/` is product: what agents load, not documentation of this repository. Each file in it copied
-or adapted from a third party says where it came from, as `AGENTS.md` requires.
+commit; `docs/name.md` never sits beside `docs/name/`. The specification is the usual case: its
+members can be machine-readable - schemas, interface definitions - and each gets its own row below.
 
 ## Artefacts
 
@@ -63,7 +61,7 @@ or adapted from a third party says where it came from, as `AGENTS.md` requires.
 | `docs/research/*.md`  | Sourced findings with explicit confidence levels, named `NNNN-title.md`; shape in `0000-template.md`                     | finding     | rewritten in place | contributor                  |
 | `docs/testing.md`     | Test strategy, and what is deliberately _not_ covered                                                                    | coverage    | rewritten in place | contributor                  |
 | `docs/plan/*.md`      | Plan notes for one entry                                                                                                 | intent      | disposable         | contributor                  |
-| `docs/howto/*.md`     | Step-by-step procedures that recur across several places. How-to in [Diátaxis](https://diataxis.fr) terms                | procedure   | rewritten in place | contributor, operator        |
+| `docs/howto/*.md`     | Step-by-step procedures that recur. How-to in [Diátaxis](https://diataxis.fr) terms                                      | procedure   | rewritten in place | contributor, operator        |
 | `skills/`             | **Product.** The skills, one directory each, that agents load                                                            | procedure   | rewritten in place | end-user                     |
 
 ## Property values
@@ -78,20 +76,20 @@ The closed sets used in the artefacts table:
 
 ## Lifecycle
 
-| Artefact                    | Created when                             | Removed / closed when                                            |
-| --------------------------- | ---------------------------------------- | ---------------------------------------------------------------- |
-| `DOC-MAP.md`                | the structure is first agreed            | never - revised when an artefact is added, removed or repurposed |
-| `README.md`                 | project starts                           | never                                                            |
-| `AGENTS.md`                 | agents began working in the repository   | never                                                            |
-| `docs/spec.md`              | behaviour is decided                     | never - edited forever                                           |
-| `docs/decisions/*.md`       | a choice a newcomer would question       | deprecated or deleted, with the owner's permission               |
-| `CHANGELOG.md` entry        | with each user-visible change            | never                                                            |
-| `docs/plan/README.md` entry | idea occurs - one paragraph, no design   | **deleted** when done, not struck through                        |
-| `docs/research/*.md`        | a question is investigated               | never - confidence gets revised                                  |
-| `docs/testing.md`           | the second test approach appears         | never                                                            |
-| `docs/plan/*.md`            | work begins on an entry                  | work completes                                                   |
-| `docs/howto/*.md`           | a procedure recurs across several places | when automated away or obsolete                                  |
-| `skills/`                   | the first skill is written here          | when no skill is maintained here                                 |
+| Artefact                    | Created when                           | Removed / closed when                                            |
+| --------------------------- | -------------------------------------- | ---------------------------------------------------------------- |
+| `DOC-MAP.md`                | the structure is first agreed          | never - revised when an artefact is added, removed or repurposed |
+| `README.md`                 | project starts                         | never                                                            |
+| `AGENTS.md`                 | agents began working in the repository | never                                                            |
+| `docs/spec.md`              | behaviour is decided                   | never - edited forever                                           |
+| `docs/decisions/*.md`       | a choice a newcomer would question     | deprecated or deleted, with the owner's permission               |
+| `CHANGELOG.md` entry        | with each user-visible change          | never                                                            |
+| `docs/plan/README.md` entry | idea occurs - one paragraph, no design | **deleted** when done, not struck through                        |
+| `docs/research/*.md`        | a question is investigated             | never - confidence gets revised                                  |
+| `docs/testing.md`           | the second test approach appears       | never                                                            |
+| `docs/plan/*.md`            | work begins on an entry                | work completes                                                   |
+| `docs/howto/*.md`           | a procedure recurs                     | when automated away or obsolete                                  |
+| `skills/`                   | the first skill is written here        | when no skill is maintained here                                 |
 
 ## Flow
 
@@ -140,7 +138,7 @@ says where its facts go meanwhile, so that an agent holding one does not invent 
 - **An issue tracker**, until the backlog outgrows a file - roughly 20-30 open items.
 - **Community health files** - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` - until people
   other than the owner contribute regularly.
-- **`RELEASING.md`**, until there are releases, and **runbooks**, unless this is a deployed service.
+- **`RELEASING.md`** and a **runbook file** - a release procedure or runbook is a how-to.
 - **Tutorials and an FAQ** - both go stale fast. Write a how-to instead, and file each answer where
   the table above says.
 

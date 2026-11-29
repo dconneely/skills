@@ -64,7 +64,7 @@ repos:
 
   # doc-kit's checks, pinned to the release ADR-0001 names (ADOPTING.md)
   - repo: https://github.com/dconneely/doc-kit
-    rev: fd3f4e1962f9bfd965712d4f478ea50e8235bfa4 # frozen: v0.13.0
+    rev: 506b5414bf203283eeaed59ca53c679a9fc7eacc # frozen: v0.14.2
     hooks:
       - id: doc-kit-check
       - id: lowercase-adr-status
