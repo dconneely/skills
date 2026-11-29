@@ -19,8 +19,6 @@ for tool in dirname basename mktemp rm find xargs grep head sed awk sh tr readli
     printf '#!/bin/sh\nexec "%s" "$@"\n' "$(command -v "$tool")" > "$tools/$tool"
     chmod +x "$tools/$tool"
 done
-printf '#!/bin/sh\nexit 0\n' > "$tools/shellcheck"
-chmod +x "$tools/shellcheck"
 run_review() {
     PATH="$tools" INTERNAL_MARKERS_REGEX="${test_markers:-}" SKILL_REVIEW_CONFIG='' \
         /bin/sh "$review" "$fixture" > "$tmp/review.log" 2>&1
@@ -136,5 +134,15 @@ else
     check "skill review: Markdown outside references/ and templates/ still fails" true
 fi
 rm -r "$fixture/notes"
+
+# A script without a shebang or the executable bit, which MSYS2 also reports
+# as not executable (verified on Windows).
+mkdir -p "$fixture/scripts"
+printf 'print(1)\n' > "$fixture/scripts/tool.py"
+printf 'Run [tool](scripts/tool.py).\n' >> "$fixture/SKILL.md"
+chmod -x "$fixture/scripts/tool.py"
+check "skill review: script without the executable bit fails" review_fails_with 'NOT executable'
+rm -r "$fixture/scripts"
+cp "$tmp/SKILL.md.good" "$fixture/SKILL.md"
 
 unit_finish

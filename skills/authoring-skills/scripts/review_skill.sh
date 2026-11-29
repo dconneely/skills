@@ -1,6 +1,6 @@
 #!/bin/sh
-# Run the automated review checks on an agent skill directory. Markdown lint
-# is the repository's job (see SKILL.md's review steps).
+# Run the automated review checks on an agent skill directory. Linting its
+# Markdown and scripts is the repository's job (see SKILL.md's review steps).
 set -eu
 
 if [ -n "${SKILL_REVIEW_CONFIG:-}" ]; then
@@ -462,9 +462,9 @@ check_agent_risks() {
 echo "=== Linting skill: $skill_name ==="
 check_frontmatter
 
-# Markdown is linted by the repository's own linter, as SKILL.md's review
-# steps say, so that a skill is held to the same rules as everything else
-# there.
+# Markdown and scripts are linted by the repository's own linters, as
+# SKILL.md's review steps say, so that a skill is held to the same rules as
+# everything else there.
 collect_authored_markdown > "$markdown_file_list"
 
 # CSpell - spell-check authored Markdown with the skill-specific dictionary
@@ -479,14 +479,8 @@ fi
 echo "--- Markdown ownership ---"
 report_ambiguous_reference_markdown
 
-# ShellCheck
-if find "$skill_dir" -maxdepth 3 -name "*.sh" -type f | grep -q .; then
-    echo "--- ShellCheck ---"
-    # shellcheck disable=SC2016
-    find "$skill_dir" -maxdepth 3 -name "*.sh" -type f -print0 | xargs -0 shellcheck -x || failed=1
-fi
-
-# Executable bit check
+# Every script in scripts/ is run directly, so each needs the executable bit,
+# shebang or not. Linting the scripts is the repository's job, like Markdown.
 if [ -d "$skill_dir/scripts" ]; then
     echo "--- Executable bit ---"
     non_exec=$(find_scripts "$skill_dir/scripts" \
@@ -494,17 +488,6 @@ if [ -d "$skill_dir/scripts" ]; then
     if [ -n "$non_exec" ]; then
         printf '  NOT executable:\n%s\n' "$non_exec"
         failed=1
-    fi
-fi
-
-# Ruff (Python)
-if find "$skill_dir" -maxdepth 3 -name "*.py" -type f | grep -q .; then
-    if command -v ruff >/dev/null 2>&1; then
-        echo "--- ruff ---"
-        find "$skill_dir" -maxdepth 3 -name "*.py" -type f -print0 |
-            xargs -0 ruff check --no-cache || failed=1
-    else
-        echo "  ruff not installed; Python checks skipped."
     fi
 fi
 

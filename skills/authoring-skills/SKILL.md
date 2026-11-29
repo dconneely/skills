@@ -24,8 +24,7 @@ report-first mode. One set of rules serves both, so a skill created here passes 
 ## Prerequisites
 
 - Access to the target skills directory.
-- `shellcheck` available in `PATH`.
-- Optional: `cspell` and `ruff` for additional checks.
+- Optional: `cspell` for spelling checks.
 - Private marker checks: set `INTERNAL_MARKERS_REGEX` in the environment or copy
   `templates/config.template.sh` to a local file and pass its path through `SKILL_REVIEW_CONFIG`.
   Never publish populated local configuration.
@@ -101,17 +100,17 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 4. Add `scripts/`, `references/`, `assets/`, `templates/` or `config.sh` only as the
    [collection rules](#files-and-layout) allow.
 5. Review the new skill with the steps below and fix the findings. Done when `review_skill.sh` and
-   the Markdown linter pass and the review checklist raises no P0 or P1 finding.
+   the linters pass and the review checklist raises no P0 or P1 finding.
 6. If behavioural evaluation is useful, agree a small test set with the user (see
    [Evaluating Behaviour](#evaluating-behaviour)); do not start agent runs automatically.
 
 ## Reviewing a Skill
 
 1. Run `sh scripts/review_skill.sh <skill-directory>`.
-2. Lint the skill's authored Markdown as the `formatting-markdown` skill describes: with the
-   repository's hooks or linter configuration, or that skill's fallback where the repository has
-   none.
-3. Note the failures and warnings from both.
+2. Lint the skill with the repository's hooks or linters. Where the repository has none, lint its
+   authored Markdown with the `formatting-markdown` skill's fallback, its shell scripts with
+   ShellCheck and its Python scripts with Ruff.
+3. Note the failures and warnings from both steps.
 4. Classify Markdown ownership before applying style findings. For a reference without frontmatter,
    show its path and a concise content hint, then ask whether it is authored or vendored. If the
    user confirms it is authored, add `ownership: authored` frontmatter before linting it.
@@ -119,8 +118,8 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
    [review checklist](references/review-checklist.md).
 6. Report the findings in the checklist's shape, most severe first, then stop and wait for user
    approval before changing files.
-7. If asked to fix, apply targeted edits and re-run `review_skill.sh` and the Markdown linter. Done
-   when both pass and each fixed finding's check succeeds.
+7. If asked to fix, apply targeted edits and re-run `review_skill.sh` and the linters. Done when
+   they pass and each fixed finding's check succeeds.
 
 ## Evaluating Behaviour
 
@@ -140,12 +139,12 @@ contact live services merely to complete a baseline review.
 
 ## Troubleshooting
 
-| Issue                        | Solution                                                                                 |
-| ---------------------------- | ---------------------------------------------------------------------------------------- |
-| `shellcheck` not found       | Report it, and ask the user before installing it                                         |
-| `cspell` or `ruff` not found | Treat as optional and continue baseline review                                           |
-| Review output is noisy       | Prioritise failed checks, then high-confidence manual findings                           |
-| Config template is flagged   | Check `templates/config.template.sh` exists, values are blank, and comments explain each |
+| Issue                                    | Solution                                                                                 |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------- |
+| No hooks, and ShellCheck or Ruff missing | Report it, and ask the user before installing either                                     |
+| `cspell` not found                       | Treat as optional and continue baseline review                                           |
+| Review output is noisy                   | Prioritise failed checks, then high-confidence manual findings                           |
+| Config template is flagged               | Check `templates/config.template.sh` exists, values are blank, and comments explain each |
 
 ## Available Tools
 
@@ -156,7 +155,7 @@ Run automated review checks for one skill directory.
 - **Command**: `sh <SKILL_DIR>/scripts/review_skill.sh`
 - **Usage**: `sh review_skill.sh <skill-directory>`
 - **Example**: `sh review_skill.sh <TARGET_SKILL_DIR>`
-- **Checks**: frontmatter fields and limits, spelling, ShellCheck and Ruff, layout, broken links and
+- **Checks**: frontmatter fields and limits, spelling, executable scripts, layout, broken links and
   unclosed code fences, unreferenced bundled files, symbolic links out of the skill, load-time
   commands, collectable test files, and heuristic scans for private data. A pass does not replace
   the manual checklist.
