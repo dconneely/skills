@@ -6,3 +6,8 @@ Entries describe effects users can see, under `Added`, `Changed`, `Deprecated`, 
 or `Security` - never internal refactors.
 
 ## Unreleased
+
+### Added
+
+- `collaborating-with-other-agents`, a skill for a lead-developer/lead-reviewer protocol with
+  model-and-repository identities, Herdr transport, untrusted review input and reasoned pushback.
