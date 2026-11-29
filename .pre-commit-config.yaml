@@ -1,0 +1,153 @@
+# Run by prek, which reads only this name, not `.yml`. Every tool comes from a
+# pinned hook repository except the local hooks' gitleaks, actionlint and
+# pinact, which need to be on PATH (docs/testing.md).
+#
+# `prek install` sets up the pre-commit and commit-msg hooks.
+# default_stages keeps the rest out of commit-msg.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: builtin
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      # Checks only: .gitattributes decides each file's line endings
+      - id: mixed-line-ending
+        args: [--fix=no]
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      # Windows and macOS checkouts are case-insensitive
+      - id: check-case-conflict
+      - id: check-added-large-files
+      # A missing executable bit only shows on macOS and Linux
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: detect-private-key
+
+  # The owner's shared hooks. The Markdown hooks carry their own Prettier and
+  # markdownlint config, so this repository has none, and a skill's Markdown is
+  # held to the same rules as the rest. lint-commit-msg applies commitlint's
+  # Conventional Commits rules unchanged.
+  #
+  # check-pii's skips are the owner's name and handle where they belong: the
+  # root licence's copyright line, decision records' decision-makers, and links
+  # to doc-kit. check-pii-files and check-pii-history run only by hand:
+  # `prek run --stage manual check-pii-files --all-files`, and the same for
+  # check-pii-history with no files, after adding a pattern.
+  - repo: https://github.com/dconneely/hooks
+    rev: e9bbf7281329b0bc3d8a3ee3864b932d1f7c2cc4 # frozen: v0.3.0
+    hooks:
+      - id: lint-commit-msg
+      # Before lint-markdown, which can't fix long lines
+      - id: format-markdown
+      - id: lint-markdown
+      # ShellCheck trusts the shebang, so this catches Bash under #!/bin/sh
+      - id: sh-scripts-are-posix
+      - &check-pii
+        id: check-pii
+        args:
+          - --skip-line
+          - 'LICENCE:^Copyright \(c\) [0-9]{4} [A-Z][a-z]+ [A-Z][a-z]+$'
+          - --skip-line
+          - 'docs/decisions/[^/]+\.md:^decision-makers:'
+          - --skip-line
+          - 'docs/.+\.md:github\.com/[a-z]+/doc-kit([^a-z-]|$)'
+      - <<: *check-pii
+        id: check-pii-msg
+      - <<: *check-pii
+        id: check-pii-files
+      - <<: *check-pii
+        id: check-pii-history
+
+  # doc-kit's checks, pinned to the release ADR-0001 names (ADOPTING.md)
+  - repo: https://github.com/dconneely/doc-kit
+    rev: fd3f4e1962f9bfd965712d4f478ea50e8235bfa4 # frozen: v0.13.0
+    hooks:
+      - id: doc-kit-check
+      - id: lowercase-adr-status
+      - id: no-nygard-status-section
+      - id: no-template-banner
+
+  # A PyPI wheel that bundles the ShellCheck binary, rather than ShellCheck's
+  # own hook, which runs it in Docker. Every shell script here is POSIX sh,
+  # including the sourced ones without a shebang. -x follows sourced files,
+  # which needs a `# shellcheck source=` directive where it can't resolve the
+  # path; --severity=warning drops info-level noise.
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: 745eface02aef23e168a8afb6b5737818efbea95 # frozen: v0.11.0.1
+    hooks:
+      - id: shellcheck
+        args: [-x, --shell=sh, --severity=warning]
+
+  # Settings in ruff.toml. Lint only: the skills' scripts are not formatted
+  # by Ruff. --no-cache leaves no .ruff_cache.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--no-cache]
+
+  # Each suite runs when its skill, its test or the shared test helpers
+  # change. The install suite also checks every tracked skill file, so any
+  # change under skills/ runs it.
+  - repo: local
+    hooks:
+      - id: test-install
+        name: Installer tests
+        language: system
+        entry: sh test/install.sh
+        pass_filenames: false
+        files: ^(install\.sh|installer/|skills/|test/(install|common)\.sh$)
+
+      - id: test-authoring-skills
+        name: Skill review script tests
+        language: system
+        entry: sh test/authoring-skills.sh
+        pass_filenames: false
+        files: ^(skills/authoring-skills/|test/(authoring-skills|common)\.sh$)
+
+      - id: test-writing-ste
+        name: STE structural checker regression tests
+        language: system
+        entry: sh test/writing-ste.sh
+        pass_filenames: false
+        files: ^(skills/writing-ste/|test/(writing-ste|common)\.sh$)
+
+      - id: test-writing-documentation
+        name: Prose checker regression tests
+        language: system
+        entry: sh test/writing-documentation.sh
+        pass_filenames: false
+        files: ^(skills/writing-documentation/|test/(writing-documentation|common)\.sh$)
+
+      - id: test-securing-by-design
+        name: Threat model validator regression tests
+        language: system
+        entry: sh test/securing-by-design.sh
+        pass_filenames: false
+        files: ^(skills/securing-by-design/|test/(securing-by-design|common)\.sh$)
+
+      - id: pinact
+        name: pinact (actions pinned to commit SHAs)
+        description: --no-api checks the SHA's shape, not its version comment.
+        language: system
+        entry: pinact run --fix=false --no-api
+        files: ^\.github/workflows/[^/]+\.ya?ml$
+
+      - id: actionlint
+        name: actionlint (GitHub Actions workflows)
+        description: checks the workflows, including ShellCheck on each
+          `run:` step where ShellCheck is on PATH.
+        language: system
+        entry: actionlint
+        files: ^\.github/workflows/[^/]+\.ya?ml$
+
+      - id: gitleaks
+        name: Gitleaks (secret scanning)
+        description: the staged changes.
+        language: system
+        entry: gitleaks git --pre-commit --staged --redact -v
+        pass_filenames: false

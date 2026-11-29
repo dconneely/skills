@@ -1,0 +1,24 @@
+# Keeps the workflows' actions up to date. Dependabot understands SHA pins
+# with a version comment (`@<sha> # v7.0.1`, as pinact writes them) and
+# updates both. The hook repositories in .pre-commit-config.yaml are
+# updated by hand with `prek update --freeze --cooldown-days 7`, since
+# Dependabot doesn't read that file.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: thursday
+      time: "20:06"
+    # Leave new releases a week to settle (or be pulled) before proposing
+    # them, like pinact's --min-age
+    cooldown:
+      default-days: 7
+    # One pull request for all the actions, not one each
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: ci

@@ -57,6 +57,11 @@ quoted text: third-party material kept as copied, the title of a cited work, and
 defines keep their own spelling. Be terse: say it once, plainly, without filler. Name tools as their
 own projects write them.
 
+## Before committing
+
+Install the hooks on every machine commits are made from (`docs/testing.md`, "Running them"); CI's
+Lint job repeats them. Once the owner has pushed, check CI, and fix a failure before anything else.
+
 ## Commit messages
 
 The first line follows Conventional Commits, `type: summary` or `type(scope): summary`, with the

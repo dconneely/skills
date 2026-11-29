@@ -1,0 +1,4 @@
+# Ruff lints the skills' Python scripts (see the ruff-check hook in
+# .pre-commit-config.yaml), with its default rules.
+# Keep in sync with README.md, which says the scripts need Python 3.9.
+target-version = "py39"

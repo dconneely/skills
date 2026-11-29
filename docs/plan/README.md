@@ -10,14 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Test and check the repository
-
-**Type:** debt - **Importance:** high - **Effort:** medium
-
-`test/test.sh` runs every suite, but only by hand. Add the `.pre-commit-config.yaml` hooks (the
-owner's shared hooks and doc-kit's, pinned, and the per-skill test hooks) and CI on Ubuntu, macOS
-and Windows.
-
 ## Check spelling with typos instead of CSpell
 
 **Type:** debt - **Importance:** medium - **Effort:** low
