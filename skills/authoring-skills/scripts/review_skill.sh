@@ -469,10 +469,19 @@ collect_authored_markdown > "$markdown_file_list"
 
 # typos flags known misspellings in authored Markdown, with the repository's
 # typos configuration where it has one; --force-exclude applies that
-# configuration's exclusions to the files named here too.
+# configuration's exclusions to the files named here too. It matches them
+# against the paths as given, so an absolute path escapes an exclusion
+# (verified on Windows): run it from the repository's root, with paths
+# relative to it.
 if [ -s "$markdown_file_list" ] && command -v typos >/dev/null 2>&1; then
     echo "--- typos ---"
-    xargs -0 typos --force-exclude < "$markdown_file_list" || failed=1
+    spell_root=$(cd "$skill_dir" && cdup=$(git rev-parse --show-cdup 2>/dev/null) &&
+        cd "./$cdup" && pwd -P) || spell_root=$skill_dir
+    (
+        cd "$spell_root"
+        xargs -0 sh -c 'for f do printf "%s\0" "${f#"$0"/}"; done' "$spell_root" \
+            < "$markdown_file_list" | xargs -0 typos --force-exclude
+    ) || failed=1
 elif [ -s "$markdown_file_list" ]; then
     echo "  typos not installed; spelling checks skipped."
 fi

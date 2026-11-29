@@ -39,8 +39,10 @@ printf '#!/bin/sh\nprintf "%%s\\n" "$@" > "$SPELL_ARGS"\nexit "$SPELL_STATUS"\n'
 chmod +x "$tools/typos"
 export SPELL_ARGS="$tmp/spell-args" SPELL_STATUS=0
 check "skill review: installed spelling tool succeeds" review_passes
-check "skill review: authored Markdown passed to the spelling check" \
-    grep -q '/SKILL\.md$' "$SPELL_ARGS"
+# Relative, since typos matches its exclusions against the paths as given;
+# the fixture is outside any repository, so relative to the skill.
+check "skill review: authored Markdown passed to the spelling check by relative path" \
+    grep -qx 'SKILL\.md' "$SPELL_ARGS"
 check "skill review: the repository's exclusions apply to the named files" \
     grep -qx -- --force-exclude "$SPELL_ARGS"
 SPELL_STATUS=1
