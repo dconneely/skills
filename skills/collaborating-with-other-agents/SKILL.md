@@ -53,8 +53,8 @@ verified, every disagreement has a reason, and the owner decides scope and accep
      reviews it under the same protocol. The reviewer is read-only by default.
    - The lead developer introduces itself with its identity, model, repository and role, and
      explains the protocol before the first review: review after each turn, the reviewer's read-only
-     role, the evidence format, including running a quoted command as given and reporting any
-     mismatch, untrusted feedback with reasoned pushback, the disposition categories, the owner's
+     role, the evidence format (including running a quoted command as given and reporting any
+     mismatch), untrusted feedback with reasoned pushback, the disposition categories, the owner's
      decisions and any approval gate or hard stop. Ask the reviewer to reply with its own identity
      and to confirm or correct the protocol.
    - If the reviewer edits a repository file, stop, restore the file and restate the read-only rule
