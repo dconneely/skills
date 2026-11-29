@@ -51,8 +51,8 @@ failure modes that the skill's structural checker (`scripts/ste_check.py`) canno
 ## Evidence
 
 - **Date:** 2026-11-22
-- **Skill revision:** `5eef5b2` (`skills/writing-ste/`, prior to moving `regression-review.md` and
-  `regression_input.txt` into this note)
+- **Skill revision:** `skills/writing-ste/` before `regression-review.md` and `regression_input.txt`
+  moved into this note
 - **Tools:** `claude` 2.1.330 (`--model haiku`, resolved to `claude-haiku-5-5`), `agy` 1.5.14
   (`gemini-3.8-flash-medium`), `scripts/ste_check.py`
 - **Active user-level instruction hashes:** `~/.gemini/GEMINI.md` and `~/.agents/AGENTS.md` SHA-256

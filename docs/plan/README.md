@@ -37,9 +37,10 @@ Review-mode (7 sanitised `zizmor` v1.32.0 workflows) and isolated edit-mode (`E1
 both `agy` `gemini-3.8-flash-medium` and `claude` `claude-haiku-5-5`, confirming the `verifying.md`
 fix) evaluations are recorded in
 `docs/research/0003-what-evaluations-show-for-securing-github-actions.md`. Remaining work: record
-the two October 2026 Gradle repository runs (`eca52a5` then `986c2dc`, and `4eee768` then `165a58d`,
-including the Windows `setup-gradle` basic cache-provider failure where the cache stopped saving
-until the Gradle daemon stopped) and run a trigger-discovery prompt set.
+the two October 2026 runs on Gradle repositories, each a workflow hardening and a follow-up: in
+play-eightbit, the Windows `setup-gradle` basic cache provider stopped saving until a follow-up
+stopped the Gradle daemon; in play-bazlang, the follow-up moved Dependabot's schedule. Also run a
+trigger-discovery prompt set.
 
 ## Test writing-ste
 

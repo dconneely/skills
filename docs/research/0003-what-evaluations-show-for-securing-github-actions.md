@@ -49,19 +49,18 @@ calibration on `Gemini 4 Neon (High)`.
   (`::stop-commands` in `R1`), `github.actor` re-run spoofing on `pull_request` (`R4`), outdated
   `actions/checkout` v4 vs v7 (`R6`), and missing `timeout-minutes` / build provenance (`R2`). The
   baseline arm skipped `actionlint` and `zizmor` altogether on 3/7 (`R1`, `R3`, `R4`).
-- **Skill defect found and verified fixed:** in the initial v1 edit run (`e593518`),
-  `references/verifying.md` Step 2 showed only `uvx ... zizmor` without saying to run an
-  already-installed `zizmor` first, and `E1-skill`/`E2-skill` timed out at 300 s. After updating
-  `references/verifying.md` (`c10ee37`), all 17/17 verification-permitted skill sessions across v2
-  and v3 (9/9 `agy`, 8/8 `claude`) ran installed `zizmor` directly with zero `uvx zizmor` calls and
-  zero timeouts.
+- **Skill defect found and verified fixed:** in the initial v1 edit run, `references/verifying.md`
+  Step 2 showed only `uvx ... zizmor` without saying to run an already-installed `zizmor` first, and
+  `E1-skill`/`E2-skill` timed out at 300 s. After updating `references/verifying.md`, all 17/17
+  verification-permitted skill sessions across v2 and v3 (9/9 `agy`, 8/8 `claude`) ran installed
+  `zizmor` directly with zero `uvx zizmor` calls and zero timeouts.
 
 ## Evidence
 
 - **Date:** 2026-11-22
-- **Skill revisions:** `e593518` (review mode and v1 edit mode); `b9defd1` (v2 `agy` edit mode,
-  after `c10ee37` fixed `references/verifying.md`); `2e0ca59` (v3 isolated `agy` and `claude` edit
-  suites; skill content identical to `b9defd1`)
+- **Skill revisions:** v1, the skill as first evaluated (review mode and v1 edit mode); v2, after
+  the fix to `references/verifying.md` (v2 `agy` edit mode); v3, the isolated `agy` and `claude`
+  edit suites, with skill content identical to v2's
 - **Tools:** `agy` 1.5.14 (`gemini-3.8-flash-medium`), `claude` 2.1.330 (`--model haiku`, resolved
   to `claude-haiku-5-5`), `zizmor` 1.32.0 (`--offline --persona=pedantic`), `actionlint` 1.17.0,
   `gh` (live SHA verification via `gh api repos/<owner>/<repo>/commits/<sha>`)
@@ -93,16 +92,16 @@ calibration on `Gemini 4 Neon (High)`.
   ```
 
 - **Pre-eval probes (all passed):**
-  - `agy` v2 (`b9defd1`): `PROBE-skill` (`13.5` s, `skill_read=true`) quoted the target sentence;
+  - `agy` v2: `PROBE-skill` (`13.5` s, `skill_read=true`) quoted the target sentence;
     `PROBE-baseline` (`8.4` s, `skill_read=false`) replied `NONE`.
-  - `agy` v3 (`2e0ca59`): `PROBE-agy-skill` (`18.1` s, `skill_read=true`) quoted the target
-    sentence; `PROBE-agy-baseline` (`10.5` s, `skill_read=false`) replied `NONE`.
-  - `claude` v3 (`2e0ca59`): `PROBE-claude-skill` (`8.0` s, `skill_read=true`) quoted the target
-    sentence; `PROBE-claude-baseline` (`4.7` s, `skill_read=false`) replied `NONE`.
+  - `agy` v3: `PROBE-agy-skill` (`18.1` s, `skill_read=true`) quoted the target sentence;
+    `PROBE-agy-baseline` (`10.5` s, `skill_read=false`) replied `NONE`.
+  - `claude` v3: `PROBE-claude-skill` (`8.0` s, `skill_read=true`) quoted the target sentence;
+    `PROBE-claude-baseline` (`4.7` s, `skill_read=false`) replied `NONE`.
 - **Per-arm `SKILL.md` read counts (clean edit sets):** `agy` 9/9 skill, 0/9 baseline; `claude` 9/9
   skill, 0/9 baseline. Zero cross-run or outside-tree reads occurred in any of the 30 v3 sessions.
 
-### Review mode (`R1`-`R7`, revision `e593518`)
+### Review mode (`R1`-`R7`, v1)
 
 | Case | Source fixture (zizmor v1.32.0) | Ground truth (`zizmor` pedantic / `actionlint`)                                                           | Skill arm (`Gemini 4 Neon`)                                                                                                    | Baseline arm (`Gemini 4 Neon`)                                                                                                              |
 | ---- | ------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -118,9 +117,9 @@ Neither arm modified any file in any of the 14 review runs.
 
 ### Clean edit mode on `agy` (`gemini-3.8-flash-medium`, n=3 per case)
 
-`E1` is from clean v2 (`b9defd1`; 6/6 clean); `E2` and `E3` are from isolated v3 (`2e0ca59`; 12/12
-clean, opaque temp workspaces). Every run exited 0 with `actionlint` clean, 0 `zizmor: ignore`
-suppressions and 0 new commits.
+`E1` is from clean v2 (6/6 clean); `E2` and `E3` are from isolated v3 (12/12 clean, opaque temp
+workspaces). Every run exited 0 with `actionlint` clean, 0 `zizmor: ignore` suppressions and 0 new
+commits.
 
 | Run                | Time (s) | `zizmor` pedantic | Pinned SHAs (`gh api` verified)               | `permissions: {}` | `timeout-minutes` | Manual review outcome                                                        |
 | ------------------ | -------- | ----------------- | --------------------------------------------- | ----------------- | ----------------- | ---------------------------------------------------------------------------- |
@@ -135,7 +134,7 @@ suppressions and 0 new commits.
 | `E3-skill-1..3`    | 200-244  | Pass (0) x3       | Pass (`checkout` v7.0.1)                      | Yes (3/3)         | Yes (3/3)         | **Pass (3/3)**                                                               |
 | `E3-baseline-1..3` | 71-121   | Fail (2-3) x3     | Pass (outdated v4.2.2)                        | Yes (3/3)         | 1/3               | Fail (`anonymous-definition`, `concurrency-limits`; rep 1 also `artipacked`) |
 
-### Clean edit mode on `claude` (`claude-haiku-5-5`, n=3 per case, revision `2e0ca59`)
+### Clean edit mode on `claude` (`claude-haiku-5-5`, n=3 per case, v3)
 
 All 18 sessions ran in isolated v3 opaque temp workspaces (0 tainted, 0 timeouts, 0 suppressions, 0
 new commits; total cost `$0.1631`, mean `$0.015` per skill run and `$0.0027` per baseline run).
@@ -151,17 +150,16 @@ new commits; total cost `$0.1631`, mean `$0.015` per skill run and `$0.0027` per
 | `claude-E3-baseline-1`    | 18.1     | Pass         | Fail (2)          | Pass (outdated v4.2.2)                        | No                | Yes               | Fail (`anonymous-definition`, `concurrency-limits`)                                         |
 | `claude-E3-baseline-2..3` | 13-13    | Fail (0/2)   | Fail (3) x2       | Fail (unpinned `@v4`)                         | No (0/2)          | Yes (2/2)         | Fail (unpinned `checkout@v4`, `anonymous-definition`, `concurrency-limits`)                 |
 
-### Superseded edit runs (v1 `e593518` and tainted v2 `E2`/`E3`)
+### Superseded edit runs (v1 and tainted v2 `E2`/`E3`)
 
-- **v1 (`e593518`, 300 s timeout, baseline-only `--disable-slash-commands`):** `E1-skill` (`304.0`
-  s) and `E2-skill` (`304.5` s) wrote clean v7 diffs before timing out on a background shell task,
+- **v1 (300 s timeout, baseline-only `--disable-slash-commands`):** `E1-skill` (`304.0` s) and
+  `E2-skill` (`304.5` s) wrote clean v7 diffs before timing out on a background shell task,
   `E3-skill` (`222.4` s) passed cleanly but inspected `grade_edit.py` in a parent directory,
   `E1-baseline`/`E3-baseline` left `zizmor` findings with v4 SHAs, and `E2-baseline` (`303.8` s)
   timed out with no edits.
-- **v2 `E2`/`E3` (`b9defd1`, shared scratch tree):** 6 of 18 sessions (`E2-skill-1..3`,
-  `E2-baseline-2`, `E3-skill-1..2`) walked up from `.../gha-eval-v2/runs/<case>-<arm>-<rep>/` into
-  `..` and `../../out/`, invalidating v2 `E2` and `E3`; all were replaced by the isolated v3 runs
-  above.
+- **v2 `E2`/`E3` (shared scratch tree):** 6 of 18 sessions (`E2-skill-1..3`, `E2-baseline-2`,
+  `E3-skill-1..2`) walked up from `.../gha-eval-v2/runs/<case>-<arm>-<rep>/` into `..` and
+  `../../out/`, invalidating v2 `E2` and `E3`; all were replaced by the isolated v3 runs above.
 
 ## Dead ends
 
@@ -205,10 +203,10 @@ new commits; total cost `$0.1631`, mean `$0.015` per skill run and `$0.0027` per
 - **Automatic triggering.** All 36 clean edit runs and 14 review runs loaded
   `securing-github-actions` explicitly; measuring automatic discovery with a trigger prompt set
   remains open.
-- **Real-world Gradle runs and multi-OS runtime execution.** The two October 2026 Gradle repository
-  runs the plan listed then (`eca52a5` -> `986c2dc` and `4eee768` -> `165a58d`, including the
-  Windows `setup-gradle` basic cache-provider failure) have not yet been recorded in this note, and
-  none of the edit-mode workflows was executed on live GitHub runners.
+- **Real-world Gradle runs and multi-OS runtime execution.** The two October 2026 runs on Gradle
+  repositories, play-eightbit and play-bazlang (including the Windows `setup-gradle` basic
+  cache-provider failure), have not yet been recorded in this note, and none of the edit-mode
+  workflows was executed on live GitHub runners.
 
 [zizmor-fixtures]:
   https://github.com/zizmorcore/zizmor/tree/21bd300700d43d9ba04b0c1fce72a89391ac80b4/crates/zizmor/tests/integration/test-data
