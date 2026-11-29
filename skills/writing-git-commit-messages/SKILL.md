@@ -47,9 +47,9 @@ Follow the [commit message shape](#commit-message-shape), and:
 3. Explain rationale and constraints in the body rather than restating the diff.
 4. Refer to another commit by what it changed, and to a release by its tag or version number, not by
    commit ID; remove a reference the reader does not need. An ID tells the reader nothing without a
-   lookup, changes when history is rewritten, and never reaches the reader for a commit amended
-   before it was pushed. A message Git generates, such as a revert's "This reverts commit ...",
-   keeps its ID.
+   lookup and is lost when history is rewritten; a commit amended before it was pushed never reaches
+   the reader at all. A message Git generates, such as a revert's "This reverts commit ...", keeps
+   its ID.
 
 For breaking changes, mixed changes or repositories without issue identifiers, consult
 [message examples](references/message-examples.md). The type list and issue-ID scope below are this

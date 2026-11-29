@@ -74,9 +74,9 @@ background.
 
 Refer to a commit by what it changed, and to a release by its tag or version number, not by commit
 ID; remove a reference the reader does not need. An ID tells the reader nothing without a lookup,
-changes when history is rewritten, and never reaches the reader for a commit amended before it was
-pushed. Keep an ID only where it is the mechanism, such as a dependency pinned to a commit or a
-provenance URL pinned to an upstream commit.
+and is lost when history is rewritten; a commit amended before it was pushed never reaches the
+reader at all. Keep an ID only where it is the mechanism, such as a dependency pinned to a commit or
+a provenance URL pinned to an upstream commit.
 
 State verified facts plainly. Before qualifying or cutting a sentence, name the fact in it that is
 false or unverified; if there is none, leave it as written. Do not add how narrow the evidence was

@@ -169,11 +169,12 @@ General evaluation design principles live in
 6. **Record the findings in a research note.**
 
    Copy `docs/research/0000-template.md` to the next free `docs/research/NNNN-<question>.md` (or
-   update the skill's existing note in place). In `Evidence`, record the date, the skill revision
-   described by what it contains rather than by commit ID (label revisions v1, v2 and so on when
-   several were evaluated), agent CLI and version, model, exact flags, timeout, pre-eval probe
-   result, per-arm `SKILL.md` read counts, fixture source and pinned SHA, and per-case results for
-   both arms. Put setup pitfalls, invalid runs and misleading results in `Dead ends`.
+   update the skill's existing note in place). In `Evidence`, record the date, the skill revision,
+   described so a reader can tell it apart rather than by commit ID: by a label (v1, v2 and so on
+   when several were evaluated) and the change that produced it, agent CLI and version, model, exact
+   flags, timeout, pre-eval probe result, per-arm `SKILL.md` read counts, fixture source and pinned
+   SHA, and per-case results for both arms. Put setup pitfalls, invalid runs and misleading results
+   in `Dead ends`.
 
 ## Verification
 
