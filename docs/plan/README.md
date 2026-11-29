@@ -14,10 +14,21 @@ or a plan note beside this file.
 
 **Type:** debt - **Importance:** high - **Effort:** medium
 
-The test suites run by hand but nothing runs them automatically. Add a test runner, a check that the
-installed skills keep their scripts executable and their licences, the `.pre-commit-config.yaml`
-hooks (the owner's shared hooks, pinned, and the per-skill test hooks) and CI on Ubuntu, macOS and
-Windows.
+`test/test.sh` runs every suite, but only by hand. Add the `.pre-commit-config.yaml` hooks (the
+owner's shared hooks and doc-kit's, pinned, and the per-skill test hooks) and CI on Ubuntu, macOS
+and Windows.
+
+## Check spelling with typos instead of CSpell
+
+**Type:** debt - **Importance:** medium - **Effort:** low
+
+Each skill carries a `cspell.json` dictionary that only `review_skill.sh` reads, and only where
+CSpell is installed, so the dictionaries mostly go unchecked and are installed with skills that
+never read them. `typos` flags known misspellings rather than every unknown word, so it needs almost
+no dictionary, and it can flag US spellings, which suits the UK English rule. Run it as a hook here,
+with one `_typos.toml` at the root for any exceptions; delete the skills' `cspell.json` files, make
+spelling an optional step in `review_skill.sh` that runs `typos` when it is installed, and drop the
+"Treat CSpell as a quality gate" rule from `authoring-skills`.
 
 ## Publish the repository
 
