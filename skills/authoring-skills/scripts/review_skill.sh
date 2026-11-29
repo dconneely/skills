@@ -1,9 +1,8 @@
 #!/bin/sh
-# Run all automated linting checks on an agent skill directory.
+# Run the automated review checks on an agent skill directory. Markdown lint
+# is the repository's job (see SKILL.md's review steps).
 set -eu
 
-script_dir="$(cd "$(dirname "$0")" && pwd)"
-skill_tool_dir="$(cd "$script_dir/.." && pwd)"
 if [ -n "${SKILL_REVIEW_CONFIG:-}" ]; then
     # shellcheck disable=SC1090
     . "$SKILL_REVIEW_CONFIG"
@@ -463,31 +462,10 @@ check_agent_risks() {
 echo "=== Linting skill: $skill_name ==="
 check_frontmatter
 
-# markdownlint-cli2 - the shared config is the base; markdownlint-cli2 finds a
-# skill's own .markdownlint.json itself and applies it on top. `--` makes it
-# take the paths literally rather than as globs.
+# Markdown is linted by the repository's own linter, as SKILL.md's review
+# steps say, so that a skill is held to the same rules as everything else
+# there.
 collect_authored_markdown > "$markdown_file_list"
-if [ -s "$markdown_file_list" ]; then
-    echo "--- markdownlint ---"
-    # Without an installed markdownlint-cli2, run a pinned one through npx. The version matches
-    # the one the owner's hooks repository pins for its lint-markdown hook (v0.2.1); keep the two
-    # in sync.
-    if command -v markdownlint-cli2 >/dev/null 2>&1; then
-        markdownlint="markdownlint-cli2"
-    elif command -v npx >/dev/null 2>&1; then
-        echo "  markdownlint-cli2 not installed; running markdownlint-cli2@0.24.2 through npx."
-        markdownlint="npx --yes markdownlint-cli2@0.24.2"
-    else
-        markdownlint=""
-        echo "  markdownlint-cli2 and npx not installed; Markdown lint could not run."
-        failed=1
-    fi
-    if [ -n "$markdownlint" ]; then
-        # shellcheck disable=SC2086 # split "npx --yes ..." into its words
-        xargs -0 $markdownlint --config "$skill_tool_dir/assets/.markdownlint.json" -- \
-            < "$markdown_file_list" || failed=1
-    fi
-fi
 
 # CSpell - spell-check authored Markdown with the skill-specific dictionary
 if [ -s "$markdown_file_list" ] && command -v cspell >/dev/null 2>&1; then

@@ -19,10 +19,8 @@ for tool in dirname basename mktemp rm find xargs grep head sed awk sh tr readli
     printf '#!/bin/sh\nexec "%s" "$@"\n' "$(command -v "$tool")" > "$tools/$tool"
     chmod +x "$tools/$tool"
 done
-for tool in markdownlint-cli2 shellcheck; do
-    printf '#!/bin/sh\nexit 0\n' > "$tools/$tool"
-    chmod +x "$tools/$tool"
-done
+printf '#!/bin/sh\nexit 0\n' > "$tools/shellcheck"
+chmod +x "$tools/shellcheck"
 run_review() {
     PATH="$tools" INTERNAL_MARKERS_REGEX="${test_markers:-}" SKILL_REVIEW_CONFIG='' \
         /bin/sh "$review" "$fixture" > "$tmp/review.log" 2>&1
@@ -123,7 +121,7 @@ if run_review; then
 else
     check "skill review: installed symlink propagates lint failures" true
 fi
-check "skill review: installed symlink runs Markdown checks" grep -q '^--- markdownlint ---' "$tmp/review.log"
+check "skill review: installed symlink runs Markdown checks" grep -q '^--- cspell ---' "$tmp/review.log"
 SPELL_STATUS=0
 check "skill review: installed symlink passes with successful tools" review_passes
 
@@ -138,22 +136,5 @@ else
     check "skill review: Markdown outside references/ and templates/ still fails" true
 fi
 rm -r "$fixture/notes"
-
-# Without markdownlint-cli2, a pinned one runs through npx; without either, the run fails
-rm "$tools/markdownlint-cli2"
-printf '#!/bin/sh\nprintf "%%s\\n" "$@" > "$NPX_ARGS"\nexit 0\n' > "$tools/npx"
-chmod +x "$tools/npx"
-export NPX_ARGS="$tmp/npx-args"
-check "skill review: npx fallback passes" review_passes
-check "skill review: npx fallback runs the pinned version" \
-    grep -qx 'markdownlint-cli2@0.24.2' "$NPX_ARGS"
-rm "$tools/npx"
-if run_review; then
-    check "skill review: missing markdownlint and npx fails" false
-else
-    check "skill review: missing markdownlint and npx fails" true
-fi
-check "skill review: missing markdownlint and npx is reported" \
-    grep -q 'Markdown lint could not run' "$tmp/review.log"
 
 unit_finish

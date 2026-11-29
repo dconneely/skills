@@ -24,8 +24,6 @@ report-first mode. One set of rules serves both, so a skill created here passes 
 ## Prerequisites
 
 - Access to the target skills directory.
-- `markdownlint-cli2` in `PATH`. Without it, the review downloads a pinned version through `npx`;
-  ask the user before running the review that way.
 - `shellcheck` available in `PATH`.
 - Optional: `cspell` and `ruff` for additional checks.
 - Private marker checks: set `INTERNAL_MARKERS_REGEX` in the environment or copy
@@ -53,8 +51,8 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 - Executable scripts belong in `scripts/`, context documentation in `references/`, static files used
   as-is in `assets/`, and starter code or scaffolds the agent should modify in `templates/`. Add
   each directory only when it has a clear purpose; `templates/` is not a dump folder.
-- `.markdownlint.json` is optional: it overrides the rules it names, on top of the shared
-  `authoring-skills/assets/.markdownlint.json`. Add one only when the skill needs custom rules.
+- No Markdown linter configuration: the collection's Markdown linting covers every skill, and a
+  skill's own `.markdownlint.json` would replace those rules rather than add to them.
 - Optional files only when justified: `README.md`, `config.sh`, `templates/config.template.sh`,
   `scripts/test_skill.sh`.
 - If `config.sh` exists, require `templates/config.template.sh` with blank values, a comment for
@@ -100,26 +98,29 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
    remains.
 3. Add `cspell.json`, and a licence file only if the skill copies or adapts another project's
    material.
-4. Add `.markdownlint.json`, `scripts/`, `references/`, `assets/`, `templates/` or `config.sh` only
-   as the [collection rules](#files-and-layout) allow.
-5. Review the new skill with the steps below and fix the findings. Done when `review_skill.sh`
-   passes and the review checklist raises no P0 or P1 finding.
+4. Add `scripts/`, `references/`, `assets/`, `templates/` or `config.sh` only as the
+   [collection rules](#files-and-layout) allow.
+5. Review the new skill with the steps below and fix the findings. Done when `review_skill.sh` and
+   the Markdown linter pass and the review checklist raises no P0 or P1 finding.
 6. If behavioural evaluation is useful, agree a small test set with the user (see
    [Evaluating Behaviour](#evaluating-behaviour)); do not start agent runs automatically.
 
 ## Reviewing a Skill
 
 1. Run `sh scripts/review_skill.sh <skill-directory>`.
-2. Note its failures and warnings.
-3. Classify Markdown ownership before applying style findings. For a reference without frontmatter,
+2. Lint the skill's authored Markdown as the `formatting-markdown` skill describes: with the
+   repository's hooks or linter configuration, or that skill's fallback where the repository has
+   none.
+3. Note the failures and warnings from both.
+4. Classify Markdown ownership before applying style findings. For a reference without frontmatter,
    show its path and a concise content hint, then ask whether it is authored or vendored. If the
    user confirms it is authored, add `ownership: authored` frontmatter before linting it.
-4. Apply the collection rules above and every section of the
+5. Apply the collection rules above and every section of the
    [review checklist](references/review-checklist.md).
-5. Report the findings in the checklist's shape, most severe first, then stop and wait for user
+6. Report the findings in the checklist's shape, most severe first, then stop and wait for user
    approval before changing files.
-6. If asked to fix, apply targeted edits and re-run `review_skill.sh`. Done when it passes and each
-   fixed finding's check succeeds.
+7. If asked to fix, apply targeted edits and re-run `review_skill.sh` and the Markdown linter. Done
+   when both pass and each fixed finding's check succeeds.
 
 ## Evaluating Behaviour
 
@@ -139,13 +140,12 @@ contact live services merely to complete a baseline review.
 
 ## Troubleshooting
 
-| Issue                         | Solution                                                                                 |
-| ----------------------------- | ---------------------------------------------------------------------------------------- |
-| `markdownlint-cli2` not found | The review downloads a pinned version through `npx`; ask the user before running it      |
-| `shellcheck` not found        | Report it, and ask the user before installing it                                         |
-| `cspell` or `ruff` not found  | Treat as optional and continue baseline review                                           |
-| Review output is noisy        | Prioritise failed checks, then high-confidence manual findings                           |
-| Config template is flagged    | Check `templates/config.template.sh` exists, values are blank, and comments explain each |
+| Issue                        | Solution                                                                                 |
+| ---------------------------- | ---------------------------------------------------------------------------------------- |
+| `shellcheck` not found       | Report it, and ask the user before installing it                                         |
+| `cspell` or `ruff` not found | Treat as optional and continue baseline review                                           |
+| Review output is noisy       | Prioritise failed checks, then high-confidence manual findings                           |
+| Config template is flagged   | Check `templates/config.template.sh` exists, values are blank, and comments explain each |
 
 ## Available Tools
 
@@ -156,10 +156,10 @@ Run automated review checks for one skill directory.
 - **Command**: `sh <SKILL_DIR>/scripts/review_skill.sh`
 - **Usage**: `sh review_skill.sh <skill-directory>`
 - **Example**: `sh review_skill.sh <TARGET_SKILL_DIR>`
-- **Checks**: frontmatter fields and limits, Markdown lint and spelling, ShellCheck and Ruff,
-  layout, broken links and unclosed code fences, unreferenced bundled files, symbolic links out of
-  the skill, load-time commands, collectable test files, and heuristic scans for private data. A
-  pass does not replace the manual checklist.
+- **Checks**: frontmatter fields and limits, spelling, ShellCheck and Ruff, layout, broken links and
+  unclosed code fences, unreferenced bundled files, symbolic links out of the skill, load-time
+  commands, collectable test files, and heuristic scans for private data. A pass does not replace
+  the manual checklist.
 
 ## References
 

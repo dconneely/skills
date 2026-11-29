@@ -10,14 +10,12 @@ echo "Checking prerequisites..."
 
 MISSING=0
 
-for tool in markdownlint-cli2 shellcheck; do
-    if command -v "$tool" >/dev/null 2>&1; then
-        echo "  $tool: $(command -v "$tool")"
-    else
-        echo "  $tool: NOT FOUND"
-        MISSING=1
-    fi
-done
+if command -v shellcheck >/dev/null 2>&1; then
+    echo "  shellcheck: $(command -v shellcheck)"
+else
+    echo "  shellcheck: NOT FOUND"
+    MISSING=1
+fi
 
 for tool in cspell ruff; do
     if command -v "$tool" >/dev/null 2>&1; then
