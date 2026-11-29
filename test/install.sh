@@ -17,6 +17,10 @@ mkdir -p "$cli_bin" "$skill_home"
 install_skills_here() {
     (HOME="$skill_home" PATH="$cli_bin:/usr/bin:/bin" install_skills "$repo_dir")
 }
+# For check, which takes one command. -e alone misses a dangling link, so
+# both use present() from installer/skills.sh.
+is_dangling() { [ -L "$1" ] && [ ! -e "$1" ]; }
+absent() { ! present "$1"; }
 
 # install.sh itself: a mistyped flag installs nothing, and a dry run
 # changes nothing
@@ -42,6 +46,15 @@ check "skills: a failed link stops at the first skill" \
 if HOME="$tmp/failhome2" PATH="$fail_bin:/usr/bin:/bin" sh "$repo_dir/install.sh" \
     > /dev/null 2>&1; then status=0; else status=$?; fi
 check "install.sh: a failed link exits non-zero" [ "$status" -ne 0 ]
+
+# install.sh for real, with MSYS unset so that only install.sh's own export
+# applies: without it, MSYS2's ln -s copies rather than links.
+if (unset MSYS; HOME="$tmp/realhome" PATH="$cli_bin:/usr/bin:/bin" sh "$repo_dir/install.sh") \
+    > /dev/null 2>&1; then status=0; else status=$?; fi
+check "install.sh: an install succeeds" [ "$status" -eq 0 ]
+check "install.sh: installs a link, not a copy" [ -L "$tmp/realhome/.agents/skills/writing-ste" ]
+check "install.sh: the link reaches the skill" \
+    [ "$tmp/realhome/.agents/skills/writing-ste" -ef "$repo_dir/skills/writing-ste" ]
 
 install_skills_here >/dev/null
 check "skills: absent Copilot left alone" [ ! -e "$skill_home/.copilot" ]
@@ -133,12 +146,12 @@ ln -s "$tmp/user-copy" "$skill_home/.agents/skills/formatting-markdown"
 dry_run=1
 install_skills_here >/dev/null
 check "skills: dry run keeps a dangling link in the way" \
-    [ -L "$skill_home/.agents/skills/writing-ste" ] && [ ! -e "$skill_home/.agents/skills/writing-ste" ]
+    is_dangling "$skill_home/.agents/skills/writing-ste"
 dry_run=0
 install_skills_here >/dev/null
 check "skills: dangling link replaced by the skill" \
     [ "$skill_home/.agents/skills/writing-ste" -ef "$repo_dir/skills/writing-ste" ]
-check "skills: dangling link not backed up" [ ! -e "$skill_home/.agents/skills.bak/writing-ste" ]
+check "skills: dangling link not backed up" absent "$skill_home/.agents/skills.bak/writing-ste"
 check "skills: live link elsewhere replaced by the skill" \
     [ "$skill_home/.agents/skills/formatting-markdown" -ef "$repo_dir/skills/formatting-markdown" ]
 check "skills: live link elsewhere backed up" \
@@ -162,7 +175,7 @@ done
 check "skills: no duplicate backup through directory alias" \
     [ ! -e "$skill_home/.claude/skills.bak" ]
 install_skills_here >/dev/null
-for skill in writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
+for skill in authoring-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
     check "skills: repeated $skill install preserves a single backup" \
         [ ! -e "$skill_home/.agents/skills.bak/$skill.1" ]
 done
