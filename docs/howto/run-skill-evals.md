@@ -182,5 +182,4 @@ General evaluation design principles live in
   counted session's tool events or diff access paths outside its own workspace and the target skill
   directory, and per-arm `SKILL.md` read counts are recorded.
 - No fixtures, logs or unintended edits remain inside the repository working tree.
-- `doc-kit-check.sh` (from a local `doc-kit` clone) and `prek run --files ...` pass on the updated
-  docs.
+- `prek run --files ...`, which includes doc-kit's checks, passes on the updated docs.

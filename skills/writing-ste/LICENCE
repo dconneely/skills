@@ -1,7 +1,7 @@
 This skill adapts the meaning-first workflow of nuelcyoung/asd-ste100, version 0.5.0, at commit
 3fe2ccb51b1a98fb8d40aa88ec448575b8439ddb. Its licence is reproduced below unchanged and covers
-this skill, local additions included. No upstream file is copied; the one copied sentence and
-what was adapted are listed in references/provenance.md.
+this skill, local additions included. No upstream file or text is copied into the skill; what
+was adapted is listed in references/provenance.md.
 
 --------------------------------------------------------------------------------
 

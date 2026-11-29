@@ -34,7 +34,7 @@ extend-ignore-re = [
 [files]
 # Third-party material kept as copied keeps its own spelling: the skills'
 # licence files (the root LICENCE is ours), the references copied with a
-# sourceURL, and the CWE data. The cspell.json files go with the switch.
+# sourceURL, and the CWE data.
 extend-exclude = [
   "skills/*/LICENCE",
   "skills/securing-by-design/assets/cwe-*.txt",
