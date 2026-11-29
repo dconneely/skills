@@ -7,10 +7,10 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SKILL_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 echo "Checking optional tools..."
-if command -v cspell >/dev/null 2>&1; then
-    echo "  cspell: $(command -v cspell)"
+if command -v typos >/dev/null 2>&1; then
+    echo "  typos: $(command -v typos)"
 else
-    echo "  cspell: not found - spelling checks will be skipped"
+    echo "  typos: not found - spelling checks will be skipped"
 fi
 
 echo

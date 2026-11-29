@@ -40,7 +40,7 @@ To add a distributable dictionary, first establish the data's source, applicable
 licence and permission covering any third-party material. Preserve attribution and notices, assess
 licence obligations, pin the version and verify entries against the intended standard. Without that
 evidence, keep the dictionary external. The skill's MIT licence covers its adaptation and scripts,
-not ASD's dictionary. `cspell.json` is a spelling aid, not an STE dictionary.
+not ASD's dictionary.
 
 ## Use a local official copy
 

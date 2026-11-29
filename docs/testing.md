@@ -11,8 +11,9 @@ The test strategy, and - the part that only lives here - what is deliberately **
   `PATH`, and checks every rule in the specification's "Installation": which folders get links,
   backups and their rollback, dangling links, pruning and dry runs. It never touches the real home.
 - **Lint.** `.pre-commit-config.yaml`'s hooks check Markdown with the owner's shared hooks, shell
-  scripts with ShellCheck, Python with Ruff, the documentation with doc-kit's checks, the workflows
-  with actionlint, and each change and commit message for personal details and secrets.
+  scripts with ShellCheck, Python with Ruff, spelling with `typos` (UK English, its exemptions in
+  `typos.toml`), the documentation with doc-kit's checks, the workflows with actionlint, and each
+  change and commit message for personal details and secrets.
 - **Skill behaviour.** Whether a skill improves an agent's output over a baseline is measured by
   hand, with [`howto/run-skill-evals.md`](howto/run-skill-evals.md), and recorded in a research
   note.

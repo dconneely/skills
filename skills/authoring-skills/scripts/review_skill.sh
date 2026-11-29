@@ -467,13 +467,14 @@ check_frontmatter
 # everything else there.
 collect_authored_markdown > "$markdown_file_list"
 
-# CSpell - spell-check authored Markdown with the skill-specific dictionary
-if [ -s "$markdown_file_list" ] && command -v cspell >/dev/null 2>&1; then
-    echo "--- cspell ---"
-    xargs -0 cspell lint --dot --no-progress \
-        --config "$skill_dir/cspell.json" < "$markdown_file_list" || failed=1
+# typos flags known misspellings in authored Markdown, with the repository's
+# typos configuration where it has one; --force-exclude applies that
+# configuration's exclusions to the files named here too.
+if [ -s "$markdown_file_list" ] && command -v typos >/dev/null 2>&1; then
+    echo "--- typos ---"
+    xargs -0 typos --force-exclude < "$markdown_file_list" || failed=1
 elif [ -s "$markdown_file_list" ]; then
-    echo "  cspell not installed; spelling checks skipped."
+    echo "  typos not installed; spelling checks skipped."
 fi
 
 echo "--- Markdown ownership ---"

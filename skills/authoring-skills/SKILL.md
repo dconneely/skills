@@ -24,7 +24,7 @@ report-first mode. One set of rules serves both, so a skill created here passes 
 ## Prerequisites
 
 - Access to the target skills directory.
-- Optional: `cspell` for spelling checks.
+- Optional: `typos` for spelling checks.
 - Private marker checks: set `INTERNAL_MARKERS_REGEX` in the environment or copy
   `templates/config.template.sh` to a local file and pass its path through `SKILL_REVIEW_CONFIG`.
   Never publish populated local configuration.
@@ -46,7 +46,9 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 
 ### Files and Layout
 
-- Required files: `SKILL.md` and `cspell.json`.
+- Required file: `SKILL.md`.
+- No spelling dictionary: the repository's `typos` configuration holds any exception, so a skill
+  installs nothing it never reads.
 - Executable scripts belong in `scripts/`, context documentation in `references/`, static files used
   as-is in `assets/`, and starter code or scaffolds the agent should modify in `templates/`. Add
   each directory only when it has a clear purpose; `templates/` is not a dump folder.
@@ -83,8 +85,7 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 - Write the description and body as [writing guidance](references/writing-guidance.md) describes:
   triggers without a summary of the steps, steps that end on checkable conditions, and only what the
   agent would not do or know without the skill.
-- Treat CSpell as a quality gate: fix likely typos first, then add only justified domain terms to
-  `cspell.json`.
+- Fix a spelling finding rather than exempt it, unless the word is quoted text or an identifier.
 - Do not present the `commit` or `push` Git commands as automatic workflow steps.
 
 ## Creating a Skill
@@ -95,8 +96,7 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 2. Copy `templates/skill.template.md` to `skills/<name>/SKILL.md` and fill it in, following
    [writing guidance](references/writing-guidance.md). Done when no placeholder or template comment
    remains.
-3. Add `cspell.json`, and a licence file only if the skill copies or adapts another project's
-   material.
+3. Add a licence file only if the skill copies or adapts another project's material.
 4. Add `scripts/`, `references/`, `assets/`, `templates/` or `config.sh` only as the
    [collection rules](#files-and-layout) allow.
 5. Review the new skill with the steps below and fix the findings. Done when `review_skill.sh` and
@@ -142,7 +142,7 @@ contact live services merely to complete a baseline review.
 | Issue                                    | Solution                                                                                 |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------- |
 | No hooks, and ShellCheck or Ruff missing | Report it, and ask the user before installing either                                     |
-| `cspell` not found                       | Treat as optional and continue baseline review                                           |
+| `typos` not found                        | Treat as optional and continue baseline review                                           |
 | Review output is noisy                   | Prioritise failed checks, then high-confidence manual findings                           |
 | Config template is flagged               | Check `templates/config.template.sh` exists, values are blank, and comments explain each |
 

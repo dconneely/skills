@@ -12,7 +12,6 @@ tools="$tmp/tools"
 mkdir -p "$fixture" "$tools"
 printf '%s\n' --- 'name: fixture' 'description: >-' '  Test fixture.' --- '# Fixture' \
     > "$fixture/SKILL.md"
-echo '{}' > "$fixture/cspell.json"
 # Restrict tool discovery so the optional-tool-absent case works on any machine.
 for tool in dirname basename mktemp rm find xargs grep head sed awk sh tr readlink; do
     # Launch the original executable so Windows finds its adjacent runtime DLLs.
@@ -35,12 +34,15 @@ review_fails_with() {
     ! run_review && grep -qF -- "$1" "$tmp/review.log"
 }
 check "skill review: optional tools absent still passes" review_passes
-check "skill review: missing spelling tool reported" grep -q 'cspell not installed' "$tmp/review.log"
-printf '#!/bin/sh\nprintf "%%s\\n" "$@" > "$SPELL_ARGS"\nexit "$SPELL_STATUS"\n' > "$tools/cspell"
-chmod +x "$tools/cspell"
+check "skill review: missing spelling tool reported" grep -q 'typos not installed' "$tmp/review.log"
+printf '#!/bin/sh\nprintf "%%s\\n" "$@" > "$SPELL_ARGS"\nexit "$SPELL_STATUS"\n' > "$tools/typos"
+chmod +x "$tools/typos"
 export SPELL_ARGS="$tmp/spell-args" SPELL_STATUS=0
 check "skill review: installed spelling tool succeeds" review_passes
-check "skill review: hidden directories included in spelling check" grep -qx -- --dot "$SPELL_ARGS"
+check "skill review: authored Markdown passed to the spelling check" \
+    grep -q '/SKILL\.md$' "$SPELL_ARGS"
+check "skill review: the repository's exclusions apply to the named files" \
+    grep -qx -- --force-exclude "$SPELL_ARGS"
 SPELL_STATUS=1
 if run_review; then
     check "skill review: spelling failures propagated" false
@@ -119,7 +121,7 @@ if run_review; then
 else
     check "skill review: installed symlink propagates lint failures" true
 fi
-check "skill review: installed symlink runs Markdown checks" grep -q '^--- cspell ---' "$tmp/review.log"
+check "skill review: installed symlink runs Markdown checks" grep -q '^--- typos ---' "$tmp/review.log"
 SPELL_STATUS=0
 check "skill review: installed symlink passes with successful tools" review_passes
 

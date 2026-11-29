@@ -10,18 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Check spelling with typos instead of CSpell
-
-**Type:** debt - **Importance:** medium - **Effort:** low
-
-Each skill carries a `cspell.json` dictionary that only `review_skill.sh` reads, and only where
-CSpell is installed, so the dictionaries mostly go unchecked and are installed with skills that
-never read them. `typos` flags known misspellings rather than every unknown word, so it needs almost
-no dictionary, and it can flag US spellings, which suits the UK English rule. Run it as a hook here,
-with one `_typos.toml` at the root for any exceptions; delete the skills' `cspell.json` files, make
-spelling an optional step in `review_skill.sh` that runs `typos` when it is installed, and drop the
-"Treat CSpell as a quality gate" rule from `authoring-skills`.
-
 ## Publish the repository
 
 **Type:** feature - **Importance:** medium - **Effort:** low

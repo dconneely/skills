@@ -1,0 +1,47 @@
+# typos flags known misspellings, and with the en-gb locale US spellings, in
+# prose we write (AGENTS.md, "Writing"). Add an exemption only for a word it
+# gets wrong, such as a proper name or a tool's identifier, never a broad rule
+# that would hide a real misspelling.
+[default]
+locale = "en-gb"
+# Quoted text keeps its own spelling (AGENTS.md, "Writing"). Each pattern is a
+# whole phrase, not a word, so the same word in our own prose is still flagged.
+extend-ignore-re = [
+  # Titles of cited works and the names their authors use
+  'Threat Modeling (Manifesto|Cheat Sheet|Process)',
+  '[Hh]umanizing[ -][Ww]ork',
+  'Broken [A-Za-z ]+ Level Authorization',
+  'Encoding and Sanitization',
+  '\| V8 +\| Authorization +\|',
+  'Supply-chain Levels for Software Artifacts',
+  'Authorization Server Issuer Identification',
+  'Filter Incoming Serialization Data',
+  'GitHub Flavored Markdown',
+  'Authorize HTTP requests',
+  # Identifiers: Spring annotations, Gradle's feature, a command-line flag, and
+  # the skills named in a research note's table
+  '@(Pre|Post)Authorize',
+  'version catalogs?',
+  '\s-color\b',
+  '\[[a-z]+(-[a-z]+)+\]\[s[0-9]+\]',
+  # Quoted output and examples: an error message, a bad example to rewrite, and
+  # the US spellings the prose checker flags
+  'not\s+recognized"',
+  'enhanced through optimized algorithms',
+  '"utiliz(e\*|ation)"',
+]
+
+[files]
+# Third-party material kept as copied keeps its own spelling: the skills'
+# licence files (the root LICENCE is ours), the references copied with a
+# sourceURL, and the CWE data. The cspell.json files go with the switch.
+extend-exclude = [
+  "skills/*/LICENCE",
+  "skills/securing-by-design/assets/cwe-*.txt",
+  "skills/securing-github-actions/references/agentic-workflows.md",
+  "skills/securing-github-actions/references/permissions-and-secrets.md",
+  "skills/securing-github-actions/references/runners.md",
+  "skills/securing-github-actions/references/scalability.md",
+  "skills/securing-github-actions/references/supply-chain.md",
+  "skills/securing-github-actions/references/untrusted-input.md",
+]

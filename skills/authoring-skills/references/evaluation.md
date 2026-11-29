@@ -95,7 +95,7 @@ These are original synthetic examples, not findings about a particular installed
 | A staged-only message includes an unrelated unstaged change.                  | Behavioural defect: the promised scope was violated.                                    |
 | A document rewrite replaces "should" with "must" without authority.           | Fidelity defect even if readability improves.                                           |
 | A host never discovers a suitable skill in several controlled positive cases. | Evidence of a discovery or description problem; investigate before assigning the cause. |
-| A skill has no `cspell.json`.                                                 | A local collection-policy failure, not a universal Agent Skills format violation.       |
+| A skill's name is not in gerund form.                                         | A local collection-policy failure, not a universal Agent Skills format violation.       |
 | A pinned source URL contains a long hexadecimal commit identifier.            | Not a personal identifier merely because a scanner matched digits.                      |
 | A retained third-party licence names its author.                              | Review provenance and attribution obligations; do not remove it as ordinary PII.        |
 | One output is shorter than the baseline.                                      | Not evidence of improvement unless the required meaning and usefulness are preserved.   |
