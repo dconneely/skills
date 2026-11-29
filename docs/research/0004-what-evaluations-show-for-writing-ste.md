@@ -9,9 +9,9 @@ with explicit skill loading rather than automatic triggering.
 
 ## Finding
 
-As of 2026-11-22, [`writing-ste`](../../skills/writing-ste/SKILL.md) substantially improves
-meaning preservation and STE rule adherence in clarity mode over a no-skill baseline, and prevents
-the exact failure modes that the skill's structural checker (`scripts/ste_check.py`) cannot detect.
+As of 2026-11-22, [`writing-ste`](../../skills/writing-ste/SKILL.md) substantially improves meaning
+preservation and STE rule adherence in clarity mode over a no-skill baseline, and prevents the exact
+failure modes that the skill's structural checker (`scripts/ste_check.py`) cannot detect.
 
 - **`claude` (`claude-haiku-5-5`, 24/24 clean, 0 leaks, total cost `$0.0763`):**
   - **Skill arm: 12/12 pass** across `D1`-`D7` and `T1`-`T5`. Every session read `SKILL.md` (12/12),
@@ -51,8 +51,8 @@ the exact failure modes that the skill's structural checker (`scripts/ste_check.
 ## Evidence
 
 - **Date:** 2026-11-22
-- **Skill revision:** `5eef5b2` (`skills/writing-ste/`, prior to moving
-  `regression-review.md` and `regression_input.txt` into this note)
+- **Skill revision:** `5eef5b2` (`skills/writing-ste/`, prior to moving `regression-review.md` and
+  `regression_input.txt` into this note)
 - **Tools:** `claude` 2.1.330 (`--model haiku`, resolved to `claude-haiku-5-5`), `agy` 1.5.14
   (`gemini-3.8-flash-medium`), `scripts/ste_check.py`
 - **Active user-level instruction hashes:** `~/.gemini/GEMINI.md` and `~/.agents/AGENTS.md` SHA-256
@@ -133,13 +133,13 @@ commits.
 ## Dead ends
 
 - **Grading key stored inside the skill directory caused 9/12 leaks on `agy`.** Because
-  `skills/writing-ste/SKILL.md` linked to `references/regression-review.md` (which contained
-  the exact grading table for `D1`-`T5`) and `assets/regression_input.txt` sat beside it,
+  `skills/writing-ste/SKILL.md` linked to `references/regression-review.md` (which contained the
+  exact grading table for `D1`-`T5`) and `assets/regression_input.txt` sat beside it,
   `gemini-3.8-flash-medium` read those files in 9/12 skill runs (`D2`, `D3`, `D5`, `D6`, `D7`, `T1`,
-  `T2`, `T3`, `T4`) and wandered into the repository's map and plan in `D3` and `T3`
-  (hitting the 300 s print timeout). `claude-haiku-5-5` followed `SKILL.md`'s scoping and had 0/12
-  leaks. Moving `regression-review.md` and `regression_input.txt` out of
-  `skills/writing-ste/` into this research note removes the leak path permanently.
+  `T2`, `T3`, `T4`) and wandered into the repository's map and plan in `D3` and `T3` (hitting the
+  300 s print timeout). `claude-haiku-5-5` followed `SKILL.md`'s scoping and had 0/12 leaks. Moving
+  `regression-review.md` and `regression_input.txt` out of `skills/writing-ste/` into this research
+  note removes the leak path permanently.
 - **Companion-skill composition triggered `outside_access` on `agy`.** `writing-ste/SKILL.md`
   instructs agents to load `formatting-markdown` when rewriting Markdown, which led `agy` in
   `D1-skill` and `D4-skill` to read `formatting-markdown/SKILL.md`. Manual inspection of the
@@ -148,9 +148,9 @@ commits.
 ## Open questions
 
 - **Clean `agy` skill-arm rerun and multi-rep variance.** Now that `regression-review.md` and
-  `regression_input.txt` are removed from `skills/writing-ste/`, re-running the `agy` skill
-  arm (and 3+ reps on either CLI if tighter precision is needed) would confirm cross-CLI skill
-  behaviour without answer-key contamination.
+  `regression_input.txt` are removed from `skills/writing-ste/`, re-running the `agy` skill arm (and
+  3+ reps on either CLI if tighter precision is needed) would confirm cross-CLI skill behaviour
+  without answer-key contamination.
 - **Automatic triggering and dictionary-backed mode.** All runs tested explicit clarity-mode
   loading; automatic discovery (trigger prompt set) and dictionary-backed strict review remain
   untested.

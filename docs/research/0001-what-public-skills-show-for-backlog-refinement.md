@@ -7,12 +7,12 @@ practice improves refinement is judged against primary Agile guidance, not measu
 
 As of 2026-10-19, a content review of 50 public backlog-refinement and adjacent skill files across
 six GitHub repositories supported keeping
-[`refining-backlog-items`](../../skills/refining-backlog-items/SKILL.md) focused on
-refinement rather than expanding it into a broad product-management suite. The skill's existing
-treatment of API consumers, behaviour-level traceability, mandatory safeguards and team-confirmed
-sizing already addressed the main failure modes in the reviewed instructions; the survey supplied
-concrete splitting prompts, acceptance-writing steps, evidence-status labels, decision-impact
-fields, delivery-safety prompts and fallback guidance. Read the skill for its current guidance.
+[`refining-backlog-items`](../../skills/refining-backlog-items/SKILL.md) focused on refinement
+rather than expanding it into a broad product-management suite. The skill's existing treatment of
+API consumers, behaviour-level traceability, mandatory safeguards and team-confirmed sizing already
+addressed the main failure modes in the reviewed instructions; the survey supplied concrete
+splitting prompts, acceptance-writing steps, evidence-status labels, decision-impact fields,
+delivery-safety prompts and fallback guidance. Read the skill for its current guidance.
 
 The [source attribution and licence register](#public-skill-attribution-and-terms) below records
 repository attribution, verified licence texts and reuse boundaries. No third-party skill text or
@@ -182,9 +182,9 @@ original analysis, not an adaptation of the source file.
 ### Story-to-task guidance and example provenance
 
 The two-level procedure, acceptance-to-task links and complete decomposition example in
-`skills/refining-backlog-items/references/examples.md` are original authored material, not
-imported or adapted templates. The fictional baseline, requirements, labels and developer plan
-illustrate reasoning rather than a real product or team.
+`skills/refining-backlog-items/references/examples.md` are original authored material, not imported
+or adapted templates. The fictional baseline, requirements, labels and developer plan illustrate
+reasoning rather than a real product or team.
 
 Conceptual attribution:
 

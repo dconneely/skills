@@ -206,9 +206,9 @@ new commits; total cost `$0.1631`, mean `$0.015` per skill run and `$0.0027` per
   `securing-github-actions` explicitly; measuring automatic discovery with a trigger prompt set
   remains open.
 - **Real-world Gradle runs and multi-OS runtime execution.** The two October 2026 Gradle repository
-  runs the plan listed then (`eca52a5` -> `986c2dc` and `4eee768` -> `165a58d`, including
-  the Windows `setup-gradle` basic cache-provider failure) have not yet been recorded in this note,
-  and none of the edit-mode workflows was executed on live GitHub runners.
+  runs the plan listed then (`eca52a5` -> `986c2dc` and `4eee768` -> `165a58d`, including the
+  Windows `setup-gradle` basic cache-provider failure) have not yet been recorded in this note, and
+  none of the edit-mode workflows was executed on live GitHub runners.
 
 [zizmor-fixtures]:
   https://github.com/zizmorcore/zizmor/tree/21bd300700d43d9ba04b0c1fce72a89391ac80b4/crates/zizmor/tests/integration/test-data

@@ -8,20 +8,20 @@ rule changes an agent's output is judged, not measured.
 As of 2026-11-21, no published skill does the job of
 [`formatting-markdown`](../../skills/formatting-markdown/SKILL.md) or
 [`writing-ste`](../../skills/writing-ste/SKILL.md) better.
-[`writing-documentation`](../../skills/writing-documentation/SKILL.md) gained most from
-published skills: verifying examples against the source, a mechanical prose check, and rules against
-filler and compressed jargon. The table under Evidence says what each candidate contributed; read
-the skills for their current guidance.
+[`writing-documentation`](../../skills/writing-documentation/SKILL.md) gained most from published
+skills: verifying examples against the source, a mechanical prose check, and rules against filler
+and compressed jargon. The table under Evidence says what each candidate contributed; read the
+skills for their current guidance.
 
 - `formatting-markdown`: published Markdown skills run `markdownlint-cli2 --fix` over a whole tree;
   none handles hook discovery, running Prettier before markdownlint, matching the two widths, or a
   run that processes no files.
 - `writing-ste`: other STE skills are translations or forks, or apply STE to all output by default.
   Its upstream had not changed since its pinned revision.
-- `writing-documentation`: before the survey it partly restated the owner's global agent instructions (tone, UK
-  English, ASCII, heading case) and model defaults (read first, lead with the result, short
-  paragraphs), and lacked rules to verify examples against the source, a guard against unneeded
-  qualifiers, and a checker.
+- `writing-documentation`: before the survey it partly restated the owner's global agent
+  instructions (tone, UK English, ASCII, heading case) and model defaults (read first, lead with the
+  result, short paragraphs), and lacked rules to verify examples against the source, a guard against
+  unneeded qualifiers, and a checker.
 
 ## Evidence
 
@@ -82,8 +82,8 @@ Candidates rejected, and why:
   style guide.
 - **Installing developer-docs unchanged.** It uses US spelling and resolves an unverifiable fact in
   favour of the least claim without asking. Its measured rules were adopted as ideas instead.
-- **Vale.** Mature and used by several candidates, but another optional tool to install, and
-  its stock rule sets are noisy. `prose_check.py` is standard-library Python.
+- **Vale.** Mature and used by several candidates, but another optional tool to install, and its
+  stock rule sets are noisy. `prose_check.py` is standard-library Python.
 
 ## Open questions
 

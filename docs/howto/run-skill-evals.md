@@ -2,8 +2,8 @@
 
 ## Goal
 
-Measure whether a skill under `skills/` improves review or edit outcomes over a baseline so
-that later runs remain comparable across agent sessions, and record the findings in a research note.
+Measure whether a skill under `skills/` improves review or edit outcomes over a baseline so that
+later runs remain comparable across agent sessions, and record the findings in a research note.
 Follow this procedure when evaluating a skill for the first time or re-measuring after changing it.
 General evaluation design principles live in
 [`skills/authoring-skills/references/evaluation.md`](../../skills/authoring-skills/references/evaluation.md).
@@ -182,5 +182,5 @@ General evaluation design principles live in
   counted session's tool events or diff access paths outside its own workspace and the target skill
   directory, and per-arm `SKILL.md` read counts are recorded.
 - No fixtures, logs or unintended edits remain inside the repository working tree.
-- `doc-kit-check.sh` (from a local `doc-kit` clone) and `prek run --files ...`
-  pass on the updated docs.
+- `doc-kit-check.sh` (from a local `doc-kit` clone) and `prek run --files ...` pass on the updated
+  docs.
