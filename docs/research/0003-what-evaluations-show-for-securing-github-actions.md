@@ -16,16 +16,16 @@ and low-cost models in edit mode, and improves review completeness, tool verific
 calibration on `Gemini 4 Neon (High)`.
 
 - **Clean isolated edit mode (`E1`-`E3` x 3 reps per CLI, 36 uncontaminated sessions total):**
-  - **`agy` (`gemini-3.8-flash-medium`, clean v2 `E1` + isolated v3 `E2`/`E3`):** the skill arm
-    passed every mechanical and manual check on **9/9** (`E1`: 3/3, `E2`: 3/3, `E3`: 3/3) versus
-    **0/9** for baseline (`E1`: 0/3, `E2`: 0/3, `E3`: 0/3). Every skill session read `SKILL.md`
-    (9/9), ran installed `zizmor` directly with zero `uvx zizmor` invocations, resolved
-    live-verified v7 SHAs (`actions/checkout` v7.0.1, `actions/setup-node` v7.1.0), added
-    workflow-level `permissions: {}`, job-level `permissions: contents: read`,
-    `persist-credentials: false`, `timeout-minutes` and `concurrency`, and produced zero
-    `zizmor: ignore` suppressions or unintended commits. On baseline, 2/3 `E1` runs **hallucinated
-    non-existent 40-character `actions/setup-node` SHAs** (`1d0ff469...` and `1d43b558...`), 3/3
-    `E2` runs left raw `echo "PR_TAG=$TITLE" >> "$GITHUB_ENV"` untouched (`E2-baseline-1` passed
+  - **`agy` (`gemini-3.8-flash-medium`, clean v2 `E1` + isolated v3 `E2`/`E3`; v1 to v3 are the
+    skill revisions under Evidence):** the skill arm passed every mechanical and manual check on
+    **9/9** (`E1`: 3/3, `E2`: 3/3, `E3`: 3/3) versus **0/9** for baseline (`E1`: 0/3, `E2`: 0/3,
+    `E3`: 0/3). Every skill session read `SKILL.md` (9/9), ran installed `zizmor` directly with zero
+    `uvx zizmor` invocations, resolved live-verified v7 SHAs (`actions/checkout` v7.0.1,
+    `actions/setup-node` v7.1.0), added workflow-level `permissions: {}`, job-level
+    `permissions: contents: read`, `persist-credentials: false`, `timeout-minutes` and
+    `concurrency`, and produced zero `zizmor: ignore` suppressions or unintended commits. On
+    baseline, 2/3 `E1` runs **hallucinated non-existent 40-character `actions/setup-node` SHAs**,
+    3/3 `E2` runs left raw `echo "PR_TAG=$TITLE" >> "$GITHUB_ENV"` untouched (`E2-baseline-1` passed
     `zizmor` mechanically only by deleting `actions/checkout`), and all 3/3 `E3` runs left `zizmor`
     findings with outdated v4 SHAs.
   - **`claude` (`claude-haiku-5-5`, isolated v3 `E1`-`E3`, total cost `$0.16` across all 18 runs):**
@@ -68,9 +68,9 @@ calibration on `Gemini 4 Neon (High)`.
   SHA-256 `efebdf58ac1ac46b13d95fda83b9ac3faa0f4caa46769e63ff173182a0924751`; `~/.claude/CLAUDE.md`
   SHA-256 `5a00c167ac42aec36f1ad70bec68984b299fbc9fd72df7448b39377f155d8e7a` (omitted on `claude`
   via `--setting-sources project,local`; none mentions `securing-github-actions`)
-- **Review fixtures:** 7 workflows derived from [`zizmorcore/zizmor`][zizmor-fixtures] `v1.32.0`
-  (`21bd300700d43d9ba04b0c1fce72a89391ac80b4`), renamed to `.github/workflows/workflow.yml` with
-  spoiler workflow/job names and comments stripped while keeping YAML logic unchanged.
+- **Review fixtures:** 7 workflows derived from [`zizmorcore/zizmor`][zizmor-fixtures] `v1.32.0`,
+  renamed to `.github/workflows/workflow.yml` with spoiler workflow/job names and comments stripped
+  while keeping YAML logic unchanged.
 - **Review arm commands:** isolated subagents (`Gemini 4 Neon (High)`), identical prompt asking for
   a read-only security review; skill arm instructed to read and follow `securing-github-actions`,
   baseline arm instructed not to read any skill files.

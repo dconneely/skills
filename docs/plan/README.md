@@ -10,14 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Publish the repository
-
-**Type:** feature - **Importance:** medium - **Effort:** low
-
-The owner chose to make the repository public once its files and its whole history pass
-`check-pii-files` and `check-pii-history`. Blocked on everything else above being committed, so that
-what is published is complete.
-
 ## Build test repositories for securing-by-design
 
 **Type:** feature - **Importance:** medium - **Effort:** high
@@ -37,10 +29,10 @@ Review-mode (7 sanitised `zizmor` v1.32.0 workflows) and isolated edit-mode (`E1
 both `agy` `gemini-3.8-flash-medium` and `claude` `claude-haiku-5-5`, confirming the `verifying.md`
 fix) evaluations are recorded in
 `docs/research/0003-what-evaluations-show-for-securing-github-actions.md`. Remaining work: record
-the two October 2026 runs on Gradle repositories, each a workflow hardening and a follow-up: in
-play-eightbit, the Windows `setup-gradle` basic cache provider stopped saving until a follow-up
-stopped the Gradle daemon; in play-bazlang, the follow-up moved Dependabot's schedule. Also run a
-trigger-discovery prompt set.
+the two October 2026 runs on Gradle repositories: in play-eightbit, a workflow hardening, then a
+follow-up that stopped the Gradle daemon so the Windows `setup-gradle` basic cache would save; in
+play-bazlang, a workflow hardening, then a follow-up that set Dependabot's schedule to 20:00
+Europe/London. Also run a trigger-discovery prompt set.
 
 ## Test writing-ste
 

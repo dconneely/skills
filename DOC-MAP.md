@@ -42,6 +42,10 @@ docs/
 skills/                  product: the skills, one directory each
 ```
 
+In a monorepo, everything below `docs/` except the plan moves under the module it describes;
+`DOC-MAP.md`, `README.md`, `AGENTS.md` and its aliases, `CHANGELOG.md` and the plan stay at the
+repository root.
+
 A directory's index, if it has one, is its `README.md`. A `docs/name.md` that outgrows one file
 moves to `docs/name/README.md`, with its parts beside it and every link to it fixed in the same
 commit; `docs/name.md` never sits beside `docs/name/`. The specification is the usual case: its
