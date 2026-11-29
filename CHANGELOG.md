@@ -15,5 +15,5 @@ or `Security` - never internal refactors.
 ### Changed
 
 - `writing-git-commit-messages` and `writing-documentation` refer to a commit by what it changed and
-  to a release by its tag, not by commit ID, except where the ID is the mechanism (a pinned
-  dependency or a provenance URL).
+  to a release by its tag, not by commit ID, and drop a reference the reader does not need, except
+  where the ID is the mechanism (a pinned dependency or a provenance URL).
