@@ -21,7 +21,8 @@ validator checks for the same section titles as the template; keep this list, th
 1. **Summary** - the top risk themes, the single points of failure, and the first three to five
    actions to take.
 2. **Scope and assumptions** - in-scope and out-of-scope parts, assumptions, open questions, and the
-   commit or design revision the model describes.
+   revision the model describes, as in
+   [keeping-the-model-current.md](keeping-the-model-current.md#what-makes-a-model-stale).
 3. **Coverage** - each top-level directory, deployable unit and integration, as modelled or set
    aside with a reason.
 4. **System model** - components, data flows and trust boundaries, with a Mermaid data-flow diagram.

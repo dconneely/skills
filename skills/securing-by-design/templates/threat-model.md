@@ -18,7 +18,7 @@ renumber, mark removed items as removed. Check the result with scripts/check_thr
 -->
 
 - **Mode:** <!-- full or focused -->
-- **Revision modelled:** <!-- commit SHA, or design document and version -->
+- **Revision modelled:** <!-- tag or commit subject, and commit SHA; or design document version -->
 - **Date:** <!-- YYYY-MM-DD -->
 - **ASVS level:** <!-- L1, L2 or L3, with the reason, and whether the owner confirmed it -->
 - **Changes since the previous version:** <!-- or "First version" -->

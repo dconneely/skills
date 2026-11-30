@@ -17,3 +17,5 @@ or `Security` - never internal refactors.
 - `writing-git-commit-messages` and `writing-documentation` refer to a commit by what it changed and
   to a release by its tag, not by commit ID, and drop a reference the reader does not need, except
   where the ID is the mechanism (a pinned dependency or a provenance URL).
+- `securing-by-design`'s threat-model template records the revision modelled by its release tag or
+  commit subject as well as its commit SHA.

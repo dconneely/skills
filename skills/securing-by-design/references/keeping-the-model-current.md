@@ -20,8 +20,10 @@ against it.
 
 ## What Makes a Model Stale
 
-A threat model describes one revision of the system. Record that revision, a commit or a design
-document version, in its scope section. It needs updating when a change does any of these:
+A threat model describes one revision of the system. Record that revision in its scope section: a
+release tag or commit subject with the full commit SHA, or a design document version. The SHA is
+what `git diff` compares against later; the tag or subject says what that revision was, without a
+lookup. A model needs updating when a change does any of these:
 
 - adds, removes or moves an entry point, an external integration, a data store or a component;
 - changes where a trust boundary lies, or what crosses it;
