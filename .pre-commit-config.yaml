@@ -33,12 +33,12 @@ repos:
   # Conventional Commits rules unchanged.
   #
   # check-pii's skips are the owner's name and handle where they belong: the
-  # root licence's copyright line, decision records' decision-makers, and links
-  # to doc-kit. check-pii-files and check-pii-history run only by hand:
+  # root licence's copyright line and links to doc-kit. The shared hooks build
+  # in the decision-makers skip. check-pii-files and check-pii-history run only by hand:
   # `prek run --stage manual check-pii-files --all-files`, and the same for
   # check-pii-history with no files, after adding a pattern.
   - repo: https://github.com/dconneely/hooks
-    rev: e448c9d8157c882c76c152deecb4bdf5007a58b6 # frozen: v0.3.1
+    rev: 90f15f65c8512bd171b175e109eb4f1cf1fba558 # frozen: v0.4.0
     hooks:
       - id: lint-commit-msg
       # Before lint-markdown, which can't fix long lines
@@ -52,8 +52,6 @@ repos:
           - --skip-line
           - 'LICENCE:^Copyright \(c\) [0-9]{4} [A-Z][a-z]+ [A-Z][a-z]+$'
           - --skip-line
-          - 'docs/decisions/[^/]+\.md:^decision-makers:'
-          - --skip-line
           - 'docs/.+\.md:github\.com/[a-z]+/doc-kit([^a-z-]|$)'
       - <<: *check-pii
         id: check-pii-msg
@@ -62,9 +60,9 @@ repos:
       - <<: *check-pii
         id: check-pii-history
 
-  # doc-kit's checks, pinned to the release ADR-0001 names (ADOPTING.md)
+  # doc-kit's checks, pinned to the release ADR-0004 names (ADOPTING.md)
   - repo: https://github.com/dconneely/doc-kit
-    rev: 506b5414bf203283eeaed59ca53c679a9fc7eacc # frozen: v0.14.2
+    rev: 535649c6bb7c26670e215d910f1f99ba2999efb1 # frozen: v0.15.0
     hooks:
       - id: doc-kit-check
       - id: lowercase-adr-status

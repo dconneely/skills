@@ -100,8 +100,8 @@ The closed sets used in the artefacts table:
 A change moves through the documents in this order:
 
 `docs/plan/README.md` entry -> (optional `docs/plan/` note) -> **ADR** if a real choice was made ->
-**`docs/spec.md`** updated in present tense -> **`CHANGELOG.md`** line if user-visible ->
-`docs/plan/README.md` entry **deleted**.
+regenerate **`docs/decisions/README.md`** if kept -> **`docs/spec.md`** updated in present tense ->
+**`CHANGELOG.md`** line if user-visible -> `docs/plan/README.md` entry **deleted**.
 
 Most changes skip the ADR and the plan note. Nothing skips the deletion.
 
