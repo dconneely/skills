@@ -60,7 +60,7 @@ repos:
       - <<: *check-pii
         id: check-pii-history
 
-  # doc-kit's checks, pinned to the release ADR-0004 names (ADOPTING.md)
+  # doc-kit's checks, pinned to the release ADR-0001 names (ADOPTING.md)
   - repo: https://github.com/dconneely/doc-kit
     rev: 535649c6bb7c26670e215d910f1f99ba2999efb1 # frozen: v0.15.0
     hooks:

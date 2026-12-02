@@ -1,5 +1,5 @@
 ---
-status: "deprecated"
+status: "accepted"
 date: 2026-12-02
 decision-makers: David Conneely
 ---
@@ -13,8 +13,7 @@ procedure and the record of where research is kept. There they sat inside a map 
 machine set-up; here they need a structure of their own, which the people who use or change the
 skills can find without the dotfiles.
 
-The structure comes from doc-kit at v0.14.2. Its decision records, which give the reasons for each
-rule, are at `https://github.com/dconneely/doc-kit/tree/v0.14.2/docs/decisions`.
+The structure comes from doc-kit v0.15.0. Its decision records give the reasons for each rule.
 
 ## Considered Options
 
@@ -43,5 +42,10 @@ Deviations from the kit: none.
 - Good, because prose links to machine-readable contracts rather than restating them.
 - Good, because text, code comments included, states what is true rather than recounting its
   history.
+- Good, because the paths match doc-kit's, so its checker applies directly.
 - Bad, because the map must name every documentation file, and someone has to keep it so.
 - Bad, because migrating existing documentation proceeds one document at a time, with no end date.
+
+## Confirmation
+
+`prek run doc-kit-check --all-files` passes, and the owner reviews the map and the ADR set.
