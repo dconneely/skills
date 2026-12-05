@@ -22,6 +22,11 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `writing-documentation` lists a source's claims before a rewrite or summary and checks the result
+  against them, gives examples of simpler words that change the meaning, names an actor or a figure
+  only where the source does, keeps a past possibility apart from a general capability, and puts one
+  instruction in each procedure sentence.
+
 - `configuring-agent-harnesses` is now `running-agent-clis`. As well as configuring a harness's
   permissions and sandbox, it starts an agent CLI non-interactively: prompt from a file, stdin
   closed, model, permissions, user-level configuration, a tool-call log and a time limit that stops
