@@ -131,9 +131,7 @@ Offer to turn actions into issues; do not create them unasked. Before creating a
   model.
 - **Record the issue link** against the action in the model, so the two stay connected.
 
-With the GitHub CLI, for example:
-`gh issue create --title "<title>" --body-file <file> --label security`. Create issues only after
-the user has confirmed the list.
+Create them with the tracker tool the session provides, only after the user has confirmed the list.
 
 ## Sources
 

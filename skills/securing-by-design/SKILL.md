@@ -215,21 +215,6 @@ normative source wins.
 - Saltzer and Schroeder, [The Protection of Information in Computer Systems][saltzer] (1975)
 - CISA, [Secure by Design][cisa]
 
-### Influences
-
-Skills whose methods this one adapts or follows. `LICENCE` lists what each contributed.
-
-- OpenAI, [`security-threat-model`][openai-tm] and [`security-best-practices`][openai-bp]
-- GitHub, [`threat-model-analyst`][github-tm]
-- agamm, [`claude-code-owasp`][agamm]
-- Addy Osmani, [`security-and-hardening`][addy]
-- Cloudflare, [`security-audit-skill`][cloudflare]: guidance and full modes, coverage accounting,
-  independent verification
-- Garry Tan, [gstack `cso`][gstack]: the labelled sceptical pass, two-user negative tests
-- Anthropic, [`claude-security` plugin][claude-security]: top-level coverage, one reviewed change
-  per finding
-- Trail of Bits, [`sharp-edges`][sharp-edges]: whether the obvious use is the secure one
-
 [manifesto]: https://www.threatmodelingmanifesto.org/
 [asvs]: https://github.com/OWASP/ASVS/tree/v5.0.0/5.0
 [top10]: https://top10.owasp.org/2025
@@ -243,20 +228,3 @@ Skills whose methods this one adapts or follows. `LICENCE` lists what each contr
 [saltzer]: https://www.cs.virginia.edu/~evans/cs551/saltzer/
 [cisa]: https://www.cisa.gov/securebydesign
 [cheatsheets]: https://cheatsheetseries.owasp.org/index.html
-[openai-tm]:
-  https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model
-[openai-bp]:
-  https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices
-[github-tm]:
-  https://github.com/github/awesome-copilot/tree/cb64ad12e32737ae764becd6885462e9b4c7cb00/skills/threat-model-analyst
-[agamm]:
-  https://github.com/agamm/claude-code-owasp/tree/8ac7965caa212b4a850aff8d3df0081ab3fa9eed/.claude/skills/owasp-security
-[addy]:
-  https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/security-and-hardening
-[cloudflare]:
-  https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit
-[gstack]: https://github.com/garrytan/gstack/tree/3a64ab8a1f6bfa613546a99522f144ac724771b5/cso
-[claude-security]:
-  https://github.com/anthropics/claude-plugins-official/tree/ea10b213686c90bb1984b2016937310e05336cf3/plugins/claude-security
-[sharp-edges]:
-  https://github.com/trailofbits/skills/tree/5c99c03fb8a9ea568432ecbcba5d86e9f4ac2bf0/plugins/sharp-edges/skills/sharp-edges

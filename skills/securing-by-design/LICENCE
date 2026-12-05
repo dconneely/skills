@@ -37,8 +37,8 @@ own licences, which are reproduced below. No file is copied from them.
      controls, and references/threat-modelling.md its treatment of model output and context as
      untrusted in AI and LLM features.
 
-Some design choices follow the ideas, not the text, of these further works, which are cited in
-SKILL.md. No text is taken from them, so their licences are not reproduced:
+Some design choices follow the ideas, not the text, of these further works, cited here. No text is
+taken from them, so their licences are not reproduced:
 
 - cloudflare/security-audit-skill at commit c1c8a8c1471069fb0e188eeaff69b8e8db6564a8 (MIT): a
   guidance mode beside a full mode, coverage accounting, and verifying claims independently.

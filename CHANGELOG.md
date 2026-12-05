@@ -22,6 +22,11 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `securing-by-design` and `refining-backlog-items` no longer load text meant for maintainers: the
+  list of skills `securing-by-design` adapts is in its `LICENCE` only, and `refining-backlog-items`
+  drops its paragraph on copying third-party material. `securing-by-design` names no issue tracker
+  when raising actions as issues.
+
 - `writing-documentation` lists a source's claims before a rewrite or summary and checks the result
   against them, gives examples of simpler words that change the meaning, names an actor or a figure
   only where the source does, keeps a past possibility apart from a general capability, and puts one
