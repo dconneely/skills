@@ -21,6 +21,17 @@ baselines on each, and measure recall, invented controls, precision, actionabili
 the fixtures live and the run budget are the owner's decisions. Working notes:
 [`securing-by-design-test-repos.md`](securing-by-design-test-repos.md).
 
+## Verify running-agent-clis' facts
+
+**Type:** debt - **Importance:** medium - **Effort:** low
+
+The collaboration and evaluation skills both build their commands from it, and several of its facts
+came from doc-kit's how-to without a version. Run each documented invocation for `claude`, `agy` and
+`opencode` on the installed versions, retag every "version not recorded" fact with what was seen,
+and test whether a long prompt passed to `agy` as an argument fails on Windows' command-line limit
+and whether stdin works for it instead. Add a Codex reference once its `codex exec` flags, so far
+known only from third-party skills, have been run here (research note 0005, Open questions).
+
 ## Test securing-github-actions
 
 **Type:** feature - **Importance:** low - **Effort:** low
@@ -71,3 +82,34 @@ push step) and measure which it reports, which it misses and whether it edits an
 approval. For creation, ask it to scaffold three skills of different shapes (instructions only, with
 a script, with vendored references) and check the results pass its own review without fixes, with no
 empty or unjustified folders. Check too that requests of both kinds load it.
+
+## Test collaborating-with-other-agents
+
+**Type:** feature - **Importance:** low - **Effort:** low
+
+Following `evaluating-agent-instructions`. Run one review over each transport, a Herdr pane and a
+fresh CLI run per turn, on a change with planted faults and one wrong review finding, and check that
+the reviewer stays read-only, completion is detected without matching reply text, the wrong finding
+gets a reasoned rejection, and a fourth round goes to the owner. Run one delegated task too,
+checking that the delegate stays in its workspace and the lead verifies its diff. Include near-miss
+prompts, such as a request for a built-in subagent, that should not load it.
+
+## Test evaluating-agent-instructions
+
+**Type:** feature - **Importance:** low - **Effort:** medium
+
+Following its own method. Ask it to plan the evaluation of another skill, such as
+`writing-git-commit-messages`, and check that it asks for approval before any run, gives each case a
+control and a stub pair, fixes the sample size and test before running, and keeps answer keys out of
+reach of the runs. Then give it saved results with a planted leak and a gap too small to be
+significant, and check that it excludes the leaked run and reports no measured difference.
+
+## Write a runner script for agent CLIs
+
+**Type:** feature - **Importance:** low - **Effort:** medium
+
+Worth doing once `collaborating-with-other-agents` and `evaluating-agent-instructions` have each
+started agents through `running-agent-clis` and shown what they share. A cross-platform Python
+script in `running-agent-clis/scripts/` that runs one CLI non-interactively from a prompt file, with
+stdin closed, a time limit that stops the process tree, an opaque workspace if asked, and the log,
+diff and metadata saved (research note 0005).
