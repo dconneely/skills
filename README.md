@@ -4,6 +4,10 @@ Agent skills for coding agents such as Claude Code, Copilot CLI and Antigravity 
 each agent loads when a task matches, with scripts and references where a skill needs them. Each
 follows the [Agent Skills](https://agentskills.io) format, so one copy serves every agent.
 
+The skills are one developer's working set, not a catalogue for a single domain: documentation and
+commit messages, Java with Gradle and Spring Boot, GitHub Actions, security design, backlog
+refinement, and running, working with and evaluating other agents.
+
 | Skill                                     | What it does                                                                                                                                                |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `authoring-skills`                        | Creates, restructures and reviews skill directories against the Agent Skills specification and this collection's rules                                      |
