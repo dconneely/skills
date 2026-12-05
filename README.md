@@ -7,7 +7,7 @@ follows the [Agent Skills](https://agentskills.io) format, so one copy serves ev
 | Skill                                     | What it does                                                                                                                                                |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `authoring-skills`                        | Creates, restructures and reviews skill directories against the Agent Skills specification and this collection's rules                                      |
-| `collaborating-with-other-agents`         | Runs a lead-developer/lead-reviewer protocol with identities, Herdr transport, untrusted review input and reasoned pushback                                 |
+| `collaborating-with-other-agents`         | Works with a second agent as a reviewer or a delegate, over a terminal pane or a fresh CLI run, treating its output as untrusted                            |
 | `evaluating-agent-instructions`           | Designs, runs and grades evaluations of skills, agent instruction files and templates: cases, isolation, sample size and statistics, grading and reporting  |
 | `formatting-markdown`                     | Formats and lints Markdown to the repository's conventions, with fallback defaults where it has none                                                        |
 | `refining-backlog-items`                  | Drafts, reviews and splits backlog items into outcome-based user stories and developer tasks                                                                |

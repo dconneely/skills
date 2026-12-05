@@ -15,8 +15,10 @@ or `Security` - never internal refactors.
   takes over `authoring-skills`' evaluation reference, and `authoring-skills` no longer loads for
   evaluation requests.
 
-- `collaborating-with-other-agents`, a skill for a lead-developer/lead-reviewer protocol with
-  model-and-repository identities, Herdr transport, untrusted review input and reasoned pushback.
+- `collaborating-with-other-agents`, a skill for working with a second agent as a reviewer or a
+  delegate, over an attached pane (through `herdr`) or a fresh CLI run per turn (through
+  `running-agent-clis`): model-and-repository identities, a brief for delegated tasks, untrusted
+  review input, reasoned pushback and a limit of three review rounds.
 
 ### Changed
 
@@ -25,7 +27,6 @@ or `Security` - never internal refactors.
   closed, model, permissions, user-level configuration, a tool-call log and a time limit that stops
   the whole process tree. It has new references for Claude Code and OpenCode, and Antigravity CLI's
   gains how to run it. Re-run `install.sh` to replace the old skill's link.
-  `collaborating-with-other-agents` points to it for a reviewer's sandbox access.
 
 - `writing-git-commit-messages` and `writing-documentation` refer to a commit by what it changed and
   to a release by its tag, not by commit ID, and drop a reference the reader does not need, except
