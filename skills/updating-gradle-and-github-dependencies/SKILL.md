@@ -9,11 +9,10 @@ description: >-
 
 # Updating Gradle and GitHub Dependencies
 
-Produce one reviewable set of dependency changes. Apply the seven-day cooling-off period by default;
-do not propose or ask the user to adopt a version before it expires. If the user explicitly requests
-a specific recent version, disclose its release date, normal eligible date and known trade-offs,
-then treat that request as approval to adopt it early. Confirm major and minor bumps separately with
-the user, and run the project's unit, integration and E2E tests or report their omission.
+Produce one reviewable set of dependency changes under the [version rules](#version-rules),
+including the seven-day cooling-off period and its exception for a version the user asks for by
+name. Confirm major and minor bumps separately with the user, and run the project's unit,
+integration and E2E tests or report their omission.
 
 ## When to Use This Skill
 
@@ -56,30 +55,27 @@ the user, and run the project's unit, integration and E2E tests or report their 
    the Maven Central POM, the plugin portal, or the upstream release). Done when every candidate is
    recorded as apply, wait (with its eligible date), or ask for approval of a major or minor change
    or a pre-release that fixes a critical or high alert.
-5. Before changing files, present two tables in the conversation:
-   - **Proposed updates**: dependency/plugin/action, current resolved version and source, proposed
-     version, release date, and how it will be updated (file, BOM property, constraint, wrapper task
-     or action pin). Include a version still within the cooling-off period only if the user
-     explicitly requested it; show its normal eligible date and known trade-offs. Identify
-     major/minor changes and expected effects such as reformatting.
+5. Before changing files, present two tables in the conversation. Every row in both shows the
+   current resolved version and its management source.
+   - **Proposed updates**: dependency, plugin or action; proposed version; release date; how it will
+     be updated (file, BOM property, constraint, wrapper task or action pin); and expected effects
+     such as reformatting. Mark major and minor changes. For a version the user asked for inside the
+     cooling-off period, add its eligible date and known trade-offs.
    - **Not being updated**: every item with a later available version that is not proposed,
-     including newer versions of items in the first table. Show the current version and source,
-     later version, and reason for leaving it unchanged; include the eligible date for cooling-off.
-     Every row in both tables must include the current resolved version and its management source.
-     For overrides, trace the management chain: for example, an organisation-specific convention
-     plugin may apply Spring Boot and its BOM, which manages a dependency before an explicit
-     override or constraint. If already overridden, show both the managed baseline and the effective
-     overridden version, with the override's file or BOM property. Verify this against the relevant
-     project/configuration's `dependencyInsight` and build/BOM declarations; do not infer ownership
-     from a version number. Do not propose or invite adoption of a version still within the
-     cooling-off period unless the user explicitly requested that version. For a requested early
-     adoption, disclose its release date, normal eligible date and known trade-offs; the explicit
-     request is approval to adopt it early. Confirm major/minor changes separately. Ask the user to
-     confirm the exact proposed set, except an explicit request for a specific early version already
-     authorises that item. The request does not authorise other edits before confirmation. If the
-     proposed set changes, present revised tables and obtain confirmation for additional changes
-     before applying them. Done when both tables account for every available update and the user has
-     confirmed the exact set.
+     including newer versions of items in the first table, with the later version and the reason,
+     and the eligible date where the reason is cooling-off.
+
+   For an override, trace the management chain: for example, an organisation-specific convention
+   plugin may apply Spring Boot and its BOM, which manages a dependency before an explicit override
+   or constraint. Show both the managed baseline and the effective overridden version, with the
+   override's file or BOM property, verified against the relevant project and configuration's
+   `dependencyInsight` and build or BOM declarations rather than inferred from a version number.
+
+   Ask the user to confirm the exact set, and each major or minor change separately. A version the
+   user asked for by name is already approved, and approves nothing else. If the set changes,
+   present revised tables and confirm the additions before applying them. Done when both tables
+   account for every available update and the user has confirmed the exact set.
+
 6. Edit the files. Use `./gradlew wrapper` for wrapper updates and, for Boot-managed artefacts, the
    project's existing override location, keeping its comment style for each override's reason and
    removal condition. For actions, run `pinact run --update --min-age 7` when applying every update
@@ -102,15 +98,16 @@ the user, and run the project's unit, integration and E2E tests or report their 
 
 ## Version Rules
 
-- **Cooling-off**: adopt the newest version released at least 7 days before today. Apply this to
-  dependencies, plugins, actions and overrides. Do not propose or ask the user to adopt a version
-  released less than 7 days ago. List it under updates not being made with its normal eligible date.
-  If the user explicitly requests that specific recent version, disclose its release date, normal
-  eligible date and known trade-offs, then proceed with the request. This approval waives only the
-  cooling-off period; it does not replace separate approval for a major or minor change, or the
-  pre-release rules. If a critical or high vulnerability has no fixed version that meets the
-  cooling-off period, report the youngest fixed version, its trade-offs and normal eligible date.
-  Adopt it early only if the user explicitly requests that version; otherwise wait.
+- **Cooling-off**: propose the newest version released at least 7 days before today, for
+  dependencies, plugins, actions and overrides. List a newer version under "Not being updated" with
+  the date it becomes eligible, without offering it.
+  - **A version the user asks for by name** inside the period is approved by that request: state its
+    release date, eligible date and known trade-offs, then include it. The request waives only the
+    cooling-off period; a major or minor change still needs its own approval, and the pre-release
+    rule still applies.
+  - **A critical or high vulnerability with no fixed version old enough**: report the youngest fixed
+    version with its release date, eligible date and trade-offs, and wait unless the user asks for
+    that version.
 - **Vulnerability overrides**: keep the major and minor version and change only the patch version.
   If the fix needs a minor or major bump, or the project does not follow semantic versioning, ask
   first. Logback, for example, shipped a breaking change in a patch release, so ask.
