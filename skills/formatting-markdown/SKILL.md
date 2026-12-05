@@ -16,12 +16,18 @@ or linting.
 
 1. Read applicable instructions and the target files. Identify the Markdown dialect and renderer.
    Prefer GitHub Flavoured Markdown and CommonMark-compatible constructs where the target permits.
+   Done when you can name the dialect and renderer, or have noted that the project does not say.
 2. Inspect existing package scripts, hooks, formatter and linter configuration, ignore files and
    documented commands. Check parent directories and configuration overrides affecting the files.
+   Done when you know which formatter and linter configuration applies to each target file, or that
+   none does.
 3. Use repository commands and pinned tool versions. Do not introduce dependencies or configuration
    merely to impose these defaults. Do not bypass ignore rules without understanding why they exist.
+   Done when you have chosen the commands, as in [Format Then Check](#format-then-check).
 4. If a required tool is missing, report it. Obtain permission before installing tools, downloading
-   packages or changing dependency manifests. Do not silently use an unpinned `npx` download.
+   packages or changing dependency manifests. Do not silently use an unpinned `npx` download. Done
+   when every required tool is available, or the user has been told which is missing and has
+   answered.
 
 ## Format the Source
 

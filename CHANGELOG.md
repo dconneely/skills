@@ -22,6 +22,9 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `formatting-markdown`'s convention discovery and `refining-backlog-items`' story refinement end
+  each numbered step on a condition the agent can check.
+
 - `testing-spring-boot` is Spring-specific: test slices, Boot 4 and Framework 7 test APIs, and the
   limits of each test's evidence. It drops generic testing advice, rules from one project's
   acceptance suite, and the E2E rules its description already excluded.

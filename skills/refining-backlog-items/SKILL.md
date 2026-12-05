@@ -54,20 +54,26 @@ the supporting source or what evidence would resolve the uncertainty.
 
 1. Inventory the source behaviours, mandatory rules, exceptions and quality constraints. Keep their
    source references. Classify bugs, technical improvements and research separately where
-   appropriate; they do not need artificial user-story wording.
+   appropriate; they do not need artificial user-story wording. Done when every behaviour, rule,
+   exception and constraint in the source is listed with its reference.
 2. Identify candidate outcomes and the smallest observable changes that could provide value or
    useful feedback. A story describes who needs what and why; the full "As a" template is optional.
-   Treat broad capability groups as groups, not automatically as deliverable stories.
+   Treat broad capability groups as groups, not automatically as deliverable stories. Done when each
+   candidate names its consumer, the change they can observe, and why it matters.
 3. Compare plausible splits by scenario, workflow variation, operation, target or data variation.
    Explain the chosen boundary and its trade-off. Keep a simple end-to-end case rather than
-   automatically assigning one story to each workflow step or architectural layer.
+   automatically assigning one story to each workflow step or architectural layer. Done when the
+   chosen split is stated beside at least one alternative, with the reason for the choice.
 4. Add concise acceptance examples that make the outcome observable, including relevant failure
    cases. Given/When/Then is optional. Retain validation, authorisation, integrity, compatibility
    and required audit capture in each applicable slice, even when audit-history retrieval is a
-   separate story; do not defer them just to make a story small.
+   separate story; do not defer them just to make a story small. Done when every story has examples
+   of success and of each relevant failure, and every mandatory rule from step 1 appears in at least
+   one story.
 5. Review INVEST, dependencies and source coverage. Show omissions and unresolved contradictions
    explicitly. The delivery team must confirm size and feasibility; the product decision-maker
-   confirms value, priority and scope.
+   confirms value, priority and scope. Done when every item from step 1 has a destination or a
+   stated omission, and every open question names who must decide it.
 
 An API operation can be a good story boundary when it delivers a useful consumer capability. Neither
 split automatically by CRUD nor combine operations merely because they share an entity. Combine when
