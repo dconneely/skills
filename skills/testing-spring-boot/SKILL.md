@@ -1,107 +1,74 @@
 ---
 name: testing-spring-boot
 description: >-
-  Select Spring Boot test boundaries and patterns. Use when writing or reviewing Java unit,
-  Spring test-slice or database-backed integration tests, or adapting tests to Spring Boot 4
-  and Spring Framework 7. Not for black-box E2E acceptance reviews or general service design.
+  Choose Spring Boot test slices and Spring Boot 4 / Spring Framework 7 test APIs, and state what
+  each test proves. Use when writing or reviewing Spring Boot tests, or adapting tests to Spring
+  Boot 4 and Spring Framework 7. Not for black-box E2E tests or for tests outside Spring.
 license: MIT
 metadata:
   adaptedFrom: https://github.com/github/awesome-copilot/blob/5269f7ea2d6c3a9bfda5ed878b6726cf509121fd/skills/spring-boot-testing/SKILL.md
   copyright: Copyright GitHub, Inc.
-  modified: Standalone version-aware test guidance; removes mandatory Maven/JPA, arbitrary coverage targets and unreviewed reference examples.
+  modified: Rewritten as Spring-specific guidance on test slices, Boot 4 and Framework 7 test APIs and the limits of each test's evidence; removes mandatory Maven/JPA, coverage targets, reference examples and generic testing advice.
 ---
 
 # Testing Spring Boot
 
-Choose the narrowest test boundary that proves the requirement, without confusing a mocked slice
-with real dependency or running-service evidence. Preserve the project's selected build,
-persistence, security and acceptance tools.
+Choose the narrowest Spring test that proves the requirement, with the APIs of the Boot and
+Framework release the project actually uses, and say what the test does not prove.
 
-## Establish the Actual Stack
+## Establish the Stack
 
-Read the build and relevant tests before selecting annotations or dependencies. Record the Boot,
-Framework, Java, JUnit, persistence and test-client versions actually used.
+1. Read the build and the relevant tests, and record the resolved Boot, Framework, Java, JUnit,
+   persistence and test-client versions. Use the project's build tool and managed versions; do not
+   switch build tools or choose test libraries newer than the BOM manages. Done when the versions
+   are recorded and the chosen test can run on the project's resolved classpath.
 
-Follow existing Gradle/Groovy or Maven conventions; do not switch build systems or choose
-independently newest test libraries over managed versions. Separately configured Cucumber/Serenity
-tests need explicit Platform/engine alignment, not a blind application of the service's BOM. Finish
-when the chosen test can run on the project's resolved classpath.
+## Choose the Slice
 
-## Select the Test Boundary
+Check the [test-slice documentation][slices] for the release in use: annotation packages and starter
+names changed with Boot 4's modularisation.
 
-Consult the [Boot test-slice documentation][slices] for the selected release when choosing a slice
-or its test module. Annotation/package and starter names changed with Boot 4's modularisation.
+| Required evidence                                       | Starting point                                                     | What it does not prove                                                      |
+| ------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Domain or service logic without framework behaviour     | Plain JUnit, existing fixtures and justified Mockito collaborators | Spring wiring, real SQL or authentication.                                  |
+| MVC routing, validation and configured filter behaviour | `@WebMvcTest` with MockMvc or MockMvcTester                        | A real network, the full application or an external identity provider.      |
+| Spring JDBC SQL and mapping                             | `@JdbcTest`, or a deliberately configured integration context      | A service commit, from a test that rolls back.                              |
+| Spring Data JDBC repository behaviour                   | `@DataJdbcTest`, where that abstraction is already used            | A reason to introduce Spring Data JDBC into plain JDBC code.                |
+| JPA repository behaviour                                | `@DataJpaTest`, only for an existing JPA stack                     | A reason to adopt JPA or Hibernate.                                         |
+| Outbound REST client behaviour                          | `@RestClientTest` with the configured mock server                  | The remote system's real semantics or availability.                         |
+| Configured JSON conversion                              | `@JsonTest` with the release's JSON helpers                        | The full HTTP or consumer contract.                                         |
+| Application wiring with real dependencies               | `@SpringBootTest` with Testcontainers                              | Production readiness, or black-box behaviour it does not actually exercise. |
 
-| Required evidence                                       | Appropriate starting boundary                                      | What it does not prove                                                             |
-| ------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| Domain/service logic without framework behaviour        | Plain JUnit, existing fixtures and justified Mockito collaborators | Spring wiring, real SQL or authentication trust.                                   |
-| MVC routing, validation and configured filter behaviour | `@WebMvcTest` with MockMvc or MockMvcTester                        | A real network, full application or external identity provider.                    |
-| Spring JDBC SQL/mapping                                 | `@JdbcTest` or a deliberately configured integration context       | Service-owned commit/history guarantees merely from rollback tests.                |
-| Spring Data JDBC repository behaviour                   | `@DataJdbcTest` when that abstraction is selected                  | A mandate to introduce Spring Data JDBC into plain JDBC code.                      |
-| JPA repository behaviour                                | `@DataJpaTest` only for an existing selected JPA stack             | A reason to adopt JPA/Hibernate for JDBC tests.                                    |
-| Outbound REST client behaviour                          | `@RestClientTest` with the configured mock server                  | The real remote system's semantics or availability.                                |
-| Configured JSON conversion                              | `@JsonTest` and release-appropriate JSON helpers                   | The complete HTTP or consumer compatibility contract.                              |
-| Application wiring and real dependencies                | `@SpringBootTest` with the appropriate boundary and Testcontainers | Production readiness or black-box E2E unless the test actually uses that boundary. |
+## Boot 4 and Framework 7
 
-Keep lower-level and black-box tests distinct. Direct repository/SQL inspection can support an
-integration test; an API-only E2E client must seed and observe through approved APIs.
+- Use the technology-specific test starters; the [Boot 4 migration guide][migration] lists the
+  module and package moves.
+- Use `@MockitoBean` to override a bean in the context; Boot 4 removed `@MockBean`.
+- MockMvcTester gives AssertJ-style MVC assertions; it is not a real-network client.
+- [RestTestClient][resttestclient] supports several bindings: say which one a test uses, and do not
+  replace an existing test client merely because RestTestClient is newer.
+- Boot 4 defaults to Jackson 3: databind types are under `tools.jackson`, while Jackson annotations
+  keep `com.fasterxml.jackson.annotation`. Check configured helpers and imports rather than mixing
+  Jackson 2 and 3 or renaming packages wholesale.
 
-## Boot 4 and Framework 7 Details
+## Limits of the Evidence
 
-- Use the actual technology-specific test starters. Check the [Boot 4 migration guide][migration]
-  for module/package moves.
-- Use `@MockitoBean` for relevant context overrides. Boot 4 removed `@MockBean`; a context mock is
-  not a substitute for a real dependency test.
-- MockMvcTester offers AssertJ-style MVC assertions. It is not a real-network test client.
-- [RestTestClient][resttestclient] can support several test bindings. Select and disclose the
-  binding; do not replace an agreed REST Assured/Serenity client merely because it is newer.
-- Boot 4 defaults to Jackson 3. Its databind types use `tools.jackson`; Jackson annotations retain
-  their `com.fasterxml.jackson.annotation` namespace. Verify configured helpers and imports rather
-  than mixing Jackson 2 and 3 or performing a blanket package rename.
-- Cached contexts and static containers can retain state. Speed is not a reason to drop per-test
-  isolation or globally enable container reuse.
-
-Finish version adaptation when the selected APIs and modules resolve and the affected test runs, not
-when an example claims Java/JUnit compatibility.
-
-## Database and Transaction Evidence
-
-Use the selected database engine for SQL, constraint, locking or transactional requirements. Ensure
-a test slice does not silently replace PostgreSQL with an embedded database. Configure test database
-replacement when needed and establish which database the test actually uses.
-
-Rollback-scoped repository tests can be useful, but they cannot establish a service commit. For
-atomic state/history/audit/receipt requirements, exercise service-owned transactions without a
-blanket test-managed rollback and observe committed state through an independent connection or
-approved API. Cover rejection/failure atomicity, concurrent visibility and restart durability when
-the requirement needs them.
-
-Use independent expected timelines and state; do not derive the assertion from the same result being
-checked. Coordinate concurrent actions explicitly instead of relying on sleeps. Finish when the
-required committed outcome and unchanged unrelated state are observed.
-
-## Security, Fixtures and Diagnostics
-
-Keep configured security filters in relevant tests. Do not bypass them just to turn a failure green.
-A mock JWT may isolate permission rules, but it does not prove signature, issuer, audience, expiry,
-ID-token rejection or real provider integration.
-
-Use synthetic fixtures, scenario-local identities and the approved data-admission path for E2E.
-Never retain full request/response printing, authentication headers, token-endpoint bodies,
-credentials or personal fields in diagnostics or test reports.
-
-Do not change global Testcontainers properties, expose diagnostic endpoints or add persistent
-instrumentation without the required approval.
-
-## Verification and Completion
-
-Map each required success, rejection, boundary and side-effect clause to explicit assertions.
-Prioritise by requirement and risk; neither an arbitrary coverage percentage nor a fixed test-case
-count establishes quality or justifies refactoring.
-
-Use the existing runner's smallest relevant selectors and required format/analysis checks. Inspect
-actual execution, failures and skipped checks. Report the boundary proved and its limits; new
-annotations or passing mocks do not establish the full application outcome.
+- A test that rolls back, as `@DataJpaTest` and `@JdbcTest` do by default, cannot show that a
+  service commits. For atomic state, history or audit requirements, run the service's own
+  transaction without test-managed rollback, and check the committed state through a separate
+  connection or an approved API.
+- A data slice can replace the configured database with an embedded one. Where SQL, constraints or
+  locking matter, keep the real engine (`@AutoConfigureTestDatabase` with `replace` set to `NONE`,
+  and a Testcontainers instance of it), and confirm which database the test used.
+- `@WithMockUser` or the `jwt()` request post-processor isolates permission rules; neither proves
+  signature, issuer, audience or expiry checks, or integration with the identity provider.
+- Keep the configured security filters in tests that need them; disabling them, as
+  `@AutoConfigureMockMvc(addFilters = false)` does, to turn a failure green hides the failure.
+- A `@MockitoBean` mock is not evidence about the real dependency.
+- Cached contexts and static containers keep state between tests. Speed is not a reason to drop
+  per-test isolation or to turn on container reuse globally.
+- Keep full request and response printing, authentication headers, tokens and personal data out of
+  test output and reports.
 
 [slices]: https://docs.spring.io/spring-boot/appendix/test-auto-configuration/slices.html
 [migration]: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide

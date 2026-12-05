@@ -22,6 +22,10 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `testing-spring-boot` is Spring-specific: test slices, Boot 4 and Framework 7 test APIs, and the
+  limits of each test's evidence. It drops generic testing advice, rules from one project's
+  acceptance suite, and the E2E rules its description already excluded.
+
 - `securing-by-design` and `refining-backlog-items` no longer load text meant for maintainers: the
   list of skills `securing-by-design` adapts is in its `LICENCE` only, and `refining-backlog-items`
   drops its paragraph on copying third-party material. `securing-by-design` names no issue tracker
