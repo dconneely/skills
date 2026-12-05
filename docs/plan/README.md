@@ -34,17 +34,6 @@ follow-up that stopped the Gradle daemon so the Windows `setup-gradle` basic cac
 play-bazlang, a workflow hardening, then a follow-up that set Dependabot's schedule to 20:00
 Europe/London. Also run a trigger-discovery prompt set.
 
-## Test writing-ste
-
-**Type:** feature - **Importance:** low - **Effort:** low
-
-Clarity-mode evaluation across the 12 regression cases (24 runs on `claude` `claude-haiku-5-5` and
-24 runs on `agy` `gemini-3.8-flash-medium`, plus `scripts/ste_check.py` comparison) is recorded in
-`docs/research/0004-what-evaluations-show-for-writing-ste.md`, and the regression fixtures and
-grading criteria were moved there out of the installed skill to eliminate the `agy` answer-key leak.
-Remaining work: rerun the `agy` skill arm cleanly without the in-skill grading key, and test
-automatic triggering and dictionary-backed strict review.
-
 ## Test writing-documentation
 
 **Type:** feature - **Importance:** low - **Effort:** low

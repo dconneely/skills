@@ -46,6 +46,12 @@ or `Security` - never internal refactors.
   issue tracker, and uses commitlint `config-conventional`'s types, which do not include its former
   `infra` and `spike`.
 
+### Removed
+
+- `writing-ste`, which no local session had invoked outside its own maintenance and evaluation. Its
+  general meaning-preservation rules are now in `writing-documentation`. Re-run `install.sh` to
+  remove its link.
+
 ### Fixed
 
 - `writing-git-commit-messages`' example `Refs:` trailer, which Git did not recognise as a trailer.

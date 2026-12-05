@@ -5,8 +5,7 @@ The test strategy, and - the part that only lives here - what is deliberately **
 ## What is verified
 
 - **Skill scripts.** `test/` holds a regression suite for each skill whose scripts check documents
-  (`writing-ste`, `writing-documentation`, `securing-by-design`) and one for `authoring-skills`'
-  review script.
+  (`writing-documentation`, `securing-by-design`) and one for `authoring-skills`' review script.
 - **Installation.** `test/install.sh` installs into scratch homes, with stub agent commands on
   `PATH`, and checks every rule in the specification's "Installation": which folders get links,
   backups and their rollback, dangling links, pruning and dry runs. It never touches the real home.

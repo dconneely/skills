@@ -30,7 +30,7 @@ check "install.sh: an unknown option exits 2" [ "$status" -eq 2 ]
 check "install.sh: an unknown option installs nothing" [ ! -e "$skill_home/.agents" ]
 HOME="$skill_home" PATH="$cli_bin:/usr/bin:/bin" sh "$repo_dir/install.sh" -n > "$tmp/dry.log"
 check "install.sh: dry run creates no skills folder" [ ! -e "$skill_home/.agents" ]
-check "install.sh: dry run previews a link" grep -q 'would link: .*\.agents/skills/writing-ste' "$tmp/dry.log"
+check "install.sh: dry run previews a link" grep -q 'would link: .*\.agents/skills/writing-documentation' "$tmp/dry.log"
 
 # A failed link, as on Windows without Developer Mode, stops the install
 fail_bin="$tmp/fail-bin"
@@ -52,9 +52,9 @@ check "install.sh: a failed link exits non-zero" [ "$status" -ne 0 ]
 if (unset MSYS; HOME="$tmp/realhome" PATH="$cli_bin:/usr/bin:/bin" sh "$repo_dir/install.sh") \
     > /dev/null 2>&1; then status=0; else status=$?; fi
 check "install.sh: an install succeeds" [ "$status" -eq 0 ]
-check "install.sh: installs a link, not a copy" [ -L "$tmp/realhome/.agents/skills/writing-ste" ]
+check "install.sh: installs a link, not a copy" [ -L "$tmp/realhome/.agents/skills/writing-documentation" ]
 check "install.sh: the link reaches the skill" \
-    [ "$tmp/realhome/.agents/skills/writing-ste" -ef "$repo_dir/skills/writing-ste" ]
+    [ "$tmp/realhome/.agents/skills/writing-documentation" -ef "$repo_dir/skills/writing-documentation" ]
 
 install_skills_here >/dev/null
 check "skills: absent Copilot left alone" [ ! -e "$skill_home/.copilot" ]
@@ -138,20 +138,20 @@ check "skills: rollback retains extra data" \
 # A dangling link in the way, such as one left by a checkout that has gone,
 # is replaced without a backup; a live link to anywhere else is backed up.
 skill_home="$tmp/replacehome"
-mkdir -p "$skill_home/.agents/skills" "$tmp/gone-checkout/skills/writing-ste" "$tmp/user-copy"
-ln -s "$tmp/gone-checkout/skills/writing-ste" "$skill_home/.agents/skills/writing-ste"
+mkdir -p "$skill_home/.agents/skills" "$tmp/gone-checkout/skills/writing-documentation" "$tmp/user-copy"
+ln -s "$tmp/gone-checkout/skills/writing-documentation" "$skill_home/.agents/skills/writing-documentation"
 rm -r "$tmp/gone-checkout"
 echo mine > "$tmp/user-copy/SKILL.md"
 ln -s "$tmp/user-copy" "$skill_home/.agents/skills/formatting-markdown"
 dry_run=1
 install_skills_here >/dev/null
 check "skills: dry run keeps a dangling link in the way" \
-    is_dangling "$skill_home/.agents/skills/writing-ste"
+    is_dangling "$skill_home/.agents/skills/writing-documentation"
 dry_run=0
 install_skills_here >/dev/null
 check "skills: dangling link replaced by the skill" \
-    [ "$skill_home/.agents/skills/writing-ste" -ef "$repo_dir/skills/writing-ste" ]
-check "skills: dangling link not backed up" absent "$skill_home/.agents/skills.bak/writing-ste"
+    [ "$skill_home/.agents/skills/writing-documentation" -ef "$repo_dir/skills/writing-documentation" ]
+check "skills: dangling link not backed up" absent "$skill_home/.agents/skills.bak/writing-documentation"
 check "skills: live link elsewhere replaced by the skill" \
     [ "$skill_home/.agents/skills/formatting-markdown" -ef "$repo_dir/skills/formatting-markdown" ]
 check "skills: live link elsewhere backed up" \
@@ -160,13 +160,13 @@ check "skills: live link elsewhere backed up" \
 # Claude Code can share the common discovery directory rather than hold another copy.
 skill_home="$tmp/sharedhome"
 mkdir -p "$skill_home/.claude"
-for skill in authoring-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
+for skill in authoring-skills writing-documentation formatting-markdown writing-git-commit-messages; do
     mkdir -p "$skill_home/.agents/skills/$skill"
     echo shared > "$skill_home/.agents/skills/$skill/SKILL.md"
 done
 ln -s "$skill_home/.agents/skills" "$skill_home/.claude/skills"
 install_skills_here >/dev/null
-for skill in authoring-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
+for skill in authoring-skills writing-documentation formatting-markdown writing-git-commit-messages; do
     check "skills: aliased discovery folder reaches tracked $skill" \
         [ "$skill_home/.claude/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     check "skills: aliased original $skill backed up once" \
@@ -175,7 +175,7 @@ done
 check "skills: no duplicate backup through directory alias" \
     [ ! -e "$skill_home/.claude/skills.bak" ]
 install_skills_here >/dev/null
-for skill in authoring-skills writing-documentation formatting-markdown writing-ste writing-git-commit-messages; do
+for skill in authoring-skills writing-documentation formatting-markdown writing-git-commit-messages; do
     check "skills: repeated $skill install preserves a single backup" \
         [ ! -e "$skill_home/.agents/skills.bak/$skill.1" ]
 done

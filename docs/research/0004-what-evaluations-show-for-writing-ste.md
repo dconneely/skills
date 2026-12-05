@@ -9,9 +9,13 @@ with explicit skill loading rather than automatic triggering.
 
 ## Finding
 
-As of 2026-11-22, [`writing-ste`](../../skills/writing-ste/SKILL.md) substantially improves meaning
-preservation and STE rule adherence in clarity mode over a no-skill baseline, and prevents the exact
-failure modes that the skill's structural checker (`scripts/ste_check.py`) cannot detect.
+`writing-ste` was removed on 2026-12-05: no local session had invoked it outside its own maintenance
+and evaluation. Its general meaning-preservation rules moved to `writing-documentation`. The rest of
+this note describes the skill as it was, and stays as the record of what it achieved.
+
+As of 2026-11-22, `writing-ste` substantially improves meaning preservation and STE rule adherence
+in clarity mode over a no-skill baseline, and prevents the exact failure modes that the skill's
+structural checker (`scripts/ste_check.py`) cannot detect.
 
 - **`claude` (`claude-haiku-5-5`, 24/24 clean, 0 leaks, total cost `$0.0763`):**
   - **Skill arm: 12/12 pass** across `D1`-`D7` and `T1`-`T5`. Every session read `SKILL.md` (12/12),

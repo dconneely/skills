@@ -115,13 +115,6 @@ repos:
         pass_filenames: false
         files: ^(skills/authoring-skills/|test/(authoring-skills|common)\.sh$)
 
-      - id: test-writing-ste
-        name: STE structural checker regression tests
-        language: system
-        entry: sh test/writing-ste.sh
-        pass_filenames: false
-        files: ^(skills/writing-ste/|test/(writing-ste|common)\.sh$)
-
       - id: test-writing-documentation
         name: Prose checker regression tests
         language: system

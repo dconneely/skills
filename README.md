@@ -18,7 +18,6 @@ follows the [Agent Skills](https://agentskills.io) format, so one copy serves ev
 | `updating-gradle-and-github-dependencies` | Updates a Gradle build's dependencies, plugins, wrapper and overrides, and a repository's pinned GitHub Actions                                             |
 | `writing-documentation`                   | Drafts, updates and reviews technical documentation, decision records, reports and guides                                                                   |
 | `writing-git-commit-messages`             | Drafts a commit message from staged, local or branch changes in a set Conventional Commits shape, unless agent instructions or validation require otherwise |
-| `writing-ste`                             | Writes, rewrites and reviews technical documents in meaning-first Simplified Technical English                                                              |
 
 ## Install
 

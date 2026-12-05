@@ -6,12 +6,11 @@ rule changes an agent's output is judged, not measured.
 ## Finding
 
 As of 2026-11-21, no published skill does the job of
-[`formatting-markdown`](../../skills/formatting-markdown/SKILL.md) or
-[`writing-ste`](../../skills/writing-ste/SKILL.md) better.
-[`writing-documentation`](../../skills/writing-documentation/SKILL.md) gained most from published
-skills: verifying examples against the source, a mechanical prose check, and rules against filler
-and compressed jargon. The table under Evidence says what each candidate contributed; read the
-skills for their current guidance.
+[`formatting-markdown`](../../skills/formatting-markdown/SKILL.md) or `writing-ste` (removed on
+2026-12-05) better. [`writing-documentation`](../../skills/writing-documentation/SKILL.md) gained
+most from published skills: verifying examples against the source, a mechanical prose check, and
+rules against filler and compressed jargon. The table under Evidence says what each candidate
+contributed; read the skills for their current guidance.
 
 - `formatting-markdown`: published Markdown skills run `markdownlint-cli2 --fix` over a whole tree;
   none handles hook discovery, running Prettier before markdownlint, matching the two widths, or a

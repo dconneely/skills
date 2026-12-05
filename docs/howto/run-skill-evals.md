@@ -15,7 +15,7 @@ skill's references. This guide adds only what is particular to this repository.
 - `git` and Python 3.9 or later; on Windows, Git Bash or MSYS2 `sh` if running shell scripts.
 - A signed-in agent CLI: `agy` or `claude`.
 - The skill's local verifiers on `PATH`: for example `actionlint`, `zizmor` and `gh` for
-  `securing-github-actions`, or `scripts/ste_check.py` for `writing-ste`.
+  `securing-github-actions`, or `scripts/prose_check.py` for `writing-documentation`.
 - The owner's approval of the scope, models and number of runs before any paid session.
 
 ## Steps
@@ -38,9 +38,9 @@ skill's references. This guide adds only what is particular to this repository.
      `gh api` only where the task resolves SHAs.
    - Pass `--disable-slash-commands` on both arms or neither, never on one: it disables every
      user-level skill. For instruction tests, pass it on both and let the skill arm read the target
-     `SKILL.md` through `--add-dir`. `agy` still loads `~/.gemini/GEMINI.md`, which names
-     `writing-documentation`, `formatting-markdown` and `writing-ste`; when evaluating one of those,
-     use a separate user profile without the reference or record it as a limitation.
+     `SKILL.md` through `--add-dir`. `agy` still loads `~/.gemini/GEMINI.md`, which can name skills
+     such as `writing-documentation` and `formatting-markdown`; when evaluating one it names, use a
+     separate user profile without the reference or record it as a limitation.
    - Run the probe: one session per arm asked to quote a sentence found only in the target
      `SKILL.md`; the skill arm must quote it and the baseline arm must reply `NONE`.
    - A harness's subagents suit read-only reviews, but their sandbox cannot open another session's

@@ -2,8 +2,7 @@
 name: writing-documentation
 description: >-
   Draft, update or review technical documentation, decision records, reports and guides. Use for
-  document-writing tasks, not ordinary chat replies. Combine with formatting-markdown for Markdown
-  and writing-ste when Simplified Technical English is requested.
+  document-writing tasks, not ordinary chat replies. Combine with formatting-markdown for Markdown.
 license: MIT
 metadata:
   adaptedFrom: https://github.com/blader/humanizer/blob/a32f24407364c74c812b43c15926d638bee1e072/SKILL.md
@@ -121,9 +120,6 @@ alone.
 
 - Use `formatting-markdown` for Markdown syntax, source wrapping, formatter discovery and linting.
   This skill owns the prose; the Markdown skill owns its representation.
-- Add `writing-ste` when the user requests STE or simplified technical English. Its meaning-first
-  review and optional dictionary checks supplement this workflow; they do not permit dropping facts
-  or stronger claims. Do not apply strict STE automatically to ordinary documentation.
 - Use the available skill loader for each applicable skill that is not already loaded. If a
   companion is unavailable, report the limitation and follow the applicable project instructions.
 - Do not copy companion rules into the document or add process commentary about skill activation.
@@ -136,7 +132,7 @@ skill's directory, not the repository being edited:
 
 ```bash
 python3 scripts/prose_check.py path/to/document.md
-python3 scripts/prose_check.py --known ADR,STE --format json path/to/document.md
+python3 scripts/prose_check.py --known ADR,API --format json path/to/document.md
 ```
 
 It flags filler phrases, inflated and overused words, dashes, bold-labelled lists, abbreviations not

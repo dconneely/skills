@@ -3,14 +3,14 @@ name: formatting-markdown
 description: >-
   Format and lint Markdown files to the repository's conventions, with fallback defaults where it
   has none. Use when creating, editing or reviewing a Markdown file. Combine with
-  writing-documentation for prose or writing-ste for requested Simplified Technical English.
+  writing-documentation for prose.
 ---
 
 # Formatting Markdown
 
 Use this skill for Markdown representation and checks. For substantive drafting or rewriting, also
-load `writing-documentation` if available. Add `writing-ste` only when requested. Do not change the
-meaning of prose to satisfy formatting or linting.
+load `writing-documentation` if available. Do not change the meaning of prose to satisfy formatting
+or linting.
 
 ## Discover the Project Conventions
 
