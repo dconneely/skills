@@ -14,6 +14,13 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `configuring-agent-harnesses` is now `running-agent-clis`. As well as configuring a harness's
+  permissions and sandbox, it starts an agent CLI non-interactively: prompt from a file, stdin
+  closed, model, permissions, user-level configuration, a tool-call log and a time limit that stops
+  the whole process tree. It has new references for Claude Code and OpenCode, and Antigravity CLI's
+  gains how to run it. Re-run `install.sh` to replace the old skill's link.
+  `collaborating-with-other-agents` points to it for a reviewer's sandbox access.
+
 - `writing-git-commit-messages` and `writing-documentation` refer to a commit by what it changed and
   to a release by its tag, not by commit ID, and drop a reference the reader does not need, except
   where the ID is the mechanism (a pinned dependency or a provenance URL).

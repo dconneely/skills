@@ -9,6 +9,71 @@ documentation is at <https://antigravity.google/docs/permissions.md> and
 <https://antigravity.google/docs/sandbox.md>; read it first, and use these facts where it is silent
 or wrong.
 
+## Starting it
+
+- A non-interactive run with a full log, `PROMPT` being the prompt as one argument:
+
+  ```sh
+  agy --model MODEL --dangerously-skip-permissions --add-dir DIR --settings FILE \
+    --output-format stream-json --print-timeout 900s -p PROMPT </dev/null
+  ```
+
+  `agy models` lists the model names. (agy 1.5.14, Windows, 2026-11-22; observed)
+
+- With stdin left open, `agy -p` blocked for more than 300 seconds; redirect stdin from the null
+  device (`stdin=subprocess.DEVNULL` in Python, whose child processes otherwise inherit an open
+  pipe). (agy 1.5.14, Windows, 2026-11-22; observed)
+- `--print-timeout` sets a time limit for the run. (agy 1.5.14, Windows, 2026-11-22; observed)
+- Without `--add-dir`, agy writes into its own state directory instead of the workspace. (agy
+  version not recorded, Windows, 2026-11-28; observed)
+- Paths given to agy on Windows take the `D:/...` form, not `/d/...`. (agy 1.5.14, Windows,
+  2026-11-22; observed)
+- A provider quota failure exits with status 3 and `RESOURCE_EXHAUSTED`. (agy 1.5.14, Windows,
+  2026-11-22; observed)
+
+## User-level configuration
+
+- agy loads `~/.gemini/GEMINI.md` and its skills wherever the session runs, with or without
+  `--disable-slash-commands`; no flag stops either. (agy version not recorded, Windows, 2026-11-28;
+  observed)
+- Under `--disable-slash-commands`, an explicit read of a file under `--add-dir` still succeeds.
+  (agy 1.5.14, Windows, 2026-11-22; observed)
+
+## Non-interactive permissions
+
+- `--dangerously-skip-permissions` lets agy's file tools read any path the user can; deny rules in
+  `--settings` govern shell commands, not file reads. Keep anything the run must not see outside
+  every directory it can reach. (agy 1.5.14, Windows, 2026-11-22; observed)
+- In a non-interactive run, an allow list ends the session at the first refused command, while a
+  deny rule is reported to the model, which carries on; block with deny rules. (agy 1.5.14, Windows,
+  2026-11-22; observed)
+- `--settings` replaces the global permission lists but not other keys, so a global
+  `enableTerminalSandbox` still applies unless the file turns it off; with the sandbox on, `sh`
+  cannot start on Windows and external `gh api` calls fail. (agy version not recorded, Windows,
+  2026-11-28; observed)
+- Some commands never return in a non-interactive session and need deny rules: a recursive listing;
+  `ls`, `dir`, `gci` or `Get-ChildItem` with a flag (`ls -a` hangs, `ls docs` does not); and `rg`
+  without a path, which reads its input, and that input never closes. (agy version not recorded,
+  Windows, 2026-11-28; observed)
+
+## Output
+
+- The default `text` output holds only the final answer. With `--output-format stream-json`, each
+  tool call is a `step_update` event (`tool_name`, `tool_info.parameters`), reported as it starts,
+  so a call that hung is still listed; the final answer is in the `result` event. (agy 1.5.14,
+  Windows, 2026-11-22; observed)
+
+  ```sh
+  jq -rR 'fromjson? | select(.event == "result") | .result.response' LOG
+  jq -rR 'fromjson? | .step_update? | select(.step_type == "tool" and .state == "ACTIVE") | "\(.tool_name) \(.tool_info.parameters | tostring)"' LOG
+  jq -rR 'fromjson? | .step_update? | select(.step_type == "tool" and .state == "ERROR") | .tool_info.error.message // tostring' LOG
+  ```
+
+  (agy version not recorded, Windows, 2026-11-28; observed)
+
+- agy reads its own session's step logs under `.system_generated/`, outside the workspace; a check
+  for reads outside the workspace has to allow for them. (agy 1.5.14, Windows, 2026-11-22; observed)
+
 ## Settings file
 
 - The settings are in `~/.gemini/antigravity-cli/settings.json`, with rules in `permissions.allow`,
