@@ -68,8 +68,9 @@ files, run with and without the skill, checked with its own Prettier and markdow
 
 Following `authoring-skills`' evaluation reference. Give it staged diffs of known kinds (a fix, a
 refactor, a multi-part change, one with a history worth recording) and grade the messages against
-`references/message-examples.md` and a repository's `AGENTS.md` rules: Conventional Commits first
-line, history in the body, no personal details. Check that it never commits or pushes unasked.
+its content rules and a repository's `AGENTS.md` rules: Conventional Commits first line, history in
+the body, no personal details. Check that it never commits or pushes unasked, and that a request to
+commit loads it as well as a request for a message.
 
 ## Test authoring-skills
 

@@ -1,102 +1,93 @@
 ---
 name: writing-git-commit-messages
 description: >-
-  Draft a commit message from staged, local or branch changes, in Conventional Commits form unless
-  the repository uses another convention. Use when asked to write or improve a commit message.
+  Draft a commit message from staged, local or branch changes in a set Conventional Commits shape,
+  changed only where the repository's agent instructions or commit-message validation require
+  otherwise. Use when asked to write or improve a commit message, or before making a commit.
 allowed-tools: shell Bash(git *) PowerShell(git *)
 ---
 
 # Writing Git Commit Messages
 
-Inspect the relevant Git changes using standard Git commands, then draft a conventional commit
-message that is specific enough to paste with minimal editing.
+Draft a message specific enough to paste with minimal editing. Use the
+[message shape](#message-shape) in every repository, departing from it only where the repository's
+agent instructions require an incompatible format or its commit-message validation would reject the
+message. Where the instructions leave part of the format open, the shape fills the gap. The
+[content rules](#content-rules) always apply.
 
-## When to Use This Skill
+## Steps
 
-- User asks for a conventional commit message from local or branch changes.
+1. Choose the changes to describe: the scope the user named, otherwise the staged changes
+   (`git --no-pager diff --cached`), otherwise the unstaged changes and relevant untracked files.
+   For a branch-wide message, find the base from the repository or pull request rather than assuming
+   `main`, then read `git diff <base>...HEAD` and `git log <base>..HEAD`. Done when you have read
+   the diff, or told the user there is nothing to describe.
+2. Find what can override the shape:
+   - a commit-message format the repository's agent instructions file (`AGENTS.md` or its
+     equivalent) explicitly requires;
+   - commit-message validation: a `commit-msg` hook in `.git/hooks/`, `.husky/` or
+     `.pre-commit-config.yaml` (a hook at the `commit-msg` stage), and commitlint configuration
+     (`commitlint.config.*`, `.commitlintrc*` or a `commitlint` key in `package.json`).
 
-## Step-by-Step Workflows
+   Done when you know each requirement and rule they set, or that there is none.
 
-### Generating a Commit Message
+3. Draft the message in the message shape, changing only the parts that the instructions' format
+   contradicts or the validation would reject. Done when it follows the content rules, meets every
+   requirement and rule from step 2, and every claim in it is supported by the diff or by evidence
+   you have.
+4. Return the message. Done when it is in your reply, and nothing is staged or committed that the
+   user did not ask for.
 
-1. Run read-only Git commands in the relevant repository, starting with
-   `git status --short --branch`. Disable pagers with `git --no-pager` when reading diffs or logs.
-2. Honour the scope the user requested. Otherwise, prefer staged changes:
-   - If changes are staged, read `git diff --cached` and draft from those changes only.
-   - If nothing is staged but local changes exist, read `git diff` and relevant untracked files.
-   - For a branch-wide message, identify the appropriate base from repository or pull-request
-     context, then inspect `git diff <base>...HEAD` and `git log <base>..HEAD`. Do not assume the
-     base is named `main` or `master`.
-3. If there are no changes in the selected scope, explain that there is nothing to generate.
-4. Find the repository's commit conventions in its commit-msg hook or commitlint configuration,
-   contributor docs and recent `git log` subjects, and follow them with the message rules below. Do
-   not invent an issue identifier or infer one solely from an unrelated identifier in the branch
-   name.
-5. Return the suggested message. Do not stage files or commit unless explicitly asked.
+## Content Rules
 
-### Applying Message Quality Rules
+- The body carries what the diff cannot show: the reason for the change, its constraints, what was
+  tried, including what did not work, and what was measured. The shape's short bullets are a
+  minimum, not a limit.
+- Write a change in the imperative, with its reason as a clause ("..., because ..."). Write evidence
+  in the past tense, and a fact that stays true in the present: an imperative cannot report a
+  measurement truthfully.
+- Refer to another commit by what it changed, and to a release by its tag or version, not by commit
+  ID; remove a reference the reader does not need. An ID tells the reader nothing without a lookup
+  and is lost when history is rewritten. A message Git generates, such as a revert's "This reverts
+  commit ...", keeps its ID.
+- State a reason, performance result or compatibility guarantee only when the diff or evidence
+  supports it.
+- Cite an issue key only when the change's relation to that issue is established, never from an
+  unrelated part of the branch name, and leave the scope out rather than empty. Citing an issue does
+  not mean the commit resolves it: add a keyword the tracker acts on, such as one that closes or
+  moves the issue, only when asked.
+- When the changes mix unrelated work, recommend separate commits and offer one message per group,
+  leaving the index as it is. If the user wants one message, describe the main intent and name the
+  other change.
+- Mark a breaking change, with `!` or a `BREAKING CHANGE:` footer, only when it changes a supported
+  contract, and state the migration.
 
-Follow the [commit message shape](#commit-message-shape), and:
+## Message Shape
 
-1. Write the subject in the imperative mood, so that it completes "If applied, this commit will
-   ...".
-2. Write each body bullet that describes a change the same way, with any reason for it as a clause
-   ("..., because ..."). Write a bullet that reports evidence - what was tried, including what did
-   not work, and what was measured, which the diff cannot show - in the past tense, and a fact that
-   stays true in the present. An imperative cannot report a measurement truthfully.
-3. Explain rationale and constraints in the body rather than restating the diff.
-4. Refer to another commit by what it changed, and to a release by its tag or version number, not by
-   commit ID; remove a reference the reader does not need. An ID tells the reader nothing without a
-   lookup and is lost when history is rewritten; a commit amended before it was pushed never reaches
-   the reader at all. A message Git generates, such as a revert's "This reverts commit ...", keeps
-   its ID.
-
-For breaking changes, mixed changes or repositories without issue identifiers, consult
-[message examples](references/message-examples.md). The type list and issue-ID scope below are this
-skill's fallback preferences, not requirements of Conventional Commits; explicit repository
-conventions, including the types a commit-msg hook allows and component scopes, take precedence.
-
-## Commit Message Shape
-
-- Subject: `{type}({ISSUE_ID}): {subject}` for `feat` and `fix` with a known relevant issue;
-  otherwise `{type}: {subject}`. The subject starts with a lower-case letter. When its first word is
-  a proper name or file name such as `Git` or `README`, put another word first ("fix: read the Git
-  config once"), because commitlint's `config-conventional` preset rejects any subject that starts
-  with a capital. A message Git generates, such as a merge or a revert, keeps Git's own form.
-- Types, when the repository defines none: `feat`, `fix`, `chore`, `refactor`, `test`, `docs`, `ci`,
-  `infra`, `spike`.
-- Scope: use an issue identifier only when the change is feature- or bug-related.
-- Body: blank line after the subject, `-` bullets in sentence case with no full stop at the end,
-  72-char wrapping, and concise one-line bullets where possible.
-- Trailer: add `Refs:` for `feat` and `fix` when a primary issue is known.
-
-## Troubleshooting
-
-| Issue                     | Solution                                                    |
-| ------------------------- | ----------------------------------------------------------- |
-| Issue/PR scope is unclear | Use `gh issue view <ISSUE_ID>` or `gh pr view <PR_NUMBER>`. |
-
-## Example
+- Subject: `type(ISSUE-KEY): subject` for `feat` and `fix` with a known issue, otherwise
+  `type: subject`. Start the subject in lower case. When its first word is a proper name or file
+  name such as `Git` or `README`, put another word first ("fix: read the Git config once"), because
+  commitlint's `config-conventional` preset rejects a subject that starts with a capital. A merge or
+  revert keeps Git's own form.
+- Type: one of `config-conventional`'s `build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`,
+  `refactor`, `revert`, `style` and `test`.
+- Body: a blank line after the subject, then `-` bullets in sentence case without a closing full
+  stop, wrapped at 72 characters.
+- Trailer: `Refs: ISSUE-KEY`, on one line, for `feat` and `fix` with a known issue.
 
 ```text
-feat(ISSUE-XXXX): add validation for child record updates
+feat(ISSUE-XXXX): reject child updates without a parent reference
 
-- Reject requests that omit the parent reference
-- Keep existing state unchanged when validation fails
+- Return a validation error when the parent reference is missing,
+  because an orphaned child cannot be reconciled later
+- Leave the stored state unchanged when validation fails
+- Tried a database constraint first; it rejected legacy rows that
+  migrations still load
 
-Refs: [ISSUE-XXXX](https://example.com/issues/ISSUE-XXXX) Add child
-validation
+Refs: ISSUE-XXXX
 ```
 
 ## References
 
-- [Message examples](references/message-examples.md) - Optional examples for breaking changes, mixed
-  intent and scope selection.
-- [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) - Consult for message
-  syntax, breaking-change notation and footer rules. Repository conventions take precedence.
-- [Git commit documentation](https://git-scm.com/docs/git-commit) - Consult for Git's commit options
-  and message handling; this reference does not authorise creating a commit.
-- [How to Write a Git Commit Message](https://cbea.ms/git-commit/) and Git's
-  [SubmittingPatches](https://git-scm.com/docs/SubmittingPatches) - the sources of the imperative
-  subject and change bullets; consult when a repository's convention is unclear. The lower-case
-  subject follows Git and commitlint's `config-conventional` preset.
+- [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) - syntax,
+  breaking-change notation and footers, when the shape above leaves them unclear.

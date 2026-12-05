@@ -19,3 +19,14 @@ or `Security` - never internal refactors.
   where the ID is the mechanism (a pinned dependency or a provenance URL).
 - `securing-by-design`'s threat-model template records the revision modelled by its release tag or
   commit subject as well as its commit SHA.
+- `writing-git-commit-messages` is about half its former length, in one file with no references
+  folder. It uses its own message shape in every repository, departing from it only where the
+  repository's agent instructions require an incompatible format or its commit-message validation
+  would reject the message, rather than following conventions read from documentation and history.
+  The shape fills any gap the instructions' format leaves. It also loads before a commit, names no
+  issue tracker, and uses commitlint `config-conventional`'s types, which do not include its former
+  `infra` and `spike`.
+
+### Fixed
+
+- `writing-git-commit-messages`' example `Refs:` trailer, which Git did not recognise as a trailer.
