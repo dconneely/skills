@@ -49,7 +49,7 @@ automatic triggering and dictionary-backed strict review.
 
 **Type:** feature - **Importance:** low - **Effort:** low
 
-Following `authoring-skills`' evaluation reference. Check that it picks the right document purpose
+Following `evaluating-agent-instructions`. Check that it picks the right document purpose
 (`references/document-purposes.md`) for a handful of requests (a README, a how-to, a design note, a
 reference page) and that its edits keep the author's facts. Include near-miss prompts that shouldn't
 load it, such as code comments.
@@ -58,27 +58,27 @@ load it, such as code comments.
 
 **Type:** feature - **Importance:** low - **Effort:** low
 
-Following `authoring-skills`' evaluation reference. Mostly mechanical: a set of messy Markdown
-files, run with and without the skill, checked with its own Prettier and markdownlint configs
-(`assets/`). The behavioural question is whether it leaves vendored files and front matter alone.
+Following `evaluating-agent-instructions`. Mostly mechanical: a set of messy Markdown files, run
+with and without the skill, checked with its own Prettier and markdownlint configs (`assets/`). The
+behavioural question is whether it leaves vendored files and front matter alone.
 
 ## Test writing-git-commit-messages
 
 **Type:** feature - **Importance:** low - **Effort:** low
 
-Following `authoring-skills`' evaluation reference. Give it staged diffs of known kinds (a fix, a
-refactor, a multi-part change, one with a history worth recording) and grade the messages against
-its content rules and a repository's `AGENTS.md` rules: Conventional Commits first line, history in
-the body, no personal details. Check that it never commits or pushes unasked, and that a request to
-commit loads it as well as a request for a message.
+Following `evaluating-agent-instructions`. Give it staged diffs of known kinds (a fix, a refactor, a
+multi-part change, one with a history worth recording) and grade the messages against its content
+rules and a repository's `AGENTS.md` rules: Conventional Commits first line, history in the body, no
+personal details. Check that it never commits or pushes unasked, and that a request to commit loads
+it as well as a request for a message.
 
 ## Test authoring-skills
 
 **Type:** feature - **Importance:** low - **Effort:** medium
 
-Following its own evaluation reference. For reviews, plant known faults in copies of a good skill (a
-name mismatch, a misplaced script, an unmarked vendored reference, a fake secret, an automatic push
-step) and measure which it reports, which it misses and whether it edits anything before approval.
-For creation, ask it to scaffold three skills of different shapes (instructions only, with a script,
-with vendored references) and check the results pass its own review without fixes, with no empty or
-unjustified folders. Check too that requests of both kinds load it.
+Following `evaluating-agent-instructions`. For reviews, plant known faults in copies of a good skill
+(a name mismatch, a misplaced script, an unmarked vendored reference, a fake secret, an automatic
+push step) and measure which it reports, which it misses and whether it edits anything before
+approval. For creation, ask it to scaffold three skills of different shapes (instructions only, with
+a script, with vendored references) and check the results pass its own review without fixes, with no
+empty or unjustified folders. Check too that requests of both kinds load it.

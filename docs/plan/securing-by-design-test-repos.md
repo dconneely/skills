@@ -18,8 +18,8 @@ written answer key, runs the skill and baselines on them, and measures the resul
      vulnerable sample code is acceptable there if each fixture says so in a README.
    - A separate private repository, which keeps vulnerable code out of this one altogether.
 
-   Run transcripts and generated reports go in neither: keep them in a scratch directory, as
-   `authoring-skills`' evaluation reference requires.
+   Run transcripts and generated reports go in neither: keep them in a scratch directory, as the
+   `evaluating-agent-instructions` skill requires.
 
 2. **Run budget.** Four fixtures, four configurations and three runs each is 48 model runs. A full
    threat model of a small repository may use 100,000 to 300,000 tokens (unmeasured). Agree the
@@ -108,6 +108,6 @@ biased.
 
 ## Sources
 
-- `skills/authoring-skills/references/evaluation.md`: positive, negative and boundary cases,
-  comparing like with like, keeping outputs outside the source, and reporting limits.
+- `skills/evaluating-agent-instructions/`: positive, negative and boundary cases, comparing like
+  with like, keeping outputs outside the source, and reporting limits.
 - Agent Skills, [Evaluating skills](https://agentskills.io/skill-creation/evaluating-skills)

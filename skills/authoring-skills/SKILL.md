@@ -2,8 +2,9 @@
 name: authoring-skills
 description: >-
   Create, restructure and review skill directories against the Agent Skills specification and this
-  collection's rules. Use when asked to create or restructure a skill, to review one before
-  publishing, or to evaluate whether it triggers reliably or improves output.
+  collection's rules. Use when asked to create or restructure a skill, or to review one before
+  publishing. Not for testing whether a skill triggers or improves output (use
+  evaluating-agent-instructions).
 allowed-tools: shell Bash PowerShell
 ---
 
@@ -18,8 +19,6 @@ report-first mode. One set of rules serves both, so a skill created here passes 
 - User asks to rewrite an existing skill to meet current standards, or to split large skill detail
   into `references/`.
 - User asks to lint, review or check a skill directory, or whether a skill is ready to publish.
-- User asks whether a skill triggers reliably or improves output (see
-  [Evaluating Behaviour](#evaluating-behaviour)).
 
 ## Prerequisites
 
@@ -101,8 +100,8 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
    [collection rules](#files-and-layout) allow.
 5. Review the new skill with the steps below and fix the findings. Done when `review_skill.sh` and
    the linters pass and the review checklist raises no P0 or P1 finding.
-6. If behavioural evaluation is useful, agree a small test set with the user (see
-   [Evaluating Behaviour](#evaluating-behaviour)); do not start agent runs automatically.
+6. If behavioural evaluation is useful, offer it, using the `evaluating-agent-instructions` skill.
+   Done when the user has answered; start no agent runs without their agreement.
 
 ## Reviewing a Skill
 
@@ -120,13 +119,6 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
    approval before changing files.
 7. If asked to fix, apply targeted edits and re-run `review_skill.sh` and the linters. Done when
    they pass and each fixed finding's check succeeds.
-
-## Evaluating Behaviour
-
-When asked to assess triggering, reliability or output quality, or when designing tests for a new
-skill, use [evaluation](references/evaluation.md). Structural checks alone do not establish these
-properties. Agree the test scope before running model-based evaluations; do not launch agents or
-contact live services merely to complete a baseline review.
 
 ## Gotchas
 
@@ -170,8 +162,6 @@ their topic applies.
   steps, or what a skill should include.
 - [Review checklist](references/review-checklist.md) - every review: private data, secrets, safety,
   the skill as a contract, and how to report findings.
-- [Evaluation](references/evaluation.md) - test design, example cases, evidence and interpretation
-  for triggering and output-quality reviews.
 - [Best practices][practices] - shaping a skill from real domain knowledge, or deciding what to
   include in `SKILL.md`.
 - [Optimising skill descriptions][descriptions] - when a skill triggers unreliably or too broadly.

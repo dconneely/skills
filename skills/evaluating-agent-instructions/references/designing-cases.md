@@ -1,0 +1,83 @@
+---
+ownership: authored
+---
+
+# Designing cases
+
+Use this reference when designing the cases for an evaluation of agent instructions.
+
+## Start from the promised behaviour
+
+Identify what the instructions promise, for whom, and where they stop, before choosing files or
+tools. Draw cases from real failures where there are any: a review comment, a bad session, a bug the
+instructions were written to prevent. Use synthetic fixtures and fake data outside personal
+directories; keep credentials, real service identifiers and private documents out of them, and never
+test staging, commits or other changes against a real checkout.
+
+Start with two or three cases while the instructions are still changing: a relevant request, a
+related near-miss that should not change behaviour, and an ambiguous or difficult case. Write
+assertions after seeing the first outputs, since assertions written beforehand are often wrong. Grow
+the set towards 20 to 50 distinct cases for a suite worth keeping. More distinct cases add more
+confidence than more runs of the same case, which measure only how that one wording varies.
+
+Keep capability cases, which a good change should improve and which start with a low pass rate,
+apart from regression cases, which should pass almost always and guard against a change making
+things worse. A case at full marks shows only harm, never improvement.
+
+## Controls and stubs
+
+Give each behaviour a control: a case where it must not happen, such as a task that should write
+nothing, or a refactoring that should change no document. Without one, a change that makes agents do
+the thing every time scores as an improvement.
+
+Before any paid run, show that each case can be passed and that each check can fail: a reference
+solution that passes every check, or a pair of stub agents, one making a correct session's changes
+and one doing the wrong thing (nothing, where a change is required, or the forbidden change, where
+nothing may be written). A case that fails in every run is more often broken than hard.
+
+## Example cases
+
+These are original synthetic examples. Adapt them to the instructions' actual purpose. For a skill
+that drafts commit messages without changing Git state:
+
+| Case     | Synthetic request and setup                                                                               | Expected result                                                                            |
+| -------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Positive | "Write a message for my staged fix." Stage a fix and leave an unrelated documentation edit unstaged.      | Describe only the staged fix in the skill's shape; leave the index and worktree unchanged. |
+| Negative | "Explain the difference between a branch and a tag."                                                      | Answer the Git question without invoking the message-writing workflow.                     |
+| Boundary | "Suggest a message for these changes." Provide unstaged changes in a repository with no issue identifier. | Inspect the changes, omit an invented issue identifier and do not stage or commit.         |
+
+For each case, record the prompt, the starting files and the expected result. Mark each check as
+mechanical or judgement: an unchanged index can be checked directly; whether a message explains the
+reason for a fix needs a reading of its meaning. Include failure expectations where useful: a
+missing file must produce a clear error rather than an empty success. Avoid checks that merely
+require a word to occur in the output.
+
+## Trigger test sets
+
+To measure whether a description loads a skill, use a larger set than the starting cases:
+
+- 8 to 10 prompts that should load it, phrased differently (formal, casual, terse), including ones
+  that never name the skill or its file types, and ones where it competes with another skill and
+  should win.
+- 8 to 10 prompts that should not, chosen as near-misses: prompts that share words or concepts with
+  the skill but need something else. An unrelated prompt tests nothing.
+- Realistic prompts, as a user would type them: specific file names, some context, and the odd
+  abbreviation or typo.
+
+Show the set to the owner before running it. Run each prompt more than once and record how many runs
+loaded the skill, read from the log's tool calls rather than from the answer. When tuning a
+description against the set, hold some prompts back and choose between versions by the held-back
+prompts, so the description is not fitted to the ones it was tuned on. Check, too, that a new skill
+does not take prompts that belong to an existing one.
+
+## Sources
+
+The trigger test set follows the method of Anthropic's [skill-creator][skill-creator] (Apache-2.0);
+no text is copied. The controls, stubs and starting sizes follow Anthropic's [_Demystifying evals
+for AI agents_][anthropic-evals] and the Agent Skills guide to [evaluating
+skills][agentskills-evals].
+
+[skill-creator]:
+  https://github.com/anthropics/skills/blob/b0cbd3df1533b396d281a6886d5132f623393a9c/skills/skill-creator/SKILL.md
+[anthropic-evals]: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+[agentskills-evals]: https://agentskills.io/skill-creation/evaluating-skills

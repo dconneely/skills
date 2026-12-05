@@ -15,6 +15,10 @@ Apply every section, then report as in [Reporting findings](#reporting-findings)
 - Long numeric IDs that appear to be internal identifiers.
 - Internal-only URL paths or identifiers that should stay private.
 
+A long hexadecimal commit ID in a pinned source URL is not a personal identifier merely because a
+scanner matched its digits. A retained third-party licence that names its author is a provenance and
+attribution obligation: review it, and do not remove it as ordinary personal data.
+
 ## Secrets and credentials
 
 - API tokens, passwords, keys, or secrets.

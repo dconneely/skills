@@ -9,6 +9,12 @@ or `Security` - never internal refactors.
 
 ### Added
 
+- `evaluating-agent-instructions`, a skill for behavioural evaluations of skills, agent instruction
+  files and templates: cases with controls and stubs, trigger test sets, isolation from answer keys
+  and earlier runs, how many runs and which significance test, grading, models and reporting. It
+  takes over `authoring-skills`' evaluation reference, and `authoring-skills` no longer loads for
+  evaluation requests.
+
 - `collaborating-with-other-agents`, a skill for a lead-developer/lead-reviewer protocol with
   model-and-repository identities, Herdr transport, untrusted review input and reasoned pushback.
 
