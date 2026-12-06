@@ -28,6 +28,11 @@ installed version reads.
 - Without `OPENCODE_DISABLE_CLAUDE_CODE=1`, it also loads `~/.claude/CLAUDE.md` and Claude Code's
   skills. With it, OpenCode's own `~/.config/opencode/AGENTS.md` and the skills in
   `~/.agents/skills/` still load. (opencode 2.3.2, Windows, 2026-12-06; observed)
+- The MCP servers in `~/.config/opencode/opencode.json` load even with `OPENCODE_CONFIG` set, and
+  under `--auto` the model called them unprompted, returning the user's stored memories into the
+  run. Setting `XDG_CONFIG_HOME` to an empty directory removed them and the user `AGENTS.md`; the
+  provider sign-in, kept elsewhere, still worked. The skills in `~/.agents/skills/` still loaded.
+  (opencode 2.3.2, Windows, 2026-12-06; observed)
 - `OPENCODE_CONFIG` names a configuration file, and the `permission` object is the schema read. A
   run limited to its workspace sets `external_directory` to `deny` and denies every shell command
   except those the task needs. The `bash` key governs the tool the log calls `shell`. Under

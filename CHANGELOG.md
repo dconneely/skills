@@ -25,6 +25,13 @@ or `Security` - never internal refactors.
 - `writing-git-commit-messages` is now `writing-commit-messages`. Re-run `install.sh` to replace the
   old skill's link.
 
+- `writing-commit-messages` cites an issue key from the branch name when the rest of the branch name
+  describes the change. The old wording led agents never to cite one from a branch name.
+
+- `running-agent-clis` adds that OpenCode loads the user's MCP servers despite `OPENCODE_CONFIG` (an
+  empty `XDG_CONFIG_HOME` removes them), and that an Antigravity CLI run whose MCP call is refused
+  in headless mode can end with an empty answer and exit status 0.
+
 - `running-agent-clis`' references are re-checked against Claude Code 2.1.337, Antigravity CLI
   1.5.22 and OpenCode 2.3.2. They add how to send agy a prompt too long for a Windows command line,
   Claude Code's `--safe-mode`, OpenCode's JSON log filters and its use of `PWD` over the real

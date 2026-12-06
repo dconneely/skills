@@ -52,10 +52,10 @@ message. Where the instructions leave part of the format open, the shape fills t
   commit ...", keeps its ID.
 - State a reason, performance result or compatibility guarantee only when the diff or evidence
   supports it.
-- Cite an issue key only when the change's relation to that issue is established, never from an
-  unrelated part of the branch name, and leave the scope out rather than empty. Citing an issue does
-  not mean the commit resolves it: add a keyword the tracker acts on, such as one that closes or
-  moves the issue, only when asked.
+- Cite an issue key when the user names it, or when the branch name carries it and the rest of the
+  branch name describes the change; never when the change is unrelated to the branch's work. Leave
+  the scope out rather than empty. Citing an issue does not mean the commit resolves it: add a
+  keyword the tracker acts on, such as one that closes or moves the issue, only when asked.
 - When the changes mix unrelated work, recommend separate commits and offer one message per group,
   leaving the index as it is. If the user wants one message, describe the main intent and name the
   other change.

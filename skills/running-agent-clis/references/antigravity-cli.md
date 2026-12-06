@@ -52,6 +52,12 @@ or wrong.
 - agy loads `~/.gemini/GEMINI.md` wherever the session runs, with or without
   `--disable-slash-commands`, and the user's skills; no flag stops either. (agy 1.5.22, Windows,
   2026-12-06; observed)
+- The user's MCP servers are offered to the model too. Under `-p` without
+  `--dangerously-skip-permissions`, a call to one is refused, as headless mode cannot ask for the
+  `mcp` permission, and the run can end there with an empty answer, exit status 0, `status`
+  `SUCCESS` and the refusal in the `result` event's `denied_actions`; stderr says
+  `no output produced`. Treat that as a setup failure and rerun, or allow the server. (agy 1.5.22,
+  Windows, 2026-12-06; observed)
 - Under `--disable-slash-commands`, an explicit read of a file under `--add-dir` still succeeds.
   (agy 1.5.14 and 1.5.22, Windows, 2026-12-06; observed)
 

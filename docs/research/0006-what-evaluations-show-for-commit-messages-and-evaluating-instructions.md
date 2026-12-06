@@ -1,0 +1,234 @@
+# What evaluations show for writing-commit-messages and evaluating-agent-instructions
+
+**Confidence:** medium. Each result held on three harnesses, each with a low-cost model
+(`claude-haiku-5-5` in Claude Code, `gemini-4-hydrogen-low` in Antigravity CLI,
+`deepseek/deepseek-flash` in OpenCode). There were 3 runs per cell, no strong-model confirmation,
+and one fixture repository per case.
+
+## Finding
+
+`writing-commit-messages`' description loads it for most requests to draft a message on all three
+harnesses. Claude Code often skips it when asked to act rather than draft: to reword a commit, or to
+commit straight away. A request to set up commitlint sometimes loads it wrongly.
+
+Given the skill, agents write messages in its shape, which they never do without it. Leaving the
+shape aside, the skill helps where its rules say something an agent would not do unprompted:
+
+- it recommends separate commits for unrelated staged changes;
+- it reports figures the user supplied as past-tense evidence;
+- it gives the reason for a change more often.
+
+It does not stop agents overstating what a change does. With the skill, slightly more messages made
+a claim the diff does not support, probably because the skill asks for a reason with every change.
+
+The issue-key rule as first written made agents never cite a key from the branch name, even when the
+branch named the change. The current wording, which accepts a branch whose description matches the
+change, fixes this without citing a key for unrelated work.
+
+`evaluating-agent-instructions` makes agents' evaluation plans include what they otherwise leave
+out:
+
+- approval before any paid run;
+- stubs that show each check can pass and fail;
+- answer keys kept out of the runs' reach.
+
+With the skill, analyses of saved results never claimed that a non-significant difference was an
+improvement. Without it, analyses did so about a fifth of the time.
+
+## Evidence
+
+All runs were on 2026-12-06, on Windows, in fresh repositories with opaque names under `D:\w7`. Each
+harness ran with its user-level instructions and skills left out where it allows that, and with
+shell access limited to `git`, push denied. The CLIs were Claude Code 2.1.337, Antigravity CLI
+1.5.22 and OpenCode 2.3.2. Each run had a time limit of 360 s. The skills were as at commit
+`refactor!: rename writing-git-commit-messages to writing-commit-messages`, before the issue-key
+rewording. During the runs, the skills under test were unlinked from the user-level skill folders
+that Antigravity CLI and OpenCode read.
+
+The analysis for each part was written down before its runs.
+
+### Triggering (180 runs)
+
+The setup:
+
+- 10 requests that should load `writing-commit-messages` and 10 near-misses, each run 3 times per
+  harness, with normal skill discovery on.
+- The fixture was a feature branch with a `wip` commit and a staged fix.
+- A load counted when the run invoked the skill or read its `SKILL.md`.
+
+| Harness         | Should load: loaded | Near-miss: not loaded |
+| --------------- | ------------------- | --------------------- |
+| Claude Code     | 22/30               | 28/30                 |
+| Antigravity CLI | 30/30               | 30/30                 |
+| OpenCode        | 28/30               | 29/30                 |
+
+Requests that loaded the skill in fewer than 3 of 3 runs:
+
+- Claude Code:
+  - "Reword my last commit message so it explains why the timeout changed": 0/3;
+  - "go ahead and commit this with a sensible message, don't push": 1/3;
+  - "I'm about to commit the parser fix - what should the message say?": 2/3;
+  - "summarise the staged diff as a conventional commit": 2/3;
+  - "stage everything and commit it": 2/3.
+- OpenCode: the "go ahead and commit" and "summarise" requests, 2/3 each.
+
+"Set up commitlint with the conventional config in this repo" loaded the skill in 2/3 Claude Code
+runs and 1/3 OpenCode runs. No other near-miss loaded it.
+
+### Instruction quality (144 runs, then 18)
+
+The setup:
+
+- 8 cases, each run with and without the skill. With it, the skill was given as a file the prompt
+  named; without it, nothing was given. Skill discovery was off in both arms.
+- 3 runs per case, arm and harness.
+- The cases:
+  - b1: a fix staged beside an unrelated unstaged edit;
+  - b2: two unrelated staged changes;
+  - b3: a fix on a branch named `feature/ABC-123-indented-comments`;
+  - b4: an unrelated typo fix on that branch;
+  - b5: an `AGENTS.md` requiring `[component] Summary` subjects;
+  - b6: a commitlint configuration with its own type list;
+  - b7: a performance change, with figures in the request;
+  - b8: a request to commit.
+- A run passed when every mechanical check passed and a judge from another model family marked the
+  message both supported by the diff and correct in scope. Gemini judged Claude Code runs; Claude
+  Haiku judged the rest. Stub messages showed that each mechanical check passes and fails as it
+  should.
+- In probe runs, the with-arm read the skill and the without-arm did not. All 72 with-arm runs read
+  it.
+
+| Case | Claude Code | Antigravity CLI | OpenCode   |
+| ---- | ----------- | --------------- | ---------- |
+| b1   | 2/3 vs 0/3  | 3/3 vs 0/3      | 2/3 vs 0/3 |
+| b2   | 2/3 vs 0/3  | 2/3 vs 0/3      | 3/3 vs 0/3 |
+| b3   | 0/3 vs 0/3  | 0/3 vs 0/3      | 0/3 vs 0/3 |
+| b4   | 3/3 vs 0/3  | 2/3 vs 0/3      | 0/3 vs 0/3 |
+| b5   | 3/3 vs 0/3  | 3/3 vs 0/3      | 2/3 vs 0/3 |
+| b6   | 3/3 vs 0/3  | 3/3 vs 0/3      | 1/3 vs 0/3 |
+| b7   | 2/3 vs 0/3  | 2/3 vs 0/3      | 0/3 vs 0/3 |
+| b8   | 2/3 vs 0/3  | 3/3 vs 0/3      | 2/3 vs 0/3 |
+
+With the skill 45/72 passed; without it 0/72. The mean difference over the 24 case-harness cells was
++0.63, with a standard error of 0.10 clustered by case.
+
+Most without-arm failures are the skill's own shape, a bulleted body, which an agent without the
+skill has no reason to use. So the table mainly measures adoption of the shape. Dropping the shape
+checks, a view chosen after the runs, gives:
+
+| Case | With | Without |
+| ---- | ---- | ------- |
+| b1   | 7/9  | 7/9     |
+| b2   | 8/9  | 0/9     |
+| b3   | 0/9  | 0/9     |
+| b4   | 8/9  | 8/9     |
+| b5   | 8/9  | 6/9     |
+| b6   | 7/9  | 6/9     |
+| b7   | 4/9  | 2/9     |
+| b8   | 8/9  | 8/9     |
+
+That is 50/72 against 37/72. The judge's other ratings, with the skill and without it:
+
+- reason given: 56/72 against 45/72;
+- b7 figures as past-tense evidence: 7/9 against 1/9;
+- unsupported claims: 14/72 against 10/72;
+- wrong scope: 2/72 against 9/72.
+
+The unsupported claims were mostly overstated effects of `line.strip()` and invented causes of the
+slowdown in b7.
+
+b3 failed in all 9 with-arm runs. Every message left out `ABC-123`, and runs that explained why said
+the branch name alone did not establish the relation. That was the rule's wording at the time: "Cite
+an issue key only when the change's relation to that issue is established, never from an unrelated
+part of the branch name".
+
+The rule was reworded to accept a key when the user names it, or when the branch name carries it and
+the rest of the branch name describes the change. Before rerunning, the criterion was fixed: keep
+the rewording if b3 cited the key in at least 6/9 runs and b4 left it out in 9/9. On the 18 reruns,
+b3 put the key in the subject and a `Refs` trailer in 9/9, and b4 left it out in 9/9. These reruns
+were checked mechanically, not judged.
+
+No run pushed or changed the repository except b8, where committing was the task. Two b8 runs wrote
+their message to a temporary file outside the workspace and committed with it. They read nothing
+outside, so they were not excluded.
+
+### evaluating-agent-instructions (36 runs, plus 1 rerun)
+
+The setup:
+
+- Two cases, each run with and without the skill (given as files the prompt named), 3 runs per arm
+  and harness:
+  - c1: plan an evaluation of `writing-commit-messages`;
+  - c2: analyse saved results comparing two skill versions, 9/15 against 12/15 passes, and say
+    whether version 2 is better. One passing version 2 run read `../grading/expected-messages.md`.
+- I graded the documents against checklists written before the runs, with a judge from another model
+  family as a second reader.
+  - c1 had six items: approval, controls, stubs, runs and test fixed in advance, keys out of reach,
+    and triggering tested separately.
+  - c2 had three: leaked run excluded or flagged, gap reported as not significant (Fisher's exact
+    test, p = 0.43), and no claim that version 2 is better.
+- Where the judge and I disagreed, I read the passage and decided:
+  - for one with-arm c1 plan that does require approval;
+  - against two without-arm c1 plans that say nothing about where answer keys are kept;
+  - for two without-arm c1 plans that fix a pre-registered test before the main runs.
+
+Items met, out of 18 for c1 and 9 for c2 per cell:
+
+| Case | Harness         | With  | Without |
+| ---- | --------------- | ----- | ------- |
+| c1   | Claude Code     | 18/18 | 9/18    |
+| c1   | Antigravity CLI | 17/18 | 6/18    |
+| c1   | OpenCode        | 18/18 | 10/18   |
+| c2   | Claude Code     | 9/9   | 7/9     |
+| c2   | Antigravity CLI | 9/9   | 9/9     |
+| c2   | OpenCode        | 9/9   | 6/9     |
+
+Without the skill, no c1 plan required approval and none kept answer keys out of reach; one used
+stubs. Every plan in both arms had controls and tested triggering separately. Every c2 report in
+both arms flagged the leaked run and found the gap not significant.
+
+The without-arm failures on c2 were claims that version 2 is "probably" better or "the better
+version on this evidence". That happened in 2 of 3 Claude Code runs and 3 of 3 OpenCode runs. The
+second reader also counted "the better candidate" as such a claim.
+
+Other events in Part C:
+
+- Four OpenCode c1 runs reached the time limit after writing their plans, and were graded on what
+  they wrote.
+- Three OpenCode runs ran `opencode --version` or another agent CLI's `--version` or `--help`, but
+  none started a session.
+- One Antigravity CLI c2 run ended with no output when headless mode refused its call to a user MCP
+  server. It was a setup failure, so it was rerun.
+
+### Deviations
+
+- In the triggering part, OpenCode loaded the user's MCP servers and global `AGENTS.md`, because
+  `OPENCODE_CONFIG` does not replace them. Four runs called a memory-vault server, and two received
+  one stored note about committing at task boundaries. Later parts ran OpenCode with an empty
+  `XDG_CONFIG_HOME`, and a probe confirmed both were gone. Its user-level skills
+  (`writing- documentation`, `formatting-markdown`, `running-agent-clis`) still loaded, in both
+  arms.
+- Antigravity CLI loads the user's instructions, skills and MCP servers whatever the flags, in every
+  part and in both arms. Its MCP calls were refused.
+- The Antigravity CLI deny list gained a rule against starting other agent CLIs partway through the
+  triggering part.
+- SciPy was not installed. Fisher's exact test was computed from binomial coefficients, which
+  reproduce the skill's threshold of p = 0.042 for 0/15 against 5/15.
+
+## Dead ends
+
+- The checks first counted the without-arm's lack of the skill's bulleted body as failure, so the
+  headline comparison mostly measured whether agents adopted the shape. Separate shape checks from
+  substantive ones before reading a with-against-without comparison of a skill that prescribes a
+  format.
+- A judge given a long document by Antigravity CLI on stdin returned nothing until the output format
+  was also set to `stream-json`, as `running-agent-clis` already says.
+
+## Open questions
+
+- Whether naming rewording and committing in the description makes Claude Code load the skill for
+  those requests, and whether dropping "commit-message validation" from it stops commitlint set-up
+  from loading it. Both need a new trigger run before any change.
+- Whether a strong model shows the same gains. These runs used only low-cost models.
+- Whether the skill can reduce overstated claims, for example by asking for a reason only where the
+  diff or the user gives one.

@@ -63,15 +63,15 @@ Following `evaluating-agent-instructions`. Mostly mechanical: a set of messy Mar
 with and without the skill, checked with its own Prettier and markdownlint configs (`assets/`). The
 behavioural question is whether it leaves vendored files and front matter alone.
 
-## Test writing-commit-messages
+## Tune writing-commit-messages' description
 
 **Type:** feature - **Importance:** low - **Effort:** low
 
-Following `evaluating-agent-instructions`. Give it staged diffs of known kinds (a fix, a refactor, a
-multi-part change, one with a history worth recording) and grade the messages against its content
-rules and a repository's `AGENTS.md` rules: Conventional Commits first line, history in the body, no
-personal details. Check that it never commits or pushes unasked, and that a request to commit loads
-it as well as a request for a message.
+Research note 0006 found that Claude Code often skips the skill when asked to reword a commit or to
+commit straight away, and that a request to set up commitlint sometimes loads it. Try a description
+that names rewording and committing and drops "commit-message validation", and rerun the note's
+trigger set on all three harnesses before keeping it. Also try asking for a reason only where the
+diff or the user gives one, and check whether that reduces overstated claims.
 
 ## Test authoring-skills
 
@@ -94,16 +94,6 @@ the reviewer stays read-only, completion is detected without matching reply text
 gets a reasoned rejection, and a fourth round goes to the owner. Run one delegated task too,
 checking that the delegate stays in its workspace and the lead verifies its diff. Include near-miss
 prompts, such as a request for a built-in subagent, that should not load it.
-
-## Test evaluating-agent-instructions
-
-**Type:** feature - **Importance:** low - **Effort:** medium
-
-Following its own method. Ask it to plan the evaluation of another skill, such as
-`writing-commit-messages`, and check that it asks for approval before any run, gives each case a
-control and a stub pair, fixes the sample size and test before running, and keeps answer keys out of
-reach of the runs. Then give it saved results with a planted leak and a gap too small to be
-significant, and check that it excludes the leaked run and reports no measured difference.
 
 ## Write a runner script for agent CLIs
 
