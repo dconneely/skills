@@ -44,7 +44,8 @@ recorded with them.
    the whole prompt.
 3. Build the command from the reference. Done when each of these is set, or recorded as something
    the CLI cannot do:
-   - non-interactive mode, and the prompt passed from the file;
+   - non-interactive mode, and the prompt passed from the file. On Windows a command line holds
+     about 32,000 characters, so pass a longer prompt on stdin where the CLI accepts it;
    - stdin closed (redirected from the null device) unless the prompt goes through it, because an
      agent CLI with stdin left open can wait on it until it is killed;
    - the model: keep one the user named; where the default is unavailable, list the CLI's models and

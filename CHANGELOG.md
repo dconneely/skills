@@ -22,6 +22,12 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `running-agent-clis`' references are re-checked against Claude Code 2.1.337, Antigravity CLI
+  1.5.22 and OpenCode 2.3.2. They add how to send agy a prompt too long for a Windows command line,
+  Claude Code's `--safe-mode`, OpenCode's JSON log filters and its use of `PWD` over the real
+  working directory, and correct facts that changed: agy no longer blocks on open stdin or hangs on
+  `ls -a`, and writes to its working directory without `--add-dir`.
+
 - `formatting-markdown`'s convention discovery and `refining-backlog-items`' story refinement end
   each numbered step on a condition the agent can check.
 

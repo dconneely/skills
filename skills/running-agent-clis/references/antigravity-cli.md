@@ -18,50 +18,71 @@ or wrong.
     --output-format stream-json --print-timeout 900s -p PROMPT </dev/null
   ```
 
-  `agy models` lists the model names. (agy 1.5.14, Windows, 2026-11-22; observed)
+  `agy models` lists the model names. (agy 1.5.14, Windows, 2026-11-22; observed) The same command
+  without `--dangerously-skip-permissions` and `--settings` runs under the global settings. (agy
+  1.5.22, Windows, 2026-12-06; observed)
 
-- With stdin left open, `agy -p` blocked for more than 300 seconds; redirect stdin from the null
-  device (`stdin=subprocess.DEVNULL` in Python, whose child processes otherwise inherit an open
-  pipe). (agy 1.5.14, Windows, 2026-11-22; observed)
-- `--print-timeout` sets a time limit for the run. (agy 1.5.14, Windows, 2026-11-22; observed)
-- Without `--add-dir`, agy writes into its own state directory instead of the workspace. (agy
-  version not recorded, Windows, 2026-11-28; observed)
+- On Windows a prompt argument longer than the command-line limit of about 32,000 characters stops
+  the process from starting: a 30,000-character prompt ran and a 40,000-character one failed with
+  `[WinError 206] The filename or extension is too long`. Send a long prompt on stdin instead, as
+  one line, with `-p ""` (`-p` needs an argument) and both formats set to `stream-json`:
+
+  ```sh
+  agy --model MODEL --input-format stream-json --output-format stream-json \
+    --print-timeout 900s -p "" <PROMPT.ndjson
+  ```
+
+  where `PROMPT.ndjson` holds `{"event":"user","message":{"role":"user","content":"PROMPT"}}`. The
+  run ends when stdin closes. (agy 1.5.22, Windows, 2026-12-06; observed)
+
+- With stdin left open, `agy -p` answered normally in two runs. Redirect it from the null device
+  anyway (`stdin=subprocess.DEVNULL` in Python), since an earlier version blocked on it. (agy
+  1.5.22, Windows, 2026-12-06; observed)
+- `--print-timeout` stops the run and returns the partial response, with exit status 3 and an
+  `AGY_ERROR` line whose `status` is `DEADLINE_EXCEEDED` and `reason` is `print_timeout`. A provider
+  quota failure also exits with status 3, with `RESOURCE_EXHAUSTED`, so tell them apart by the
+  status. (agy 1.5.22, Windows, 2026-12-06; observed; quota failure agy 1.5.14, 2026-11-22)
+- Without `--add-dir`, agy used its working directory as the workspace and wrote there. (agy 1.5.22,
+  Windows, 2026-12-06; observed)
 - Paths given to agy on Windows take the `D:/...` form, not `/d/...`. (agy 1.5.14, Windows,
-  2026-11-22; observed)
-- A provider quota failure exits with status 3 and `RESOURCE_EXHAUSTED`. (agy 1.5.14, Windows,
   2026-11-22; observed)
 
 ## User-level configuration
 
-- agy loads `~/.gemini/GEMINI.md` and its skills wherever the session runs, with or without
-  `--disable-slash-commands`; no flag stops either. (agy version not recorded, Windows, 2026-11-28;
-  observed)
+- agy loads `~/.gemini/GEMINI.md` wherever the session runs, with or without
+  `--disable-slash-commands`, and the user's skills; no flag stops either. (agy 1.5.22, Windows,
+  2026-12-06; observed)
 - Under `--disable-slash-commands`, an explicit read of a file under `--add-dir` still succeeds.
-  (agy 1.5.14, Windows, 2026-11-22; observed)
+  (agy 1.5.14 and 1.5.22, Windows, 2026-12-06; observed)
 
 ## Non-interactive permissions
 
 - `--dangerously-skip-permissions` lets agy's file tools read any path the user can; deny rules in
   `--settings` govern shell commands, not file reads. Keep anything the run must not see outside
   every directory it can reach. (agy 1.5.14, Windows, 2026-11-22; observed)
-- In a non-interactive run, an allow list ends the session at the first refused command, while a
-  deny rule is reported to the model, which carries on; block with deny rules. (agy 1.5.14, Windows,
-  2026-11-22; observed)
+- Under `--dangerously-skip-permissions`, an allow list ends the session at the first refused
+  command, while a deny rule is reported to the model, which carries on; block with deny rules. (agy
+  1.5.14, Windows, 2026-11-22; observed) Without that flag, a command that no list matched ran in
+  the sandbox, and a deny rule was again reported to the model, which carried on, with
+  `Permission denied for command(<command>). Matches user-configured deny rule.` (agy 1.5.22,
+  Windows, 2026-12-06; observed)
 - `--settings` replaces the global permission lists but not other keys, so a global
-  `enableTerminalSandbox` still applies unless the file turns it off; with the sandbox on, `sh`
-  cannot start on Windows and external `gh api` calls fail. (agy version not recorded, Windows,
-  2026-11-28; observed)
-- Some commands never return in a non-interactive session and need deny rules: a recursive listing;
-  `ls`, `dir`, `gci` or `Get-ChildItem` with a flag (`ls -a` hangs, `ls docs` does not); and `rg`
-  without a path, which reads its input, and that input never closes. (agy version not recorded,
-  Windows, 2026-11-28; observed)
+  `enableTerminalSandbox` still applies unless the file turns it off. (agy version not recorded,
+  Windows, 2026-11-28; observed) With the sandbox on, `sh` cannot start on Windows: `sh hello.sh`
+  exited with status 1 and no output. (agy 1.5.22, Windows, 2026-12-06; observed) External `gh api`
+  calls fail in it. (agy version not recorded, Windows, 2026-11-28; observed)
+- `rg` without a path reads its input, which never closes: agy moves it to a background task, waits
+  for it until `--print-timeout`, then stops it and exits with status 3. Deny it. `ls -a` and
+  `ls docs` returned. (agy 1.5.22, Windows, 2026-12-06; observed) A recursive listing never
+  returned. (agy version not recorded, Windows, 2026-11-28; observed)
 
 ## Output
 
 - The default `text` output holds only the final answer. With `--output-format stream-json`, each
   tool call is a `step_update` event (`tool_name`, `tool_info.parameters`), reported as it starts,
-  so a call that hung is still listed; the final answer is in the `result` event. (agy 1.5.14,
-  Windows, 2026-11-22; observed)
+  so a call that hung is still listed; the final answer is in the `result` event, with its `status`
+  and `usage`. The `init` event lists the model, working directory and tools. (agy 1.5.14 and
+  1.5.22, Windows, 2026-12-06; observed)
 
   ```sh
   jq -rR 'fromjson? | select(.event == "result") | .result.response' LOG
@@ -69,7 +90,7 @@ or wrong.
   jq -rR 'fromjson? | .step_update? | select(.step_type == "tool" and .state == "ERROR") | .tool_info.error.message // tostring' LOG
   ```
 
-  (agy version not recorded, Windows, 2026-11-28; observed)
+  (agy 1.5.22, Windows, 2026-12-06; observed)
 
 - agy reads its own session's step logs under `.system_generated/`, outside the workspace; a check
   for reads outside the workspace has to allow for them. (agy 1.5.14, Windows, 2026-11-22; observed)

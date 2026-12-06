@@ -21,16 +21,17 @@ baselines on each, and measure recall, invented controls, precision, actionabili
 the fixtures live and the run budget are the owner's decisions. Working notes:
 [`securing-by-design-test-repos.md`](securing-by-design-test-repos.md).
 
-## Verify running-agent-clis' facts
+## Finish verifying running-agent-clis' facts
 
-**Type:** debt - **Importance:** medium - **Effort:** low
+**Type:** debt - **Importance:** low - **Effort:** low
 
-The collaboration and evaluation skills both build their commands from it, and several of its facts
-came from doc-kit's how-to without a version. Run each documented invocation for `claude`, `agy` and
-`opencode` on the installed versions, retag every "version not recorded" fact with what was seen,
-and test whether a long prompt passed to `agy` as an argument fails on Windows' command-line limit
-and whether stdin works for it instead. Add a Codex reference once its `codex exec` flags, so far
-known only from third-party skills, have been run here (research note 0005, Open questions).
+The December 2026 pass re-ran its `claude`, `agy` and `opencode` facts on the installed versions,
+except those that need `agy --dangerously-skip-permissions`: the session's auto-mode classifier
+refused a run combining it with a sandbox turned off. Re-run those (file reads under the flag, an
+allow list ending the session, the settings-file behaviour) where the owner approves the flag, and
+the few facts still tagged "version not recorded". Add a Codex reference once `codex` is installed
+and its `codex exec` flags, so far known only from third-party skills, have been run here (research
+note 0005, Open questions).
 
 ## Test securing-github-actions
 
