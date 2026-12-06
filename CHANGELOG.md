@@ -20,7 +20,15 @@ or `Security` - never internal refactors.
   `running-agent-clis`): model-and-repository identities, a brief for delegated tasks, untrusted
   review input, reasoned pushback and a limit of three review rounds.
 
+- `running-agent-clis` has a runner script, `scripts/run_agent.py`, that starts Claude Code,
+  Antigravity CLI or OpenCode from a prompt file with stdin closed, user-level configuration left
+  out where the CLI allows it and a time limit that stops the process tree, and saves the log, final
+  answer, tool calls, diff, commits and metadata. It can run in a fresh opaque Git workspace.
+
 ### Changed
+
+- `running-agent-clis` adds how to find OpenCode's final answer among the text it writes between
+  tool calls.
 
 - `writing-git-commit-messages` is now `writing-commit-messages`. Re-run `install.sh` to replace the
   old skill's link.

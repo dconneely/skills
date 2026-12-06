@@ -46,6 +46,10 @@ installed version reads.
   (`part.tool`, `part.state.status`, `part.state.input`, `part.state.error`); `text` events hold the
   answer (`part.text`); `step_finish` events hold each step's `part.cost` and `part.tokens`.
   (opencode 2.3.2, Windows, 2026-12-06; observed)
+- `text` events include notes written between tool calls: 65 of 129 runs had more than one. Each
+  step's `step_finish` has `part.reason` `tool-calls`, or `stop` for the last step, so the answer is
+  the text after the last `tool-calls` step. A run stopped at the time limit has no `stop` step and
+  no answer. (opencode 2.3.2, Windows, 2026-12-06; observed)
 
   ```sh
   jq -rR 'fromjson? | select(.type == "text") | .part.text' LOG

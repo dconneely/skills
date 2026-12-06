@@ -129,6 +129,13 @@ repos:
         pass_filenames: false
         files: ^(skills/securing-by-design/|test/(securing-by-design|common)\.sh$)
 
+      - id: test-running-agent-clis
+        name: Agent CLI runner regression tests
+        language: system
+        entry: sh test/running-agent-clis.sh
+        pass_filenames: false
+        files: ^(skills/running-agent-clis/|test/(running-agent-clis|common)\.sh$)
+
       - id: pinact
         name: pinact (actions pinned to commit SHAs)
         description: --no-api checks the SHA's shape, not its version comment.

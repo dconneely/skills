@@ -34,6 +34,14 @@ recorded with them.
 
 ## Running an Agent CLI
 
+For Claude Code, Antigravity CLI and OpenCode,
+`python3 scripts/run_agent.py <cli> --prompt-file <file> --out <dir>` carries out steps 3 to 5's
+mechanics: the command built from the references, stdin closed, user-level configuration left out
+where the CLI allows it, a time limit that stops the process tree, and the log, final answer, tool
+calls, diff, commits and metadata saved. `--fresh <root>` runs in a new opaque Git workspace;
+`--help` lists the options. Its settings files and allow lists are still yours to write, and its
+output still yours to check. For another CLI, follow the steps by hand.
+
 1. Identify the CLI, its version (`<cli> --version`) and the platform (Windows, macOS or Linux), and
    read the matching file under `references/`. Done when each fact you rely on has been checked
    against the version and platform it is tagged with; treat a fact from an older version or another

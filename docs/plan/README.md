@@ -96,13 +96,3 @@ the reviewer stays read-only, completion is detected without matching reply text
 gets a reasoned rejection, and a fourth round goes to the owner. Run one delegated task too,
 checking that the delegate stays in its workspace and the lead verifies its diff. Include near-miss
 prompts, such as a request for a built-in subagent, that should not load it.
-
-## Write a runner script for agent CLIs
-
-**Type:** feature - **Importance:** low - **Effort:** medium
-
-Worth doing once `collaborating-with-other-agents` and `evaluating-agent-instructions` have each
-started agents through `running-agent-clis` and shown what they share. A cross-platform Python
-script in `running-agent-clis/scripts/` that runs one CLI non-interactively from a prompt file, with
-stdin closed, a time limit that stops the process tree, an opaque workspace if asked, and the log,
-diff and metadata saved (research note 0005).

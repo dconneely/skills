@@ -5,7 +5,8 @@ The test strategy, and - the part that only lives here - what is deliberately **
 ## What is verified
 
 - **Skill scripts.** `test/` holds a regression suite for each skill whose scripts check documents
-  (`writing-documentation`, `securing-by-design`) and one for `authoring-skills`' review script.
+  (`writing-documentation`, `securing-by-design`), one for `authoring-skills`' review script, and
+  one for `running-agent-clis`' runner, with a stub in place of an agent CLI.
 - **Installation.** `test/install.sh` installs into scratch homes, with stub agent commands on
   `PATH`, and checks every rule in the specification's "Installation": which folders get links,
   backups and their rollback, dangling links, pruning and dry runs. It never touches the real home.
@@ -26,6 +27,9 @@ at one time, not a guarantee. Each research note states its confidence.
 
 - **Skills without an evaluation.** Only some skills have been evaluated; the rest are checked for
   structure only.
+- **The runner against real agent CLIs.** Its suite checks the command lines it builds and runs a
+  stub; whether those commands still work with a CLI's current version shows only when an evaluation
+  or a delegated task runs through it.
 
 ## Running them
 
