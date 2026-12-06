@@ -42,6 +42,14 @@ and decide before running which checks count when comparing with an arm that was
 format. Otherwise the comparison measures adoption of the format, which the arm without the
 instructions cannot achieve.
 
+## Testing whether a passage can be cut
+
+Cut one passage per copy of the instructions and rerun the cases that use it, on the baseline's
+model; then run every case once with all the candidate cuts together, since two passages can back
+each other up, so that each cut passes alone and both fail together. A passage is a candidate only
+when a case that could fail without it did not: a case already at full marks shows only harm, and a
+passage no case exercises always looks cuttable.
+
 ## Example cases
 
 These are original synthetic examples. Adapt them to the instructions' actual purpose. For a skill

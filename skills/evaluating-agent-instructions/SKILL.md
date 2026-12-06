@@ -47,8 +47,9 @@ evidence of reliability.
    Done when the number of runs per case and arm, and how they will be compared, are written down.
 5. Run the arms interleaved (A, B, A, B), with each run's command built as `running-agent-clis`
    describes. Keep each run's log with tool calls, final answer, diff, exit status, elapsed time and
-   metadata. Done when every planned run has finished, or failed and been classified as a provider
-   failure to rerun or a model failure to count.
+   metadata. Do not edit a shell script a run is using: `sh` reads it as it runs, so the run fails
+   or runs the edited text. Done when every planned run has finished, or failed and been classified
+   as a provider failure to rerun or a model failure to count.
 6. Grade as in [grading](references/grading.md): mechanical checks first, then read every log and
    diff. Done when every run has a score you agree with, every run that reached material it should
    not have is excluded and recorded, and the number of runs per arm that read the instructions is
@@ -100,8 +101,8 @@ it; a tool tied to one harness cannot show how instructions behave under another
 
 ## References
 
-- [Designing cases](references/designing-cases.md) - step 2: cases, controls, trigger test sets,
-  stubs and example cases.
+- [Designing cases](references/designing-cases.md) - step 2: cases, controls, stubs, cutting a
+  passage, example cases and trigger test sets.
 - [Statistics](references/statistics.md) - step 4 and step 7: how many runs, which test, and what a
   difference means.
 - [Grading](references/grading.md) - step 6: mechanical checks, model graders, reading logs, and

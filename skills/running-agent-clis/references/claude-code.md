@@ -35,6 +35,9 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
 - `--bare` needs `ANTHROPIC_API_KEY` or an `apiKeyHelper`: on a subscription sign-in it prints
   `Not logged in · Please run /login` and exits with status 1. It also skips `CLAUDE.md` discovery.
   (claude 2.1.330 and 2.1.337, Windows, 2026-12-06; observed)
+- With six shell-heavy runs at once, the PowerShell tool timed out, and runs that needed a command
+  failed without it; four at once ran cleanly. (claude version not recorded, Windows, 2026-11-22;
+  observed)
 
 ## User-level configuration
 

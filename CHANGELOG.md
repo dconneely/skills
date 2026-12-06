@@ -31,6 +31,10 @@ or `Security` - never internal refactors.
   from the behaviour before comparing with an arm never told it. Isolation now covers user-level MCP
   servers too.
 
+- `evaluating-agent-instructions` says how to test whether a passage can be cut, and warns against
+  editing a script a run is using. `running-agent-clis` adds how many shell-heavy Claude Code runs
+  ran cleanly at once on Windows.
+
 - `writing-commit-messages` cites an issue key from the branch name when the rest of the branch name
   describes the change. The old wording led agents never to cite one from a branch name.
 
