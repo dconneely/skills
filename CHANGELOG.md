@@ -22,6 +22,9 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `writing-git-commit-messages` is now `writing-commit-messages`. Re-run `install.sh` to replace the
+  old skill's link.
+
 - `running-agent-clis`' references are re-checked against Claude Code 2.1.337, Antigravity CLI
   1.5.22 and OpenCode 2.3.2. They add how to send agy a prompt too long for a Windows command line,
   Claude Code's `--safe-mode`, OpenCode's JSON log filters and its use of `PWD` over the real
@@ -51,17 +54,17 @@ or `Security` - never internal refactors.
   the whole process tree. It has new references for Claude Code and OpenCode, and Antigravity CLI's
   gains how to run it. Re-run `install.sh` to replace the old skill's link.
 
-- `writing-git-commit-messages` and `writing-documentation` refer to a commit by what it changed and
-  to a release by its tag, not by commit ID, and drop a reference the reader does not need, except
+- `writing-commit-messages` and `writing-documentation` refer to a commit by what it changed and to
+  a release by its tag, not by commit ID, and drop a reference the reader does not need, except
   where the ID is the mechanism (a pinned dependency or a provenance URL).
 - `securing-by-design`'s threat-model template records the revision modelled by its release tag or
   commit subject as well as its commit SHA.
-- `writing-git-commit-messages` is about half its former length, in one file with no references
-  folder. It uses its own message shape in every repository, departing from it only where the
-  repository's agent instructions require an incompatible format or its commit-message validation
-  would reject the message, rather than following conventions read from documentation and history.
-  The shape fills any gap the instructions' format leaves. It also loads before a commit, names no
-  issue tracker, and uses commitlint `config-conventional`'s types, which do not include its former
+- `writing-commit-messages` is about half its former length, in one file with no references folder.
+  It uses its own message shape in every repository, departing from it only where the repository's
+  agent instructions require an incompatible format or its commit-message validation would reject
+  the message, rather than following conventions read from documentation and history. The shape
+  fills any gap the instructions' format leaves. It also loads before a commit, names no issue
+  tracker, and uses commitlint `config-conventional`'s types, which do not include its former
   `infra` and `spike`.
 
 ### Removed
@@ -72,4 +75,4 @@ or `Security` - never internal refactors.
 
 ### Fixed
 
-- `writing-git-commit-messages`' example `Refs:` trailer, which Git did not recognise as a trailer.
+- `writing-commit-messages`' example `Refs:` trailer, which Git did not recognise as a trailer.

@@ -63,7 +63,7 @@ Following `evaluating-agent-instructions`. Mostly mechanical: a set of messy Mar
 with and without the skill, checked with its own Prettier and markdownlint configs (`assets/`). The
 behavioural question is whether it leaves vendored files and front matter alone.
 
-## Test writing-git-commit-messages
+## Test writing-commit-messages
 
 **Type:** feature - **Importance:** low - **Effort:** low
 
@@ -100,7 +100,7 @@ prompts, such as a request for a built-in subagent, that should not load it.
 **Type:** feature - **Importance:** low - **Effort:** medium
 
 Following its own method. Ask it to plan the evaluation of another skill, such as
-`writing-git-commit-messages`, and check that it asks for approval before any run, gives each case a
+`writing-commit-messages`, and check that it asks for approval before any run, gives each case a
 control and a stub pair, fixes the sample size and test before running, and keeps answer keys out of
 reach of the runs. Then give it saved results with a planted leak and a gap too small to be
 significant, and check that it excludes the leaked run and reports no measured difference.

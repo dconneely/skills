@@ -160,13 +160,13 @@ check "skills: live link elsewhere backed up" \
 # Claude Code can share the common discovery directory rather than hold another copy.
 skill_home="$tmp/sharedhome"
 mkdir -p "$skill_home/.claude"
-for skill in authoring-skills writing-documentation formatting-markdown writing-git-commit-messages; do
+for skill in authoring-skills writing-documentation formatting-markdown writing-commit-messages; do
     mkdir -p "$skill_home/.agents/skills/$skill"
     echo shared > "$skill_home/.agents/skills/$skill/SKILL.md"
 done
 ln -s "$skill_home/.agents/skills" "$skill_home/.claude/skills"
 install_skills_here >/dev/null
-for skill in authoring-skills writing-documentation formatting-markdown writing-git-commit-messages; do
+for skill in authoring-skills writing-documentation formatting-markdown writing-commit-messages; do
     check "skills: aliased discovery folder reaches tracked $skill" \
         [ "$skill_home/.claude/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     check "skills: aliased original $skill backed up once" \
@@ -175,7 +175,7 @@ done
 check "skills: no duplicate backup through directory alias" \
     [ ! -e "$skill_home/.claude/skills.bak" ]
 install_skills_here >/dev/null
-for skill in authoring-skills writing-documentation formatting-markdown writing-git-commit-messages; do
+for skill in authoring-skills writing-documentation formatting-markdown writing-commit-messages; do
     check "skills: repeated $skill install preserves a single backup" \
         [ ! -e "$skill_home/.agents/skills.bak/$skill.1" ]
 done

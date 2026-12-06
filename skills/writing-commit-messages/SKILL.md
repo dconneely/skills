@@ -1,5 +1,5 @@
 ---
-name: writing-git-commit-messages
+name: writing-commit-messages
 description: >-
   Draft a commit message from staged, local or branch changes in a set Conventional Commits shape,
   changed only where the repository's agent instructions or commit-message validation require
@@ -7,7 +7,7 @@ description: >-
 allowed-tools: shell Bash(git *) PowerShell(git *)
 ---
 
-# Writing Git Commit Messages
+# Writing Commit Messages
 
 Draft a message specific enough to paste with minimal editing. Use the
 [message shape](#message-shape) in every repository, departing from it only where the repository's

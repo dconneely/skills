@@ -21,7 +21,7 @@ refinement, and running, working with and evaluating other agents.
 | `testing-spring-boot`                     | Chooses Spring Boot test slices and Boot 4 / Framework 7 test APIs, and states what each test proves                                                        |
 | `updating-gradle-and-github-dependencies` | Updates a Gradle build's dependencies, plugins, wrapper and overrides, and a repository's pinned GitHub Actions                                             |
 | `writing-documentation`                   | Drafts, updates and reviews technical documentation, decision records, reports and guides                                                                   |
-| `writing-git-commit-messages`             | Drafts a commit message from staged, local or branch changes in a set Conventional Commits shape, unless agent instructions or validation require otherwise |
+| `writing-commit-messages`                 | Drafts a commit message from staged, local or branch changes in a set Conventional Commits shape, unless agent instructions or validation require otherwise |
 
 ## Install
 

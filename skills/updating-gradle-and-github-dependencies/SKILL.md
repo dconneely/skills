@@ -25,7 +25,7 @@ integration and E2E tests or report their omission.
 
 - Writing, reviewing or hardening a workflow definition (use `securing-github-actions`). That skill
   also owns the pinning rules this skill applies to actions.
-- Authoring commit messages (use `writing-git-commit-messages`).
+- Authoring commit messages (use `writing-commit-messages`).
 - Changes to application code that an update makes necessary beyond a compile fix; report them
   instead.
 
@@ -92,9 +92,9 @@ integration and E2E tests or report their omission.
    been stopped (its health endpoint no longer responds).
 8. Report the changes, test results, items waiting for cooling-off with their eligible dates, and
    alerts that remain open with the reason. Offer to commit the changes, using
-   `writing-git-commit-messages` for the message. Done when the user has answered the offer. Commit
-   only after the user agrees, unless the user has said in this session that you may commit freely;
-   leave pushing to the user.
+   `writing-commit-messages` for the message. Done when the user has answered the offer. Commit only
+   after the user agrees, unless the user has said in this session that you may commit freely; leave
+   pushing to the user.
 
 ## Version Rules
 
