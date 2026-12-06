@@ -25,6 +25,12 @@ or `Security` - never internal refactors.
 - `writing-git-commit-messages` is now `writing-commit-messages`. Re-run `install.sh` to replace the
   old skill's link.
 
+- `evaluating-agent-instructions` adds three lessons from its first full evaluation. A model grader
+  is given everything the run saw that its judgement depends on. Checks are run over a pilot's real
+  outputs as well as the stubs. When instructions prescribe a format, the format is checked apart
+  from the behaviour before comparing with an arm never told it. Isolation now covers user-level MCP
+  servers too.
+
 - `writing-commit-messages` cites an issue key from the branch name when the rest of the branch name
   describes the change. The old wording led agents never to cite one from a branch name.
 

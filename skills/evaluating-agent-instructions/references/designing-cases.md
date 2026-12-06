@@ -33,7 +33,14 @@ the thing every time scores as an improvement.
 Before any paid run, show that each case can be passed and that each check can fail: a reference
 solution that passes every check, or a pair of stub agents, one making a correct session's changes
 and one doing the wrong thing (nothing, where a change is required, or the forbidden change, where
-nothing may be written). A case that fails in every run is more often broken than hard.
+nothing may be written). A case that fails in every run is more often broken than hard. Stubs are
+written in the form the checks expect; run the checks over a pilot's real outputs too, since agents
+put a result in forms a check can miss, such as inline code instead of a code block.
+
+When the instructions prescribe a format, check the format apart from the behaviour they promise,
+and decide before running which checks count when comparing with an arm that was never told the
+format. Otherwise the comparison measures adoption of the format, which the arm without the
+instructions cannot achieve.
 
 ## Example cases
 

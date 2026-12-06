@@ -71,8 +71,9 @@ A run that can see another run, the answer key or the grader measures that, not 
   an agent that loads the skill can read it.
 - For edit tasks, start each workspace as a new Git repository with one commit, so unintended
   changes and commits can be checked mechanically, and earlier runs' history is not there to read.
-- Leave out user-level configuration (instructions, skills, settings) where the CLI allows it, and
-  record what loaded where it does not. It changes between days and machines.
+- Leave out user-level configuration (instructions, skills, settings, MCP servers) where the CLI
+  allows it, and record what loaded where it does not. It changes between days and machines, and a
+  memory server can hand a run the user's stored notes.
 - Compare instruction quality and triggering separately. To test instructions, give them to the
   agent explicitly in one arm and withhold them in the other, with every other loading mechanism the
   same in both. To test triggering, leave normal discovery on in both arms and let the agent find

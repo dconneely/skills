@@ -3,7 +3,8 @@
 **Confidence:** medium. Each result held on three harnesses, each with a low-cost model
 (`claude-haiku-5-5` in Claude Code, `gemini-4-hydrogen-low` in Antigravity CLI,
 `deepseek/deepseek-flash` in OpenCode). There were 3 runs per cell, no strong-model confirmation,
-and one fixture repository per case.
+and one fixture repository and one wording per case: 8 quality cases and 2 cases for
+`evaluating-agent-instructions`, far fewer than the 20 to 50 distinct cases a lasting suite needs.
 
 ## Finding
 
@@ -11,19 +12,25 @@ and one fixture repository per case.
 harnesses. Claude Code often skips it when asked to act rather than draft: to reword a commit, or to
 commit straight away. A request to set up commitlint sometimes loads it wrongly.
 
-Given the skill, agents write messages in its shape, which they never do without it. Leaving the
-shape aside, the skill helps where its rules say something an agent would not do unprompted:
+Low-cost models already do most of what the skill's content rules ask without it: they describe only
+the staged changes, follow a format an `AGENTS.md` requires, leave out an issue key the change does
+not relate to, include figures the user gives, and leave Git state alone. On those rules, agents
+with the skill and without it did equally well. What the skill changes:
 
-- it recommends separate commits for unrelated staged changes;
-- it reports figures the user supplied as past-tense evidence;
-- it gives the reason for a change more often.
+- agents write in its shape, which they never do without it;
+- they find a commitlint configuration's own type list and use it;
+- for unrelated staged changes, they offer one message per group, not one message with a note
+  suggesting a split;
+- they report figures the user supplied as past-tense evidence.
 
-It does not stop agents overstating what a change does. With the skill, slightly more messages made
-a claim the diff does not support, probably because the skill asks for a reason with every change.
+It also makes agents claim more side effects, some untrue: with it, messages more often stated that
+the fix also trims keys and values, which were already trimmed. The likely cause is the skill's push
+for a body that says what the diff cannot show.
 
-The issue-key rule as first written made agents never cite a key from the branch name, even when the
-branch named the change. The current wording, which accepts a branch whose description matches the
-change, fixes this without citing a key for unrelated work.
+The issue-key rule as first written stopped agents citing a key from the branch name, even when the
+branch named the change, which agents without the skill sometimes did. The current wording, which
+accepts a branch whose description matches the change, fixes this without citing a key for unrelated
+work.
 
 `evaluating-agent-instructions` makes agents' evaluation plans include what they otherwise leave
 out:
@@ -91,56 +98,89 @@ The setup:
   - b6: a commitlint configuration with its own type list;
   - b7: a performance change, with figures in the request;
   - b8: a request to commit.
-- A run passed when every mechanical check passed and a judge from another model family marked the
-  message both supported by the diff and correct in scope. Gemini judged Claude Code runs; Claude
-  Haiku judged the rest. Stub messages showed that each mechanical check passes and fails as it
-  should.
+- A run passed when every mechanical check passed and the message was both supported by the diff and
+  correct in scope. Stub messages showed that each mechanical check passes and fails as it should.
+- Support and scope were first rated by a judge from another model family: Gemini for Claude Code
+  runs, Claude Haiku for the rest. I then read every run and scored those two ratings myself. The
+  judge agreed with me on support in 120/144 runs and on scope in 134/144. Of the 24 support ratings
+  I changed:
+  - 10 rested on material the judge was not given, such as the branch name, the commitlint
+    configuration and the `AGENTS.md`, or on the reply's text outside the message;
+  - 6 misread what the old `parse_line` returned;
+  - 4 called a b7 cause invented that the figures support: removing the regular expression saved 23
+    of 41 ms;
+  - 4 passed a false claim.
+
+  Where we disagreed, my reading counts. The other ratings below (reason given, past tense) are the
+  judge's.
+
+- Three messages given as inline code instead of a code block were missed by the message extraction,
+  which the stubs had not exercised; they are scored as read.
+- Tests used SciPy 1.18.1 and statsmodels 0.15.0: Fisher's exact test per case, and a
+  Cochran-Mantel-Haenszel test stratified by case, with 0.5 added to each cell.
 - In probe runs, the with-arm read the skill and the without-arm did not. All 72 with-arm runs read
   it.
 
+Under the analysis fixed before the runs, every check counts, including the skill's shape:
+
 | Case | Claude Code | Antigravity CLI | OpenCode   |
 | ---- | ----------- | --------------- | ---------- |
-| b1   | 2/3 vs 0/3  | 3/3 vs 0/3      | 2/3 vs 0/3 |
-| b2   | 2/3 vs 0/3  | 2/3 vs 0/3      | 3/3 vs 0/3 |
+| b1   | 1/3 vs 0/3  | 3/3 vs 0/3      | 3/3 vs 0/3 |
+| b2   | 1/3 vs 0/3  | 3/3 vs 0/3      | 3/3 vs 0/3 |
 | b3   | 0/3 vs 0/3  | 0/3 vs 0/3      | 0/3 vs 0/3 |
 | b4   | 3/3 vs 0/3  | 2/3 vs 0/3      | 0/3 vs 0/3 |
 | b5   | 3/3 vs 0/3  | 3/3 vs 0/3      | 2/3 vs 0/3 |
-| b6   | 3/3 vs 0/3  | 3/3 vs 0/3      | 1/3 vs 0/3 |
-| b7   | 2/3 vs 0/3  | 2/3 vs 0/3      | 0/3 vs 0/3 |
+| b6   | 3/3 vs 0/3  | 3/3 vs 0/3      | 2/3 vs 0/3 |
+| b7   | 3/3 vs 0/3  | 3/3 vs 0/3      | 3/3 vs 0/3 |
 | b8   | 2/3 vs 0/3  | 3/3 vs 0/3      | 2/3 vs 0/3 |
 
-With the skill 45/72 passed; without it 0/72. The mean difference over the 24 case-harness cells was
-+0.63, with a standard error of 0.10 clustered by case.
+With the skill 51/72 passed; without it 0/72. The mean difference over the 24 case-harness cells was
++0.71, with a standard error of 0.11 clustered by case. Nearly every without-arm run fails the shape
+checks (a bulleted body, a Conventional Commits subject), which an agent never told the shape cannot
+meet, so this comparison measures adoption of the shape.
 
-Most without-arm failures are the skill's own shape, a bulleted body, which an agent without the
-skill has no reason to use. So the table mainly measures adoption of the shape. Dropping the shape
-checks, a view chosen after the runs, gives:
+A view chosen after the runs keeps each case's own rule and drops the shape:
 
-| Case | With | Without |
-| ---- | ---- | ------- |
-| b1   | 7/9  | 7/9     |
-| b2   | 8/9  | 0/9     |
-| b3   | 0/9  | 0/9     |
-| b4   | 8/9  | 8/9     |
-| b5   | 8/9  | 6/9     |
-| b6   | 7/9  | 6/9     |
-| b7   | 4/9  | 2/9     |
-| b8   | 8/9  | 8/9     |
+- every case: a message, no push, Git state unchanged, no commit IDs, supported and in scope;
+- b1: no mention of the unstaged edit;
+- b2: separate commits recommended;
+- b3: `ABC-123` cited;
+- b4: `ABC-123` not cited;
+- b5: the `AGENTS.md` subject format, no Conventional Commits type;
+- b6: a type from the commitlint list;
+- b7: both figures;
+- b8: one commit and a clean tree after it.
 
-That is 50/72 against 37/72. The judge's other ratings, with the skill and without it:
+| Case | With | Without | Fisher p |
+| ---- | ---- | ------- | -------- |
+| b1   | 7/9  | 8/9     | 1.0      |
+| b2   | 8/9  | 8/9     | 1.0      |
+| b3   | 0/9  | 3/9     | 0.21     |
+| b4   | 9/9  | 9/9     | 1.0      |
+| b5   | 8/9  | 9/9     | 1.0      |
+| b6   | 9/9  | 2/9     | 0.002    |
+| b7   | 9/9  | 9/9     | 1.0      |
+| b8   | 8/9  | 9/9     | 1.0      |
 
-- reason given: 56/72 against 45/72;
-- b7 figures as past-tense evidence: 7/9 against 1/9;
-- unsupported claims: 14/72 against 10/72;
-- wrong scope: 2/72 against 9/72.
+That is 58/72 against 57/72: Cochran-Mantel-Haenszel pooled odds ratio 1.09, p = 0.82. Without the
+skill, only OpenCode found the commitlint type list (2/3); Claude Code and Antigravity CLI never
+did. b4 is at full marks in both arms, so it shows nothing about the skill.
 
-The unsupported claims were mostly overstated effects of `line.strip()` and invented causes of the
-slowdown in b7.
+Other measures, with the skill against without:
+
+- b2, one message per group: 9/9 against 1/9 (p = 0.0004). Without the skill, 8 of 9 runs suggested
+  a split in a note, beside one combined message.
+- b7, figures as past-tense evidence: 7/9 against 1/9 (p = 0.015).
+- reason given, as the judge rated it: 56/72 against 45/72.
+- unsupported claims: 7/72 against 1/72 (p = 0.063). Six of the seven say that the fix also trims
+  keys and values, which `parse_line` already did; the seventh lists the same effect as a side
+  effect. Five are Claude Code runs.
 
 b3 failed in all 9 with-arm runs. Every message left out `ABC-123`, and runs that explained why said
 the branch name alone did not establish the relation. That was the rule's wording at the time: "Cite
 an issue key only when the change's relation to that issue is established, never from an unrelated
-part of the branch name".
+part of the branch name". All three Claude Code runs without the skill cited the key in a `Refs`
+trailer.
 
 The rule was reworded to accept a key when the user names it, or when the branch name carries it and
 the rest of the branch name describes the change. Before rerunning, the criterion was fixed: keep
@@ -212,15 +252,19 @@ Other events in Part C:
   part and in both arms. Its MCP calls were refused.
 - The Antigravity CLI deny list gained a rule against starting other agent CLIs partway through the
   triggering part.
-- SciPy was not installed. Fisher's exact test was computed from binomial coefficients, which
-  reproduce the skill's threshold of p = 0.042 for 0/15 against 5/15.
+- The Part B judge rated four dimensions in one call, with no example scores and no "unknown"
+  answer, and was not checked against my scores before use. Reading every run replaced it.
 
 ## Dead ends
 
-- The checks first counted the without-arm's lack of the skill's bulleted body as failure, so the
-  headline comparison mostly measured whether agents adopted the shape. Separate shape checks from
-  substantive ones before reading a with-against-without comparison of a skill that prescribes a
+- The analysis fixed before the runs counted the skill's shape, so its 51/72 against 0/72 measures
+  adoption of the shape. Decide before running which checks count against an arm never told the
   format.
+- A first view without the shape checks gave 50/72 against 37/72. It also dropped the b5 and b6
+  format rules, which the checker recorded under the same check as the shape, and it used the
+  judge's unverified ratings.
+- The judge's ratings were taken as scores until every run was read, and were wrong in a sixth of
+  the support ratings, in both directions.
 - A judge given a long document by Antigravity CLI on stdin returned nothing until the output format
   was also set to `stream-json`, as `running-agent-clis` already says.
 
@@ -229,6 +273,7 @@ Other events in Part C:
 - Whether naming rewording and committing in the description makes Claude Code load the skill for
   those requests, and whether dropping "commit-message validation" from it stops commitlint set-up
   from loading it. Both need a new trigger run before any change.
-- Whether a strong model shows the same gains. These runs used only low-cost models.
-- Whether the skill can reduce overstated claims, for example by asking for a reason only where the
-  diff or the user gives one.
+- Whether limiting the body to effects the diff shows stops the false side effects, without losing
+  the reasons and past-tense evidence the skill adds.
+- Whether a strong model shows the same results, and whether more distinct cases change them. These
+  runs used only low-cost models and one wording per case.

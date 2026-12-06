@@ -70,8 +70,10 @@ behavioural question is whether it leaves vendored files and front matter alone.
 Research note 0006 found that Claude Code often skips the skill when asked to reword a commit or to
 commit straight away, and that a request to set up commitlint sometimes loads it. Try a description
 that names rewording and committing and drops "commit-message validation", and rerun the note's
-trigger set on all three harnesses before keeping it. Also try asking for a reason only where the
-diff or the user gives one, and check whether that reduces overstated claims.
+trigger set on all three harnesses before keeping it. Separately, the skill made agents claim side
+effects the code does not have (7/72 runs with it against 1/72 without): try limiting the body to
+effects the diff shows, and rerun the note's quality cases to check that the reasons and past-tense
+evidence it adds survive.
 
 ## Test authoring-skills
 

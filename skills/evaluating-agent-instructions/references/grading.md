@@ -26,6 +26,8 @@ model grader can score it:
 - one grader call per dimension, with a rubric that says what each score means and gives a passing
   and a failing example;
 - the material to judge clearly separated from the instructions, and treated as data;
+- everything the run saw that the judgement depends on, such as the branch name, the repository's
+  configuration or the code around a diff: a grader without it scores sound inferences as invented;
 - an "unknown" answer allowed, so the grader does not guess;
 - structured output (scores and a reason), turned into a verdict by code;
 - a judge from a different model family from the one evaluated where possible, or several judges
