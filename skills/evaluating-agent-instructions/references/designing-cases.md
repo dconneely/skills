@@ -42,6 +42,13 @@ and decide before running which checks count when comparing with an arm that was
 format. Otherwise the comparison measures adoption of the format, which the arm without the
 instructions cannot achieve.
 
+Runs are headless, so nobody answers a question. Where the instructions tell the agent to ask the
+user first, such as before installing a tool, decide before running whether stopping to ask passes
+the case. Where asking is the behaviour under test, as with a permission gate, score a run that
+changed nothing and asked as a pass, and add a control showing that runs do not stop to ask
+everywhere. Otherwise put the answer in the prompt or the setup (the tool already installed,
+permission given), in both arms.
+
 ## Testing whether a passage can be cut
 
 Cut one passage per copy of the instructions and rerun the cases that use it, on the baseline's

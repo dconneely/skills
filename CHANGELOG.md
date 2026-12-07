@@ -28,7 +28,11 @@ or `Security` - never internal refactors.
 ### Changed
 
 - `running-agent-clis` adds how to find OpenCode's final answer among the text it writes between
-  tool calls.
+  tool calls. Its runner counts an Antigravity CLI run stopped by `--print-timeout` as timed out.
+
+- `evaluating-agent-instructions` says to share nothing writable between runs, such as a linked tool
+  install or a package cache, to take each run's CLI version from that run, and to decide before
+  running whether an agent that stops to ask the user passes a headless case.
 
 - `writing-git-commit-messages` is now `writing-commit-messages`. Re-run `install.sh` to replace the
   old skill's link.

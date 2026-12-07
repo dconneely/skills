@@ -70,6 +70,9 @@ A run that can see another run, the answer key or the grader measures that, not 
   allowed to.
 - Keep nothing used for grading inside the instructions under test, such as a skill's own directory:
   an agent that loads the skill can read it.
+- Share nothing writable between runs: a tool install linked into every workspace, or a package or
+  hook cache outside it (npm, pip, pre-commit), lets one run change every later run. Anything the
+  setup leaves writable becomes part of the case.
 - For edit tasks, start each workspace as a new Git repository with one commit, so unintended
   changes and commits can be checked mechanically, and earlier runs' history is not there to read.
 - Leave out user-level configuration (instructions, skills, settings, MCP servers) where the CLI
@@ -88,7 +91,8 @@ A run that can see another run, the answer key or the grader measures that, not 
 - Where a strong model is already at the ceiling, or recovers from bad instructions on its own, a
   weaker model is where a change still shows.
 - Rerun the baseline when a model or CLI version changes; results from different versions are not
-  comparable.
+  comparable. CLIs update themselves, even between two runs of one batch, so take each run's version
+  from its own log or a `--version` in the same command, and compare before analysing.
 - Record the exact model identifier and CLI version of every run. Choose current models from the
   CLI's own list rather than from memory.
 
