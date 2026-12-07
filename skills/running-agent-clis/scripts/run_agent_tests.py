@@ -13,7 +13,7 @@ import sys
 import tempfile
 import time
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 import run_agent
@@ -149,6 +149,32 @@ class GitTest(unittest.TestCase):
         status = subprocess.run(["git", "status", "--porcelain"], cwd=ws, capture_output=True,
                                 text=True, check=False).stdout
         self.assertIn("?? new.txt", status, "the repository's own index was changed")
+
+
+class MainTest(unittest.TestCase):
+    def test_agy_print_timeout_counts_as_timed_out(self):
+        log = json.dumps({"event": "result", "result": {"status": "ERROR", "response": "",
+                                                        "finished_reason": "print_timeout"}})
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "p.txt").write_text("go", encoding="utf-8")
+            out = Path(d, "out")
+            orig_exec, orig_which = run_agent.execute, run_agent.shutil.which
+
+            def fake_execute(cmd, cwd, env, stdin, timeout, out_dir):
+                Path(out_dir, "stdout").write_text(log + "\n", encoding="utf-8")
+                Path(out_dir, "stderr").write_text("", encoding="utf-8")
+                return 3, False, 1.0
+
+            run_agent.execute, run_agent.shutil.which = fake_execute, lambda name: PY
+            try:
+                with redirect_stdout(io.StringIO()):
+                    rc = run_agent.main(["agy", "--prompt-file", str(Path(d, "p.txt")),
+                                         "--out", str(out), "--cwd", d])
+            finally:
+                run_agent.execute, run_agent.shutil.which = orig_exec, orig_which
+            meta = json.loads(Path(out, "meta.json").read_text(encoding="utf-8"))
+            self.assertEqual(rc, 3)
+            self.assertTrue(meta["timed_out"])
 
 
 class LogTest(unittest.TestCase):

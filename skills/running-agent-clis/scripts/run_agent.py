@@ -338,6 +338,9 @@ def main(argv=None):
     rc, timed_out, elapsed = execute(cmd, cwd, dict(os.environ, **extra_env), stdin, a.timeout,
                                      out_dir)
     evs = events(os.path.join(out_dir, "stdout"))
+    # agy's --print-timeout, set below the wall-clock limit, usually fires first
+    timed_out = timed_out or any(e.get("event") == "result" and (e.get("result") or {}).get(
+        "finished_reason") == "print_timeout" for e in evs)
     calls = tool_calls(a.cli, evs)
     answer = final_answer(a.cli, evs)
     with open(os.path.join(out_dir, "answer.txt"), "w", encoding="utf-8") as f:
