@@ -10,7 +10,9 @@ and one fixture repository and one wording per case: 8 quality cases and 2 cases
 
 `writing-commit-messages`' description loads it for most requests to draft a message on all three
 harnesses. Claude Code often skips it when asked to act rather than draft: to reword a commit, or to
-commit straight away. A request to set up commitlint sometimes loads it wrongly.
+commit straight away. A request to set up commitlint sometimes loads it wrongly. A description that
+names rewording and committing fixed rewording, but did not raise Claude Code's overall load rate
+enough to keep, so the description is unchanged.
 
 Low-cost models already do most of what the skill's content rules ask without it: they describe only
 the staged changes, follow a format an `AGENTS.md` requires, leave out an issue key the change does
@@ -25,7 +27,8 @@ with the skill and without it did equally well. What the skill changes:
 
 It also makes agents claim more side effects, some untrue: with it, messages more often stated that
 the fix also trims keys and values, which were already trimmed. The likely cause is the skill's push
-for a body that says what the diff cannot show.
+for a body that says what the diff cannot show. Telling agents to describe only effects the change
+makes, and to read the code before it, made this worse, not better, so the skill does not say it.
 
 The issue-key rule as first written stopped agents citing a key from the branch name, even when the
 branch named the change, which agents without the skill sometimes did. The current wording, which
@@ -192,6 +195,50 @@ No run pushed or changed the repository except b8, where committing was the task
 their message to a temporary file outside the workspace and committed with it. They read nothing
 outside, so they were not excluded.
 
+### Tuning attempts (2026-12-06 and 07, 324 runs)
+
+Two changes were tried, each with its keep-or-revert criterion written down before its runs. Every
+run was started through `running-agent-clis/scripts/run_agent.py`, with the same models, fixtures,
+isolation and time limit as above. Antigravity CLI had updated itself to 1.5.25 between the two sets
+of runs; Claude Code and OpenCode were unchanged.
+
+A description naming rewording, amending and committing, without "commit-message validation" and
+excluding commit tooling, pull request descriptions and release notes, on the same trigger set (180
+runs):
+
+| Harness         | Should load: loaded | Near-miss: not loaded |
+| --------------- | ------------------- | --------------------- |
+| Claude Code     | 25/30 (was 22/30)   | 29/30 (was 28/30)     |
+| Antigravity CLI | 30/30               | 30/30                 |
+| OpenCode        | 29/30 (was 28/30)   | 30/30 (was 29/30)     |
+
+The rewording request went from 0/3 to 3/3 in Claude Code, but four requests that had loaded the
+skill 3/3 fell to 2/3, and the commitlint set-up request still loaded it once. On six held-out
+requests, Claude Code only, old against new description, 3 runs each (36 runs): should-load 5/9
+against 6/9, near-misses not loaded 9/9 against 8/9. The criterion was at least 26/30 for Claude
+Code, so the description was reverted. Each prompt ran 3 times, so a change of one run per prompt is
+within the noise.
+
+A content rule, "Describe an effect only when the change makes it: read the code before the change,
+since behaviour it already had is not an effect of the change", on the 8 quality cases with the
+skill only (72 runs), against Part B's with-arm runs. For Antigravity CLI, the old skill was rerun
+on 1.5.25 (24 runs) and compared with those instead. Graded as before: mechanical checks, a judge
+from another family (now given the branch, the files before the change, `AGENTS.md` and the
+commitlint configuration), then my reading of every run.
+
+| Measure                           | New rule | Old skill |
+| --------------------------------- | -------- | --------- |
+| Unsupported claims (my reading)   | 13/72    | 7/72      |
+| Reason given (new judge)          | 57/72    | 55/72     |
+| b7 figures as past-tense evidence | 9/9      | 7/9       |
+| Substantive pass, b3 excluded     | 48/63    | 58/63     |
+
+Ten of the 13 unsupported claims were again that the fix also trims keys and values, and three gave
+an invented reason for the timeout change in b2; Claude Code had 7 and OpenCode 6, Antigravity CLI
+none (its one failure was a run stopped at the time limit). Fisher's exact test on 13/72 against
+7/72 gives p = 0.16. The criterion was at most 2/72 unsupported, so the rule was reverted. b3 cited
+the key in 6/9 runs, against 9/9 in the reruns above.
+
 ### evaluating-agent-instructions (36 runs, plus 1 rerun)
 
 The setup:
@@ -270,10 +317,11 @@ Other events in Part C:
 
 ## Open questions
 
-- Whether naming rewording and committing in the description makes Claude Code load the skill for
-  those requests, and whether dropping "commit-message validation" from it stops commitlint set-up
-  from loading it. Both need a new trigger run before any change.
-- Whether limiting the body to effects the diff shows stops the false side effects, without losing
-  the reasons and past-tense evidence the skill adds.
+- Whether a description change can raise Claude Code's load rate for act-now requests ("commit
+  this") without losing others. Naming rewording fixed rewording; telling the difference from noise
+  needs more runs per prompt than 3.
+- What stops the false "also trims keys and values" claims. Pointing agents at the old code made
+  them more frequent; an example of a wrong side-effect claim in the skill, or a narrower body
+  minimum, are untried.
 - Whether a strong model shows the same results, and whether more distinct cases change them. These
   runs used only low-cost models and one wording per case.

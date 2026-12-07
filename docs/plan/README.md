@@ -55,25 +55,16 @@ Following `evaluating-agent-instructions`. Check that it picks the right documen
 reference page) and that its edits keep the author's facts. Include near-miss prompts that shouldn't
 load it, such as code comments.
 
-## Test formatting-markdown
+## Tune formatting-markdown's description
 
 **Type:** feature - **Importance:** low - **Effort:** low
 
-Following `evaluating-agent-instructions`. Mostly mechanical: a set of messy Markdown files, run
-with and without the skill, checked with its own Prettier and markdownlint configs (`assets/`). The
-behavioural question is whether it leaves vendored files and front matter alone.
-
-## Tune writing-commit-messages' description
-
-**Type:** feature - **Importance:** low - **Effort:** low
-
-Research note 0006 found that Claude Code often skips the skill when asked to reword a commit or to
-commit straight away, and that a request to set up commitlint sometimes loads it. Try a description
-that names rewording and committing and drops "commit-message validation", and rerun the note's
-trigger set on all three harnesses before keeping it. Separately, the skill made agents claim side
-effects the code does not have (7/72 runs with it against 1/72 without): try limiting the body to
-effects the diff shows, and rerun the note's quality cases to check that the reasons and past-tense
-evidence it adds survive.
+Research note 0007 found that Claude Code loaded the skill in 5 of 18 Markdown requests, never for a
+markdownlint complaint, a rewrap or a new file, while OpenCode loaded it in 17. Try a description
+that names markdownlint, Prettier, rewrapping and new Markdown files, and rerun the note's trigger
+set with more than 3 runs per request, checking that it takes no requests from
+`writing-documentation`. The quality runs showed no difference from a baseline, so what the skill
+still needs to prove is a case low-cost models fail without it.
 
 ## Test authoring-skills
 
