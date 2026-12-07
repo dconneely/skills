@@ -40,11 +40,9 @@ note 0005, Open questions).
 Review-mode (7 sanitised `zizmor` v1.32.0 workflows) and isolated edit-mode (`E1`-`E3` x 3 reps on
 both `agy` `gemini-3.8-flash-medium` and `claude` `claude-haiku-5-5`, confirming the `verifying.md`
 fix) evaluations are recorded in
-`docs/research/0003-what-evaluations-show-for-securing-github-actions.md`. Remaining work: record
-the two October 2026 runs on Gradle repositories: in play-eightbit, a workflow hardening, then a
-follow-up that stopped the Gradle daemon so the Windows `setup-gradle` basic cache would save; in
-play-bazlang, a workflow hardening, then a follow-up that set Dependabot's schedule to 20:00
-Europe/London. Also run a trigger-discovery prompt set.
+`docs/research/0003-what-evaluations-show-for-securing-github-actions.md`, with two real-world
+sessions on Gradle repositories. Remaining work: run a trigger-discovery prompt set, since every run
+so far loaded the skill explicitly.
 
 ## Test writing-documentation
 

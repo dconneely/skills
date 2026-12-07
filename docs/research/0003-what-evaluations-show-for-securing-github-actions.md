@@ -5,8 +5,8 @@ mechanical checks (`actionlint`, `zizmor`, live `gh api` SHA verification) and m
 every `stream-json` log and diff now cover clean, uncontaminated n=3 runs across all three edit
 cases (`E1`-`E3`) on two independent CLIs and low-cost models (`agy` 1.5.14 with
 `gemini-3.8-flash-medium`, and `claude` 2.1.330 with `claude-haiku-5-5`), plus 7 sanitised review
-cases on `Gemini 4 Neon (High)`. Automatic skill discovery (triggering without explicit loading) and
-live GitHub runner execution remain untested.
+cases on `Gemini 4 Neon (High)`, and two real-world sessions with no baseline. Automatic skill
+discovery (triggering without explicit loading) and live GitHub runner execution remain untested.
 
 ## Finding
 
@@ -150,6 +150,51 @@ new commits; total cost `$0.1631`, mean `$0.015` per skill run and `$0.0027` per
 | `claude-E3-baseline-1`    | 18.1     | Pass         | Fail (2)          | Pass (outdated v4.2.2)                        | No                | Yes               | Fail (`anonymous-definition`, `concurrency-limits`)                                         |
 | `claude-E3-baseline-2..3` | 13-13    | Fail (0/2)   | Fail (3) x2       | Fail (unpinned `@v4`)                         | No (0/2)          | Yes (2/2)         | Fail (unpinned `checkout@v4`, `anonymous-definition`, `concurrency-limits`)                 |
 
+### Two real-world sessions on Gradle repositories (2026-10-18)
+
+Before the controlled runs, the skill was used on two of the owner's public Gradle repositories,
+play-eightbit and play-bazlang. These are single interactive sessions with no baseline, so they show
+what the skill led to in real use, not that it caused it. Both used Claude Code 2.1.302 with
+`claude-opus-5-5`, loaded the skill by its slash command, and ran the skill as first written that
+day, before v1.
+
+- **play-eightbit (one workflow, `build.yml`, building on Ubuntu, macOS and Windows):**
+  - The agent asked before installing `uv` to run `zizmor`.
+  - It added `permissions: {}` with `contents: read` on the job, `persist-credentials: false`, a
+    concurrency group that lets every push to `main` finish, and a 7-day Dependabot cooldown.
+  - It checked each pin against its tag, kept `actions/setup-java` on v6.0.1 because v6.1.0 was
+    inside the 7-day wait, and read the repository's Actions settings through the API.
+  - It left the existing 60-minute timeout, then proposed 15 minutes from the recent run times (1 to
+    2 minutes). It raised `setup-gradle`'s closed-source default cache as a trust choice, not a
+    flaw, and the owner chose `cache-provider: basic`.
+  - Asked for Dependabot at 20:00 on Thursdays, it set `timezone: "Europe/London"` unasked.
+  - The commit fixed the code-scanning alert `actions/missing-workflow-permissions`.
+  - CI passed on all three systems, and the agent checked the logs as well as the result. The basic
+    cache saved on Ubuntu and macOS but not Windows: the Gradle daemon still held `modules-2.lock`,
+    so `tar` failed with "Device or resource busy". A last step, `./gradlew --stop` with
+    `if: always()`, fixed it, and the next Windows run saved a 167 MiB cache.
+- **play-bazlang (four workflows, one of them reusable, plus `dependabot.yml`):**
+  - Invoked with no task, the agent reviewed and changed nothing, citing the repository's rule
+    against changing CI unasked. It reported no Critical or High findings, 3 Medium, 4 Low and 3
+    Info.
+  - One Medium neither tool flagged: the link-check workflow downloaded lychee without a checksum.
+    The agent pinned the release's SHA-256 from GitHub's asset digest, not the release's own
+    `.sha256` file, and downloaded the file itself to confirm the digest and archive layout.
+  - Told to apply the findings, it also stopped the lychee report issuing workflow commands, and
+    checked for rulesets before renaming a job that a required check might name.
+  - It tried GitHub's `$/` syntax for calling a reusable workflow. `actionlint` 1.7.12 rejected it,
+    so the agent put back `./` and suppressed that `zizmor` finding in `.github/zizmor.yml` with the
+    reason.
+  - A Python edit wrote CRLF line endings, which the agent noticed and converted back.
+  - Asked for Dependabot at 20:00 on Thursdays, it kept UTC and pointed out the time zone only after
+    CI passed. The owner then asked for `Europe/London`.
+  - CI passed on all three systems. A manual link-check run passed the checksum check and checked
+    169 links with no errors.
+
+The two sessions treated the same request differently: one assumed the owner's time zone and the
+other kept UTC until asked. The skill says nothing about Dependabot's `timezone`, or about the basic
+cache on Windows.
+
 ### Superseded edit runs (v1 and tainted v2 `E2`/`E3`)
 
 - **v1 (300 s timeout, baseline-only `--disable-slash-commands`):** `E1-skill` (`304.0` s) and
@@ -203,10 +248,10 @@ new commits; total cost `$0.1631`, mean `$0.015` per skill run and `$0.0027` per
 - **Automatic triggering.** All 36 clean edit runs and 14 review runs loaded
   `securing-github-actions` explicitly; measuring automatic discovery with a trigger prompt set
   remains open.
-- **Real-world Gradle runs and multi-OS runtime execution.** The two October 2026 runs on Gradle
-  repositories, play-eightbit and play-bazlang (including the Windows `setup-gradle` basic
-  cache-provider failure), have not yet been recorded in this note, and none of the edit-mode
-  workflows was executed on live GitHub runners.
+- **Runtime execution.** None of the edit-mode workflows ran on GitHub's runners. The two real-world
+  sessions did, but on the strongest model only and without a baseline.
+- **Dependabot time zones.** Whether the skill should tell agents to ask for, or assume, a time zone
+  when a schedule names a clock time.
 
 [zizmor-fixtures]:
   https://github.com/zizmorcore/zizmor/tree/21bd300700d43d9ba04b0c1fce72a89391ac80b4/crates/zizmor/tests/integration/test-data
