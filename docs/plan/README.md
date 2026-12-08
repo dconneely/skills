@@ -21,6 +21,17 @@ baselines on each, and measure recall, invented controls, precision, actionabili
 the fixtures live and the run budget are the owner's decisions. Working notes:
 [`securing-by-design-test-repos.md`](securing-by-design-test-repos.md).
 
+## Tune writing-documentation's description
+
+**Type:** feature - **Importance:** medium - **Effort:** low
+
+Research note 0008 found that Claude Code with `claude-haiku-5-5` loaded the skill in 2 of 48 runs
+of documentation requests, both through formatting-markdown, while OpenCode loaded it in 17 of 23;
+given explicitly, the skill kept an author's facts better (37/45 against 27/45). Try a description
+that names the documents it covers (README, how-to, design note, reference page, rewording) and says
+to load it before writing one, and rerun the note's trigger set on both descriptions with held-back
+requests, checking near-misses such as code comments and questions about documentation.
+
 ## Finish verifying running-agent-clis' facts
 
 **Type:** debt - **Importance:** low - **Effort:** low
@@ -43,26 +54,6 @@ fix) evaluations are recorded in
 `docs/research/0003-what-evaluations-show-for-securing-github-actions.md`, with two real-world
 sessions on Gradle repositories. Remaining work: run a trigger-discovery prompt set, since every run
 so far loaded the skill explicitly.
-
-## Test writing-documentation
-
-**Type:** feature - **Importance:** low - **Effort:** low
-
-Following `evaluating-agent-instructions`. Check that it picks the right document purpose
-(`references/document-purposes.md`) for a handful of requests (a README, a how-to, a design note, a
-reference page) and that its edits keep the author's facts. Include near-miss prompts that shouldn't
-load it, such as code comments.
-
-## Tune formatting-markdown's description
-
-**Type:** feature - **Importance:** low - **Effort:** low
-
-Research note 0007 found that Claude Code loaded the skill in 5 of 18 Markdown requests, never for a
-markdownlint complaint, a rewrap or a new file, while OpenCode loaded it in 17. Try a description
-that names markdownlint, Prettier, rewrapping and new Markdown files, and rerun the note's trigger
-set with more than 3 runs per request, checking that it takes no requests from
-`writing-documentation`. The quality runs showed no difference from a baseline, so what the skill
-still needs to prove is a case low-cost models fail without it.
 
 ## Test authoring-skills
 
