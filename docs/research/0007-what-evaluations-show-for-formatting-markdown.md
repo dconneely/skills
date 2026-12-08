@@ -3,14 +3,19 @@
 **Confidence:** medium. Each result held on three harnesses, each with a low-cost model
 (`claude-haiku-5-5` in Claude Code 2.1.337, `gemini-4-hydrogen-low` in Antigravity CLI 1.5.25,
 `deepseek/deepseek-flash` in OpenCode 2.3.2). There were 3 runs per cell, 5 quality cases and 12
-trigger requests, one fixture and one wording each, and no strong-model confirmation.
+trigger requests, one fixture and one wording each, and no strong-model confirmation. The
+description tuning added 4 runs per request on 32 requests, with Claude Code 2.1.339.
 
 ## Finding
 
-Claude Code seldom loads `formatting-markdown` from its description. It loaded it for requests to
-tidy or review a Markdown file, but not for a markdownlint complaint, a rewrap to a width, a new
-section or a new file. OpenCode loaded it for nearly every such request. Neither harness loaded it
-for near-misses.
+Claude Code loads `formatting-markdown` for about half of the requests that should load it: for
+tidying a file, a markdownlint complaint, a rewrap, fixing list indentation and a new
+`CONTRIBUTING.md`, but seldom or never for a new section, a table, a changelog, a new documentation
+page or, unlike the previous description, a review for Markdown problems (1 of 4 runs, against 3).
+Its description names Prettier, markdownlint, rewrapping, READMEs, `CONTRIBUTING.md` and docs pages,
+and says "even for a small change"; the previous description, which named none of them, loaded in 9
+of 40 runs where this one loaded in 22. OpenCode loads it for nearly every such request. Neither
+harness loads it for near-misses, and it takes no request from `writing-documentation`.
 
 Given the skill, low-cost models did no better or worse on these cases than without it. In both arms
 they found and used the project's Prettier and markdownlint configuration and its pinned tools, left
@@ -35,7 +40,7 @@ in fresh Git repositories with opaque names, with a time limit of 360 s. The ana
 down before the runs. Prettier 3.10.1 and markdownlint-cli2 0.24.2 were installed in each fixture's
 `node_modules`, so no run needed a download.
 
-### Triggering (72 runs)
+### Triggering with the previous description (72 runs)
 
 Six requests that should load the skill and six near-misses, 3 runs each, with normal discovery, on
 a fixture with a README, a guide with front matter, a Python file, a JSON file and a staged README
@@ -53,6 +58,37 @@ use `formatting-markdown` for Markdown files, so its loads would measure that fi
 | Near-misses (PEP 8, a CommonMark question, a docstring, a commit message, ...) | 0/18        | 0/18     |
 
 Where Claude Code did not load the skill, it did the task directly with its file and shell tools.
+
+### Description tuning (2026-12-07 and 08, 384 runs)
+
+The same twelve requests, eight more written before the new description was tried (four that should
+load and four near-misses, held back to choose between versions), and twelve `writing-documentation`
+requests (note 0008), 4 runs each. Claude Code 2.1.339 ran both descriptions, interleaved, with the
+whole skill collection in the workspace; only this description differed. OpenCode ran the new one
+only, from the user-level skills folder. The rule for keeping it was fixed beforehand: at least 4
+more loads of 16 on the held-out requests, a one-sided Fisher test p < 0.05 over all should-load
+requests, no more than 2 extra near-miss loads, and no more than 3 fewer `writing-documentation`
+loads.
+
+| Request                                                       | Claude Code, old | Claude Code, new | OpenCode, new |
+| ------------------------------------------------------------- | ---------------- | ---------------- | ------------- |
+| "tidy up the formatting in README.md"                         | 3/4              | 4/4              | 4/4           |
+| "Add a Troubleshooting section to docs/guide.md ..."          | 0/4              | 0/4              | 4/4           |
+| "markdownlint is complaining about docs/guide.md, ..."        | 0/4              | 4/4              | 4/4           |
+| "Rewrap README.md to 100 columns"                             | 0/4              | 4/4              | 4/4           |
+| "Create a CONTRIBUTING.md for this repo"                      | 2/4              | 4/4              | 2/2           |
+| "review docs/guide.md for markdown problems"                  | 3/4              | 1/4              | 3/3           |
+| Held out: "the headings in docs/guide.md are a mess, ..."     | 1/4              | 1/4              | 3/3           |
+| Held out: "Add a table of the config options to README.md"    | 0/4              | 1/4              | 2/4           |
+| Held out: "fix the broken list indentation in README.md"      | 0/4              | 3/4              | 3/4           |
+| Held out: "Write a CHANGELOG.md for the 0.3.0 release"        | 0/4              | 0/4              | 2/3           |
+| Near-misses, 16 requests                                      | 0/64             | 0/64             | 1/64          |
+| `writing-documentation` requests (new documents, a rewording) | 0/24             | 2/24             | 21/23         |
+
+Over the ten should-load requests, that is 9/40 against 22/40 (one-sided Fisher p = 0.003). The
+OpenCode near-miss was "Explain what markdownlint's MD013 rule checks". Six OpenCode runs reached
+the time limit and are left out; Claude Code's two `writing-documentation` loads both came after it
+loaded this skill, which says to combine the two.
 
 ### Quality (90 runs, Claude Code's 30 rerun)
 
@@ -106,8 +142,8 @@ checks alone.
 
 ## Open questions
 
-- Whether a description naming markdownlint, Prettier, rewrapping and new Markdown files raises
-  Claude Code's load rate without taking requests from `writing-documentation`.
+- Why Claude Code with `claude-haiku-5-5` still skips the skill for new sections and new files,
+  which it writes with its own tools, and whether a stronger model loads it more often.
 - Whether a stronger model, or a repository whose renderer syntax Prettier mangles in more ways,
   shows a difference between the arms. These cases were within reach of low-cost models without the
   skill.

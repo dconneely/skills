@@ -1,9 +1,10 @@
 ---
 name: formatting-markdown
 description: >-
-  Format and lint Markdown files to the repository's conventions, with fallback defaults where it
-  has none. Use when creating, editing or reviewing a Markdown file. Combine with
-  writing-documentation for prose.
+  Format and lint Markdown (.md) files to the repository's conventions and tools, such as Prettier
+  and markdownlint, with fallback defaults where it has none. Use whenever you create, edit, rewrap
+  or review a Markdown file, such as a README, CONTRIBUTING.md or a docs page, or fix a markdownlint
+  or Prettier complaint, even for a small change. Combine with writing-documentation for prose.
 ---
 
 # Formatting Markdown
