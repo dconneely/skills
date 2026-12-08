@@ -9,10 +9,12 @@ strong-model confirmation.
 
 ## Finding
 
-Claude Code does not load `writing-documentation` from its own description. In 48 runs of six
+Claude Code seldom loads `writing-documentation` from its own description. In 48 runs of six
 documentation requests it loaded the skill twice, both times after loading formatting-markdown,
 which points to it, although the skill was listed. Otherwise it wrote the documents with its own
-tools. OpenCode loaded it for most of them, and for one near-miss.
+tools. It did load it for every request to draft a decision record, a document type the description
+names. OpenCode loaded it for most of them, and for one near-miss. A description listing more
+document types did not do better on requests held back from its tuning.
 
 Given the skill explicitly, low-cost models kept an author's facts better when rewriting. Without
 it, every run turned the source's "in 0.2.4 a build may have returned stale notes" into "could
@@ -58,6 +60,31 @@ either formatting-markdown description. OpenCode read the user-level skills fold
 was the same in both. Both loads in the new arm came after formatting-markdown loaded, which says to
 combine the two. The OpenCode near-miss was "What's the difference between a how-to guide and a
 tutorial?". One OpenCode run reached the time limit and is left out.
+
+### A description that was not kept (2026-12-08, 240 runs)
+
+A description naming the documents the skill covers (a README, a getting-started guide, a how-to, a
+reference page, a design note, a decision record, a report), saying to load it whenever a
+documentation file is created or reworded, and excluding code comments, docstrings, commit messages
+and chat replies, was run against the current one. The fixture and the twelve requests above were
+the tuning set; eight more requests were written beforehand and held back to choose between
+versions. Claude Code ran both descriptions, interleaved, 4 runs per request; OpenCode ran the new
+one only. The rule for keeping it, fixed beforehand, began with at least 4 more loads of 16 on the
+held-back requests.
+
+| Requests                                      | Claude Code, current | Claude Code, trial | OpenCode, trial |
+| --------------------------------------------- | -------------------- | ------------------ | --------------- |
+| Tuning set, should load (6)                   | 2/24                 | 13/24              | 23/24           |
+| Held back: "Draft a decision record for ..."  | 4/4                  | 1/4                | 3/3             |
+| Held back: a docs page, a README rewrite, ... | 0/12                 | 3/12               | 10/12           |
+| Near-misses, tuning and held back (10)        | 0/40                 | 0/40               | 1/40            |
+
+Over all should-load requests the trial description loaded more often (17/40 against 6/40, one-sided
+Fisher p = 0.006), but on the held-back requests it gained nothing (4/16 each), so it was not kept.
+The current description's "decision records" matched a decision-record request every time; in the
+trial description the same words came later in a list. Neither description loaded the skill for a
+docstring, a code comment or a question about documentation. One OpenCode run reached the time limit
+and is left out.
 
 ### Quality (90 runs)
 
@@ -135,6 +162,7 @@ against 4/9.
 ## Open questions
 
 - What description would make Claude Code load the skill for documentation requests, and whether a
-  stronger model loads it unprompted.
+  stronger model loads it unprompted. Listing document types gained on the tuning set but not on
+  held-back requests, and lost the decision-record match the current description has.
 - Why Claude Code with `claude-haiku-5-5` turned "may have returned" into "could return" even with
   the skill, which names that exact change.
