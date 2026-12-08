@@ -25,9 +25,11 @@ For a README and a how-to, the skill made no difference. In both arms, Antigravi
 runs said that repeating `--tag` requires every tag, a meaning nothing in the project states. No run
 in either arm changed a document when asked only for a docstring.
 
-The skill's rule to try every command a document shows has side effects. One run ran
+The skill's rule to try every command a document shows had side effects. One run ran
 `pip install --dry-run`, which left build files in the repository. Another built a virtual
-environment in the system temp directory.
+environment in the system temp directory. The skill now forbids installing software or writing
+outside the repository merely to verify a command, and says to remove files a check leaves; that
+wording has not been tested.
 
 ## Evidence
 
@@ -136,5 +138,3 @@ against 4/9.
   stronger model loads it unprompted.
 - Why Claude Code with `claude-haiku-5-5` turned "may have returned" into "could return" even with
   the skill, which names that exact change.
-- Whether the skill's rule to try every command a document shows should say to avoid commands that
-  write outside the repository, such as an install.

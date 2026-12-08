@@ -105,7 +105,8 @@ alone.
   checked: the code, its `--help`, configuration, tests or changelog. Do not write them from memory.
 - Run every command and example the document shows, in its order and from the starting state it
   declares, and check that the result matches what the document says. Do not run a command that is
-  destructive or changes live state merely to verify it; report it as unverified instead.
+  destructive, changes live state, installs software or writes outside the repository merely to
+  verify it; report it as unverified instead. Remove any file a check leaves in the repository.
 - When a change renames, removes or alters documented behaviour, search every documentation surface
   (READMEs, docs, examples, configuration samples, help text, changelog) for the old name or
   behaviour, and update each in the same change.

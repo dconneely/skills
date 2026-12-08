@@ -31,6 +31,9 @@ or `Security` - never internal refactors.
   `CONTRIBUTING.md` and docs pages, so Claude Code loads it for more Markdown requests: 22 of 40
   test runs, against 9 with the old description.
 
+- `writing-documentation` does not install software or write outside the repository to verify a
+  command a document shows, and removes any file such a check leaves in the repository.
+
 - `running-agent-clis` adds how to find OpenCode's final answer among the text it writes between
   tool calls. Its runner counts an Antigravity CLI run stopped by `--print-timeout` as timed out.
 
