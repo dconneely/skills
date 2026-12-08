@@ -1,8 +1,10 @@
 ---
 name: writing-documentation
 description: >-
-  Draft, update or review technical documentation, decision records, reports and guides. Use for
-  document-writing tasks, not ordinary chat replies. Combine with formatting-markdown for Markdown.
+  Draft, update, rewrite, summarise or review technical documentation, decision records, reports
+  and guides. Use before writing or rewording any documentation file, even one section, such as a
+  README, a how-to, a reference page or a design note. Not for code comments, docstrings, commit
+  messages or chat replies. Combine with formatting-markdown for Markdown.
 license: MIT
 metadata:
   adaptedFrom: https://github.com/blader/humanizer/blob/a32f24407364c74c812b43c15926d638bee1e072/SKILL.md

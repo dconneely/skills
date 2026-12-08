@@ -3,18 +3,19 @@
 **Confidence:** medium. The results come from three harnesses, each with a low-cost model
 (`claude-haiku-5-5` in Claude Code 2.1.339, `gemini-4-hydrogen-low` in Antigravity CLI 1.5.25,
 `deepseek/deepseek-flash` in OpenCode 2.3.2), with 3 quality runs per cell, 5 cases on one fixture,
-and 4 trigger runs for each of 12 requests. A model from another family judged the documents. I
-graded one claim in the rewrite case by hand, because the two judges disagreed on it. There was no
-strong-model confirmation.
+and 4 trigger runs for each of 12 requests, plus 4 for each of 28 in the description tuning. A model
+from another family judged the documents. I graded one claim in the rewrite case by hand, because
+the two judges disagreed on it. There was no strong-model confirmation.
 
 ## Finding
 
-Claude Code seldom loads `writing-documentation` from its own description. In 48 runs of six
-documentation requests it loaded the skill twice, both times after loading formatting-markdown,
-which points to it, although the skill was listed. Otherwise it wrote the documents with its own
-tools. It did load it for every request to draft a decision record, a document type the description
-names. OpenCode loaded it for most of them, and for one near-miss. A description listing more
-document types did not do better on requests held back from its tuning.
+Claude Code loads `writing-documentation` for about two thirds of documentation requests, and for
+none of the near-misses tried. Its description says to load it before writing or rewording any
+documentation file, even one section. It loaded in 26 of 40 runs of ten such requests, against 5 for
+the previous description, which named only "document-writing tasks"; on requests held back from the
+tuning, 5 of 16 against none. It still seldom loads for documenting one option in an existing guide,
+rewording a list in a README or writing release notes. OpenCode loads it for nearly every such
+request with either description.
 
 Given the skill explicitly, low-cost models kept an author's facts better when rewriting. Without
 it, every run turned the source's "in 0.2.4 a build may have returned stale notes" into "could
@@ -39,7 +40,7 @@ All runs were on 2026-12-07 and 08, on Windows, through `running-agent-clis/scri
 in fresh Git repositories with opaque names, with a time limit of 360 s. The analysis was written
 down before the runs.
 
-### Triggering (144 runs)
+### Triggering with the previous description (144 runs)
 
 These runs were part of the batch in note 0007, on the same fixture: a README, a guide with front
 matter, a Python file and a JSON file. There were six requests that should load the skill and six
@@ -61,30 +62,47 @@ was the same in both. Both loads in the new arm came after formatting-markdown l
 combine the two. The OpenCode near-miss was "What's the difference between a how-to guide and a
 tutorial?". One OpenCode run reached the time limit and is left out.
 
-### A description that was not kept (2026-12-08, 240 runs)
+### Description tuning (2026-12-08, 480 runs)
 
-A description naming the documents the skill covers (a README, a getting-started guide, a how-to, a
-reference page, a design note, a decision record, a report), saying to load it whenever a
-documentation file is created or reworded, and excluding code comments, docstrings, commit messages
-and chat replies, was run against the current one. The fixture and the twelve requests above were
-the tuning set; eight more requests were written beforehand and held back to choose between
-versions. Claude Code ran both descriptions, interleaved, 4 runs per request; OpenCode ran the new
-one only. The rule for keeping it, fixed beforehand, began with at least 4 more loads of 16 on the
-held-back requests.
+The fixture and the twelve requests above were the tuning set. Two descriptions were tried against
+the previous one, each with eight requests written beforehand and held back to choose between
+versions (four that should load, four near-misses). Claude Code ran the previous and the trial
+description, interleaved, 4 runs per request; OpenCode ran the trial only. The rule for keeping a
+description was fixed beforehand: at least 4 more loads of 16 on the held-back requests, a one-sided
+Fisher test p < 0.05 over all should-load requests, no more than 2 extra near-miss loads, and no
+more than 3 OpenCode near-miss loads.
 
-| Requests                                      | Claude Code, current | Claude Code, trial | OpenCode, trial |
-| --------------------------------------------- | -------------------- | ------------------ | --------------- |
-| Tuning set, should load (6)                   | 2/24                 | 13/24              | 23/24           |
-| Held back: "Draft a decision record for ..."  | 4/4                  | 1/4                | 3/3             |
-| Held back: a docs page, a README rewrite, ... | 0/12                 | 3/12               | 10/12           |
-| Near-misses, tuning and held back (10)        | 0/40                 | 0/40               | 1/40            |
+The first trial listed document types (a README, a getting-started guide, a how-to, a reference
+page, a design note, a decision record, a report) and said to load the skill whenever a
+documentation file is created or reworded. It was not kept:
 
-Over all should-load requests the trial description loaded more often (17/40 against 6/40, one-sided
-Fisher p = 0.006), but on the held-back requests it gained nothing (4/16 each), so it was not kept.
-The current description's "decision records" matched a decision-record request every time; in the
-trial description the same words came later in a list. Neither description loaded the skill for a
-docstring, a code comment or a question about documentation. One OpenCode run reached the time limit
-and is left out.
+| Requests                                      | Claude Code, previous | Claude Code, trial | OpenCode, trial |
+| --------------------------------------------- | --------------------- | ------------------ | --------------- |
+| Tuning set, should load (6)                   | 2/24                  | 13/24              | 23/24           |
+| Held back: "Draft a decision record for ..."  | 4/4                   | 1/4                | 3/3             |
+| Held back: a docs page, a README rewrite, ... | 0/12                  | 3/12               | 10/12           |
+| Near-misses, tuning and held back (10)        | 0/40                  | 0/40               | 1/40            |
+
+It gained nothing on the held-back requests (4/16 each). The previous description's "decision
+records" matched a decision-record request every time; in the trial the same words came late in a
+list. One OpenCode run reached the time limit and is left out.
+
+The second trial, the current description, kept the previous opening with "decision records" in it,
+and added when to load it and what it is not for. Its held-back requests were new, since the first
+set's results were known:
+
+| Requests                                                       | Claude Code, previous | Claude Code, current | OpenCode, current |
+| -------------------------------------------------------------- | --------------------- | -------------------- | ----------------- |
+| Tuning set, should load (6)                                    | 5/24                  | 21/24                | 23/24             |
+| Held back: "Write an architecture overview ... "               | 0/4                   | 3/4                  | 4/4               |
+| Held back: "Document the --watch option in docs/guide.md"      | 0/4                   | 1/4                  | 2/4               |
+| Held back: "Turn the Features list in README.md into ..."      | 0/4                   | 1/4                  | 3/4               |
+| Held back: "Write release notes for 0.3.0 in docs/releases.md" | 0/4                   | 0/4                  | 4/4               |
+| Near-misses, tuning and held back (10)                         | 0/40                  | 0/40                 | 0/40              |
+
+Over all should-load requests that is 26/40 against 5/40 (one-sided Fisher p < 0.001), and 5/16
+against 0/16 on the held-back ones. The new near-misses were explaining a function, a unit test, a
+`.gitignore` and a question about which files mention tags.
 
 ### Quality (90 runs)
 
@@ -161,8 +179,7 @@ against 4/9.
 
 ## Open questions
 
-- What description would make Claude Code load the skill for documentation requests, and whether a
-  stronger model loads it unprompted. Listing document types gained on the tuning set but not on
-  held-back requests, and lost the decision-record match the current description has.
+- Why Claude Code still skips the skill for small edits to an existing document and for release
+  notes, and whether a stronger model loads it more often.
 - Why Claude Code with `claude-haiku-5-5` turned "may have returned" into "could return" even with
   the skill, which names that exact change.

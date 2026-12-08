@@ -31,6 +31,11 @@ or `Security` - never internal refactors.
   `CONTRIBUTING.md` and docs pages, so Claude Code loads it for more Markdown requests: 22 of 40
   test runs, against 9 with the old description.
 
+- `writing-documentation`'s description says to load it before writing or rewording any
+  documentation file, and not for code comments, docstrings, commit messages or chat replies, so
+  Claude Code loads it for more documentation requests: 26 of 40 test runs, against 5 with the old
+  description.
+
 - `writing-documentation` does not install software or write outside the repository to verify a
   command a document shows, and removes any file such a check leaves in the repository.
 

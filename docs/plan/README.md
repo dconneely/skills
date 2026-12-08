@@ -21,18 +21,6 @@ baselines on each, and measure recall, invented controls, precision, actionabili
 the fixtures live and the run budget are the owner's decisions. Working notes:
 [`securing-by-design-test-repos.md`](securing-by-design-test-repos.md).
 
-## Tune writing-documentation's description
-
-**Type:** feature - **Importance:** medium - **Effort:** low
-
-Research note 0008 found that Claude Code with `claude-haiku-5-5` loaded the skill in 2 of 48 runs
-of documentation requests, both through formatting-markdown, while OpenCode loaded it in 17 of 23;
-given explicitly, the skill kept an author's facts better (37/45 against 27/45). A description
-listing document types gained on the tuning set (13/24 against 2/24) but not on held-back requests
-(4/16 each), and was not kept. Try a different shape, such as leading with the action ("before
-writing or rewording any documentation file") rather than a list, with a fresh set of held-back
-requests, since the last set's results are known.
-
 ## Finish verifying running-agent-clis' facts
 
 **Type:** debt - **Importance:** low - **Effort:** low
