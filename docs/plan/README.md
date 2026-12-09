@@ -21,6 +21,18 @@ baselines on each, and measure recall, invented controls, precision, actionabili
 the fixtures live and the run budget are the owner's decisions. Working notes:
 [`securing-by-design-test-repos.md`](securing-by-design-test-repos.md).
 
+## Tune securing-github-actions' description
+
+**Type:** feature - **Importance:** medium - **Effort:** low
+
+Research note 0003 found that Claude Code with `claude-haiku-5-5` loaded the skill in 16 of 40 runs
+of workflow requests, and never for adding a job, caching or an OS matrix to an existing workflow,
+or for a question about fork pull requests and secrets; OpenCode loaded it in 32 of 40, and neither
+for near-misses. Given explicitly, the skill passed 17 of 18 edit runs against 0 of 18 without it.
+Try a description that says to load it before any change to a workflow file, however small, and for
+questions about what a workflow exposes, then rerun the note's trigger set on both descriptions with
+fresh held-back requests, as in research note 0008.
+
 ## Finish verifying running-agent-clis' facts
 
 **Type:** debt - **Importance:** low - **Effort:** low
@@ -32,17 +44,6 @@ allow list ending the session, the settings-file behaviour) where the owner appr
 the few facts still tagged "version not recorded". Add a Codex reference once `codex` is installed
 and its `codex exec` flags, so far known only from third-party skills, have been run here (research
 note 0005, Open questions).
-
-## Test securing-github-actions
-
-**Type:** feature - **Importance:** low - **Effort:** low
-
-Review-mode (7 sanitised `zizmor` v1.32.0 workflows) and isolated edit-mode (`E1`-`E3` x 3 reps on
-both `agy` `gemini-3.8-flash-medium` and `claude` `claude-haiku-5-5`, confirming the `verifying.md`
-fix) evaluations are recorded in
-`docs/research/0003-what-evaluations-show-for-securing-github-actions.md`, with two real-world
-sessions on Gradle repositories. Remaining work: run a trigger-discovery prompt set, since every run
-so far loaded the skill explicitly.
 
 ## Test authoring-skills
 

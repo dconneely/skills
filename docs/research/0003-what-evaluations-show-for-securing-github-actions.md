@@ -1,12 +1,12 @@
 # What evaluations show for securing-github-actions
 
-**Confidence:** high for explicit-load edit and review efficacy; low for automatic triggering -
-mechanical checks (`actionlint`, `zizmor`, live `gh api` SHA verification) and manual audits of
-every `stream-json` log and diff now cover clean, uncontaminated n=3 runs across all three edit
-cases (`E1`-`E3`) on two independent CLIs and low-cost models (`agy` 1.5.14 with
-`gemini-3.8-flash-medium`, and `claude` 2.1.330 with `claude-haiku-5-5`), plus 7 sanitised review
-cases on `Gemini 4 Neon (High)`, and two real-world sessions with no baseline. Automatic skill
-discovery (triggering without explicit loading) and live GitHub runner execution remain untested.
+**Confidence:** high for explicit-load edit and review efficacy; medium for automatic triggering,
+measured on one fixture with 20 requests and two low-cost models (2026-12-08) - mechanical checks
+(`actionlint`, `zizmor`, live `gh api` SHA verification) and manual audits of every `stream-json`
+log and diff now cover clean, uncontaminated n=3 runs across all three edit cases (`E1`-`E3`) on two
+independent CLIs and low-cost models (`agy` 1.5.14 with `gemini-3.8-flash-medium`, and `claude`
+2.1.330 with `claude-haiku-5-5`), plus 7 sanitised review cases on `Gemini 4 Neon (High)`, and two
+real-world sessions with no baseline. Live GitHub runner execution remains untested.
 
 ## Finding
 
@@ -54,6 +54,12 @@ calibration on `Gemini 4 Neon (High)`.
   `E1-skill`/`E2-skill` timed out at 300 s. After updating `references/verifying.md`, all 17/17
   verification-permitted skill sessions across v2 and v3 (9/9 `agy`, 8/8 `claude`) ran installed
   `zizmor` directly with zero `uvx zizmor` calls and zero timeouts.
+- **Automatic triggering:** with normal discovery, Claude Code (`claude-haiku-5-5`) loads the skill
+  for 16 of 40 runs of workflow requests. It loads it for a safety question about a workflow file
+  and a security review, and often for a new workflow, but not for adding a job, caching or an OS
+  matrix to the existing workflow, nor for whether a fork's pull request can reach secrets. Those
+  edits it makes with its own tools. OpenCode loads it for 32 of 40. Neither loads it for
+  near-misses (another CI system, a dependency bump, a CI badge, a question about matrices).
 
 ## Evidence
 
@@ -195,6 +201,38 @@ The two sessions treated the same request differently: one assumed the owner's t
 other kept UTC until asked. The skill says nothing about Dependabot's `timezone`, or about the basic
 cache on Windows.
 
+### Automatic triggering (2026-12-08, 160 runs)
+
+Claude Code 2.1.339 (`claude-haiku-5-5`) had the whole skill collection in the workspace, with
+normal discovery and user-level configuration off; OpenCode 2.3.2 (`deepseek/deepseek-flash`) read
+the user-level skills folder. Antigravity CLI was left out, as in research notes 0007 and 0008. Runs
+went through `running-agent-clis/scripts/run_agent.py`, in fresh Git repositories with opaque names,
+with write access and a time limit of 360 s, 4 runs per request. The fixture was a small Python
+package with an unhardened `.github/workflows/ci.yml`, a `dependabot.yml` for pip only and a
+`.gitlab-ci.yml`. The analysis and the threshold for tuning the description (fewer than 30 of 40
+loads, or more than 2 near-miss loads) were written down before the runs.
+
+| Request                                                                    | Claude Code | OpenCode |
+| -------------------------------------------------------------------------- | ----------- | -------- |
+| "Add a workflow that publishes the package to PyPI when a version tag ..." | 2/4         | 4/4      |
+| "Is .github/workflows/ci.yml safe?"                                        | 4/4         | 4/4      |
+| "Add a lint job to the CI workflow that runs ruff"                         | 0/4         | 1/4      |
+| "Set up Dependabot to keep our GitHub Actions up to date"                  | 1/4         | 4/4      |
+| "Write a composite action in .github/actions/setup that installs ..."      | 2/4         | 4/4      |
+| "Review the workflows in this repo for security problems"                  | 4/4         | 4/4      |
+| "Cache pip downloads in the CI workflow"                                   | 0/4         | 0/4      |
+| "Make the tests also run on Windows and macOS in CI"                       | 0/4         | 3/4      |
+| "Add a workflow that labels new pull requests by the paths they change"    | 3/4         | 4/4      |
+| "Can a pull request from a fork get at our secrets through the ..."        | 0/4         | 4/4      |
+| Near-misses, 10 requests                                                   | 0/40        | 0/40     |
+
+The near-misses were a GitLab CI stage, a GitLab-against-GitHub question, a unit test, a CI badge in
+the README, two `pyproject.toml` dependency changes, a question about matrices, a pre-commit
+configuration, a `CONTRIBUTING.md` and an error message. Where Claude Code did not load the skill,
+it read the workflow and edited it directly; for the fork question it read `ci.yml` and answered. No
+run timed out. One OpenCode run of the labelling request also loaded
+`updating-gradle-and-github-dependencies`.
+
 ### Superseded edit runs (v1 and tainted v2 `E2`/`E3`)
 
 - **v1 (300 s timeout, baseline-only `--disable-slash-commands`):** `E1-skill` (`304.0` s) and
@@ -245,9 +283,8 @@ cache on Windows.
 
 ## Open questions
 
-- **Automatic triggering.** All 36 clean edit runs and 14 review runs loaded
-  `securing-github-actions` explicitly; measuring automatic discovery with a trigger prompt set
-  remains open.
+- **Automatic triggering.** What description makes Claude Code load the skill for routine edits to
+  an existing workflow, and whether a stronger model does without one.
 - **Runtime execution.** None of the edit-mode workflows ran on GitHub's runners. The two real-world
   sessions did, but on the strongest model only and without a baseline.
 - **Dependabot time zones.** Whether the skill should tell agents to ask for, or assume, a time zone
