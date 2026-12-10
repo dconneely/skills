@@ -142,4 +142,8 @@ or `Security` - never internal refactors.
 
 ### Fixed
 
+- The review skill is `review-pr-with-agents`, not `reviewing-pr-with-agents`. The
+  `evaluating-agent-instructions` skill is no longer in the collection; use
+  `evaluate-agent-instructions` to plan and interpret evaluations.
+
 - `writing-commit-messages`' example `Refs:` trailer, which Git did not recognise as a trailer.
