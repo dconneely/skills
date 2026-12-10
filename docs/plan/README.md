@@ -33,6 +33,27 @@ Try a description that says to load it before any change to a workflow file, how
 questions about what a workflow exposes, then rerun the note's trigger set on both descriptions with
 fresh held-back requests, as in research note 0008.
 
+## Check explicit-only skills in Gemini CLI
+
+**Type:** debt - **Importance:** low - **Effort:** high
+
+When Gemini CLI is available, check how it activates `evaluate-agent-instructions` and
+`review-pr-with-agents` without an explicit request. Its
+[skill loader](https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/packages/core/src/skills/skillLoader.ts)
+does not retain `disable-model-invocation`; both skill bodies ask the agent to wait for an explicit
+invocation. Test the activation and consent behaviour, then decide how to document or enforce the
+intended boundary.
+
+## Assess Anthropic skill uploads
+
+**Type:** debt - **Importance:** low - **Effort:** high
+
+If claude.ai uploads or the Skills API become supported targets, assess packaging for
+`evaluate-agent-instructions` and `review-pr-with-agents`. Anthropic's
+[frontmatter rules](https://code.claude.com/docs/en/skills#using-skill-frontmatter-outside-claude-code)
+reject `disable-model-invocation` on those paths, although Claude Code supports it. Decide how to
+package the skills and preserve or state the limits of their explicit-only behaviour.
+
 ## Finish verifying running-agent-clis' facts
 
 **Type:** debt - **Importance:** low - **Effort:** low
