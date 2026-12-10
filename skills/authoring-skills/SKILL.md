@@ -3,8 +3,8 @@ name: authoring-skills
 description: >-
   Create, restructure and review skill directories against the Agent Skills specification and this
   collection's rules. Use when asked to create or restructure a skill, or to review one before
-  publishing. Not for testing whether a skill triggers or improves output (use
-  evaluating-agent-instructions).
+  publishing. Not for testing whether a skill triggers or improves output (invoke
+  evaluate-agent-instructions).
 allowed-tools: shell Bash PowerShell
 ---
 
@@ -36,10 +36,11 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 ### Naming
 
 - The directory name matches the frontmatter `name`.
-- Gerund form (verb + -ing, for example `processing-pdfs`), consistently across the collection. No
-  vague or generic names (`helper`, `utils`, `documents`), and no reserved words `anthropic` or
-  `claude`. These follow Anthropic's [skill authoring best practices][naming], which recommend the
-  gerund form without requiring it.
+- Use a gerund (verb + -ing, for example `processing-pdfs`) for model-selectable skills, and an
+  imperative (for example `review-pr-with-agents`) for skills restricted to explicit invocation with
+  `disable-model-invocation: true`. No vague or generic names (`helper`, `utils`, `documents`), and
+  no reserved words `anthropic` or `claude`. Anthropic's [skill authoring best practices][naming]
+  recommend gerunds without requiring them.
 - `snake_case` for shell and Python scripts.
 - Title-style headings in `SKILL.md` (for example, `## When to Use This Skill`).
 
@@ -55,6 +56,8 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
   skill's own `.markdownlint.json` would replace those rules rather than add to them.
 - Optional files only when justified: `README.md`, `config.sh`, `templates/config.template.sh`,
   `scripts/test_skill.sh`.
+- Explicit-only skills include `agents/openai.yaml` with `policy.allow_implicit_invocation: false`
+  for Codex, as well as `disable-model-invocation: true` in `SKILL.md` for hosts that support it.
 - If `config.sh` exists, require `templates/config.template.sh` with blank values, a comment for
   each variable, and a note to copy it to `config.sh`. No `config.template.sh` at the skill root.
 
@@ -100,7 +103,8 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
    [collection rules](#files-and-layout) allow.
 5. Review the new skill with the steps below and fix the findings. Done when `review_skill.sh` and
    the linters pass and the review checklist raises no P0 or P1 finding.
-6. If behavioural evaluation is useful, offer it, using the `evaluating-agent-instructions` skill.
+6. If behavioural evaluation is useful, offer it. If the user wants to plan or run one, ask them to
+   invoke `/evaluate-agent-instructions`, or their agent's equivalent explicit skill invocation.
    Done when the user has answered; start no agent runs without their agreement.
 
 ## Reviewing a Skill

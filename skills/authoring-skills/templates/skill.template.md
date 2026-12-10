@@ -1,7 +1,9 @@
 ---
 # Copy to skills/{name}/SKILL.md, replace verb-ing-object and every {placeholder}, and delete
 # these comments.
-# name: gerund form, matching the directory name.
+# name: gerund for model-selectable skills; imperative for explicitly invoked skills.
+# Match the directory name. Explicit-only skills also need disable-model-invocation: true and
+# agents/openai.yaml with policy.allow_implicit_invocation: false.
 name: verb-ing-object
 # What the skill does, then each distinct case that loads it, one trigger per case. No summary
 # of the steps. See references/writing-guidance.md in authoring-skills.

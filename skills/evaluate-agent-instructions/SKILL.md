@@ -1,20 +1,22 @@
 ---
-name: evaluating-agent-instructions
+name: evaluate-agent-instructions
 description: >-
-  Design, run and grade behavioural evaluations of agent instructions: skills, agent instruction
-  files such as AGENTS.md, templates and prompts. Use when asked whether a skill triggers reliably,
-  whether instructions improve or change what agents do, to compare two versions, or to plan or
-  interpret an evaluation run. Not for a structural review of a skill (use authoring-skills), or
-  for the mechanics of starting an agent CLI (use running-agent-clis).
+  Design, run and interpret behavioural evaluations of agent instructions, including skills,
+  instruction files and prompts. Invoke explicitly to plan or conduct an evaluation. Not for a
+  structural review (use authoring-skills) or CLI mechanics (use running-agent-clis).
+disable-model-invocation: true
 ---
 
-# Evaluating Agent Instructions
+# Evaluate Agent Instructions
 
 Find out whether a piece of agent instructions changes what agents do, by running agents on
 controlled tasks with it and without it, or with two versions of it, and grading what they produce.
 The result is a claim the evidence supports, its uncertainty, and what was not tested. A layout,
 spelling or secret-scan result is not evidence that instructions work, and a few good runs are not
 evidence of reliability.
+
+Start this procedure only when the user explicitly invokes this skill. Invoking it does not approve
+a session budget: agree the evaluation scope and cost before any paid run.
 
 ## When to Use This Skill
 

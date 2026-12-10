@@ -12,10 +12,11 @@ refinement, and running, working with and evaluating other agents.
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `authoring-skills`                        | Creates, restructures and reviews skill directories against the Agent Skills specification and this collection's rules                                      |
 | `collaborating-with-other-agents`         | Works with a second agent as a reviewer or a delegate, over a terminal pane or a fresh CLI run, treating its output as untrusted                            |
-| `evaluating-agent-instructions`           | Designs, runs and grades evaluations of skills, agent instruction files and templates: cases, isolation, sample size and statistics, grading and reporting  |
+| `evaluate-agent-instructions`             | Explicit command to design, conduct and interpret behavioural evaluations of skills, instruction files and templates                                        |
 | `formatting-markdown`                     | Formats and lints Markdown to the repository's conventions, with fallback defaults where it has none                                                        |
 | `refining-backlog-items`                  | Drafts, reviews and splits backlog items into outcome-based user stories and developer tasks                                                                |
-| `running-agent-clis`                      | Runs another agent CLI as a command and configures its permission rules, sandbox and settings, from behaviour its documentation omits                       |
+| `review-pr-with-agents`                   | Explicit command to pre-review PRs with single-agent passes or independent reviewers and consolidation                                                      |
+| `running-agent-clis`                      | Runs agent CLI processes, configures permissions and settings, and investigates harness-specific native-delegation mechanics                                |
 | `securing-by-design`                      | Threat-models a system, feature or design and turns the result into layered controls, requirements and an action plan                                       |
 | `securing-github-actions`                 | Authors, reviews and hardens GitHub Actions workflows, reusable workflows and composite actions                                                             |
 | `testing-spring-boot`                     | Chooses Spring Boot test slices and Boot 4 / Framework 7 test APIs, and states what each test proves                                                        |
@@ -29,6 +30,7 @@ Clone the repository and run `sh install.sh` (`-n` previews). It links every ski
 `~/.agents/skills/`, which Copilot CLI reads, and into Claude Code's and Antigravity CLI's skills
 folders when `claude` or `agy` is on `PATH`. It runs on macOS, Linux and Windows (MSYS2 or Git Bash,
 with Developer Mode on for symbolic links). Re-run it after pulling, or after moving the clone.
+Re-run it after a skill is renamed to replace the old link.
 
 Anything already in the way is moved to a `skills.bak` folder beside its skills folder. To roll a
 skill back, delete its link and move the folder back. Some skills' scripts need Python 3.9 or later;

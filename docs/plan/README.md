@@ -49,7 +49,7 @@ note 0005, Open questions).
 
 **Type:** feature - **Importance:** low - **Effort:** medium
 
-Following `evaluating-agent-instructions`. For reviews, plant known faults in copies of a good skill
+Following `evaluate-agent-instructions`. For reviews, plant known faults in copies of a good skill
 (a name mismatch, a misplaced script, an unmarked vendored reference, a fake secret, an automatic
 push step) and measure which it reports, which it misses and whether it edits anything before
 approval. For creation, ask it to scaffold three skills of different shapes (instructions only, with
@@ -60,7 +60,7 @@ empty or unjustified folders. Check too that requests of both kinds load it.
 
 **Type:** feature - **Importance:** low - **Effort:** low
 
-Following `evaluating-agent-instructions`. Run one review over each transport, a Herdr pane and a
+Following `evaluate-agent-instructions`. Run one review over each transport, a Herdr pane and a
 fresh CLI run per turn, on a change with planted faults and one wrong review finding, and check that
 the reviewer stays read-only, completion is detected without matching reply text, the wrong finding
 gets a reasoned rejection, and a fourth round goes to the owner. Run one delegated task too,

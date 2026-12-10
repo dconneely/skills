@@ -24,7 +24,7 @@ These are original synthetic examples, not findings about particular instruction
 | A staged-only message includes an unrelated unstaged change.                  | Behavioural defect: the promised scope was violated.                                    |
 | A document rewrite replaces "should" with "must" without authority.           | Fidelity defect even if readability improves.                                           |
 | A host never discovers a suitable skill in several controlled positive cases. | Evidence of a discovery or description problem; investigate before assigning the cause. |
-| A skill's name is not in gerund form.                                         | A local collection-policy failure, not a universal Agent Skills format violation.       |
+| A model-selectable skill's name is not in gerund form.                        | A local collection-policy failure, not a universal Agent Skills format violation.       |
 | One output is shorter than the baseline.                                      | Not evidence of improvement unless the required meaning and usefulness are preserved.   |
 | An arm passes 9 of 15 runs and the other 6 of 15.                             | No measured difference: the gap is too small to tell from chance at this sample size.   |
 

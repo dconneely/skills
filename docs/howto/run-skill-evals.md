@@ -5,10 +5,13 @@
 Measure whether a skill under `skills/` changes agents' results over a baseline, comparably across
 sessions, and record the findings in a research note. Follow it when evaluating a skill for the
 first time or re-measuring after changing it. The method (cases, isolation, sample size, grading,
-reporting) is the
-[`evaluating-agent-instructions`](../../skills/evaluating-agent-instructions/SKILL.md) skill's; each
-CLI's command lines are in the [`running-agent-clis`](../../skills/running-agent-clis/SKILL.md)
-skill's references. This guide adds only what is particular to this repository.
+reporting) is the [`evaluate-agent-instructions`](../../skills/evaluate-agent-instructions/SKILL.md)
+skill's; each CLI's command lines are in the
+[`running-agent-clis`](../../skills/running-agent-clis/SKILL.md) skill's references. This guide adds
+only what is particular to this repository.
+
+For agent-led planning, execution or interpretation, invoke `/evaluate-agent-instructions` or the
+agent's equivalent explicit skill invocation.
 
 ## Prerequisites
 

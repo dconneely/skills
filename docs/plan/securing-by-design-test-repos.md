@@ -19,7 +19,7 @@ written answer key, runs the skill and baselines on them, and measures the resul
    - A separate private repository, which keeps vulnerable code out of this one altogether.
 
    Run transcripts and generated reports go in neither: keep them in a scratch directory, as the
-   `evaluating-agent-instructions` skill requires.
+   `evaluate-agent-instructions` skill requires.
 
 2. **Run budget.** Four fixtures, four configurations and three runs each is 48 model runs. A full
    threat model of a small repository may use 100,000 to 300,000 tokens (unmeasured). Agree the
@@ -108,6 +108,6 @@ biased.
 
 ## Sources
 
-- `skills/evaluating-agent-instructions/`: positive, negative and boundary cases, comparing like
-  with like, keeping outputs outside the source, and reporting limits.
+- `skills/evaluate-agent-instructions/`: positive, negative and boundary cases, comparing like with
+  like, keeping outputs outside the source, and reporting limits.
 - Agent Skills, [Evaluating skills](https://agentskills.io/skill-creation/evaluating-skills)

@@ -9,6 +9,15 @@ or `Security` - never internal refactors.
 
 ### Added
 
+- `reviewing-pr-with-agents`, a portable pre-review skill combining single-agent passes with an
+  ensemble of three fresh reviewers using the same request, followed by a separate aggregation task
+  and an optional independent audit of rejected or disputed findings. Reviewers use a diff-first,
+  evidence-focused workflow; the skill documents published design, instruction sources and
+  evaluation limits without claiming to reproduce the hosted prompt or model routing. A Copilot CLI
+  adapter uses native review agents; external-process fallbacks use the existing collaboration and
+  agent-CLI skills. It replaces the personal `reviewing-pr-before-copilot` skill without claiming a
+  measured catch rate.
+
 - `evaluating-agent-instructions`, a skill for behavioural evaluations of skills, agent instruction
   files and templates: cases with controls and stubs, trigger test sets, isolation from answer keys
   and earlier runs, how many runs and which significance test, grading, models and reporting. It
@@ -26,6 +35,23 @@ or `Security` - never internal refactors.
   answer, tool calls, diff, commits and metadata. It can run in a fresh opaque Git workspace.
 
 ### Changed
+
+- `running-agent-clis` records that a slash-form `-p` prompt is not a user invocation of an
+  explicit-only skill in the checked Copilot CLI build.
+
+- `evaluate-agent-instructions` now contains the evaluation method and references itself; planning,
+  running and interpreting evaluations all require explicit invocation. It replaces
+  `evaluating-agent-instructions`. The explicit-only skills also disable implicit Codex invocation.
+
+- `reviewing-pr-with-agents` is now the explicit `/review-pr-with-agents` command.
+  `/evaluate-agent-instructions` runs the evaluation procedure explicitly, while
+  `evaluating-agent-instructions` remains available for planning and interpretation. Both commands
+  set `disable-model-invocation: true`; re-run `install.sh` to update installed links.
+
+- `running-agent-clis` includes native-delegation mechanics when they need harness-specific
+  investigation, rather than excluding all built-in subagents. Its Copilot CLI reference records
+  native task completion, follow-up and permission behaviour; the subprocess runner remains separate
+  and does not support `copilot`.
 
 - `formatting-markdown`'s description names Prettier, markdownlint, rewrapping, READMEs,
   `CONTRIBUTING.md` and docs pages, so Claude Code loads it for more Markdown requests: 22 of 40

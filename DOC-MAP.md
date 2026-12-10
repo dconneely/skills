@@ -42,6 +42,14 @@ docs/
 skills/                  product: the skills, one directory each
 ```
 
+For `skills/review-pr-with-agents/`, `SKILL.md` owns the portable review procedure, `templates/`
+owns the reviewer and consolidation report contracts, and `references/` owns the single-agent
+procedure, shared checklist, Copilot CLI review adapter and source-linked research. Native Copilot
+execution facts belong in `skills/running-agent-clis/references/copilot-cli.md`, not the review
+adapter. These are bundled product documents, not repository maintenance research notes.
+`skills/evaluate-agent-instructions/` owns the explicit evaluation procedure and its references;
+each explicit-only skill's `agents/openai.yaml` owns its Codex invocation policy.
+
 In a monorepo, everything below `docs/` except the plan moves under the module it describes;
 `DOC-MAP.md`, `README.md`, `AGENTS.md` and its aliases, `CHANGELOG.md` and the plan stay at the
 repository root.

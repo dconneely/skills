@@ -22,8 +22,9 @@ context on every turn. It decides when the skill runs.
   it ("Not for other CI systems").
 - Before adding a trigger, check that no other skill in the collection already claims it. Two skills
   with the same trigger make both less reliable to reach; extend the existing skill instead.
-- Test a changed description with a trigger test set (see the `evaluating-agent-instructions`
-  skill), not by reading it.
+- Test a changed description with a trigger test set, not by reading it. Ask the user to invoke
+  `/evaluate-agent-instructions` or their agent's equivalent explicit skill invocation to plan or
+  run it.
 
 ## Steps and completion conditions
 

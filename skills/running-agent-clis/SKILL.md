@@ -2,20 +2,21 @@
 name: running-agent-clis
 description: >-
   Run another agent CLI as a command, and configure its permission rules, sandbox and settings, from
-  behaviour its documentation omits. Use when starting an agent such as Claude Code, Antigravity
+  behaviour its documentation omits. Also use when native subagent completion, follow-ups or
+  permissions need harness-specific investigation. Use when starting an agent such as Claude Code, Antigravity
   CLI, Codex or OpenCode without a terminal, when one keeps prompting or fails with access denied in
   its sandbox, when asked to allow, deny or require approval for its commands, or to record a
-  harness behaviour for later. Not for a harness's built-in subagents, or for the protocol between
-  two agents (use collaborating-with-other-agents).
+  harness behaviour for later. Not for routine native delegation covered by the current tool
+  instructions, or for review content and collaboration protocols.
 ---
 
 # Running Agent CLIs
 
-Run another agent's CLI as a command that finishes, with only the access its task needs, and know
-afterwards what it did. Configure its harness so that it runs the commands it needs with the fewest
-approval prompts, without letting it run anything the owner would want to confirm. Every fact relied
-on is checked against the harness version and platform it was seen on, and every new fact is
-recorded with them.
+Run another agent through a CLI process or a native delegation interface, with only the access its
+task needs, and know afterwards what it did. Configure its harness so that it runs the commands it
+needs with the fewest approval prompts, without letting it run anything the owner would want to
+confirm. Every fact relied on is checked against the harness version and platform it was seen on,
+and every new fact is recorded with them.
 
 ## When to Use This Skill
 
@@ -24,15 +25,35 @@ recorded with them.
 - An agent CLI's commands fail inside its sandbox, or it asks for approval too often.
 - The owner asks for commands to be allowed, denied or always confirmed in an agent CLI.
 - A harness behaves in a way its documentation does not describe, and the behaviour should be kept.
+- Native subagent completion, follow-ups or permissions need investigation against the harness's
+  version, tool contract and observed behaviour.
 
 ## When Not to Use This Skill
 
-- A harness's own subagents, such as Claude Code's Agent tool: the harness's instructions cover
-  them.
-- What to ask the other agent, and how to treat its answer: use `collaborating-with-other-agents`.
+- Routine native delegation already covered by the current harness's tool instructions.
+- What to ask the other agent, and how to treat its answer: use `collaborating-with-other-agents`
+  for external collaboration or `/review-pr-with-agents` for an explicitly invoked pre-review.
 - Driving an agent that is already running in a terminal pane: use the `herdr` skill.
 
-## Running an Agent CLI
+## Native Delegation
+
+Use the current harness's native tools directly, not the subprocess runner below. Read the current
+tool schemas and the matching harness reference before applying a recorded behaviour.
+
+1. Identify the harness, version and platform, and the available native launch and completion tools.
+   Done when their current contracts are known or the unavailable interface is reported.
+2. Apply the calling task's prompt, role, scope and approved session budget. Preserve the user's
+   configured defaults unless they explicitly require overrides. Do not equate a role instruction
+   with enforced tool or filesystem permissions. Done when the request and its actual boundaries are
+   stated.
+3. Launch through the native interface and retain its returned report or task ID. Wait through its
+   completion mechanism; use only IDs it supplies and supported follow-ups. A replacement launch is
+   another session, not a repair message. Done when the result has a completion or failure state.
+4. Preserve the original output and inspect available tool evidence and workspace changes. Record
+   discrepancies, unavailable traces and unexpected execution or reads. Record newly observed facts
+   in the harness reference. Done when completion, scope and verification limits are explicit.
+
+## Running an Agent CLI Process
 
 For Claude Code, Antigravity CLI and OpenCode,
 `python3 scripts/run_agent.py <cli> --prompt-file <file> --out <dir>` carries out steps 3 to 5's
@@ -40,7 +61,8 @@ mechanics: the command built from the references, stdin closed, user-level confi
 where the CLI allows it, a time limit that stops the process tree, and the log, final answer, tool
 calls, diff, commits and metadata saved. `--fresh <root>` runs in a new opaque Git workspace;
 `--help` lists the options. Its settings files and allow lists are still yours to write, and its
-output still yours to check. For another CLI, follow the steps by hand.
+output still yours to check. For another CLI process, follow the steps by hand. These process steps
+do not apply to native tasks.
 
 1. Identify the CLI, its version (`<cli> --version`) and the platform (Windows, macOS or Linux), and
    read the matching file under `references/`. Done when each fact you rely on has been checked
@@ -149,8 +171,9 @@ tool fails in any sandbox, in the platform's file instead.
   restart. A probe that fails before a restart proves nothing.
 - An agent's report that a command "ran without a prompt" only means it completed: confirm with the
   owner.
-- A provider failure (no capacity, a usage limit, a server error) is not the agent's: rerun it. A
-  hang or a session stopped at the time limit is.
+- A provider failure (no capacity, a usage limit, a server error) is not the agent's. Retry only
+  within the approved session budget; ask before exceeding it. A hang or a session stopped at the
+  time limit is the agent's failure.
 - On Windows, several shell-heavy agent sessions at once can starve each other: six at once timed
   out Claude Code's PowerShell tool, and four ran cleanly.
 
@@ -159,6 +182,8 @@ tool fails in any sandbox, in the platform's file instead.
 - [Claude Code](references/claude-code.md) - read when running or configuring `claude`.
 - [Antigravity CLI](references/antigravity-cli.md) - read when running or configuring `agy`.
 - [OpenCode](references/opencode.md) - read when running or configuring `opencode`.
+- [Copilot CLI](references/copilot-cli.md) - read when investigating native Copilot delegation or
+  checking whether a separate `copilot` process is supported.
 - [Windows sandboxes](references/windows-sandboxes.md) - read when a harness sandboxes commands on
   Windows, whatever the harness.
 - Other harnesses, such as Codex, have no reference yet: create `references/<harness>.md` when the
