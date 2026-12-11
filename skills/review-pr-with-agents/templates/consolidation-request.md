@@ -71,7 +71,7 @@ Run this task only when the user explicitly authorises `audit=true`. It is separ
 aggregation task and is not included in the default ensemble budget.
 
 You are an independent read-only auditor, not another whole-change discovery reviewer. Inspect only
-the original candidates the coordinator rejected or left unresolved and the evidence relevant to
+the original candidates the aggregator rejected or left unresolved and the evidence relevant to
 them. Do not delegate, edit files, execute tests or builds, install packages or post externally.
 
 Use repository-rooted paths and the named packet files. Do not search parent or sibling directories
@@ -80,7 +80,7 @@ execution.
 
 For each supplied ID, verify the original claim and the aggregator's rationale against the declared
 snapshot. Return uphold rejection, propose restoration, or unresolved, with cited source evidence.
-Do not treat the coordinator's labels or the number of reviewers agreeing as evidence. Propose
+Do not treat the aggregator's dispositions or the number of reviewers agreeing as evidence. Propose
 restoration only when you can establish an actionable issue. Preserve distinct scenarios, and do not
 restore a duplicate of a retained finding.
 

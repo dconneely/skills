@@ -41,6 +41,11 @@ and templates it uses. An **adapted** skill copies or adapts a third party's mat
 Each skill's `SKILL.md` front matter is its interface: its `name` and `description` decide when an
 agent loads it. The format is the [Agent Skills specification](https://agentskills.io).
 
+A skill that loads only when invoked explicitly also sets `disable-model-invocation: true`, a field
+outside that specification, and carries `agents/openai.yaml` with
+`policy.allow_implicit_invocation: false` for Codex. An agent that supports neither MAY still load
+it from its description.
+
 ## 5. Deliberately unspecified
 
 The wording of a skill's instructions and of its scripts' output MAY change in any release.

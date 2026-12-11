@@ -4,9 +4,9 @@ ownership: authored
 
 # Shared review checklist
 
-Each single-agent pass and both discovery reviewers use all applicable sections against the whole
-change. Trace actual consumers rather than demanding a protection merely because it appears below.
-Report a non-applicable check or inaccessible dependency as such.
+Each single-agent pass and each of the three discovery reviewers use all applicable sections against
+the whole change. Trace actual consumers rather than demanding a protection merely because it
+appears below. Report a non-applicable check or inaccessible dependency as such.
 
 ## Diff-First Investigation and Finding Quality
 
