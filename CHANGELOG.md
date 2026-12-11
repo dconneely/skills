@@ -9,16 +9,15 @@ or `Security` - never internal refactors.
 
 ### Added
 
-- `reviewing-pr-with-agents`, a portable pre-review skill combining single-agent passes with an
-  ensemble of three fresh reviewers using the same request, followed by a separate aggregation task
-  and an optional independent audit of rejected or disputed findings. Reviewers use a diff-first,
-  evidence-focused workflow; the skill documents published design, instruction sources and
-  evaluation limits without claiming to reproduce the hosted prompt or model routing. A Copilot CLI
-  adapter uses native review agents; external-process fallbacks use the existing collaboration and
-  agent-CLI skills. It replaces the personal `reviewing-pr-before-copilot` skill without claiming a
-  measured catch rate.
+- `review-pr-with-agents`, a portable skill for reviewing a pull request before hosted Copilot
+  review: single-agent passes, or three fresh reviewers given the same request, then a separate
+  aggregation task and an optional independent audit of rejected or disputed findings. Reviewers use
+  a diff-first, evidence-focused workflow. A Copilot CLI adapter uses native review agents;
+  external-process fallbacks use `collaborating-with-other-agents` and `running-agent-clis`. It does
+  not reproduce the hosted prompt or model routing, and has no measured catch rate. It loads only
+  when invoked explicitly, in agents that support that restriction.
 
-- `evaluating-agent-instructions`, a skill for behavioural evaluations of skills, agent instruction
+- `evaluate-agent-instructions`, a skill for behavioural evaluations of skills, agent instruction
   files and templates: cases with controls and stubs, trigger test sets, isolation from answer keys
   and earlier runs, how many runs and which significance test, grading, models and reporting. It
   takes over `authoring-skills`' evaluation reference, and `authoring-skills` no longer loads for
@@ -39,14 +38,9 @@ or `Security` - never internal refactors.
 - `running-agent-clis` records that a slash-form `-p` prompt is not a user invocation of an
   explicit-only skill in the checked Copilot CLI build.
 
-- `evaluate-agent-instructions` now contains the evaluation method and references itself; planning,
-  running and interpreting evaluations all require explicit invocation. It replaces
-  `evaluating-agent-instructions`. The explicit-only skills also disable implicit Codex invocation.
-
-- `reviewing-pr-with-agents` is now the explicit `/review-pr-with-agents` command.
-  `/evaluate-agent-instructions` runs the evaluation procedure explicitly, while
-  `evaluating-agent-instructions` remains available for planning and interpretation. Both commands
-  set `disable-model-invocation: true`; re-run `install.sh` to update installed links.
+- `evaluating-agent-instructions` is now `evaluate-agent-instructions`, and loads only when invoked
+  explicitly, in agents that support that restriction. Re-run `install.sh` to replace the old
+  skill's link.
 
 - `running-agent-clis` includes native-delegation mechanics when they need harness-specific
   investigation, rather than excluding all built-in subagents. Its Copilot CLI reference records
@@ -68,20 +62,20 @@ or `Security` - never internal refactors.
 - `running-agent-clis` adds how to find OpenCode's final answer among the text it writes between
   tool calls. Its runner counts an Antigravity CLI run stopped by `--print-timeout` as timed out.
 
-- `evaluating-agent-instructions` says to share nothing writable between runs, such as a linked tool
+- `evaluate-agent-instructions` says to share nothing writable between runs, such as a linked tool
   install or a package cache, to take each run's CLI version from that run, and to decide before
   running whether an agent that stops to ask the user passes a headless case.
 
 - `writing-git-commit-messages` is now `writing-commit-messages`. Re-run `install.sh` to replace the
   old skill's link.
 
-- `evaluating-agent-instructions` adds three lessons from its first full evaluation. A model grader
-  is given everything the run saw that its judgement depends on. Checks are run over a pilot's real
+- `evaluate-agent-instructions` adds three lessons from its first full evaluation. A model grader is
+  given everything the run saw that its judgement depends on. Checks are run over a pilot's real
   outputs as well as the stubs. When instructions prescribe a format, the format is checked apart
   from the behaviour before comparing with an arm never told it. Isolation now covers user-level MCP
   servers too.
 
-- `evaluating-agent-instructions` says how to test whether a passage can be cut, and warns against
+- `evaluate-agent-instructions` says how to test whether a passage can be cut, and warns against
   editing a script a run is using. `running-agent-clis` adds how many shell-heavy Claude Code runs
   ran cleanly at once on Windows.
 
@@ -141,9 +135,5 @@ or `Security` - never internal refactors.
   remove its link.
 
 ### Fixed
-
-- The review skill is `review-pr-with-agents`, not `reviewing-pr-with-agents`. The
-  `evaluating-agent-instructions` skill is no longer in the collection; use
-  `evaluate-agent-instructions` to plan and interpret evaluations.
 
 - `writing-commit-messages`' example `Refs:` trailer, which Git did not recognise as a trailer.

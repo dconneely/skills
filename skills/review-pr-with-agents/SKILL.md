@@ -44,10 +44,7 @@ For Copilot CLI invocation and native tool behaviour, read
 use their own documented invocation and delegation interfaces; the procedure and report contracts
 below do not depend on Copilot-specific tools.
 
-Read [the research and design decisions](references/research.md) when explaining the topology,
-comparing findings with hosted review, or interpreting repository instructions, review-session
-evidence or benchmark results. There is no installation or online review request as part of this
-skill.
+There is no installation or online review request as part of this skill.
 
 ## Choose the Transport
 
@@ -177,7 +174,8 @@ Return a concise summary naming those artefacts, with:
   the optional independent audit ran.
 - If comparing with an existing hosted review, note its reported effort, available comment
   attributions and linked session-log evidence. These describe that run's context, not the private
-  built-in prompt.
+  built-in prompt. Hosted review skips some file types, including certain lockfiles, logs and SVGs,
+  and a re-review can repeat resolved or downvoted comments.
 
 Report no confirmed findings only for the declared snapshot. A completed ensemble has three valid
 discovery reports, one complete aggregation report, complete candidate accounting and verified
@@ -188,3 +186,25 @@ approval.
 Stop after reporting. Do not fix, commit, push, post comments, request hosted review or spawn
 another round automatically. If the owner later requests a rerun after fixes, prepare the new full
 base-to-head target and start fresh discovery tasks before reconciling the previous ledger.
+
+## Sources
+
+Written from the ideas in these sources; no text or prompt is copied.
+
+- GitHub, [how Copilot code review uses several agents][ensemble] and [how its tool instructions
+  were tuned][workflow]: the Balanced topology and the diff-first approach.
+- GitHub's documentation on [code review][product] and [using it][usage]: repository instructions,
+  excluded files, attributions and re-reviews.
+- [block/review][panel]: candidate accounting, evidence for rejections and the drop audit.
+- [ReviewBench][benchmark]: what makes a finding worth reporting.
+
+[ensemble]:
+  https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/
+[workflow]:
+  https://github.blog/ai-and-ml/github-copilot/better-tools-made-copilot-code-review-worse-heres-how-we-actually-improved-it/
+[product]:
+  https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review
+[usage]: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review
+[panel]: https://github.com/block/review/tree/0c13293f6f2dff3ee859bca29dd9b815da4314bf/review
+[benchmark]:
+  https://github.com/review-bench/ReviewBench/blob/4055596a2bfa9e933a086e5311116f8b1c2b118a/docs/METHODOLOGY.md

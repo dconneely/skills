@@ -41,9 +41,8 @@ pass 3 checks. Fixes are a separate user-authorised task.
    callers. Done when the map connects each changed behaviour to its consumers and claimed test
    coverage.
 
-Read [reviewer evidence](reviewer-evidence.md) when interpreting online review behaviour or
-calibrating the checks against the motivating PR. Do not consult earlier local findings until the
-current pass has produced its own candidates; record their availability for later comparison.
+Do not consult earlier local findings until the current pass has produced its own candidates; record
+their availability for later comparison.
 
 ## Run the Requested Pass
 
