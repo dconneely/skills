@@ -49,10 +49,6 @@ procedure, shared checklist and Copilot CLI review adapter. Native Copilot execu
 `skills/evaluate-agent-instructions/` owns the explicit evaluation procedure and its references;
 each explicit-only skill's `agents/openai.yaml` owns its Codex invocation policy.
 
-In a monorepo, everything below `docs/` except the plan moves under the module it describes;
-`DOC-MAP.md`, `README.md`, `AGENTS.md` and its aliases, `CHANGELOG.md` and the plan stay at the
-repository root.
-
 A directory's index, if it has one, is its `README.md`. A `docs/name.md` that outgrows one file
 moves to `docs/name/README.md`, with its parts beside it and every link to it fixed in the same
 commit; `docs/name.md` never sits beside `docs/name/`. The specification is the usual case: its
@@ -64,7 +60,7 @@ members can be machine-readable - schemas, interface definitions - and each gets
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------- | ------------------ | ---------------------------- |
 | `DOC-MAP.md`          | This map: what each document is for, and where a fact belongs                                                            | routing     | rewritten in place | contributor                  |
 | `README.md`           | Orients a newcomer in one screen, and links outward                                                                      | orientation | rewritten in place | owner, contributor, consumer |
-| `AGENTS.md`           | Routes a coding agent to this map, and names the hazards specific to working here. Routes rather than restates           | routing     | rewritten in place | contributor (agents)         |
+| `AGENTS.md`           | **Loaded every session**. Routes a coding agent to this map, and names the hazards specific to working here              | routing     | rewritten in place | contributor (agents)         |
 | `docs/spec.md`        | The behaviour contract. Uses [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) keywords for requirement strength        | behaviour   | rewritten in place | consumer, contributor        |
 | `docs/decisions/*.md` | Why a choice was made. Follows the [MADR](https://adr.github.io/madr/) minimal template; rules in `0000-template.md`     | rationale   | amendable          | owner, contributor           |
 | `CHANGELOG.md`        | What shipped that users can see. Follows [Keep a Changelog](https://keepachangelog.com) and [SemVer](https://semver.org) | history     | append-only        | consumer                     |
@@ -79,11 +75,11 @@ members can be machine-readable - schemas, interface definitions - and each gets
 
 The closed sets used in the artefacts table:
 
-| Property   | Values                                                                                                                                                                |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Content    | `routing`, `orientation`, `behaviour`, `deviation`, `rationale`, `intent`, `history`, `finding`, `vocabulary`, `procedure`, `coverage`, `index`, `source`, `template` |
-| Mutability | `rewritten in place`, `amendable`, `append-only`, `immutable`, `volatile`, `disposable`, `generated`                                                                  |
-| Audience   | one or more of `owner`, `contributor`, `consumer`, `end-user`, `operator`                                                                                             |
+| Property   | Values                                                                                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Content    | `routing`, `orientation`, `behaviour`, `deviation`, `rationale`, `intent`, `history`, `finding`, `vocabulary`, `procedure`, `coverage`, `index`, `source`, `template`, `instruction` |
+| Mutability | `rewritten in place`, `amendable`, `append-only`, `volatile`, `disposable`, `generated`                                                                                              |
+| Audience   | one or more of `owner`, `contributor`, `consumer`, `end-user`, `operator`                                                                                                            |
 
 ## Lifecycle
 
@@ -155,14 +151,14 @@ says where its facts go meanwhile, so that an agent holding one does not invent 
 
 ## Adding a new kind of document
 
-Before adding one, check it has a **distinct content, mutability and audience** from everything in
-the artefacts table. If it shares all three with an existing document, it is a section or a tag
-within that document. The checker warns about a shared triple.
+Write a fact down only if it will be read more than once and cannot be found by looking at the code,
+configuration or layout. A new document needs a **distinct content, mutability and audience** from
+everything in the artefacts table; sharing all three makes it a section or tag in the other. The
+checker warns about a shared triple. Two files holding different facts of one kind, such as two
+directories' `README.md` files, leave the warning.
 
-The one exception is an **alias**: a file whose entire content points at another artefact, existing
-only because a tool or reader looks for that exact path, such as a module `README.md`. Mark it
-`**Alias**` in its purpose cell, give it the properties of what it points at, and give it nothing of
-its own to say.
-
-If it passes, add it to the layout, artefacts and lifecycle tables in the same commit. A map that
-omits an artefact is worse than no map, because it is believed.
+Two exceptions, each marked in its purpose cell. An `**Alias**` only points at another artefact,
+exists because a tool or reader looks for that path, and takes that artefact's properties. A file a
+tool loads into every session, such as `AGENTS.md`, is `**Loaded every session**`. If it passes, add
+it to the layout, artefacts and lifecycle tables in the same commit. A map that omits an artefact is
+worse than no map, because it is believed.

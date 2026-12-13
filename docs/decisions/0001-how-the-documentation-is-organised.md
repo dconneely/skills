@@ -1,6 +1,6 @@
 ---
 status: "accepted"
-date: 2026-12-02
+date: 2026-12-13
 decision-makers: David Conneely
 ---
 
@@ -13,7 +13,7 @@ procedure and the record of where research is kept. There they sat inside a map 
 machine set-up; here they need a structure of their own, which the people who use or change the
 skills can find without the dotfiles.
 
-The structure comes from doc-kit v0.15.0. Its decision records give the reasons for each rule.
+The structure comes from doc-kit v0.17.0. Its decision records give the reasons for each rule.
 
 ## Considered Options
 
