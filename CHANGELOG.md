@@ -35,6 +35,10 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `running-agent-clis` records that OpenCode's `bash` permission patterns match case-insensitively
+  and that a deny overrides an earlier allow, with how to deny one option without refusing other
+  commands, and where a Claude Code background subagent's report arrives.
+
 - `running-agent-clis` records that a slash-form `-p` prompt is not a user invocation of an
   explicit-only skill in the checked Copilot CLI build.
 

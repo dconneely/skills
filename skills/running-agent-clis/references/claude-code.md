@@ -90,3 +90,11 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
   ```
 
   (claude 2.1.337, Windows, 2026-12-06; observed)
+
+## Native subagents
+
+- A background subagent's final report arrived as a hand-back message in the parent's conversation,
+  and its completion notice pointed to that message rather than repeating the report. The output
+  file named when it was launched was empty when read after completion, so a workflow that must keep
+  the report verbatim, such as a review ledger, saves it from the message. (claude 2.1.346, Windows,
+  2026-12-13; observed)

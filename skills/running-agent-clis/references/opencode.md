@@ -39,6 +39,14 @@ installed version reads.
   `--auto`, a denied command failed with `Permission denied: shell` and a read outside the workspace
   with `Permission denied: external_directory`, and the model carried on. (opencode 2.3.2, Windows,
   2026-12-06; observed)
+- `bash` patterns match case-insensitively, and a matching deny overrode a matching allow placed
+  before it (whether order or deny precedence decides was not tested): with `"git log*": "allow"`
+  followed by `"*-O*": "deny"` (meant for `git grep -O`), `git log --all --oneline` was refused,
+  while `git log --all --format=medium` ran. A deny pattern such as `*|*` or `*>*` also refuses a
+  `git grep -E` alternation and a `--format` holding `<%ae>`, so the model loses pattern searches
+  across history. Deny an option by its exact spelling with a space before it (`* -O *`), not by a
+  bare fragment; that pattern needs `* -O` beside it for the option as the last word, and also
+  refuses `-o`. (opencode 2.3.2, Windows, 2026-12-13; observed)
 
 ## Output
 
