@@ -35,6 +35,13 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `updating-gradle-and-github-dependencies` is now `update-gradle-dependencies`, covers only the
+  Gradle build, and loads only when invoked explicitly, in agents that support that restriction.
+  Re-run `install.sh` to replace the old skill's link.
+
+- `securing-github-actions` updates pinned actions and reusable workflows, and fixes their
+  Dependabot alerts, with the confirmation tables and version rules the Gradle skill used for them.
+
 - `running-agent-clis` records that OpenCode's `bash` permission patterns match case-insensitively
   and that a deny overrides an earlier allow, with how to deny one option without refusing other
   commands, and where a Claude Code background subagent's report arrives.

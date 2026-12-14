@@ -16,8 +16,9 @@ This skill combines modified versions of two works, under their own licences, wi
      checklist extended, the zizmor version constraint and the actionlint instructions changed,
      pushing a branch left to the user, the versions pinned in examples stated as minimums, and
      the pinning tool instructions rewritten for pinact v5, a review set as the default when
-     no task is given, the triage table and reference list merged into one list, and the verify
-     loop and verification checklist moved to references/verifying.md, which also states this.
+     no task is given, the triage table and reference list merged into one list, the verify
+     loop and verification checklist moved to references/verifying.md, which also states this,
+     and an update mode added that follows references/updating-actions.md.
 
 2. github/awesome-copilot, skill github-actions-hardening, at commit
    df566343b3a685e821f8ebe8ea70a2a8eb8b857b. Licensed under the MIT License, below.
@@ -27,6 +28,7 @@ This skill combines modified versions of two works, under their own licences, wi
 
 3. references/hardening-additions.md is a new file, written from GitHub's documentation and
    changelog, the zizmor audit rules and the actionlint checks it cites.
+   references/updating-actions.md is a new file, written for this repository.
 
 --------------------------------------------------------------------------------
 

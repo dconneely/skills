@@ -1,10 +1,10 @@
 ---
 name: securing-github-actions
 description: >-
-  Author, review and harden GitHub Actions workflows, reusable workflows and composite actions.
-  Use when creating, editing or reviewing anything under .github/workflows/, an action.yml, or a
-  dependabot.yml covering actions, or when asked whether a workflow is safe. Not for other CI
-  systems, or for routine version bumps (use updating-gradle-and-github-dependencies).
+  Author, review, harden and update GitHub Actions workflows, reusable workflows and composite
+  actions. Use when creating, editing or reviewing anything under .github/workflows/, an action.yml,
+  or a dependabot.yml covering actions, when asked whether a workflow is safe, or to update pinned
+  actions or fix their Dependabot alerts. Not for other CI systems.
 license: Apache-2.0 AND MIT
 metadata:
   adaptedFrom: https://github.com/konstruktoid/agent-instructions-skills/tree/15263453e17fbb3c887947c55a78292a996a3e78/skills/github/github-actions-security
@@ -32,6 +32,8 @@ production code, not configuration.
   runner labels, caching, or concurrency in a workflow.
 - Editing `.github/dependabot.yml` for the `github-actions` ecosystem.
 - Reviewing or auditing a workflow, or answering whether one is safe, without changing it.
+- Updating pinned actions or reusable workflows, fixing their Dependabot alerts, or checking whether
+  any are due for update.
 - Designing workflow structure for an organisation: shared workflows, action allowlists, rulesets.
 - Adding or reviewing a workflow that runs an AI coding agent, including the trigger that starts it
   and the token, tools, and network it is given.
@@ -50,7 +52,8 @@ and `dependabot.yml` in the repository.
 
 If the request is only to review or audit, follow
 [references/reviewing-workflows.md](references/reviewing-workflows.md) instead, and change no files.
-Otherwise:
+If the request is only to update action versions or fix their alerts, follow
+[references/updating-actions.md](references/updating-actions.md) instead. Otherwise:
 
 1. Orient before changing anything. Read the workflows already in the repository, plus
    `.github/dependabot.yml`, `.github/CODEOWNERS`, and any `zizmor.yml` or `.actionlint.yaml`. Match
@@ -236,6 +239,9 @@ list.
   from repository or event content.
 - [reviewing-workflows.md](references/reviewing-workflows.md), on the review procedure, severity
   scale and report format: a review or audit with no change requested.
+- [updating-actions.md](references/updating-actions.md), on the update procedure, its confirmation
+  tables and version rules: updating pinned actions or reusable workflows with no other change, or
+  fixing their Dependabot alerts.
 - [hardening-additions.md](references/hardening-additions.md), on rules beyond the baseline:
   `actions/checkout` in a `pull_request_target` or `workflow_run` job, or
   `allow-unsafe-pr-checkout`; secrets used alongside third-party tools in one job, or

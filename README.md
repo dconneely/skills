@@ -8,21 +8,21 @@ The skills are one developer's working set, not a catalogue for a single domain:
 commit messages, Java with Gradle and Spring Boot, GitHub Actions, security design, backlog
 refinement, and running, working with and evaluating other agents.
 
-| Skill                                     | What it does                                                                                                                                                |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `authoring-skills`                        | Creates, restructures and reviews skill directories against the Agent Skills specification and this collection's rules                                      |
-| `collaborating-with-other-agents`         | Works with a second agent as a reviewer or a delegate, over a terminal pane or a fresh CLI run, treating its output as untrusted                            |
-| `evaluate-agent-instructions`             | Explicit command to design, conduct and interpret behavioural evaluations of skills, instruction files and templates                                        |
-| `formatting-markdown`                     | Formats and lints Markdown to the repository's conventions, with fallback defaults where it has none                                                        |
-| `refining-backlog-items`                  | Drafts, reviews and splits backlog items into outcome-based user stories and developer tasks                                                                |
-| `review-pr-with-agents`                   | Explicit command to pre-review PRs with single-agent passes or independent reviewers and consolidation                                                      |
-| `running-agent-clis`                      | Runs agent CLI processes, configures permissions and settings, and investigates harness-specific native-delegation mechanics                                |
-| `securing-by-design`                      | Threat-models a system, feature or design and turns the result into layered controls, requirements and an action plan                                       |
-| `securing-github-actions`                 | Authors, reviews and hardens GitHub Actions workflows, reusable workflows and composite actions                                                             |
-| `testing-spring-boot`                     | Chooses Spring Boot test slices and Boot 4 / Framework 7 test APIs, and states what each test proves                                                        |
-| `updating-gradle-and-github-dependencies` | Updates a Gradle build's dependencies, plugins, wrapper and overrides, and a repository's pinned GitHub Actions                                             |
-| `writing-documentation`                   | Drafts, updates and reviews technical documentation, decision records, reports and guides                                                                   |
-| `writing-commit-messages`                 | Drafts a commit message from staged, local or branch changes in a set Conventional Commits shape, unless agent instructions or validation require otherwise |
+| Skill                             | What it does                                                                                                                                                |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `authoring-skills`                | Creates, restructures and reviews skill directories against the Agent Skills specification and this collection's rules                                      |
+| `collaborating-with-other-agents` | Works with a second agent as a reviewer or a delegate, over a terminal pane or a fresh CLI run, treating its output as untrusted                            |
+| `evaluate-agent-instructions`     | Explicit command to design, conduct and interpret behavioural evaluations of skills, instruction files and templates                                        |
+| `formatting-markdown`             | Formats and lints Markdown to the repository's conventions, with fallback defaults where it has none                                                        |
+| `refining-backlog-items`          | Drafts, reviews and splits backlog items into outcome-based user stories and developer tasks                                                                |
+| `review-pr-with-agents`           | Explicit command to pre-review PRs with single-agent passes or independent reviewers and consolidation                                                      |
+| `running-agent-clis`              | Runs agent CLI processes, configures permissions and settings, and investigates harness-specific native-delegation mechanics                                |
+| `securing-by-design`              | Threat-models a system, feature or design and turns the result into layered controls, requirements and an action plan                                       |
+| `securing-github-actions`         | Authors, reviews, hardens and updates GitHub Actions workflows, reusable workflows, composite actions and their pinned actions                              |
+| `testing-spring-boot`             | Chooses Spring Boot test slices and Boot 4 / Framework 7 test APIs, and states what each test proves                                                        |
+| `update-gradle-dependencies`      | Explicit command to update a Gradle build's dependencies, plugins, wrapper and overrides                                                                    |
+| `writing-documentation`           | Drafts, updates and reviews technical documentation, decision records, reports and guides                                                                   |
+| `writing-commit-messages`         | Drafts a commit message from staged, local or branch changes in a set Conventional Commits shape, unless agent instructions or validation require otherwise |
 
 ## Install
 

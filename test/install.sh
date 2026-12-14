@@ -74,7 +74,7 @@ done
 codex_explicit_only() {
     grep -qx 'policy:' "$1" && grep -qx '  allow_implicit_invocation: false' "$1"
 }
-for skill in evaluate-agent-instructions review-pr-with-agents; do
+for skill in evaluate-agent-instructions review-pr-with-agents update-gradle-dependencies; do
     check "skills: $skill exposes the Codex explicit-invocation policy" \
         codex_explicit_only "$skill_home/.agents/skills/$skill/agents/openai.yaml"
 done

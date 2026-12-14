@@ -31,7 +31,8 @@ or for a question about fork pull requests and secrets; OpenCode loaded it in 32
 for near-misses. Given explicitly, the skill passed 17 of 18 edit runs against 0 of 18 without it.
 Try a description that says to load it before any change to a workflow file, however small, and for
 questions about what a workflow exposes, then rerun the note's trigger set on both descriptions with
-fresh held-back requests, as in research note 0008.
+fresh held-back requests, as in research note 0008. The skill now also updates pinned actions: add
+requests to update actions or fix their alerts, and Gradle-only update requests as near-misses.
 
 ## Tune running-agent-clis' description
 
