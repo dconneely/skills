@@ -14,8 +14,9 @@ tidying a file, a markdownlint complaint, a rewrap, fixing list indentation and 
 page or, unlike the previous description, a review for Markdown problems (1 of 4 runs, against 3).
 Its description names Prettier, markdownlint, rewrapping, READMEs, `CONTRIBUTING.md` and docs pages,
 and says "even for a small change"; the previous description, which named none of them, loaded in 9
-of 40 runs where this one loaded in 22. OpenCode loads it for nearly every such request. Neither
-harness loads it for near-misses, and it takes no request from `writing-documentation`.
+of 40 runs where this one loaded in 22; on requests held out from the tuning, 1 of 16 against 5.
+OpenCode loads it for nearly every such request. Neither harness loads it for near-misses, and it
+takes no request from `writing-documentation`.
 
 Given the skill, low-cost models did no better or worse on these cases than without it. In both arms
 they found and used the project's Prettier and markdownlint configuration and its pinned tools, left

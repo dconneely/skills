@@ -9,11 +9,12 @@ the two judges disagreed on it. There was no strong-model confirmation.
 
 ## Finding
 
-Claude Code loads `writing-documentation` for about two thirds of documentation requests, and for
-none of the near-misses tried. Its description says to load it before writing or rewording any
-documentation file, even one section. It loaded in 26 of 40 runs of ten such requests, against 5 for
-the previous description, which named only "document-writing tasks"; on requests held back from the
-tuning, 5 of 16 against none. It still seldom loads for documenting one option in an existing guide,
+Claude Code loads `writing-documentation` for most of the documentation requests its description was
+tuned on, but for under a third of requests held back from the tuning, and for none of the
+near-misses tried. Its description says to load it before writing or rewording any documentation
+file, even one section. It loaded in 21 of 24 runs of the six tuning requests and 5 of 16 of the
+four held-back ones, against 5 and none for the previous description, which named only
+"document-writing tasks". It still seldom loads for documenting one option in an existing guide,
 rewording a list in a README or writing release notes. OpenCode loads it for nearly every such
 request with either description.
 

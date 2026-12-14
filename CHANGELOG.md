@@ -47,18 +47,20 @@ or `Security` - never internal refactors.
   skill's link.
 
 - `running-agent-clis` includes native-delegation mechanics when they need harness-specific
-  investigation, rather than excluding all built-in subagents. Its Copilot CLI reference records
-  native task completion, follow-up and permission behaviour; the subprocess runner remains separate
-  and does not support `copilot`.
+  investigation, rather than excluding all built-in subagents, and its description points to
+  `collaborating-with-other-agents` for the protocol between two agents. Its Copilot CLI reference
+  records native task completion, follow-up and permission behaviour; the subprocess runner remains
+  separate and does not support `copilot`.
 
 - `formatting-markdown`'s description names Prettier, markdownlint, rewrapping, READMEs,
-  `CONTRIBUTING.md` and docs pages, so Claude Code loads it for more Markdown requests: 22 of 40
-  test runs, against 9 with the old description.
+  `CONTRIBUTING.md` and docs pages, so Claude Code loads it for more Markdown requests: 17 of 24
+  test runs on the requests the description was tuned on and 5 of 16 on new ones, against 8 and 1
+  with the old description.
 
 - `writing-documentation`'s description says to load it before writing or rewording any
   documentation file, and not for code comments, docstrings, commit messages or chat replies, so
-  Claude Code loads it for more documentation requests: 26 of 40 test runs, against 5 with the old
-  description.
+  Claude Code loads it for more documentation requests: 21 of 24 test runs on the requests the
+  description was tuned on and 5 of 16 on new ones, against 5 and none with the old description.
 
 - `writing-documentation` does not install software or write outside the repository to verify a
   command a document shows, and removes any file such a check leaves in the repository.

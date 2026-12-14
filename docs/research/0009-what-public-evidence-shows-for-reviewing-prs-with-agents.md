@@ -174,6 +174,15 @@ the inspected source-read trace showed no off-target source-file reads. Native r
 instructions, not filesystem-enforced read-only permissions; fingerprints and available tool traces
 supplied the checks.
 
+### Explicit-only loading
+
+The commit that added this skill reports 12 Copilot CLI sessions on macOS, recorded only in its
+message. Skills marked explicit-only loaded in 0 of 4 test runs, and controls without the
+restriction in 4 of 4. The message does not say what the other four sessions were, which requests or
+Copilot CLI versions the runs used, or which skills they loaded, and the session logs are not kept
+in this repository. Four runs per arm show that the restriction can stop a load, not how reliably it
+does.
+
 ## Dead ends
 
 - The [Superpower Daily summary][secondary] describes the same GitHub article as the 30 November

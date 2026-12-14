@@ -2,12 +2,12 @@
 name: running-agent-clis
 description: >-
   Run another agent CLI as a command, and configure its permission rules, sandbox and settings, from
-  behaviour its documentation omits. Also use when native subagent completion, follow-ups or
-  permissions need harness-specific investigation. Use when starting an agent such as Claude Code, Antigravity
+  behaviour its documentation omits. Use when starting an agent such as Claude Code, Antigravity
   CLI, Codex or OpenCode without a terminal, when one keeps prompting or fails with access denied in
-  its sandbox, when asked to allow, deny or require approval for its commands, or to record a
-  harness behaviour for later. Not for routine native delegation covered by the current tool
-  instructions, or for review content and collaboration protocols.
+  its sandbox, when asked to allow, deny or require approval for its commands, when a native
+  subagent's completion, follow-ups or permissions need investigating, or to record a harness
+  behaviour for later. Not for routine native delegation, or for the protocol between two agents
+  (use collaborating-with-other-agents).
 ---
 
 # Running Agent CLIs
