@@ -33,16 +33,15 @@ Try a description that says to load it before any change to a workflow file, how
 questions about what a workflow exposes, then rerun the note's trigger set on both descriptions with
 fresh held-back requests, as in research note 0008.
 
-## Trigger-test running-agent-clis' description
+## Tune running-agent-clis' description
 
-**Type:** debt - **Importance:** medium - **Effort:** low
+**Type:** feature - **Importance:** low - **Effort:** low
 
-The description changed to cover native subagent investigation without a trigger test, which the
-collection's writing guidance requires. Run a trigger set for the current and previous descriptions,
-as in research note 0008: requests to start an agent CLI headlessly, fix its sandbox or permission
-prompts, investigate a native subagent's completion, and record a harness behaviour, with held-back
-requests and near-misses such as routine subagent delegation and choosing what to ask a reviewer.
-Check that `collaborating-with-other-agents` keeps its requests.
+Research note 0010 found that Claude Code with `claude-haiku-5-5` loads the skill in 13 of 40 runs
+of requests that should load it, and never for a native subagent investigation, starting `claude -p`
+in the background, writing permission rules or recording a harness behaviour. Try wording for those
+cases, then rerun the note's trigger set with fresh held-back requests, as in research note 0008,
+approving reads only inside the workspace.
 
 ## Check explicit-only skills in Gemini CLI
 
