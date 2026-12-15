@@ -21,29 +21,6 @@ baselines on each, and measure recall, invented controls, precision, actionabili
 the fixtures live and the run budget are the owner's decisions. Working notes:
 [`securing-by-design-test-repos.md`](securing-by-design-test-repos.md).
 
-## Tune securing-github-actions' description
-
-**Type:** feature - **Importance:** medium - **Effort:** low
-
-Research note 0003 found that Claude Code with `claude-haiku-5-5` loaded the skill in 16 of 40 runs
-of workflow requests, and never for adding a job, caching or an OS matrix to an existing workflow,
-or for a question about fork pull requests and secrets; OpenCode loaded it in 32 of 40, and neither
-for near-misses. Given explicitly, the skill passed 17 of 18 edit runs against 0 of 18 without it.
-Try a description that says to load it before any change to a workflow file, however small, and for
-questions about what a workflow exposes, then rerun the note's trigger set on both descriptions with
-fresh held-back requests, as in research note 0008. The skill now also updates pinned actions: add
-requests to update actions or fix their alerts, and Gradle-only update requests as near-misses.
-
-## Tune running-agent-clis' description
-
-**Type:** feature - **Importance:** low - **Effort:** low
-
-Research note 0010 found that Claude Code with `claude-haiku-5-5` loads the skill in 13 of 40 runs
-of requests that should load it, and never for a native subagent investigation, starting `claude -p`
-in the background, writing permission rules or recording a harness behaviour. Try wording for those
-cases, then rerun the note's trigger set with fresh held-back requests, as in research note 0008,
-approving reads only inside the workspace.
-
 ## Check explicit-only skills in Gemini CLI
 
 **Type:** debt - **Importance:** low - **Effort:** high

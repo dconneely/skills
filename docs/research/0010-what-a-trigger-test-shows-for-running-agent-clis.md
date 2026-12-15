@@ -2,7 +2,8 @@
 
 **Confidence:** medium. One harness compared the two descriptions (Claude Code 2.1.346 with
 `claude-haiku-5-5`), with 4 runs for each of 20 requests per arm, and a second (OpenCode 2.3.2 with
-`deepseek/deepseek-flash`) ran the current description only. There was no strong-model confirmation.
+`deepseek/deepseek-flash`) ran the current description only. A later comparison with a trial
+description, on 28 requests, was in Claude Code only. There was no strong-model confirmation.
 
 ## Finding
 
@@ -16,6 +17,12 @@ The clause the current description added, for investigating a native subagent's 
 follow-ups or permissions, had no effect: neither description loaded the skill for any of the three
 such requests (0 of 12 runs each), and OpenCode loaded it once in 12. Agents answered these
 questions from their own tools and the user's settings instead.
+
+Rewording the description for those requests did not help either. A trial that said to load the
+skill before starting an agent in the background, before writing permission rules and when a
+subagent's report or permissions behave unexpectedly loaded it in 23 of 56 should-load runs against
+21 of 56 (p = 0.42), with no gain on requests held back from tuning, so the current description
+stays.
 
 The change took nothing from `collaborating-with-other-agents`, which loaded for a request for a
 second opinion from another agent in every run of both arms. The only near-miss that loaded
@@ -64,6 +71,49 @@ and harness, and once for the Codex review, in the current arm. One OpenCode run
 Actions request reached the time limit and is left out. The runs cost USD 2.06 in Claude Code and
 USD 0.48 in OpenCode.
 
+### Description tuning (224 runs)
+
+A trial description named the CLIs in brackets, Copilot CLI included, and said to load the skill
+before starting one with `-p`, `exec` or `run`, in the foreground or background; before writing
+allow, deny or ask rules for its commands; when a native subagent's report, follow-up or permissions
+behave unexpectedly; and to note a harness behaviour for later. It was compared with the current
+description in Claude Code 2.1.346 (`claude-haiku-5-5`), on the same fixture with the tuned
+`securing-github-actions` description, approving only `Skill` and `Read(./**)`. A probe run per arm
+quoted its own description and was refused a read outside the workspace. OpenCode was left out: it
+loads the installed skills, so it cannot run a trial description.
+
+The ten should-load and ten near-miss requests above were the tuning set. Eight requests written
+before the trial and not used to tune it were held back: running `agy -p` so that it cannot touch
+anything outside the repository, checking whether a Task subagent that returned nothing ran,
+allowing read-only commands in OpenCode, and noting that `claude --safe-mode` skips hooks should
+load it; spawning three subagents to explore folders, asking Codex for a second opinion on a file, a
+GitHub Actions job running Claude Code review, and explaining a function should not. The rule, fixed
+before the runs, was the one used in research note 0003: keep the trial only if it gained at least 4
+of 16 held-back loads, loaded more over all should-load runs at one-sided Fisher p < 0.05, and added
+no more than 2 near-miss loads.
+
+| Requests                   | Current | Trial |
+| -------------------------- | ------- | ----- |
+| Tuning, should load (10)   | 13/40   | 16/40 |
+| Held back, should load (4) | 8/16    | 7/16  |
+| Tuning, near-misses (10)   | 3/40    | 1/40  |
+| Held back, near-misses (4) | 3/16    | 4/16  |
+| All should-load runs       | 21/56   | 23/56 |
+
+The trial gained nothing on the held-back requests and p = 0.42 over all should-load runs, so the
+current description stays. Neither arm loaded the skill in any run for the three subagent requests
+of the tuning set, the request to note an OpenCode behaviour, the request to allow and require
+approval for npm commands, the held-back Task-subagent request or the held-back `--safe-mode` note.
+Both loaded it every time for running `agy -p` inside the repository. The trial gained 2 of 4 runs
+for `claude -p` in the background and one for denying `git push`, and lost one for allowing
+read-only commands in OpenCode. Every near-miss load was for a second opinion from another agent
+(the tuning request, and asking Codex), always alongside `collaborating-with-other-agents`. No run
+timed out; the runs cost USD 2.53.
+
+Where the skill did not load, runs answered from their own tools: they listed sessions with
+`ListAgents`, or wrote the note into Claude Code's auto-memory folder. The two harness behaviours
+this exposed are recorded in the skill's Claude Code reference.
+
 ## Dead ends
 
 - Approving `Read`, `Glob` and `Grep` let Claude Code runs read outside the workspace. Runs
@@ -77,7 +127,7 @@ USD 0.48 in OpenCode.
 
 ## Open questions
 
-- What wording, if any, makes Claude Code load the skill for subagent investigations, starting a
-  `claude -p` run, writing permission rules and recording a harness behaviour. Tuning needs requests
-  held back from it, as in research note 0008.
+- Whether anything in a description makes Claude Code load the skill for subagent investigations,
+  writing permission rules and recording a harness behaviour. Two descriptions naming these cases
+  did not; for these requests the model uses its own tools and memory instead.
 - Whether a stronger model loads the skill more often for the same requests.

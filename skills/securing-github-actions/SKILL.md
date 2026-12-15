@@ -2,9 +2,10 @@
 name: securing-github-actions
 description: >-
   Author, review, harden and update GitHub Actions workflows, reusable workflows and composite
-  actions. Use when creating, editing or reviewing anything under .github/workflows/, an action.yml,
-  or a dependabot.yml covering actions, when asked whether a workflow is safe, or to update pinned
-  actions or fix their Dependabot alerts. Not for other CI systems.
+  actions. Load it before any change to a file under .github/workflows/ or an action.yml, however
+  small, such as adding a job, a step, caching or a matrix; for a question about what a workflow
+  exposes, such as whether fork pull requests can reach secrets; for a dependabot.yml covering
+  actions; and to update pinned actions or fix their alerts. Not for other CI systems.
 license: Apache-2.0 AND MIT
 metadata:
   adaptedFrom: https://github.com/konstruktoid/agent-instructions-skills/tree/15263453e17fbb3c887947c55a78292a996a3e78/skills/github/github-actions-security

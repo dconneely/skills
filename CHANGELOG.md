@@ -42,6 +42,14 @@ or `Security` - never internal refactors.
 - `securing-github-actions` updates pinned actions and reusable workflows, and fixes their
   Dependabot alerts, with the confirmation tables and version rules the Gradle skill used for them.
 
+- `securing-github-actions`' description says to load it before any change to a workflow, however
+  small, and for questions about what a workflow exposes, so Claude Code loads it for more workflow
+  requests: 43 of 44 runs of tuned requests against 17, and 14 of 16 of held-back requests against
+  3, with no near-miss loads in either.
+
+- `running-agent-clis` records that a Claude Code `-p` run can write to its auto-memory folder
+  outside its approved tools, and can list the user's other sessions with `ListAgents`.
+
 - `running-agent-clis` records that OpenCode's `bash` permission patterns match case-insensitively
   and that a deny overrides an earlier allow, with how to deny one option without refusing other
   commands, and where a Claude Code background subagent's report arrives.

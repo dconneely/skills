@@ -71,6 +71,15 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
   `git --version; gh auth status`, with
   `Permission to use PowerShell with command <command> has been denied.` (claude 2.1.330 and
   2.1.337, Windows, 2026-12-06; observed)
+- With only `Skill,Read(./**)` approved, `Write` still succeeded into the session's auto-memory
+  folder, `~/.claude/projects/<workspace path>/memory/`, when asked to note something down; writes
+  elsewhere outside the workspace were refused. The folder is per working directory, so fresh
+  workspaces do not share it, but it is on the user's disk. `--setting-sources project,local` and
+  `--no-session-persistence` did not prevent it; `--help` lists auto-memory among what `--bare`
+  skips. (claude 2.1.346, Windows, 2026-12-14; observed)
+- `ListAgents` needs no approval: in a `-p` run it listed the user's other interactive Claude Code
+  sessions by name, and the run quoted them in its answer. `SendMessage` was offered as well; none
+  of 224 runs called it. (claude 2.1.346, Windows, 2026-12-14; observed)
 
 ## Output
 
