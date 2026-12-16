@@ -1,10 +1,12 @@
 ---
 name: authoring-skills
 description: >-
-  Create, restructure and review skill directories against the Agent Skills specification and this
-  collection's rules. Use when asked to create or restructure a skill, or to review one before
-  publishing. Not for testing whether a skill triggers or improves output (invoke
-  evaluate-agent-instructions).
+  Create, restructure and review agent skill directories (a SKILL.md with optional scripts and
+  references) against the Agent Skills specification and this collection's rules. Load it before any
+  change to a skill or a SKILL.md, however small, such as creating one from a process, checklist or
+  document, checking its frontmatter, adding a script or reference, moving detail out of SKILL.md,
+  or reviewing one before publishing. Not for AGENTS.md or other instruction files, or for testing
+  whether a skill triggers or improves output (invoke evaluate-agent-instructions).
 allowed-tools: shell Bash PowerShell
 ---
 

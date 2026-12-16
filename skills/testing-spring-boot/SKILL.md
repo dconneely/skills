@@ -2,8 +2,11 @@
 name: testing-spring-boot
 description: >-
   Choose Spring Boot test slices and Spring Boot 4 / Spring Framework 7 test APIs, and state what
-  each test proves. Use when writing or reviewing Spring Boot tests, or adapting tests to Spring
-  Boot 4 and Spring Framework 7. Not for black-box E2E tests or for tests outside Spring.
+  each test proves. Load it before writing, fixing, reviewing or speeding up any test in a Spring
+  Boot project, however small, such as a test for a controller, repository, service or HTTP client,
+  a validation or status-code check, a JSON serialisation test, replacing @MockBean, or tests that
+  each start the whole application context. Not for black-box E2E tests, or for tests of code that
+  does not use Spring, such as a plain utility class.
 license: MIT
 metadata:
   adaptedFrom: https://github.com/github/awesome-copilot/blob/5269f7ea2d6c3a9bfda5ed878b6726cf509121fd/skills/spring-boot-testing/SKILL.md

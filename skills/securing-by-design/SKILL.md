@@ -2,9 +2,12 @@
 name: securing-by-design
 description: >-
   Threat-model a system, feature or design and turn the result into layered controls, requirements
-  and an action plan. Use when asked to threat model something, to design or review security
-  architecture or controls, to choose security requirements or an ASVS level, or to update or act
-  on a threat model. Not for hunting bugs in a diff.
+  and an action plan. Load it before answering any question about how secure a design, architecture
+  or new feature is, or what could go wrong with it: reviewing a design or architecture document for
+  security weaknesses, deciding which controls a service needs before it is exposed, judging an
+  authentication or partner-access scheme, a new feature's risks such as uploads or outbound calls,
+  choosing requirements or an ASVS level, and writing, updating or acting on a threat model. Not for
+  hunting bugs in code or a diff.
 license: Apache-2.0 AND MIT AND CC-BY-4.0
 metadata:
   adaptedFrom: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model

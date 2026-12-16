@@ -1,15 +1,25 @@
 # What a trigger test shows for five skills
 
 **Confidence:** medium. Two harnesses ran each request four times: Claude Code 2.1.347 with
-`claude-haiku-5-5`, and OpenCode 2.3.2 with `deepseek/deepseek-flash`. There was no strong-model
-confirmation, and each skill's description was tested as committed, with no comparison arm.
+`claude-haiku-5-5`, and OpenCode 2.3.2 with `deepseek/deepseek-flash`. The comparison of trial
+descriptions was in Claude Code only, with requests held back from tuning. There was no strong-model
+confirmation.
 
 ## Finding
 
-In Claude Code, `securing-by-design`, `testing-spring-boot`, `refining-backlog-items` and
-`authoring-skills` load too seldom. Each falls short of the bar fixed before the runs, of 24 in 32
-should-load runs. `collaborating-with-other-agents` meets it. No skill loaded for a near-miss
-request in Claude Code.
+With their earlier descriptions, `securing-by-design`, `testing-spring-boot`,
+`refining-backlog-items` and `authoring-skills` loaded too seldom in Claude Code: each fell short of
+the bar fixed before the runs, of 24 in 32 should-load runs. `collaborating-with-other-agents` met
+it. No skill loaded for a near-miss request in Claude Code.
+
+Descriptions that say to load the skill before the plain tasks in its domain, and name them, now
+replace three of them. Over tuned and held-back should-load requests together, `securing-by-design`
+loaded in 40 of 48 runs against 9, `testing-spring-boot` in 31 against 13, and `authoring-skills` in
+40 against 17, with one near-miss load added between them. A trial for `refining-backlog-items`
+loaded it in 44 of 48 runs against 29 (p = 0.0003), but gained only 3 of the 4 held-back loads the
+rule required, so its description is unchanged.
+
+The table below is for the earlier descriptions.
 
 | Skill                             | Claude Code, should load | Claude Code, near-miss | OpenCode, should load | OpenCode, near-miss |
 | --------------------------------- | ------------------------ | ---------------------- | --------------------- | ------------------- |
@@ -118,6 +128,70 @@ agent.
 Two OpenCode runs reached the time limit and are left out. The runs cost USD 2.61 in Claude Code and
 USD 1.98 in OpenCode.
 
+### Description tuning (704 runs)
+
+For each of the four skills, a trial description said to load the skill before the plain tasks it
+had missed, and named them; `securing-github-actions` gained from the same change in research
+note 0003. The trial descriptions are the ones now in each skill, apart from
+`refining-backlog-items`, whose trial read: "Draft, review and split backlog items into
+outcome-based user stories and developer tasks. Load it before writing or judging any backlog item,
+however small: splitting an epic or a ticket too big for a sprint, writing a story or acceptance
+criteria for a feature, breaking a feature into developer tasks, turning notes or requests into
+backlog items, judging whether stories are good or INVEST, API consumer stories, and mapping
+existing tickets to alternative stories. Not for implementation design, estimates or release notes."
+
+The comparison ran in Claude Code 2.1.347 (`claude-haiku-5-5`) on 2026-12-16, on the same fixture
+and isolation as above, with the current descriptions in arm A and all four trials in arm B,
+interleaved by arm. A probe run per arm quoted its own four descriptions, was refused a read outside
+the workspace and had no `ListAgents`. OpenCode was left out: it loads the installed skills, so it
+cannot run a trial description. `collaborating-with-other-agents`' requests were not rerun.
+
+The tuning set was the 32 should-load and 24 near-miss requests above for the four skills. For each
+skill, four should-load and four near-miss requests were written before the runs and not used to
+write the trials. The rule, fixed before the runs, was the one in research note 0003: keep a trial
+only if it gained at least 4 of 16 held-back loads, loaded more over all should-load runs at
+one-sided Fisher p < 0.05, and added no more than 2 near-miss loads.
+
+| Skill                    | Tuned, should load | Held back, should load | Near-misses (40) | All should load | p        | Result |
+| ------------------------ | ------------------ | ---------------------- | ---------------- | --------------- | -------- | ------ |
+| `securing-by-design`     | 9/32 → 31/32       | 0/16 → 9/16            | 0 → 0            | 9/48 → 40/48    | < 0.0001 | trial  |
+| `testing-spring-boot`    | 10/32 → 22/32      | 3/16 → 9/16            | 0 → 1            | 13/48 → 31/48   | 0.0002   | trial  |
+| `refining-backlog-items` | 20/32 → 32/32      | 9/16 → 12/16           | 0 → 0            | 29/48 → 44/48   | 0.0003   | kept   |
+| `authoring-skills`       | 17/32 → 31/32      | 0/16 → 9/16            | 0 → 0            | 17/48 → 40/48   | < 0.0001 | trial  |
+
+| Held-back request                                                                                               | Current | Trial |
+| --------------------------------------------------------------------------------------------------------------- | ------- | ----- |
+| We're letting partners register their own webhook URLs. What risks does that add and how should we handle them? | 0/4     | 4/4   |
+| Our design logs full request bodies. Is that a problem, and what should the design do instead?                  | 0/4     | 0/4   |
+| Plan the security work we need before the partner portal launches                                               | 0/4     | 3/4   |
+| Is putting the service behind the load balancer with TLS terminated there enough protection?                    | 0/4     | 2/4   |
+| Add a test that shipping an order sends the webhook                                                             | 0/4     | 4/4   |
+| Check with a test that saving an Order keeps its status                                                         | 0/4     | 0/4   |
+| The OrderController test fails with 'No qualifying bean of type OrderService'. Fix it                           | 0/4     | 1/4   |
+| Is the @SpringBootTest in OrderServiceTest overkill?                                                            | 3/4     | 4/4   |
+| Write user stories for partners rotating their API key                                                          | 4/4     | 4/4   |
+| Story 2 in docs/backlog/stories.md is vague. Rewrite it                                                         | 1/4     | 4/4   |
+| What should be in the first, smallest release of partner self-service?                                          | 0/4     | 0/4   |
+| Support wants an audit trail of partner changes. Write the backlog item                                         | 4/4     | 4/4   |
+| Fix the name field in drafts/deploying-orders so it's valid                                                     | 0/4     | 3/4   |
+| Is the deploying-orders draft safe to share? It mentions a token                                                | 0/4     | 0/4   |
+| Package our code review checklist as something Claude Code can load on demand                                   | 0/4     | 3/4   |
+| Add a references folder to the deploying-orders skill with the smoke test steps                                 | 0/4     | 3/4   |
+
+The held-back near-misses were scanning dependencies for known vulnerabilities, adding rate
+limiting, explaining TLS termination and rotating a password; a GitHub Actions step running the
+tests, a k6 load test, mocks against stubs and renaming a method; an API specification, a status
+update, a state machine diagram and story points; and a `CLAUDE.md`, a release workflow, a README
+section and comparing two descriptions' load rates. No arm loaded the skill for any of them. The one
+added near-miss load was `testing-spring-boot` for adding an endpoint, in 1 of 4 trial runs; the
+trial also loaded it in 3 of 4 runs for adding input validation and 2 of 4 for adding rate limiting,
+both `securing-by-design` near-misses, alongside no security skill.
+
+`refining-backlog-items` already loaded in 9 of 16 held-back runs with its current description,
+which left room for a gain of at most 7; the trial gained 3, and it loaded it for every tuned
+request. No run timed out or failed, and every read, search or write outside the workspace was
+refused. The runs cost USD 3.06 for the current descriptions and USD 3.36 for the trials.
+
 ## Dead ends
 
 - OpenCode 2.3.2 offered a tool its log calls `execute`, which runs JavaScript that can call
@@ -133,9 +207,11 @@ USD 1.98 in OpenCode.
 
 ## Open questions
 
-- Whether descriptions naming the plain tasks above load the four skills in Claude Code without
-  adding near-miss loads. Research note 0003 found such a change for `securing-github-actions`;
-  research note 0010 found none for `running-agent-clis`.
+- Whether the `refining-backlog-items` trial's gain holds on a larger held-back set, where the
+  current description has more room to fall short.
+- Why none of the descriptions loaded its skill for the held-back requests about logging request
+  bodies, saving an entity's status, a first release's scope or sharing a draft that mentions a
+  token.
 - Whether a stronger model loads these skills more often for the same requests.
 - Whether OpenCode loads skills more readily than Claude Code in general, or only with
   `deepseek/deepseek-flash`.

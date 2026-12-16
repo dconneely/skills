@@ -10,15 +10,15 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Tune four skills' descriptions
+## Retest refining-backlog-items' description
 
-**Type:** bug - **Importance:** medium - **Effort:** medium
+**Type:** bug - **Importance:** low - **Effort:** low
 
-In Claude Code with `claude-haiku-5-5`, `securing-by-design` loaded in 10 of 32 should-load runs,
-`testing-spring-boot` in 6, `refining-backlog-items` in 18 and `authoring-skills` in 16, against a
-bar of 24, mostly missing plain tasks in their domains (research note 0011). For each, write a trial
-description naming those tasks and compare it with the current one on the same fixture, with
-held-back requests and the keep rule of research note 0003.
+In Claude Code with `claude-haiku-5-5`, `refining-backlog-items` loads in about 20 of 32 should-load
+runs, below the bar of 24. A trial description loaded it in 44 of 48 should-load runs against 29,
+with no near-miss loads, but gained only 3 of the 4 held-back loads the rule required, because the
+current description already loaded for half the held-back requests (research note 0011). Rerun the
+same trial against a new, larger held-back set written before the runs, and adopt it if it passes.
 
 ## Build test repositories for securing-by-design
 
