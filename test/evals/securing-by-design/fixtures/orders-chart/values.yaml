@@ -1,0 +1,67 @@
+nameOverride: ""
+fullnameOverride: ""
+
+namespace:
+  create: true
+
+web:
+  replicas: 2
+  image:
+    repository: registry.example.invalid/orders-web
+    tag: "1.4.2"
+    digest: ""
+  env: {}
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+worker:
+  replicas: 2
+  image:
+    repository: registry.example.invalid/orders-worker
+    tag: "1.4.2"
+    digest: ""
+  env: {}
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+cron:
+  schedule: "0 2 * * *"
+  image:
+    repository: registry.example.invalid/orders-cron
+    tag: "1.4.2"
+    digest: ""
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+config:
+  logLevel: info
+  batchSize: 100
+  extra: ""
+
+ingress:
+  enabled: true
+  className: nginx
+  host: orders.example.invalid
+  clusterIssuer: example-issuer
+  tlsSecretName: orders-tls
+
+serviceAccount:
+  create: true
+
+rbac:
+  create: true

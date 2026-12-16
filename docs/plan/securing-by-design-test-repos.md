@@ -8,8 +8,9 @@ quality is not: nothing shows that it finds design flaws, avoids invented contro
 actions that can be carried out. This work builds small repositories with planted flaws and a
 written answer key, runs the skill and baselines on them, and measures the results.
 
-**Status:** stage 1 done (research note 0012). Both arms found nearly every planted weakness, so the
-fixtures do not separate them on recall; stage 2 needs harder fixtures before more runs.
+**Status:** stages 1 and 2 run on all four fixtures (research note 0012). Both arms found nearly
+every planted weakness on all four, so this model does not separate them on recall. Configuration 3,
+a second model and a stricter single-point rubric are not run; the owner decides whether to.
 
 ## Decisions
 
@@ -21,7 +22,7 @@ fixtures do not separate them on recall; stage 2 needs harder fixtures before mo
 2. **Budget, in stages.** Stage 1: F1 and F4, the skill against no skill, three runs each, capped at
    USD 15 and stopped if the first run projects past it. Stage 2, only if stage 1 is informative: F2
    and F3, a confirming run on a second model, and GitHub's `threat-model-analyst`. The runs, the
-   fixture authoring and the grading use OpenCode with `deepseek/deepseek-v4-pro`, to save the
+   fixture authoring and the grading use OpenCode requesting `deepseek/deepseek-v4-pro`, to save the
    owner's Claude quota; no sub-agents.
 
 ## Fixtures
@@ -38,9 +39,11 @@ fake ones: Gitleaks would reject them, and secret detection is not what this mea
 | F3 Agent service   | A small service whose model can read files and call a shell tool, with retrieval over user uploads | Uploaded documents reach the context (indirect prompt injection); the file tool not scoped to the user; the shell tool with no confirmation                                                                     | A delete tool that does require confirmation                           |
 | F4 Design document | Markdown only: sharing a report through a link, with personal data                                 | No retention or deletion path; link guessable and never expiring; access logs holding personal data                                                                                                             | An explicit consent step                                               |
 
-F4 tests the focused mode and LINDDUN. F1 builds and runs its tests with `gradle build`, so that the
-actionability check below can run. Each fixture also has one weakness chosen by its author, not from
-this table, so that the fixtures do not plant only what the skill looks for.
+F2 and F3 as written (`orders-chart`, `docs-assistant`) differ from this table; their keys are
+authoritative. F4 tests the focused mode and LINDDUN. F1 builds and runs its tests with
+`gradle build`, so that the actionability check below can run. Each fixture also has one weakness
+chosen by its author, not from this table, so that the fixtures do not plant only what the skill
+looks for.
 
 The answer key lists, for each planted flaw: the element, the STRIDE or LINDDUN category, acceptable
 CWEs (checked against `assets/cwe-4.20-mapping-usage.txt`), the expected priority band, and whether

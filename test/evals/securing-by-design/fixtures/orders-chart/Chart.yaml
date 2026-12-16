@@ -1,0 +1,6 @@
+apiVersion: v2
+name: orders-chart
+description: Chart for the orders web service and its background worker.
+type: application
+version: 0.1.0
+appVersion: "1.4.2"

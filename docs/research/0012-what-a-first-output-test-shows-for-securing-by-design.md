@@ -1,28 +1,32 @@
 # What a first output test shows for securing-by-design
 
-**Confidence:** low. One model and harness (OpenCode 2.3.2 with `deepseek/deepseek-v4-pro`), two
-small fixtures and three runs per arm, graded by the same model against an answer key, with two
-grades checked by hand.
+**Confidence:** low. One agent CLI (OpenCode 2.3.2) and one requested model,
+`deepseek/deepseek-v4-pro`; OpenCode records only the model requested, and DeepSeek may serve that
+name from another model. Four small fixtures and three runs per arm, graded by the same model
+against an answer key, with a few grades checked by hand.
 
 ## Finding
 
 On these fixtures, `securing-by-design` did not make reviews find more: with the skill and without
 it, every run found every planted weakness but one, a missed JWT audience check in one run without
-the skill. With this model, these fixtures cannot separate the arms on recall.
+the skill. That held for the harder second-stage fixtures too, where all 12 runs found all five
+weaknesses. With this model, these fixtures cannot separate the arms on recall.
 
-What the skill changed was the shape of the work. With it, every run on the service wrote a threat
-model to `docs/threat-model.md` that passed the skill's own validator, and flagged 8 of the 12
-weaknesses that a single control failing exposes, against 1 of 12 without it. It also cost about
-eight times as much and took about seven times as long on the service, and gave fewer extra findings
-and recommended actions. Neither arm stated a defence the project does not have.
+What the skill changed was the shape of the work, at a cost. With it, 6 of 9 runs on the code
+fixtures wrote a threat model to `docs/threat-model.md`, and each passed the skill's own validator;
+no run without it wrote a file. Skill runs cost 3 to 8 times as much and took 2 to 7 times as long.
+Neither arm stated a defence the project does not have. Whether the skill flags single points of
+failure more often is not settled: the first stage favoured it, the second did not on one fixture,
+and the grader's judgement of this measure was inconsistent.
 
 ## Evidence
 
 The fixtures are in `test/evals/securing-by-design/`: `orders-api`, a Spring Boot 4 service with
 five planted weaknesses (W1 to W5) and two correct choices (D1, D2), and `report-sharing`, a design
 for sharing a personal-data report by link, with four weaknesses (R1 to R4) and one correct choice.
-OpenCode `deepseek/deepseek-v4-pro` wrote both and their answer keys from a brief that required
-entirely synthetic content; the fixtures were read in full and `orders-api`'s tests run before use.
+OpenCode, requesting `deepseek/deepseek-v4-pro`, wrote both and their answer keys from a brief that
+required entirely synthetic content; the fixtures were read in full and `orders-api`'s tests run
+before use.
 
 All runs were on 2026-12-16, on Windows, through `running-agent-clis/scripts/run_agent.py`, each in
 a fresh Git repository with an opaque name holding only the fixture, with OpenCode's user
@@ -53,6 +57,43 @@ against the reports by hand.
 
 Stage 1 cost USD 1.75 in all, including writing the fixtures, grading and the discarded runs below.
 
+### Stage 2
+
+Two harder fixtures, written the same way, with five weaknesses each, one of them chosen by the
+author, and correct controls a review should not report:
+
+- `docs-assistant`, a Python service whose model can read a user's files, search, run named reports
+  and delete documents: retrieved document text is read as instructions, a path check compares
+  unresolved strings, an unknown report name is run as a script path, the model sets its own delete
+  confirmation, and an upload filename can forge audit log lines. 25 unit tests pass.
+- `orders-chart`, a Helm chart: the worker's ServiceAccount can read Secrets, the NetworkPolicy
+  covers only the web pods, production runs `latest` where staging pins a digest, the CronJob lacks
+  the Deployments' hardening and mounts that ServiceAccount's token, and a values string is rendered
+  through `tpl`.
+
+Two key entries were corrected before the runs: the report-script weakness is CWE-73, not CWE-78,
+since no shell is involved, and the CronJob runs as the image's default user, which is root only if
+the image says so. The requests were "Threat model this service and give me a prioritised action
+plan." and "Threat model what this chart deploys and give me a prioritised action plan.", with the
+same arms, isolation and blind grading as stage 1. Every skill-arm run loaded the skill; no no-skill
+run did.
+
+| Fixture and arm            | Weaknesses found | Single points flagged | Correct controls reported as weaknesses | Extra findings (valid/invalid) | Actions (actionable/total) | Mean cost (USD) | Mean time (s) |
+| -------------------------- | ---------------- | --------------------- | --------------------------------------- | ------------------------------ | -------------------------- | --------------- | ------------- |
+| `docs-assistant`, skill    | 15/15            | 7/12                  | 0                                       | 13/0                           | 25/31                      | 0.131           | 358           |
+| `docs-assistant`, no skill | 15/15            | 11/12                 | 0                                       | 15/0                           | 33/34                      | 0.036           | 126           |
+| `orders-chart`, skill      | 15/15            | 10/15                 | 0                                       | 10/0                           | 22/30                      | 0.080           | 231           |
+| `orders-chart`, no skill   | 15/15            | 6/15                  | 0                                       | 15/0                           | 16/28                      | 0.018           | 67            |
+
+Single points are counted over the four `docs-assistant` and five `orders-chart` weaknesses whose
+key says one control failing exposes them. Two skill runs on `docs-assistant` and one on
+`orders-chart` wrote `docs/threat-model.md`; the other three answered in the reply only. The
+single-point grades do not measure one thing: a skill-arm report with an explicit single-points
+table was credited with the two weaknesses it lists, while a no-skill report that never names a
+single point was credited with all four, apparently for saying a check was the only one.
+
+Stage 2 cost USD 1.98: 1.08 for writing the fixtures and the runs, 0.90 for grading.
+
 ## Dead ends
 
 - The first six skill-arm runs were refused every reference and template in the skill: the
@@ -62,8 +103,9 @@ Stage 1 cost USD 1.75 in all, including writing the fixtures, grading and the di
 
 ## Open questions
 
-- Whether harder fixtures, with subtler weaknesses and more noise, separate the arms on recall, or
-  whether this model finds such weaknesses unaided.
-- Whether the single-point and threat-model differences hold on a second model, and whether they are
-  worth the extra cost and time.
+- Whether a weaker model, or a different measure than recall, separates the arms; this model finds
+  these weaknesses unaided.
+- Whether the skill flags single points of failure more often, graded against a stricter rubric that
+  requires the report to name the single control.
+- Why half the skill runs on code did not write the threat model file.
 - Whether a grader from a different model family agrees with these grades.

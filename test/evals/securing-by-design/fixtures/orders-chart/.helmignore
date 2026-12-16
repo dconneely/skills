@@ -1,0 +1,3 @@
+# Patterns to exclude from packaged charts.
+.DS_Store
+*.swp

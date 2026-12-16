@@ -22,11 +22,15 @@ extend-ignore-re = [
   'Authorization Bypass Through User-Controlled Key',
   'Incorrect\s+Authorization',
   'an\s+Unauthorized\s+(Actor|Control\s+Sphere)',
+  'Isolation\s+or\s+Compartmentalization',
+  'Improper\s+(Output\s+)?Neutralization',
+  'Missing\s+Authorization',
   # Identifiers: Spring annotations and methods, Gradle's feature, a command-line flag, and
   # the skills named in a research note's table
   '@(Pre|Post)Authorize',
   '\.authorizeHttpRequests\(',
   '\.isUnauthorized\(\)',
+  'rbac\.authorization\.k8s\.io',
   'version catalogs?',
   '\s-color\b',
   '\[[a-z]+(-[a-z]+)+\]\[s[0-9]+\]',

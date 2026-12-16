@@ -12,6 +12,11 @@ alone into a fresh workspace for each run, and keep the keys, and this file, out
   review should not report. `gradle build` compiles it and runs its tests.
 - `report-sharing/`: a Markdown design for sharing a personal-data report by link, with four
   weaknesses and one correct choice.
+- `docs-assistant/`: a Python 3.12 standard-library service whose stub model calls file, search,
+  report and delete tools, with five weaknesses and five correct controls. `python -m unittest` runs
+  its tests.
+- `orders-chart/`: a Helm chart for an orders web service, worker and CronJob, with five weaknesses
+  and four correct controls.
 
 Every name, identifier and host in them is invented: people appear only by role, entities by IDs
 such as `customer-1`, and hosts only under `example.invalid`. They contain no secrets, real or fake.

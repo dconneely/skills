@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "orders-chart.fullname" . }}-cron
+  labels:
+    {{- include "orders-chart.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.cron.schedule | quote }}
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            {{- include "orders-chart.labels" . | nindent 12 }}
+            app.kubernetes.io/component: cron
+        spec:
+          serviceAccountName: {{ include "orders-chart.fullname" . }}-worker
+          restartPolicy: OnFailure
+          containers:
+            - name: cron
+              image: {{ include "orders-chart.image" .Values.cron.image | quote }}
+              imagePullPolicy: IfNotPresent
+              command: ["/usr/local/bin/orders-cron", "reconcile"]
+              resources:
+                {{- toYaml .Values.cron.resources | nindent 16 }}

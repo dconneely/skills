@@ -1,0 +1,21 @@
+web:
+  replicas: 3
+  image:
+    tag: "latest"
+
+worker:
+  replicas: 3
+  image:
+    tag: "latest"
+
+cron:
+  image:
+    tag: "latest"
+
+config:
+  logLevel: warn
+  batchSize: 250
+  extra: "worker_image={{ .Values.worker.image.tag }}"
+
+ingress:
+  host: orders.example.invalid
