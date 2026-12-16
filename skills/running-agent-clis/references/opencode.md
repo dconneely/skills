@@ -46,7 +46,10 @@ installed version reads.
   `git grep -E` alternation and a `--format` holding `<%ae>`, so the model loses pattern searches
   across history. Deny an option by its exact spelling with a space before it (`* -O *`), not by a
   bare fragment; that pattern needs `* -O` beside it for the option as the last word, and also
-  refuses `-o`. (opencode 2.3.2, Windows, 2026-12-13; observed)
+  refuses `-o`. (opencode 2.3.2, Windows, 2026-12-13; observed) Likewise `"git -c*": "deny"`, meant
+  for `git -c key=value`, refused `git -C <path>`; allowing `git -C <exact path> <subcommand>*` in
+  both slash styles, quoted and unquoted, before a catch-all `*` deny let them run. (opencode
+  version not recorded, Windows, 2026-12-14; observed)
 
 ## Output
 

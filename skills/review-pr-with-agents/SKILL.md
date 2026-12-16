@@ -21,9 +21,10 @@ Load this skill with a PR URL or a comparison base, from the repository being re
 mode before starting. Start this workflow only when the user explicitly invokes this skill:
 
 - **Ensemble** is the default when no mode or pass is specified. One invocation authorises three
-  fresh discovery sessions and one fresh aggregation session, using the user's configured agent
-  defaults. An explicit `audit=true` also authorises one fresh agent to examine rejected and
-  disputed candidates, not a fourth whole-PR review.
+  fresh discovery sessions and one fresh aggregation session, on the roster settled in
+  [Choose the Roster and Transport](#choose-the-roster-and-transport). An explicit `audit=true` also
+  authorises one fresh agent to examine rejected and disputed candidates, not a fourth whole-PR
+  review.
 - **Single-agent** is selected by `mode=single`, a `pass` number or an explicit request for one
   reviewer. The current agent reviews directly; it does not spawn review agents. Each invocation
   runs the requested pass. Pass 1 is the default.
@@ -46,16 +47,34 @@ below do not depend on Copilot-specific tools.
 
 There is no installation or online review request as part of this skill.
 
-## Choose the Transport
+## Choose the Roster and Transport
 
-Prefer the active runtime's native delegation when it can start fresh review contexts. Use the same
-ordinary review role for all three discovery agents. If it has no named reviewer role, give its
-general agent the read-only reviewer request. Start three new tasks, not three messages to an
-existing agent. Preserve configured model, effort and context defaults unless the user explicitly
-requires overrides. Do not modify settings or claim model diversity that the runtime has not
-reported. Use a separate fresh task for aggregation, with an aggregation role if the runtime
-provides one. Record the models and roles the runtime actually reports; do not claim GitHub's model
-routing. Fresh contexts reduce shared deliberation, but are not statistical independence.
+Before launching discovery agents, propose the three reviewers and ask the user to confirm the
+roster in one reply. Where the request or a recorded preference already names the models or
+harnesses, state the roster and proceed without asking. Base the proposal on:
+
+- the user's stated or recorded preferences;
+- what is available: native delegation and any model override it offers, and external agent CLIs
+  through `running-agent-clis`, after checking each one's version and the models it lists;
+- the pitfalls `running-agent-clis` records for each harness considered, such as long run times or
+  permission rules that refuse more than intended;
+- the review's focus and the size of the change;
+- cost and approvals: an external process needs approval, so ask for it in the same question.
+
+Prefer at least two different models or harnesses among the three reviewers, and say which kind of
+diversity the roster gives: models from one vendor share their lineage, and are likely to be less
+independent than models from different vendors. Offer a cheaper alternative that uses only native
+delegation. A native subagent runs the session's own model unless overridden, so three default
+subagents are three runs of one model; say so when proposing them.
+
+For native reviewers, use the same ordinary review role for all three. If the runtime has no named
+reviewer role, give its general agent the read-only reviewer request. Start three new tasks, not
+three messages to an existing agent. Apply the confirmed roster's model overrides, and otherwise
+preserve configured model, effort and context defaults. Do not modify settings. Use a separate fresh
+task for aggregation, with an aggregation role if the runtime provides one. Record the models and
+roles the runtime actually reports: a requested or claimed model is not proof, and model diversity
+the runtime has not reported must not be claimed. Do not claim GitHub's model routing. Fresh
+contexts reduce shared deliberation, but are not statistical independence.
 
 Use synchronous tasks by default where supported. Launch all three independent discovery tasks
 together. Give each the same complete [reviewer template](templates/reviewer-request.md), with
@@ -69,8 +88,8 @@ The review role is an instruction boundary unless the runtime demonstrably enfor
 Inspect available per-agent tool evidence and the before/after repository fingerprints. Report
 unexpected reads or execution; do not equate a read-only prompt with enforced permissions.
 
-If native delegation is unavailable or disabled, state the limitation and ask before using fresh
-external agent processes. For that approved fallback, use `collaborating-with-other-agents` for the
+For external reviewers in the confirmed roster, or when native delegation is unavailable or disabled
+and the user approves external processes instead, use `collaborating-with-other-agents` for the
 protocol and `running-agent-clis` for transport, permissions, timeout and captured output. Give each
 discovery process the same complete packet, without other reports. Check the active CLI's
 documentation and the runner's supported commands, rather than assuming support. After all three

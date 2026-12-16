@@ -183,6 +183,34 @@ Copilot CLI versions the runs used, or which skills they loaded, and the session
 in this repository. Four runs per arm show that the restriction can stop a load, not how reliably it
 does.
 
+### A mixed-roster ensemble review
+
+On 2026-12-14 another session ran the three-reviewer procedure, with the step that proposes the
+roster, on a pre-publication privacy and secrets review of a small Kotlin Android repository (about
+45 commits, reviewed as a whole branch from the root). It reported the run to this session; its logs
+are not kept here.
+
+- The session proposed a roster mixing vendors, models and harnesses, following the user's recorded
+  preference, and asked once, with whether to fix known problems first as a second question. The
+  user accepted both recommendations in one reply.
+- Reviewer A was a native Claude Opus subagent; B was Antigravity CLI 1.5.30 with
+  `gemini-4-neon-high`; C was OpenCode with `deepseek/deepseek-flash`; the aggregator was a fresh
+  native Opus task. The models are those each runtime reported.
+- A completed with 6 candidates. B completed in 795 s with 99 tool calls, none failed.
+- C's first attempt was degraded: its deny rules refused every Git command, because OpenCode's
+  `bash` patterns match case-insensitively. The report was kept and marked partial. A disclosed
+  retry with allow rules naming the exact repository path completed in 214 s, with 27 Git commands,
+  for USD 0.069.
+- The aggregator gave each of 16 candidates exactly one disposition. All three reviewers found one
+  root cause (exception messages written to the app's log). One reviewer alone found a real gap (the
+  secret-scanning commit hook checked only staged changes, not history). Three candidates were left
+  to the owner and six were rejected with evidence.
+- Fingerprints of the read-only clones were unchanged before and after.
+
+After the review, the owner found a leak no reviewer reported: the order of the commits showed what
+the later, generalised code hides, because features were first written for one setup and generalised
+afterwards. The owner squashed the history to one commit.
+
 ## Dead ends
 
 - The [Superpower Daily summary][secondary] describes the same GitHub article as the 30 November
@@ -194,8 +222,8 @@ does.
 
 - What share of real defects, or of the hosted reviewer's findings, either mode catches. A run
   against ReviewBench would measure precision and recall against its labels.
-- How the final three-reviewer procedure behaves, in Copilot CLI or over any other transport. Only
-  an earlier version with two reviewers has been run.
+- How the three-reviewer procedure behaves in Copilot CLI, and how often across other transports.
+  Copilot CLI has run only an earlier version with two reviewers, and a mixed roster has run once.
 
 [ensemble]:
   https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/

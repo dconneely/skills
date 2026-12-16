@@ -11,8 +11,10 @@ or `Security` - never internal refactors.
 
 - `review-pr-with-agents`, a portable skill for reviewing a pull request before hosted Copilot
   review: single-agent passes, or three fresh reviewers given the same request, then a separate
-  aggregation task and an optional independent audit of rejected or disputed findings. Reviewers use
-  a diff-first, evidence-focused workflow. A Copilot CLI adapter uses native review agents;
+  aggregation task and an optional independent audit of rejected or disputed findings. Before an
+  ensemble, it proposes the three reviewers' models and harnesses, preferring at least two different
+  ones, and asks the user to confirm them unless a stated preference settles it. Reviewers use a
+  diff-first, evidence-focused workflow. A Copilot CLI adapter uses native review agents;
   external-process fallbacks use `collaborating-with-other-agents` and `running-agent-clis`. It does
   not reproduce the hosted prompt or model routing, and has no measured catch rate. It loads only
   when invoked explicitly, in agents that support that restriction.

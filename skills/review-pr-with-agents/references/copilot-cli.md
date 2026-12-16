@@ -36,17 +36,18 @@ install anything as part of a review run.
 Use the native `task` tool with `agent_type: code-review` for each discovery request. Start three
 new tasks with the same filled reviewer template, not three messages to an existing agent. Launch
 them together. After all three reports are saved, start one separate fresh `code-review` task with
-the filled aggregation template and all three original reports. Preserve configured defaults as the
-execution reference describes; this does not guarantee GitHub's model routing.
+the filled aggregation template and all three original reports. Apply the confirmed roster's model
+overrides through the task schema, and otherwise preserve configured defaults, as the execution
+reference describes; neither reproduces GitHub's model routing.
 
 Use `mode: sync` by default. The complete reviewer template is each discovery task's prompt, with
 the shared checklist supplied by path. Apply the same `code-review` mapping to the aggregation task
 and to an explicitly requested drop audit, using the relevant template and packet.
 
-## External-process fallback
+## External processes
 
-If native delegation is disabled or unavailable, ask before starting separate agent processes. Use
-`collaborating-with-other-agents` for the external collaboration protocol and `running-agent-clis`
-for CLI launch, permissions, timeout and captured output. Its subprocess runner is distinct from
-native delegation; check its supported CLIs before choosing it. Do not use Herdr unless the user
-explicitly requests a pane.
+For external reviewers in the confirmed roster, or if native delegation is disabled or unavailable,
+start separate agent processes only with the user's approval. Use `collaborating-with-other-agents`
+for the external collaboration protocol and `running-agent-clis` for CLI launch, permissions,
+timeout and captured output. Its subprocess runner is distinct from native delegation; check its
+supported CLIs before choosing it. Do not use Herdr unless the user explicitly requests a pane.
