@@ -18,9 +18,15 @@ extend-ignore-re = [
   'Filter Incoming Serialization Data',
   'GitHub Flavored Markdown',
   'Authorize HTTP requests',
-  # Identifiers: Spring annotations, Gradle's feature, a command-line flag, and
+  # CWE titles in the evaluation answer keys
+  'Authorization Bypass Through User-Controlled Key',
+  'Incorrect\s+Authorization',
+  'an\s+Unauthorized\s+(Actor|Control\s+Sphere)',
+  # Identifiers: Spring annotations and methods, Gradle's feature, a command-line flag, and
   # the skills named in a research note's table
   '@(Pre|Post)Authorize',
+  '\.authorizeHttpRequests\(',
+  '\.isUnauthorized\(\)',
   'version catalogs?',
   '\s-color\b',
   '\[[a-z]+(-[a-z]+)+\]\[s[0-9]+\]',

@@ -16,7 +16,8 @@ The test strategy, and - the part that only lives here - what is deliberately **
   change and commit message for personal details and secrets.
 - **Skill behaviour.** Whether a skill improves an agent's output over a baseline is measured by
   hand, with [`howto/run-skill-evals.md`](howto/run-skill-evals.md), and recorded in a research
-  note.
+  note. `test/evals/<skill>/` holds a skill's evaluation fixtures, synthetic and deliberately
+  flawed, with their answer keys.
 
 ## What is verified only approximately
 

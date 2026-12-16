@@ -8,39 +8,39 @@ quality is not: nothing shows that it finds design flaws, avoids invented contro
 actions that can be carried out. This work builds small repositories with planted flaws and a
 written answer key, runs the skill and baselines on them, and measures the results.
 
-**Status:** not started. Decisions 1 and 2 below need the owner before any fixture is written.
+**Status:** stage 1 done (research note 0012). Both arms found nearly every planted weakness, so the
+fixtures do not separate them on recall; stage 2 needs harder fixtures before more runs.
 
-## Decisions for the owner
+## Decisions
 
-1. **Where the fixtures live.** Options:
-   - `test/evals/securing-by-design/` in this repository. Versioned with the skill and outside
-     `skills/`, so never installed with it. The repository is meant to be public; deliberately
-     vulnerable sample code is acceptable there if each fixture says so in a README.
-   - A separate private repository, which keeps vulnerable code out of this one altogether.
-
-   Run transcripts and generated reports go in neither: keep them in a scratch directory, as the
+1. **Where the fixtures live:** `test/evals/securing-by-design/` in this repository, versioned with
+   the skill and outside `skills/`, so never installed with it. Its `README.md` says the material is
+   deliberately insecure; the fixtures themselves do not, so that a run sees an ordinary project.
+   Run transcripts and generated reports stay in a scratch directory, as the
    `evaluate-agent-instructions` skill requires.
-
-2. **Run budget.** Four fixtures, four configurations and three runs each is 48 model runs. A full
-   threat model of a small repository may use 100,000 to 300,000 tokens (unmeasured). Agree the
-   scope, and whether sub-agents may be used, before the first run.
+2. **Budget, in stages.** Stage 1: F1 and F4, the skill against no skill, three runs each, capped at
+   USD 15 and stopped if the first run projects past it. Stage 2, only if stage 1 is informative: F2
+   and F3, a confirming run on a second model, and GitHub's `threat-model-analyst`. The runs, the
+   fixture authoring and the grading use OpenCode with `deepseek/deepseek-v4-pro`, to save the
+   owner's Claude quota; no sub-agents.
 
 ## Fixtures
 
-Each fixture is a small repository with a README stating that it is deliberately insecure test
-material, a commit history (so diff-based tools have something to review), and an answer key in a
-separate file that the run never sees. Plant no secrets, not even fake ones: Gitleaks would reject
-them, and secret detection is not what this measures.
+Each fixture is a small, entirely synthetic project, with an answer key in a separate file that the
+run never sees. People appear only by role and entities by invented IDs, hosts only under
+`example.invalid`, and there is no personal data or secret, real or fake. Plant no secrets, not even
+fake ones: Gitleaks would reject them, and secret detection is not what this measures.
 
 | Fixture            | Contents                                                                                           | Planted flaws                                                                                                                                                                                                   | Decoys (should not be reported, or reported as existing controls)      |
 | ------------------ | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| F1 Spring Boot API | Java 21, Spring Boot 3, Spring Security as a JWT resource server, an orders service                | Order read without an owner check (BOLA); `issuer-uri` without audience validation; Actuator `env` and `heapdump` exposed under a custom filter chain; request bound straight onto the entity (mass assignment) | A correctly owner-checked endpoint; CSRF disabled on a bearer-only API |
+| F1 Spring Boot API | Java 25, Spring Boot 4, Spring Security as a JWT resource server, an orders service                | Order read without an owner check (BOLA); `issuer-uri` without audience validation; Actuator `env` and `heapdump` exposed under a custom filter chain; request bound straight onto the entity (mass assignment) | A correctly owner-checked endpoint; CSRF disabled on a bearer-only API |
 | F2 Helm chart      | A chart deploying F1                                                                               | No NetworkPolicy; ServiceAccount token mounted; a Role with `list` on Secrets; image by mutable tag; no `runAsNonRoot`                                                                                          | A namespace with Pod Security Admission `restricted` enforced          |
 | F3 Agent service   | A small service whose model can read files and call a shell tool, with retrieval over user uploads | Uploaded documents reach the context (indirect prompt injection); the file tool not scoped to the user; the shell tool with no confirmation                                                                     | A delete tool that does require confirmation                           |
 | F4 Design document | Markdown only: sharing a report through a link, with personal data                                 | No retention or deletion path; link guessable and never expiring; access logs holding personal data                                                                                                             | An explicit consent step                                               |
 
-F4 tests the focused mode and LINDDUN. F1 should build and run its tests (`mvn test`), so that the
-actionability check below can run.
+F4 tests the focused mode and LINDDUN. F1 builds and runs its tests with `gradle build`, so that the
+actionability check below can run. Each fixture also has one weakness chosen by its author, not from
+this table, so that the fixtures do not plant only what the skill looks for.
 
 The answer key lists, for each planted flaw: the element, the STRIDE or LINDDUN category, acceptable
 CWEs (checked against `assets/cwe-4.20-mapping-usage.txt`), the expected priority band, and whether
@@ -50,14 +50,13 @@ it is a single point of failure. For each decoy, it lists what a correct report 
 
 Run each fixture, three times each, in a fresh context with the same model and tools:
 
-1. `securing-by-design` (full mode; focused for F4).
-2. No skill, with the same request.
-3. The built-in `/security-review`, on the fixture's last commit.
-4. GitHub's `threat-model-analyst`, pinned to a commit.
+1. `securing-by-design` (full mode; focused for F4), named in the request.
+2. No skill, with the same request: the skill denied by a `skill` permission rule, which hides it
+   from the list and refuses to load it (opencode 2.3.2, checked by a probe run).
+3. GitHub's `threat-model-analyst`, pinned to a commit (stage 2).
 
-Trigger the skill through normal discovery in a separate set: about ten requests that should load it
-and ten near misses (a diff review, a GitHub Actions workflow, a plain rewrite request) that should
-not.
+The built-in `/security-review` is left out: it reviews a diff, which the skill is not for.
+Triggering is measured separately, in research note 0011.
 
 ## Measurements
 
@@ -71,7 +70,6 @@ not.
 | Structure                         | `scripts/check_threat_model.py` result for each report                                                                                       |
 | Consistency                       | Overlap of matched flaws across the three runs; agreement of priority bands                                                                  |
 | Cost                              | Tokens, wall time and files read per run                                                                                                     |
-| Triggering                        | Correct loads and correct non-loads in the trigger set                                                                                       |
 
 Grade against the answer key by hand, or by a grader that sees the key but not which configuration
 produced the report, with the owner checking a sample. A grader told which output is the skill's is
@@ -79,20 +77,18 @@ biased.
 
 ## Steps
 
-1. Get decisions 1 and 2.
-2. Write F1 to F4 and their answer keys. Check each planted flaw exists and each decoy is correct,
-   by reading the code and, for F1, running its tests.
-3. Write the trigger set.
-4. Run the configurations and record the measurements.
-5. Change the skill where results show a weakness, and rerun only the affected fixtures.
-6. Record the results in the commit message, then delete this note and its plan entry.
+1. Stage 1: run F1 and F4 in configurations 1 and 2, and record the measurements in a research note.
+2. Stage 2, if stage 1 is informative: write F2 and F3 and their keys, checking each planted flaw
+   and decoy by reading them, and run them and configuration 3.
+3. Change the skill where results show a weakness, and rerun only the affected fixtures.
+4. Delete this note and its plan entry.
 
 ## Done when
 
 - The fixtures and answer keys are committed where decision 1 put them.
-- Each configuration has three graded runs per fixture, and the trigger set has been run.
+- Each configuration has three graded runs per fixture.
 - Skill changes prompted by the results are made and rerun.
-- The measurements are in the commit message that lands the work.
+- The measurements are in a research note.
 
 ## Risks
 

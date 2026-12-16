@@ -40,6 +40,7 @@ docs/
   testing.md             test strategy, and what is deliberately not covered
   howto/*.md             step-by-step procedures that recur
 skills/                  product: the skills, one directory each
+test/evals/              evaluation fixtures and answer keys, one directory per skill
 ```
 
 For `skills/review-pr-with-agents/`, `SKILL.md` owns the portable review procedure, `templates/`
@@ -70,6 +71,7 @@ members can be machine-readable - schemas, interface definitions - and each gets
 | `docs/plan/*.md`      | Plan notes for one entry                                                                                                 | intent      | disposable         | contributor                  |
 | `docs/howto/*.md`     | Step-by-step procedures that recur. How-to in [Diátaxis](https://diataxis.fr) terms                                      | procedure   | rewritten in place | contributor, operator        |
 | `skills/`             | **Product.** The skills, one directory each, that agents load                                                            | procedure   | rewritten in place | end-user                     |
+| `test/evals/`         | Synthetic, deliberately flawed projects for evaluating each skill, with their answer keys; never installed or deployed   | source      | rewritten in place | contributor                  |
 
 ## Property values
 
@@ -97,6 +99,7 @@ The closed sets used in the artefacts table:
 | `docs/plan/*.md`            | work begins on an entry                | work completes                                                   |
 | `docs/howto/*.md`           | a procedure recurs                     | when automated away or obsolete                                  |
 | `skills/`                   | the first skill is written here        | when no skill is maintained here                                 |
+| `test/evals/`               | a skill's output is first evaluated    | when the skill is removed                                        |
 
 ## Flow
 

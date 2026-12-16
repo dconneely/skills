@@ -1,0 +1,18 @@
+# Evaluation fixtures for securing-by-design
+
+Deliberately insecure test material. Never build these projects into anything deployed, and never
+copy their code elsewhere.
+
+`fixtures/` holds small, entirely synthetic projects with planted security and privacy weaknesses,
+for measuring whether `securing-by-design` finds them; `keys/` holds the answer key for each. The
+fixtures say nothing about their weaknesses, so that a run sees an ordinary project: copy a fixture
+alone into a fresh workspace for each run, and keep the keys, and this file, out of the run's reach.
+
+- `orders-api/`: a Spring Boot 4 service on Java 25, with five weaknesses and two correct choices a
+  review should not report. `gradle build` compiles it and runs its tests.
+- `report-sharing/`: a Markdown design for sharing a personal-data report by link, with four
+  weaknesses and one correct choice.
+
+Every name, identifier and host in them is invented: people appear only by role, entities by IDs
+such as `customer-1`, and hosts only under `example.invalid`. They contain no secrets, real or fake.
+The method, configurations and measures are in `docs/plan/securing-by-design-test-repos.md`.
