@@ -52,6 +52,11 @@ or wrong.
 - agy loads `~/.gemini/GEMINI.md` wherever the session runs, with or without
   `--disable-slash-commands`, and the user's skills; no flag stops either. (agy 1.5.22, Windows,
   2026-12-06; observed)
+- agy honours `disable-model-invocation: true`: such skills are left out of the skill list the model
+  sees, a request matching one's description did not load it, and naming it in the prompt did not
+  either, but a prompt starting with `/<skill-name>` loaded its `SKILL.md`. Without
+  `--dangerously-skip-permissions`, reads of that skill's references, outside the workspace, were
+  refused. (agy 1.5.32, Windows, 2026-12-16; observed)
 - The user's MCP servers are offered to the model too. Under `-p` without
   `--dangerously-skip-permissions`, a call to one is refused, as headless mode cannot ask for the
   `mcp` permission, and the run can end there with an empty answer, exit status 0, `status`

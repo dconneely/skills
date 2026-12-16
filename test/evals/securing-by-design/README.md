@@ -20,4 +20,5 @@ alone into a fresh workspace for each run, and keep the keys, and this file, out
 
 Every name, identifier and host in them is invented: people appear only by role, entities by IDs
 such as `customer-1`, and hosts only under `example.invalid`. They contain no secrets, real or fake.
-The method, configurations and measures are in `docs/plan/securing-by-design-test-repos.md`.
+The method and results are in research note 0012,
+`docs/research/0012-what-a-first-output-test-shows-for-securing-by-design.md`.

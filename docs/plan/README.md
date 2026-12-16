@@ -10,29 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Build test repositories for securing-by-design
-
-**Type:** feature - **Importance:** medium - **Effort:** high
-
-The skill's structure is checked, but not whether it finds design flaws, avoids inventing controls,
-or writes actions that can be carried out. Build four small fixtures with planted flaws and answer
-keys (a Spring Boot API, a Helm chart, an agent service, a design document), run the skill and three
-baselines on each, and measure recall, invented controls, precision, actionability and cost. Where
-the fixtures live and the run budget are the owner's decisions. Working notes:
-[`securing-by-design-test-repos.md`](securing-by-design-test-repos.md).
-
-## Check explicit-only skills in Antigravity CLI
-
-**Type:** debt - **Importance:** low - **Effort:** medium
-
-Antigravity CLI replaced Gemini CLI for individual users on 2026-06-18
-([announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/))
-and loads the user's skills. Check whether it activates `evaluate-agent-instructions` and
-`review-pr-with-agents` without an explicit request, given that it may ignore
-`disable-model-invocation` as Gemini CLI's loader did; both skill bodies ask the agent to wait for
-an explicit invocation. Test the activation and consent behaviour, then decide how to document or
-enforce the intended boundary.
-
 ## Find why testing-spring-boot loads for production changes
 
 **Type:** debt - **Importance:** low - **Effort:** low
