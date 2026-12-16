@@ -13,11 +13,15 @@ the bar fixed before the runs, of 24 in 32 should-load runs. `collaborating-with
 it. No skill loaded for a near-miss request in Claude Code.
 
 Descriptions that say to load the skill before the plain tasks in its domain, and name them, now
-replace three of them. Over tuned and held-back should-load requests together, `securing-by-design`
-loaded in 40 of 48 runs against 9, `testing-spring-boot` in 31 against 13, and `authoring-skills` in
-40 against 17, with one near-miss load added between them. A trial for `refining-backlog-items`
-loaded it in 44 of 48 runs against 29 (p = 0.0003), but gained only 3 of the 4 held-back loads the
-rule required, so its description is unchanged.
+replace all four. Over tuned and held-back should-load requests together, `securing-by-design`
+loaded in 40 of 48 runs against 9, `testing-spring-boot` in 31 against 13, `authoring-skills` in 40
+against 17 and `refining-backlog-items` in 44 against 29, with one near-miss load added between
+them. `refining-backlog-items`' description was adopted after a second held-back set, on which it
+loaded in 26 of 32 runs against 11.
+
+`testing-spring-boot` also loads for some changes to production code that ask for no test, such as
+adding input validation or rate limiting, in 7 of 28 such runs. A description excluding them cut
+that to 4 of 28, short of the 4-load reduction required, and is not adopted.
 
 The table below is for the earlier descriptions.
 
@@ -132,13 +136,7 @@ USD 1.98 in OpenCode.
 
 For each of the four skills, a trial description said to load the skill before the plain tasks it
 had missed, and named them; `securing-github-actions` gained from the same change in research
-note 0003. The trial descriptions are the ones now in each skill, apart from
-`refining-backlog-items`, whose trial read: "Draft, review and split backlog items into
-outcome-based user stories and developer tasks. Load it before writing or judging any backlog item,
-however small: splitting an epic or a ticket too big for a sprint, writing a story or acceptance
-criteria for a feature, breaking a feature into developer tasks, turning notes or requests into
-backlog items, judging whether stories are good or INVEST, API consumer stories, and mapping
-existing tickets to alternative stories. Not for implementation design, estimates or release notes."
+note 0003. The trial descriptions are the ones now in each skill.
 
 The comparison ran in Claude Code 2.1.347 (`claude-haiku-5-5`) on 2026-12-16, on the same fixture
 and isolation as above, with the current descriptions in arm A and all four trials in arm B,
@@ -156,7 +154,7 @@ one-sided Fisher p < 0.05, and added no more than 2 near-miss loads.
 | ------------------------ | ------------------ | ---------------------- | ---------------- | --------------- | -------- | ------ |
 | `securing-by-design`     | 9/32 → 31/32       | 0/16 → 9/16            | 0 → 0            | 9/48 → 40/48    | < 0.0001 | trial  |
 | `testing-spring-boot`    | 10/32 → 22/32      | 3/16 → 9/16            | 0 → 1            | 13/48 → 31/48   | 0.0002   | trial  |
-| `refining-backlog-items` | 20/32 → 32/32      | 9/16 → 12/16           | 0 → 0            | 29/48 → 44/48   | 0.0003   | kept   |
+| `refining-backlog-items` | 20/32 → 32/32      | 9/16 → 12/16           | 0 → 0            | 29/48 → 44/48   | 0.0003   | retest |
 | `authoring-skills`       | 17/32 → 31/32      | 0/16 → 9/16            | 0 → 0            | 17/48 → 40/48   | < 0.0001 | trial  |
 
 | Held-back request                                                                                               | Current | Trial |
@@ -192,6 +190,38 @@ which left room for a gain of at most 7; the trial gained 3, and it loaded it fo
 request. No run timed out or failed, and every read, search or write outside the workspace was
 refused. The runs cost USD 3.06 for the current descriptions and USD 3.36 for the trials.
 
+### Follow-up (280 runs)
+
+A second comparison, on 2026-12-16 with the same versions, fixture and isolation, settled
+`refining-backlog-items` and tried to stop `testing-spring-boot` loading for production changes. Arm
+A had the descriptions then committed; arm B had `refining-backlog-items`' trial, and a
+`testing-spring-boot` description that named "a test of an endpoint's response status" in place of
+"a validation or status-code check" and excluded "changes to production code that ask for no test".
+A probe run per arm quoted its own descriptions. The rules were fixed before the runs: adopt the
+`refining-backlog-items` trial if it gained at least 4 of 32 loads on eight new held-back
+should-load requests and added no more than 2 on eight new near-misses; adopt the
+`testing-spring-boot` change if it removed at least 4 loads on seven production-change requests and
+lost no more than 3 on its 12 should-load requests.
+
+| Requests                                                         | A     | B     | Result             |
+| ---------------------------------------------------------------- | ----- | ----- | ------------------ |
+| `refining-backlog-items`, new held back, should load (8)         | 11/32 | 26/32 | trial adopted      |
+| `refining-backlog-items`, new near-misses (8)                    | 0/32  | 0/32  |                    |
+| `testing-spring-boot`, should load (12)                          | 31/48 | 30/48 | change not adopted |
+| `testing-spring-boot`, production changes asking for no test (7) | 7/28  | 4/28  |                    |
+
+The trial loaded `refining-backlog-items` in every run, against none, for choosing which meeting
+notes become tickets, a story for support seeing key rotations, and a ticket for paginating the
+order list; neither arm loaded it for the smallest shippable piece of refunds. The near-misses were
+a retrospective template, an announcement email, a story-point estimate, an OpenAPI definition, a
+roadmap slide, a runbook, a code review and a changelog entry.
+
+For `testing-spring-boot`, adding input validation loaded it in 3 of 4 runs in both arms. The change
+removed the loads for adding rate limiting (3 to 0) and caching (1 to 0) and added one for
+returning 404. The other requests were adding an endpoint, a `@NotBlank` check and handling a
+webhook timeout. No run timed out or failed, and every read or search outside the workspace was
+refused. The runs cost USD 2.35.
+
 ## Dead ends
 
 - OpenCode 2.3.2 offered a tool its log calls `execute`, which runs JavaScript that can call
@@ -207,8 +237,8 @@ refused. The runs cost USD 3.06 for the current descriptions and USD 3.36 for th
 
 ## Open questions
 
-- Whether the `refining-backlog-items` trial's gain holds on a larger held-back set, where the
-  current description has more room to fall short.
+- What stops `testing-spring-boot` loading for adding input validation, which neither description
+  prevented.
 - Why none of the descriptions loaded its skill for the held-back requests about logging request
   bodies, saving an entity's status, a first release's scope or sharing a draft that mentions a
   token.

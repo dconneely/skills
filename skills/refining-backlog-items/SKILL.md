@@ -1,9 +1,12 @@
 ---
 name: refining-backlog-items
 description: >-
-  Draft, review and split backlog items into outcome-based user stories and developer tasks. Use
-  for epic decomposition, story slicing, INVEST reviews, acceptance criteria, API consumer stories
-  or mapping existing tickets to alternative stories. Not for implementation design.
+  Draft, review and split backlog items into outcome-based user stories and developer tasks. Load it
+  before writing or judging any backlog item, however small: splitting an epic or a ticket too big
+  for a sprint, writing a story or acceptance criteria for a feature, breaking a feature into
+  developer tasks, turning notes or requests into backlog items, judging whether stories are good or
+  INVEST, API consumer stories, and mapping existing tickets to alternative stories. Not for
+  implementation design, estimates or release notes.
 metadata:
   provenance: Original material; primary guidance citations are in references/sources.md.
 ---

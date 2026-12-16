@@ -52,11 +52,12 @@ or `Security` - never internal refactors.
 - `running-agent-clis` records that a Claude Code `-p` run can write to its auto-memory folder
   outside its approved tools, and can list the user's other sessions with `ListAgents`.
 
-- `securing-by-design`, `testing-spring-boot` and `authoring-skills` have descriptions that say to
-  load them before the plain tasks in their domains, and name them: a security review of a design, a
-  test for a controller or a `@MockBean` fix, a change to a skill's frontmatter or scripts. In
-  Claude Code with `claude-haiku-5-5`, they loaded in 40, 31 and 40 of 48 should-load runs, against
-  9, 13 and 17 before, with one near-miss load added.
+- `securing-by-design`, `testing-spring-boot`, `authoring-skills` and `refining-backlog-items` have
+  descriptions that say to load them before the plain tasks in their domains, and name them: a
+  security review of a design, a test for a controller or a `@MockBean` fix, a change to a skill's
+  frontmatter or scripts, a story or acceptance criteria for a feature. In Claude Code with
+  `claude-haiku-5-5`, they loaded in 40, 31, 40 and 44 of 48 should-load runs, against 9, 13, 17 and
+  29 before, with one near-miss load added.
 
 - `running-agent-clis` records that OpenCode's `execute` tool reaches session and worktree tools
   that no `permission` key covers, and that one run created a Git worktree outside its workspace.
