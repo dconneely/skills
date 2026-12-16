@@ -9,8 +9,9 @@ actions that can be carried out. This work builds small repositories with plante
 written answer key, runs the skill and baselines on them, and measures the results.
 
 **Status:** stages 1 and 2 run on all four fixtures (research note 0012). Both arms found nearly
-every planted weakness on all four, so this model does not separate them on recall. Configuration 3,
-a second model and a stricter single-point rubric are not run; the owner decides whether to.
+every planted weakness on all four, so this model does not separate them on recall. Configuration 3
+found no more, at about twice the skill's cost. A second model and a stricter single-point rubric
+are not run; the owner decides whether to.
 
 ## Decisions
 

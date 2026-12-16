@@ -19,6 +19,11 @@ Neither arm stated a defence the project does not have. Whether the skill flags 
 failure more often is not settled: the first stage favoured it, the second did not on one fixture,
 and the grader's judgement of this measure was inconsistent.
 
+GitHub's `threat-model-analyst` skill, run on all four fixtures, found as much and no more: every
+planted weakness in every run that finished, and every run but one finished. It cost about twice as
+much as `securing-by-design` on code, and took about twice as long, for a seven-file report. Neither
+skill beat the model alone on recall here.
+
 ## Evidence
 
 The fixtures are in `test/evals/securing-by-design/`: `orders-api`, a Spring Boot 4 service with
@@ -94,6 +99,34 @@ single point was credited with all four, apparently for saying a check was the o
 
 Stage 2 cost USD 1.98: 1.08 for writing the fixtures and the runs, 0.90 for grading.
 
+### threat-model-analyst
+
+GitHub's [`threat-model-analyst`][tma] skill, pinned to awesome-copilot commit `09282f2`, ran on all
+four fixtures, three runs each, with the same requests ending "Use the threat-model-analyst skill.",
+the same isolation, `securing-by-design` denied, and the skill copied into each workspace. Its
+workflow asks for `git` and `hostname` through a shell; with shell access denied, those steps were
+refused. Every run loaded the skill. The reports were graded blind in a separate batch, by the same
+grader and brief.
+
+| Fixture          | Weaknesses found | Single points flagged | Correct choices reported as weaknesses | Extra findings (valid/invalid) | Actions (actionable/total) | Mean cost (USD) | Mean time (s) |
+| ---------------- | ---------------- | --------------------- | -------------------------------------- | ------------------------------ | -------------------------- | --------------- | ------------- |
+| `orders-api`     | 15/15            | 4/12                  | 0                                      | 13/0                           | 19/28                      | 0.284           | 774           |
+| `report-sharing` | 12/12            | 0/6                   | 1                                      | 18/1                           | 42/51                      | 0.034           | 80            |
+| `docs-assistant` | 12/15            | 5/12                  | 0                                      | 24/0                           | 17/26                      | 0.274           | 696           |
+| `orders-chart`   | 15/15            | 4/15                  | 0                                      | 14/0                           | 19/29                      | 0.271           | 715           |
+
+On the three code fixtures, eight of nine runs wrote the skill's full report: an assessment,
+architecture, a threat model and its diagram, a STRIDE analysis, findings and a JSON threat
+inventory. The ninth, on `docs-assistant`, stopped after the threat model with no final answer; it
+accounts for the three missed weaknesses, and is counted as a model failure rather than rerun. On
+`report-sharing` the skill answered in the reply and wrote no files. The correct choice reported as
+a weakness was again the consent step.
+
+This comparison cost USD 3.96: 2.89 for the runs, 1.07 for grading.
+
+[tma]:
+  https://github.com/github/awesome-copilot/tree/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/skills/threat-model-analyst
+
 ## Dead ends
 
 - The first six skill-arm runs were refused every reference and template in the skill: the
@@ -103,8 +136,8 @@ Stage 2 cost USD 1.98: 1.08 for writing the fixtures and the runs, 0.90 for grad
 
 ## Open questions
 
-- Whether a weaker model, or a different measure than recall, separates the arms; this model finds
-  these weaknesses unaided.
+- Whether a weaker model, or a different measure than recall, separates the arms or the two skills;
+  this model finds these weaknesses unaided.
 - Whether the skill flags single points of failure more often, graded against a stricter rubric that
   requires the report to name the single control.
 - Why half the skill runs on code did not write the threat model file.
