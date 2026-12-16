@@ -63,24 +63,32 @@ or wrong.
 
 ## Non-interactive permissions
 
-- `--dangerously-skip-permissions` lets agy's file tools read any path the user can; deny rules in
-  `--settings` govern shell commands, not file reads. Keep anything the run must not see outside
-  every directory it can reach. (agy 1.5.14, Windows, 2026-11-22; observed)
-- Under `--dangerously-skip-permissions`, an allow list ends the session at the first refused
-  command, while a deny rule is reported to the model, which carries on; block with deny rules. (agy
-  1.5.14, Windows, 2026-11-22; observed) Without that flag, a command that no list matched ran in
-  the sandbox, and a deny rule was again reported to the model, which carried on, with
-  `Permission denied for command(<command>). Matches user-configured deny rule.` (agy 1.5.22,
-  Windows, 2026-12-06; observed)
+- `--dangerously-skip-permissions` lets agy's file tools read any path the user can, outside the
+  workspace and every `--add-dir` included, unless a `read_file(<path>)` deny rule in `--settings`
+  covers it: such a rule refused the read with
+  `Permission denied for read_file(<path>). Matches user-configured deny rule.` Deny every path the
+  run must not see, or keep it outside every directory the user can read. (agy 1.5.32, Windows,
+  2026-12-16; observed) Version 1.5.14 ignored deny rules for file reads. (agy 1.5.14, Windows,
+  2026-11-22; observed)
+- Under `--dangerously-skip-permissions`, an allow list restricts nothing: a command missing from it
+  ran without a prompt. A deny rule refuses the command and is reported to the model, which carries
+  on with `Permission denied for command(<command>). Matches user-configured deny rule.`; block with
+  deny rules. (agy 1.5.32, Windows, 2026-12-16; observed) Version 1.5.14 instead ended the session
+  at the first command the allow list did not cover. (agy 1.5.14, Windows, 2026-11-22; observed)
+  Without that flag, a command that no list matched ran in the sandbox, and a deny rule was again
+  reported to the model, which carried on. (agy 1.5.22, Windows, 2026-12-06; observed)
 - `--settings` replaces the global permission lists but not other keys, so a global
-  `enableTerminalSandbox` still applies unless the file turns it off. (agy version not recorded,
-  Windows, 2026-11-28; observed) With the sandbox on, `sh` cannot start on Windows: `sh hello.sh`
-  exited with status 1 and no output. (agy 1.5.22, Windows, 2026-12-06; observed) External `gh api`
-  calls fail in it. (agy version not recorded, Windows, 2026-11-28; observed)
+  `enableTerminalSandbox` still applies unless the file turns it off: with the global setting on,
+  `gh api /zen` failed in the sandbox, unable to read gh's own configuration file, and with
+  `"enableTerminalSandbox": false` in the `--settings` file it returned. (agy 1.5.32, Windows,
+  2026-12-16; observed) With the sandbox on, `sh` cannot start on Windows: `sh hello.sh` exited with
+  status 1 and no output. (agy 1.5.22, Windows, 2026-12-06; observed)
 - `rg` without a path reads its input, which never closes: agy moves it to a background task, waits
   for it until `--print-timeout`, then stops it and exits with status 3. Deny it. `ls -a` and
-  `ls docs` returned. (agy 1.5.22, Windows, 2026-12-06; observed) A recursive listing never
-  returned. (agy version not recorded, Windows, 2026-11-28; observed)
+  `ls docs` returned. (agy 1.5.22, Windows, 2026-12-06; observed) `ls -R` in a workspace of two
+  files and a folder returned at once. (agy 1.5.32, Windows, 2026-12-16; observed) An earlier
+  recursive listing, of an unrecorded tree, never returned. (agy version not recorded, Windows,
+  2026-11-28; observed)
 
 ## Output
 

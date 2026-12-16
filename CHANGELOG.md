@@ -37,6 +37,11 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `running-agent-clis`' Antigravity CLI facts are re-run on agy 1.5.32: under
+  `--dangerously-skip-permissions`, `read_file` deny rules now refuse file reads, and an allow list
+  no longer ends the session or restricts commands, so block with deny rules; a global terminal
+  sandbox still applies through `--settings`, and a small recursive listing returns.
+
 - `updating-gradle-and-github-dependencies` is now `update-gradle-dependencies`, covers only the
   Gradle build, and loads only when invoked explicitly, in agents that support that restriction.
   Re-run `install.sh` to replace the old skill's link.

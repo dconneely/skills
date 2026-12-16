@@ -21,38 +21,34 @@ baselines on each, and measure recall, invented controls, precision, actionabili
 the fixtures live and the run budget are the owner's decisions. Working notes:
 [`securing-by-design-test-repos.md`](securing-by-design-test-repos.md).
 
-## Check explicit-only skills in Gemini CLI
+## Check explicit-only skills in Antigravity CLI
 
-**Type:** debt - **Importance:** low - **Effort:** high
+**Type:** debt - **Importance:** low - **Effort:** medium
 
-When Gemini CLI is available, check how it activates `evaluate-agent-instructions` and
-`review-pr-with-agents` without an explicit request. Its
-[skill loader](https://github.com/google-gemini/gemini-cli/blob/81ea1a3773fed80923b76216932029b870e5c81b/packages/core/src/skills/skillLoader.ts)
-does not retain `disable-model-invocation`; both skill bodies ask the agent to wait for an explicit
-invocation. Test the activation and consent behaviour, then decide how to document or enforce the
-intended boundary.
+Antigravity CLI replaced Gemini CLI for individual users on 2026-06-18
+([announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/))
+and loads the user's skills. Check whether it activates `evaluate-agent-instructions` and
+`review-pr-with-agents` without an explicit request, given that it may ignore
+`disable-model-invocation` as Gemini CLI's loader did; both skill bodies ask the agent to wait for
+an explicit invocation. Test the activation and consent behaviour, then decide how to document or
+enforce the intended boundary.
 
-## Assess Anthropic skill uploads
+## Find why testing-spring-boot loads for production changes
 
-**Type:** debt - **Importance:** low - **Effort:** high
+**Type:** debt - **Importance:** low - **Effort:** low
 
-If claude.ai uploads or the Skills API become supported targets, assess packaging for
-`evaluate-agent-instructions` and `review-pr-with-agents`. Anthropic's
-[frontmatter rules](https://code.claude.com/docs/en/skills#using-skill-frontmatter-outside-claude-code)
-reject `disable-model-invocation` on those paths, although Claude Code supports it. Decide how to
-package the skills and preserve or state the limits of their explicit-only behaviour.
+`testing-spring-boot` loads for 7 of 28 requests to change production code, mostly for adding input
+validation, which neither tested description prevented (research note 0011, Open questions). Find
+what in the description draws those requests, and retest with a held-back set.
 
 ## Finish verifying running-agent-clis' facts
 
 **Type:** debt - **Importance:** low - **Effort:** low
 
-The December 2026 pass re-ran its `claude`, `agy` and `opencode` facts on the installed versions,
-except those that need `agy --dangerously-skip-permissions`: the session's auto-mode classifier
-refused a run combining it with a sandbox turned off. Re-run those (file reads under the flag, an
-allow list ending the session, the settings-file behaviour) where the owner approves the flag, and
-the few facts still tagged "version not recorded". Add a Codex reference once `codex` is installed
-and its `codex exec` flags, so far known only from third-party skills, have been run here (research
-note 0005, Open questions).
+The agy facts that need `--dangerously-skip-permissions` were re-run on agy 1.5.32 on 2026-12-16.
+Re-run the few facts still tagged "version not recorded" where a current version can show them. Add
+a Codex reference once `codex` is installed and its `codex exec` flags, so far known only from
+third-party skills, have been run here (research note 0005, Open questions).
 
 ## Test authoring-skills
 
