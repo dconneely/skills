@@ -52,6 +52,9 @@ or `Security` - never internal refactors.
 - `running-agent-clis` records that a Claude Code `-p` run can write to its auto-memory folder
   outside its approved tools, and can list the user's other sessions with `ListAgents`.
 
+- `running-agent-clis` records that OpenCode's `execute` tool reaches session and worktree tools
+  that no `permission` key covers, and that one run created a Git worktree outside its workspace.
+
 - `running-agent-clis` records that OpenCode's `bash` permission patterns match case-insensitively
   and that a deny overrides an earlier allow, with how to deny one option without refusing other
   commands, and where a Claude Code background subagent's report arrives.

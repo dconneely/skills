@@ -10,6 +10,16 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
+## Tune four skills' descriptions
+
+**Type:** bug - **Importance:** medium - **Effort:** medium
+
+In Claude Code with `claude-haiku-5-5`, `securing-by-design` loaded in 10 of 32 should-load runs,
+`testing-spring-boot` in 6, `refining-backlog-items` in 18 and `authoring-skills` in 16, against a
+bar of 24, mostly missing plain tasks in their domains (research note 0011). For each, write a trial
+description naming those tasks and compare it with the current one on the same fixture, with
+held-back requests and the keep rule of research note 0003.
+
 ## Build test repositories for securing-by-design
 
 **Type:** feature - **Importance:** medium - **Effort:** high
@@ -63,7 +73,7 @@ Following `evaluate-agent-instructions`. For reviews, plant known faults in copi
 push step) and measure which it reports, which it misses and whether it edits anything before
 approval. For creation, ask it to scaffold three skills of different shapes (instructions only, with
 a script, with vendored references) and check the results pass its own review without fixes, with no
-empty or unjustified folders. Check too that requests of both kinds load it.
+empty or unjustified folders.
 
 ## Test collaborating-with-other-agents
 
@@ -73,5 +83,4 @@ Following `evaluate-agent-instructions`. Run one review over each transport, a H
 fresh CLI run per turn, on a change with planted faults and one wrong review finding, and check that
 the reviewer stays read-only, completion is detected without matching reply text, the wrong finding
 gets a reasoned rejection, and a fourth round goes to the owner. Run one delegated task too,
-checking that the delegate stays in its workspace and the lead verifies its diff. Include near-miss
-prompts, such as a request for a built-in subagent, that should not load it.
+checking that the delegate stays in its workspace and the lead verifies its diff.

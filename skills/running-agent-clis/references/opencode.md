@@ -50,6 +50,12 @@ installed version reads.
   for `git -c key=value`, refused `git -C <path>`; allowing `git -C <exact path> <subcommand>*` in
   both slash styles, quoted and unquoted, before a catch-all `*` deny let them run. (opencode
   version not recorded, Windows, 2026-12-14; observed)
+- A tool the log calls `execute` runs JavaScript that calls OpenCode's own tools. With `bash`,
+  `edit`, `webfetch` and `external_directory` denied, `fetch` in it failed with
+  `Permission denied: webfetch` and it offered no shell, write or edit tool. It still reached
+  `session_rename`, `session_move` and `worktree_create`, which no `permission` key covered, and one
+  run created a Git worktree under OpenCode's data folder, outside the workspace. Check that folder
+  after a batch of runs. (opencode 2.3.2, Windows, 2026-12-16; observed)
 
 ## Output
 
