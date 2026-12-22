@@ -11,9 +11,9 @@ disable-model-invocation: true
 # Update Gradle Dependencies
 
 Produce one reviewable set of dependency changes under the [version rules](#version-rules),
-including the seven-day cooling-off period and its exception for a version the user asks for by
-name. Confirm major and minor bumps separately with the user, and run the project's unit,
-integration and E2E tests or report their omission.
+including the seven-day cooling-off period and its explicit user waiver. Confirm major and minor
+bumps separately with the user, and run the project's unit, integration and E2E tests or report
+their omission.
 
 ## When to Use This Skill
 
@@ -58,8 +58,8 @@ Start this procedure only when the user explicitly invokes this skill.
    current resolved version and its management source.
    - **Proposed updates**: dependency or plugin; proposed version; release date; how it will be
      updated (file, BOM property, constraint or wrapper task); and expected effects such as
-     reformatting. Mark major and minor changes. For a version the user asked for inside the
-     cooling-off period, add its eligible date and known trade-offs.
+     reformatting. Mark major and minor changes. For a version included under a cooling-off waiver,
+     add its eligible date and known trade-offs.
    - **Not being updated**: every item with a later available version that is not proposed,
      including newer versions of items in the first table, with the later version and the reason,
      and the eligible date where the reason is cooling-off.
@@ -71,9 +71,11 @@ Start this procedure only when the user explicitly invokes this skill.
    `dependencyInsight` and build or BOM declarations rather than inferred from a version number.
 
    Ask the user to confirm the exact set, and each major or minor change separately. A version the
-   user asked for by name is already approved, and approves nothing else. If the set changes,
-   present revised tables and confirm the additions before applying them. Done when both tables
-   account for every available update and the user has confirmed the exact set.
+   user asked for by name is approved for the exact set, but does not approve other updates or waive
+   separate major or minor approval. An explicit cooling-off waiver identifies the affected update
+   but does not approve other updates. If the set changes, present revised tables and confirm the
+   additions before applying them. Done when both tables account for every available update and the
+   user has confirmed the exact set.
 
 6. Edit the files. Use `./gradlew wrapper` for wrapper updates and, for Boot-managed artefacts, the
    project's existing override location, keeping its comment style for each override's reason and
@@ -98,13 +100,15 @@ Start this procedure only when the user explicitly invokes this skill.
 - **Cooling-off**: propose the newest version released at least 7 days before today, for
   dependencies, plugins and overrides. List a newer version under "Not being updated" with the date
   it becomes eligible, without offering it.
-  - **A version the user asks for by name** inside the period is approved by that request: state its
-    release date, eligible date and known trade-offs, then include it. The request waives only the
-    cooling-off period; a major or minor change still needs its own approval, and the pre-release
-    rule still applies.
+  - **User waiver**: the user may explicitly waive the cooling-off period for a specified update,
+    including one already identified in the conversation without repeating its version. Asking for a
+    version by name also waives the period for that version. Identify the exact version, release
+    date, eligible date, known trade-offs and any newly released versions it brings in. The waiver
+    applies only to the specified update and its necessary managed changes; it does not waive
+    separate major or minor approvals or the pre-release rule. Respect any higher-priority
+    instruction that prohibits the waiver.
   - **A critical or high vulnerability with no fixed version old enough**: report the youngest fixed
-    version with its release date, eligible date and trade-offs, and wait unless the user asks for
-    that version.
+    version with its release date, eligible date and trade-offs, and wait for an explicit waiver.
 - **Vulnerability overrides**: keep the major and minor version and change only the patch version.
   If the fix needs a minor or major bump, or the project does not follow semantic versioning, ask
   first. Logback, for example, shipped a breaking change in a patch release, so ask.

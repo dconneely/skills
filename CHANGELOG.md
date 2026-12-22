@@ -37,6 +37,9 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `update-gradle-dependencies` accepts an explicit cooling-off waiver for an identified update, even
+  when the user does not repeat its version; major and minor approvals remain separate.
+
 - `running-agent-clis`' Antigravity CLI facts are re-run on agy 1.5.32: under
   `--dangerously-skip-permissions`, `read_file` deny rules now refuse file reads, and an allow list
   no longer ends the session or restricts commands, so block with deny rules; a global terminal
