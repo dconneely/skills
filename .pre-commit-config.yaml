@@ -35,7 +35,8 @@ repos:
   # Conventional Commits rules unchanged.
   #
   # check-pii's skips are the owner's name and handle where they belong: the
-  # root licence's copyright line and links to doc-kit. The shared hooks build
+  # root licence's copyright line, links to doc-kit and the README's install
+  # commands. The shared hooks build
   # in the decision-makers skip. check-pii-files and check-pii-history run only by hand:
   # `prek run --stage manual check-pii-files --all-files`, and the same for
   # check-pii-history with no files, after adding a pattern.
@@ -55,6 +56,8 @@ repos:
           - 'LICENCE:^Copyright \(c\) [0-9]{4} [A-Z][a-z]+ [A-Z][a-z]+$'
           - --skip-line
           - 'docs/.+\.md:github\.com/[a-z]+/doc-kit([^a-z-]|$)'
+          - --skip-line
+          - 'README\.md:^(npx skills add|gh skill install) [a-z]+/skills '
       - <<: *check-pii
         id: check-pii-msg
       - <<: *check-pii
@@ -139,6 +142,13 @@ repos:
         entry: sh test/running-agent-clis.sh
         pass_filenames: false
         files: ^(skills/running-agent-clis/|test/(running-agent-clis|common)\.sh$)
+
+      - id: test-prepare-for-publication
+        name: Settings comparison regression tests
+        language: system
+        entry: sh test/prepare-for-publication.sh
+        pass_filenames: false
+        files: ^(skills/prepare-for-publication/|test/(prepare-for-publication|common)\.sh$)
 
       - id: pinact
         name: pinact (actions pinned to commit SHAs)

@@ -9,6 +9,13 @@ or `Security` - never internal refactors.
 
 ### Added
 
+- `prepare-for-publication`, a skill for making a Git repository fit to publish on GitHub, keep
+  there privately or archive. It reviews files, history and metadata for private or regrettable
+  content, adds standard hooks, Dependabot configuration and `.gitattributes`, and secures the
+  GitHub settings after approval. Its script compares a repository's settings with the baseline
+  without changing them. It can also only review, or only audit. It loads only when invoked
+  explicitly, in agents that support that restriction.
+
 - `review-pr-with-agents`, a portable skill for reviewing a pull request before hosted Copilot
   review: single-agent passes, or three fresh reviewers given the same request, then a separate
   aggregation task and an optional independent audit of rejected or disputed findings. Before an

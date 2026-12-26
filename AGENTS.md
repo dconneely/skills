@@ -27,10 +27,11 @@ Before you edit:
 ## No personal information or secrets
 
 This repository is meant to be public. Nothing committed may contain the owner's name (other than in
-a licence's copyright line or a decision record's `decision-makers`), an email address, a user name,
-a path into a home directory in any spelling, a machine name, or any token, key or account ID. That
-includes test fixtures, examples and commit messages: use obviously made-up values outside any home
-directory, such as `D:\work\project`, and avoid email-shaped examples entirely.
+a licence's copyright line or a decision record's `decision-makers`), an email address, a user name
+(other than in the GitHub address of one of the owner's public repositories, where a reader needs
+it), a path into a home directory in any spelling, a machine name, or any token, key or account ID.
+That includes test fixtures, examples and commit messages: use obviously made-up values outside any
+home directory, such as `D:\work\project`, and avoid email-shaped examples entirely.
 
 ## Copied and adapted material
 

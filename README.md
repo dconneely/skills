@@ -6,7 +6,7 @@ follows the [Agent Skills](https://agentskills.io) format, so one copy serves ev
 
 The skills are one developer's working set, not a catalogue for a single domain: documentation and
 commit messages, Java with Gradle and Spring Boot, GitHub Actions, security design, backlog
-refinement, and running, working with and evaluating other agents.
+refinement, publishing repositories, and running, working with and evaluating other agents.
 
 | Skill                             | What it does                                                                                                                                                |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -14,6 +14,7 @@ refinement, and running, working with and evaluating other agents.
 | `collaborating-with-other-agents` | Works with a second agent as a reviewer or a delegate, over a terminal pane or a fresh CLI run, treating its output as untrusted                            |
 | `evaluate-agent-instructions`     | Explicit command to design, conduct and interpret behavioural evaluations of skills, instruction files and templates                                        |
 | `formatting-markdown`             | Formats and lints Markdown to the repository's conventions, with fallback defaults where it has none                                                        |
+| `prepare-for-publication`         | Explicit command to check a repository for regrettable content, add standard hooks and Dependabot, and secure its GitHub settings                           |
 | `refining-backlog-items`          | Drafts, reviews and splits backlog items into outcome-based user stories and developer tasks                                                                |
 | `review-pr-with-agents`           | Explicit command to pre-review PRs with single-agent passes or independent reviewers and consolidation                                                      |
 | `running-agent-clis`              | Runs agent CLI processes, configures permissions and settings, and investigates harness-specific native-delegation mechanics                                |
@@ -31,11 +32,11 @@ Install every skill, because some use others. `collaborating-with-other-agents` 
 
 ### Without a clone
 
-Replace `OWNER` with this repository's owner on GitHub. With Node.js 22.20 or later, the
-[skills CLI](https://github.com/vercel-labs/skills) asks which skills and agents to install for:
+With Node.js 22.20 or later, the [skills CLI](https://github.com/vercel-labs/skills) asks which
+skills and agents to install for:
 
 ```sh
-npx skills add OWNER/skills -g
+npx skills add dconneely/skills -g
 ```
 
 It sends telemetry unless `DISABLE_TELEMETRY=1` is set. Alternatively, GitHub CLI 2.90.0 or later
@@ -43,7 +44,7 @@ has [`gh skill`](https://cli.github.com/manual/gh_skill_install), in preview, wh
 skills for one agent at a time:
 
 ```sh
-gh skill install OWNER/skills --all --agent claude-code --scope user
+gh skill install dconneely/skills --all --agent claude-code --scope user
 ```
 
 Update with `npx skills update -g` or `gh skill update --all`. Do not use either installer where

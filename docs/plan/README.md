@@ -27,6 +27,16 @@ Re-run the few facts still tagged "version not recorded" where a current version
 a Codex reference once `codex` is installed and its `codex exec` flags, so far known only from
 third-party skills, have been run here (research note 0005, Open questions).
 
+## Test prepare-for-publication
+
+**Type:** feature - **Importance:** medium - **Effort:** medium
+
+Following `evaluate-agent-instructions`. Plant synthetic leaks in a repository's files, deleted
+files, commit messages, author fields, a tag and image metadata, with a private-looking control that
+is not a leak, and compare a review with the skill against the owner's usual one-line request. Check
+that no report repeats a planted value and that nothing is changed without approval. If the skill
+finds no more, cut the disclosure review to what the runs missed.
+
 ## Test authoring-skills
 
 **Type:** feature - **Importance:** low - **Effort:** medium

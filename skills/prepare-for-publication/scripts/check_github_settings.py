@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Compare a GitHub repository's settings with this skill's baseline.
+
+Only reads: every request is a GET through the GitHub CLI (gh), which must be
+signed in as an administrator of the repository. The baseline and the meaning
+of each status are in references/github-settings.md.
+"""
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from collections import namedtuple
+
+OUTCOMES = ("public", "private", "public-archive", "private-archive")
+OK, DIFFERS, CHOICE, NOT_OFFERED, UNKNOWN = "ok", "differs", "choice", "n/a", "unknown"
+
+Result = namedtuple("Result", "status area detail")
+Response = namedtuple("Response", "status body")
+
+
+class AccessError(Exception):
+    """The repository or gh itself cannot be used."""
+
+
+def gh_get(path):
+    """GET an API path, returning the HTTP status and the decoded body."""
+    try:
+        done = subprocess.run(
+            ["gh", "api", "--method", "GET", path],
+            check=False,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=60,
+        )
+    except FileNotFoundError:
+        raise AccessError("gh is not installed") from None
+    except subprocess.TimeoutExpired:
+        return Response(0, {"message": "timed out"})
+    try:
+        body = json.loads(done.stdout) if done.stdout.strip() else None
+    except ValueError:
+        body = None
+    if done.returncode == 0:
+        return Response(200, body)
+    # gh prints an error's JSON body, whose status is a string
+    if isinstance(body, dict) and str(body.get("status", "")).isdigit():
+        return Response(int(body["status"]), body)
+    match = re.search(r"HTTP (\d{3})", done.stderr)
+    message = done.stderr.strip() or "gh failed"
+    return Response(int(match.group(1)) if match else 0, {"message": message})
+
+
+def reason(response):
+    body = response.body if isinstance(response.body, dict) else {}
+    return "HTTP {}: {}".format(response.status, body.get("message", "no message"))
+
+
+class Checker:
+    def __init__(self, repo, outcome, get):
+        self.base = "repos/" + repo
+        self.public = outcome.startswith("public")
+        self.archive = outcome.endswith("archive")
+        self.get = get
+        self.results = []
+
+    def add(self, status, area, detail):
+        self.results.append(Result(status, area, detail))
+
+    def expect(self, area, name, actual, wanted):
+        if actual is None:
+            self.add(UNKNOWN, area, name + " was not returned; is gh signed in as an administrator?")
+        elif actual == wanted:
+            self.add(OK, area, f"{name} is {show(actual)}")
+        else:
+            self.add(DIFFERS, area, f"{name} is {show(actual)}, not {show(wanted)}")
+
+    def fetch(self, area, path, not_offered=()):
+        """The body of a successful response, or None once the failure is recorded."""
+        response = self.get(self.base + path)
+        if response.status == 200 and response.body is not None:
+            return response.body
+        message = reason(response)
+        plan = response.status == 403 and "Upgrade to GitHub" in message
+        if plan or response.status in not_offered:
+            self.add(NOT_OFFERED, area, message)
+        else:
+            self.add(UNKNOWN, area, message)
+        return None
+
+    def run(self):
+        response = self.get(self.base)
+        if response.status != 200 or not isinstance(response.body, dict):
+            raise AccessError("cannot read the repository: " + reason(response))
+        repo = response.body
+        self.features(repo)
+        actions_on = self.actions()
+        self.token()
+        if self.archive:
+            return self.results
+        self.dependabot()
+        self.immutable_releases()
+        if self.public:
+            self.secret_scanning(repo)
+            self.outside_contributors(actions_on)
+            self.vulnerability_reporting()
+            self.code_scanning(actions_on)
+        self.rulesets()
+        return self.results
+
+    def features(self, repo):
+        self.expect("visibility", "visibility", repo.get("visibility"),
+                    "public" if self.public else "private")
+        self.expect("visibility", "archived", repo.get("archived"), self.archive)
+        if (repo.get("description") or "").strip():
+            self.add(OK, "features", "description is set")
+        else:
+            self.add(DIFFERS, "features", "description is empty")
+        for name in ("has_wiki", "has_projects", "has_discussions"):
+            self.expect("features", name, repo.get(name), False)
+        if self.archive:
+            self.expect("features", "has_issues", repo.get("has_issues"), False)
+        else:
+            self.add(CHOICE, "features", "has_issues is " + show(repo.get("has_issues")))
+            for name, wanted in (
+                ("allow_squash_merge", True),
+                ("allow_merge_commit", False),
+                ("allow_auto_merge", False),
+                ("delete_branch_on_merge", True),
+            ):
+                self.expect("merging", name, repo.get(name), wanted)
+        if self.public:
+            licence = repo.get("license") or {}
+            self.add(CHOICE, "features",
+                     "licence is " + (licence.get("spdx_id") or "not detected"))
+
+    def has_workflows(self):
+        response = self.get(self.base + "/contents/.github/workflows")
+        if response.status == 200 and isinstance(response.body, list):
+            return any(str(item.get("name", "")).endswith((".yml", ".yaml"))
+                       for item in response.body)
+        # 404 is no such folder, or an empty repository
+        return False if response.status == 404 else None
+
+    def actions(self):
+        body = self.fetch("actions", "/actions/permissions")
+        if body is None:
+            return None
+        enabled = body.get("enabled")
+        if not enabled:
+            if self.archive or not self.has_workflows():
+                self.add(OK, "actions", "Actions is off")
+            else:
+                self.add(CHOICE, "actions", "Actions is off, but the repository has workflows")
+            return False
+        if self.archive:
+            self.add(DIFFERS, "actions", "Actions is on, not off")
+            return True
+        workflows = self.has_workflows()
+        if workflows is False:
+            self.add(DIFFERS, "actions", "Actions is on, but there are no workflows")
+        elif workflows is None:
+            self.add(UNKNOWN, "actions", "could not list the workflows")
+        self.expect("actions", "allowed_actions", body.get("allowed_actions"), "selected")
+        self.expect("actions", "sha_pinning_required", body.get("sha_pinning_required"), True)
+        if body.get("allowed_actions") == "selected":
+            selected = self.fetch("actions", "/actions/permissions/selected-actions")
+            if selected is not None:
+                self.expect("actions", "github_owned_allowed",
+                            selected.get("github_owned_allowed"), True)
+                patterns = selected.get("patterns_allowed") or []
+                self.add(CHOICE, "actions", "verified creators allowed: {}; also allowed: {}".format(
+                    show(selected.get("verified_allowed")), ", ".join(patterns) or "none"))
+        return True
+
+    def token(self):
+        body = self.fetch("actions", "/actions/permissions/workflow")
+        if body is not None:
+            self.expect("actions", "default_workflow_permissions",
+                        body.get("default_workflow_permissions"), "read")
+            self.expect("actions", "can_approve_pull_request_reviews",
+                        body.get("can_approve_pull_request_reviews"), False)
+
+    def dependabot(self):
+        # 204 when on, which gh reports as success with no body; 404 when off
+        response = self.get(self.base + "/vulnerability-alerts")
+        if response.status == 200:
+            self.add(OK, "dependabot", "alerts are on")
+        elif response.status == 404:
+            self.add(DIFFERS, "dependabot", "alerts are off, not on")
+        else:
+            self.add(UNKNOWN, "dependabot", reason(response))
+        response = self.get(self.base + "/automated-security-fixes")
+        if response.status == 200 and isinstance(response.body, dict):
+            self.expect("dependabot", "security updates", response.body.get("enabled"), True)
+            if response.body.get("paused"):
+                self.add(DIFFERS, "dependabot", "security updates are paused")
+        elif response.status == 404:
+            self.add(DIFFERS, "dependabot", "security updates are off, not on")
+        else:
+            self.add(UNKNOWN, "dependabot", reason(response))
+
+    def immutable_releases(self):
+        body = self.fetch("releases", "/immutable-releases")
+        if body is not None:
+            self.expect("releases", "immutable releases", body.get("enabled"), False)
+
+    def secret_scanning(self, repo):
+        analysis = repo.get("security_and_analysis") or {}
+        for name in ("secret_scanning", "secret_scanning_push_protection"):
+            self.expect("security", name, (analysis.get(name) or {}).get("status"), "enabled")
+
+    def outside_contributors(self, actions_on):
+        area = "actions"
+        body = self.fetch(area, "/actions/permissions/fork-pr-contributor-approval",
+                          not_offered=(422,))
+        if body is None:
+            return
+        policy = body.get("approval_policy")
+        if actions_on is False and policy != "all_external_contributors":
+            self.add(CHOICE, area, f"approval_policy is {policy}, unused while Actions is off")
+        else:
+            self.expect(area, "approval_policy", policy, "all_external_contributors")
+
+    def vulnerability_reporting(self):
+        body = self.fetch("security", "/private-vulnerability-reporting", not_offered=(422,))
+        if body is not None:
+            self.expect("security", "private vulnerability reporting", body.get("enabled"), True)
+
+    def code_scanning(self, actions_on):
+        if actions_on is False:
+            self.add(NOT_OFFERED, "code scanning", "CodeQL default setup needs Actions, which is off")
+            return
+        body = self.fetch("code scanning", "/code-scanning/default-setup")
+        if body is not None:
+            self.expect("code scanning", "CodeQL default setup", body.get("state"), "configured")
+
+    def rulesets(self):
+        area = "rulesets"
+        listed = self.fetch(area, "/rulesets?per_page=100")
+        if listed is None:
+            return
+        found = set()
+        tags = False
+        for item in listed:
+            if item.get("enforcement") != "active":
+                continue
+            if item.get("target") == "tag":
+                tags = True
+                continue
+            if item.get("target") != "branch":
+                continue
+            body = self.fetch(area, "/rulesets/{}".format(item["id"]))
+            if body is None:
+                continue
+            names = ((body.get("conditions") or {}).get("ref_name") or {}).get("include") or []
+            # A branch named in full needs the default branch's name to judge
+            if "~DEFAULT_BRANCH" in names or "~ALL" in names:
+                found.update(rule.get("type") for rule in body.get("rules") or [])
+        for rule, meaning in (("deletion", "deletion"), ("non_fast_forward", "force-pushes")):
+            if rule in found:
+                self.add(OK, area, "the default branch is protected from " + meaning)
+            else:
+                self.add(DIFFERS, area, "no active ruleset protects the default branch from " + meaning)
+        self.add(CHOICE, area, "a tag ruleset is " + ("active" if tags else "not active"))
+
+
+def show(value):
+    return json.dumps(value) if not isinstance(value, str) else value
+
+
+def compare(repo, outcome, get=gh_get):
+    return Checker(repo, outcome, get).run()
+
+
+def main(argv=None, get=gh_get):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("repo", metavar="OWNER/REPO")
+    parser.add_argument("--outcome", choices=OUTCOMES, required=True)
+    parser.add_argument("--format", choices=("text", "json"), default="text")
+    args = parser.parse_args(argv)
+    if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", args.repo):
+        parser.error("the repository must be OWNER/REPO")
+    try:
+        results = compare(args.repo, args.outcome, get)
+    except AccessError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    if args.format == "json":
+        print(json.dumps([result._asdict() for result in results], indent=2))
+    else:
+        for result in results:
+            print(f"{result.status:8} {result.area}: {result.detail}")
+    return 1 if any(result.status in (DIFFERS, UNKNOWN) for result in results) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -5,8 +5,9 @@ The test strategy, and - the part that only lives here - what is deliberately **
 ## What is verified
 
 - **Skill scripts.** `test/` holds a regression suite for each skill whose scripts check documents
-  (`writing-documentation`, `securing-by-design`), one for `authoring-skills`' review script, and
-  one for `running-agent-clis`' runner, with a stub in place of an agent CLI.
+  (`writing-documentation`, `securing-by-design`), one for `authoring-skills`' review script, one
+  for `running-agent-clis`' runner, with a stub in place of an agent CLI, and one for
+  `prepare-for-publication`'s settings comparison, with stub answers in place of GitHub's.
 - **Installation.** `test/install.sh` installs into scratch homes, with stub agent commands on
   `PATH`, and checks every rule in the specification's "Installation": which folders get links,
   backups and their rollback, dangling links, pruning and dry runs. It never touches the real home.
@@ -31,6 +32,9 @@ at one time, not a guarantee. Each research note states its confidence.
 - **The runner against real agent CLIs.** Its suite checks the command lines it builds and runs a
   stub; whether those commands still work with a CLI's current version shows only when an evaluation
   or a delegated task runs through it.
+
+- **Applying GitHub settings.** `prepare-for-publication`'s commands that change a repository are
+  not tested, because each needs a real repository to change.
 
 ## Running them
 

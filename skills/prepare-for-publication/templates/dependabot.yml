@@ -1,0 +1,31 @@
+# Keeps pinned dependencies up to date. Dependabot updates a SHA pin together
+# with its version comment: `# v1.2.3` on an action, `# frozen: v1.2.3` on a
+# hook. The cooldown leaves a new release a week to settle, or be pulled.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    # One pull request for all the actions, not one each
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      hooks:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: build

@@ -1,0 +1,10 @@
+# LF everywhere, whatever core.autocrlf says: a CR breaks a shebang, and sh
+# reads it as part of a command.
+* text=auto eol=lf
+
+# cmd.exe can misread a batch file with LF endings
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Show the enclosing heading in diff hunk headers
+*.md diff=markdown

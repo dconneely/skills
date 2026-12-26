@@ -1,7 +1,7 @@
-# Keeps the workflows' actions up to date. Dependabot understands SHA pins
-# with a version comment (`@<sha> # v7.0.1`, as pinact writes them) and
-# updates both. The hook repositories in .pre-commit-config.yaml are
-# updated by hand with `prek update --freeze --cooldown-days 7`.
+# Keeps the workflows' actions and the hook repositories in
+# .pre-commit-config.yaml up to date. Dependabot updates a SHA pin together
+# with its version comment: `# v7.0.1`, as pinact writes it, on an action,
+# and `# frozen: v0.4.1`, as `prek update --freeze` writes it, on a hook.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -21,3 +21,19 @@ updates:
           - "*"
     commit-message:
       prefix: ci
+
+  # CI's Lint job runs the updated hooks, except check-pii
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+      day: thursday
+      time: "20:06"
+    cooldown:
+      default-days: 7
+    groups:
+      hooks:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: build

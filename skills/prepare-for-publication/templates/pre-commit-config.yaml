@@ -1,0 +1,62 @@
+# Run by prek. `prek install` sets up the pre-commit and commit-msg hooks;
+# default_stages keeps the rest out of commit-msg. Gitleaks needs to be on
+# PATH.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
+repos:
+  - repo: builtin
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      # Checks only: .gitattributes decides each file's line endings
+      - id: mixed-line-ending
+        args: [--fix=no]
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-added-large-files
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+      - id: detect-private-key
+
+  # check-pii's one skip is the licence's copyright line. Two of its hooks run
+  # by hand, before publishing and after adding a pattern:
+  # `prek run --stage manual check-pii-files --all-files`
+  # `prek run --stage manual check-pii-history`
+  - repo: https://github.com/dconneely/hooks
+    rev: e2b1dd1b9b6b72a44f9aecd3b9dc2afeca0e886f # frozen: v0.4.1
+    hooks:
+      - id: lint-commit-msg
+      # Before lint-markdown, which can't fix long lines
+      - id: format-markdown
+      - id: lint-markdown
+      - id: sh-scripts-are-posix
+      - &check-pii
+        id: check-pii
+        args: [--skip-line, 'LICEN[CS]E:^Copyright \(c\) [0-9]{4} [A-Z][a-z]+ [A-Z][a-z]+$']
+      - <<: *check-pii
+        id: check-pii-msg
+      - <<: *check-pii
+        id: check-pii-files
+      - <<: *check-pii
+        id: check-pii-history
+
+  # gitleaks scans what is staged; gitleaks-history scans every commit, by
+  # hand: `prek run --stage manual gitleaks-history --all-files`
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: Gitleaks (secret scanning)
+        language: system
+        entry: gitleaks git --pre-commit --staged --redact -v
+        pass_filenames: false
+      - id: gitleaks-history
+        name: Gitleaks (secret scanning, whole history)
+        language: system
+        entry: gitleaks git --redact -v
+        pass_filenames: false
+        always_run: true
+        stages: [manual]
