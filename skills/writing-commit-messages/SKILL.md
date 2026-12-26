@@ -4,7 +4,6 @@ description: >-
   Draft a commit message from staged, local or branch changes in a set Conventional Commits shape,
   changed only where the repository's agent instructions or commit-message validation require
   otherwise. Use when asked to write or improve a commit message, or before making a commit.
-allowed-tools: shell Bash(git *) PowerShell(git *)
 ---
 
 # Writing Commit Messages

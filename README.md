@@ -26,11 +26,37 @@ refinement, and running, working with and evaluating other agents.
 
 ## Install
 
-Clone the repository and run `sh install.sh` (`-n` previews). It links every skill into
-`~/.agents/skills/`, which Copilot CLI reads, and into Claude Code's and Antigravity CLI's skills
-folders when `claude` or `agy` is on `PATH`. It runs on macOS, Linux and Windows (MSYS2 or Git Bash,
-with Developer Mode on for symbolic links). Re-run it after pulling, or after moving the clone.
-Re-run it after a skill is renamed to replace the old link.
+Install every skill, because some use others. `collaborating-with-other-agents` can also use the
+`herdr` skill, which is optional and not included here.
+
+### Without a clone
+
+Replace `OWNER` with this repository's owner on GitHub. With Node.js 22.20 or later, the
+[skills CLI](https://github.com/vercel-labs/skills) asks which skills and agents to install for:
+
+```sh
+npx skills add OWNER/skills -g
+```
+
+It sends telemetry unless `DISABLE_TELEMETRY=1` is set. Alternatively, GitHub CLI 2.90.0 or later
+has [`gh skill`](https://cli.github.com/manual/gh_skill_install), in preview, which copies the
+skills for one agent at a time:
+
+```sh
+gh skill install OWNER/skills --all --agent claude-code --scope user
+```
+
+Update with `npx skills update -g` or `gh skill update --all`. Do not use either installer where
+`install.sh` has linked the skills: it could write through a link into the clone.
+
+### From a clone
+
+This keeps the installed skills in step with the clone. Clone the repository and run `sh install.sh`
+(`-n` previews). It links every skill into `~/.agents/skills/`, which Copilot CLI reads, and into
+Claude Code's and Antigravity CLI's skills folders when `claude` or `agy` is on `PATH`. It runs on
+macOS, Linux and Windows (MSYS2 or Git Bash, with Developer Mode on for symbolic links). Re-run it
+after pulling, or after moving the clone. Re-run it after a skill is renamed to replace the old
+link.
 
 Anything already in the way is moved to a `skills.bak` folder beside its skills folder. To roll a
 skill back, delete its link and move the folder back. Some skills' scripts need Python 3.9 or later;

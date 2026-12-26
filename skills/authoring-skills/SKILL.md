@@ -7,7 +7,6 @@ description: >-
   document, checking its frontmatter, adding a script or reference, moving detail out of SKILL.md,
   or reviewing one before publishing. Not for AGENTS.md or other instruction files, or for testing
   whether a skill triggers or improves output (invoke evaluate-agent-instructions).
-allowed-tools: shell Bash PowerShell
 ---
 
 # Authoring Skills

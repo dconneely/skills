@@ -35,10 +35,18 @@ or `Security` - never internal refactors.
   out where the CLI allows it and a time limit that stops the process tree, and saves the log, final
   answer, tool calls, diff, commits and metadata. It can run in a fresh opaque Git workspace.
 
+- The README says how to install the skills without a clone, with `npx skills` or `gh skill`, and
+  that Herdr is optional.
+
 ### Changed
 
 - `update-gradle-dependencies` accepts an explicit cooling-off waiver for an identified update, even
   when the user does not repeat its version; major and minor approvals remain separate.
+
+- `authoring-skills` and `writing-commit-messages` no longer pre-approve shell commands through
+  `allowed-tools`, which covered every command for the first and every Git command, including
+  `git push`, for the second. The agent's own permission settings now decide, so it may prompt more
+  often.
 
 - `running-agent-clis`' Antigravity CLI facts are re-run on agy 1.5.32: under
   `--dangerously-skip-permissions`, `read_file` deny rules now refuse file reads, and an allow list
