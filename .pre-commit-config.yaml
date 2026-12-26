@@ -1,6 +1,6 @@
 # Run by prek, which reads only this name, not `.yml`. Every tool, typos
-# included, comes from a pinned hook repository except the local hooks' gitleaks, actionlint and
-# pinact, which need to be on PATH (docs/testing.md).
+# included, comes from a pinned hook repository except gitleaks, actionlint,
+# lychee and pinact, which need to be on PATH (docs/testing.md).
 #
 # `prek install` sets up the pre-commit and commit-msg hooks.
 # default_stages keeps the rest out of commit-msg.
@@ -40,8 +40,15 @@ repos:
   # in the decision-makers skip. check-pii-files and check-pii-history run only by hand:
   # `prek run --stage manual check-pii-files --all-files`, and the same for
   # check-pii-history with no files, after adding a pattern.
+  #
+  # gitleaks scans the staged changes and actionlint checks the workflows, each
+  # with the program on PATH. Two hooks run by hand: gitleaks-history scans
+  # every commit, and check-links checks links with lychee, since external
+  # hosts fail for reasons unrelated to a commit:
+  # `prek run --stage manual gitleaks-history`
+  # `prek run --stage manual check-links --all-files`
   - repo: https://github.com/dconneely/hooks
-    rev: e2b1dd1b9b6b72a44f9aecd3b9dc2afeca0e886f # frozen: v0.4.1
+    rev: 7c97245ef1fae31fc626ab0c69d1c0caaeb9a5c9 # frozen: v0.6.0
     hooks:
       - id: lint-commit-msg
       # Before lint-markdown, which can't fix long lines
@@ -64,6 +71,10 @@ repos:
         id: check-pii-files
       - <<: *check-pii
         id: check-pii-history
+      - id: check-links
+      - id: gitleaks
+      - id: gitleaks-history
+      - id: actionlint
 
   # doc-kit's checks, pinned to the release ADR-0001 names (ADOPTING.md)
   - repo: https://github.com/dconneely/doc-kit
@@ -156,18 +167,3 @@ repos:
         language: system
         entry: pinact run --fix=false --no-api
         files: ^\.github/workflows/[^/]+\.ya?ml$
-
-      - id: actionlint
-        name: actionlint (GitHub Actions workflows)
-        description: checks the workflows, including ShellCheck on each
-          `run:` step where ShellCheck is on PATH.
-        language: system
-        entry: actionlint
-        files: ^\.github/workflows/[^/]+\.ya?ml$
-
-      - id: gitleaks
-        name: Gitleaks (secret scanning)
-        description: the staged changes.
-        language: system
-        entry: gitleaks git --pre-commit --staged --redact -v
-        pass_filenames: false
