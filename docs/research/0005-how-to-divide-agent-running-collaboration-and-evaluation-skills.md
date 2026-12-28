@@ -2,8 +2,8 @@
 
 **Confidence:** medium - the published skills and guidance were read in full where cited, and the
 local findings were checked against this repository's and doc-kit's evaluation notes, but the
-command-line facts drawn from third-party skills were not rerun here, and two sources
-(`claude plugin eval`, SkillsBench) were seen only through summaries.
+command-line facts drawn from third-party skills were not rerun here, and one source (SkillsBench)
+was seen only through summaries.
 
 Surveyed on 2026-12-05. Scope: published skills that start or talk to another agent CLI, published
 guidance on evaluating agents and skills, and the evaluation method already recorded in this
@@ -160,6 +160,12 @@ Evaluating agents and skills:
   Runs each case as two subagents; tests triggering with `claude -p` and `stream-json`, 20 queries
   (8 to 10 each way), 3 runs per query, a 40% holdout, and selection by holdout score. Its execution
   is specific to Claude Code; its file formats and grader prompts are portable.
+- Anthropic, [_Test plugins with evals_][plugin-evals], read on 2026-12-28. `claude plugin eval`
+  runs each case with and without a plugin, three times per arm by default, in a temporary home
+  directory that leaves out personal and project configuration, and grades by mechanical checks or a
+  judge model. It can report whether a skill was invoked. It takes a plugin, not a bare skill
+  directory, and reports score differences without a significance test. It needs Claude Code 2.1.269
+  or later.
 - Langfuse, [_How to evaluate an agent skill_][langfuse], 2026-12-01. Test routing before quality,
   "Everything else is noise if the skill never gets loaded"; per-constraint checks; cost on passing
   runs only; rerun the baseline when models change; strong models "often recover from broken
@@ -200,19 +206,16 @@ count.
 - `skill-creator`'s aggregation script reads `eval-*/<config>/run-N/grading.json`, while its own
   instructions lay results out without a `run-N` level and with descriptive directory names; used as
   documented, the script may find no runs.
-- Secondary sources disagree on how many times `claude plugin eval` runs each case (twice, or three
-  times per arm); only its official page would settle it.
-- None of the published skill-evaluation guides addresses leakage between runs, graders and answer
-  keys, which caused the largest invalidations in the local runs.
+- Secondary sources disagree on how many times `claude plugin eval` runs each case. Its official
+  page says three times per arm.
+- Of the published skill-evaluation guides, only the `claude plugin eval` page addresses leakage: it
+  hides the case definitions from the agent. Leakage between runs, graders and answer keys caused
+  the largest invalidations in the local runs.
 
 ## Open questions
 
-- Whether passing a long prompt to `agy` as an argument fails on Windows' command-line limit, and
-  whether stdin works for it at all, given the hang; to be tested on the installed version.
 - The `codex exec` flags above were not run here; they need checking against the installed version
   before they go into a reference file.
-- What `claude plugin eval` covers, from its official documentation, before the evaluation skill
-  names it.
 - Whether the runner script earns its maintenance, which a first version used by both the
   collaboration and evaluation skills would show.
 
@@ -227,6 +230,7 @@ count.
 [agentskills-evals]: https://agentskills.io/skill-creation/evaluating-skills
 [skill-creator]:
   https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator
+[plugin-evals]: https://code.claude.com/docs/en/plugin-evals
 [langfuse]: https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill
 [schmid]: https://www.philschmid.de/testing-skills
 [openhands]: https://openhands.dev/blog/evaluating-agent-skills
