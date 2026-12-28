@@ -8,6 +8,15 @@ Review the change before requesting online feedback. This is an original local p
 GitHub's service prompt. Two or three passes use different checks; they do not establish a
 probability of catching the online reviewer's findings.
 
+## Contents
+
+- Invocation
+- Establish the snapshot
+- Run the requested pass: contracts and defaults; edge cases and regressions; validation and release
+  readiness
+- Validate and reconcile
+- Report and stop
+
 ## Invocation
 
 Supply a pull request (PR) URL or an explicit local base ref. Select this mode with `mode=single` or

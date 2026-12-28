@@ -9,6 +9,17 @@ documentation is at <https://antigravity.google/docs/permissions.md> and
 <https://antigravity.google/docs/sandbox.md>; read it first, and use these facts where it is silent
 or wrong.
 
+## Contents
+
+- Starting it
+- User-level configuration
+- Non-interactive permissions
+- Output
+- Settings file
+- Command rules
+- Sandbox file access
+- Agent tools
+
 ## Starting it
 
 - A non-interactive run with a full log, `PROMPT` being the prompt as one argument:

@@ -10,6 +10,14 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
 [permissions](https://code.claude.com/docs/en/permissions) and
 [settings](https://code.claude.com/docs/en/settings).
 
+## Contents
+
+- Starting it
+- User-level configuration
+- Permissions
+- Output
+- Native subagents
+
 ## Starting it
 
 - A non-interactive run that leaves out user-level configuration and keeps a full log:

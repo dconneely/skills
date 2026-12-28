@@ -4,54 +4,23 @@ description: >-
   Run another agent CLI as a command, and configure its permission rules, sandbox and settings, from
   behaviour its documentation omits. Use when starting an agent such as Claude Code, Antigravity
   CLI, Codex or OpenCode without a terminal, when one keeps prompting or fails with access denied in
-  its sandbox, when asked to allow, deny or require approval for its commands, when a native
-  subagent's completion, follow-ups or permissions need investigating, or to record a harness
-  behaviour for later. Not for routine native delegation, or for the protocol between two agents
-  (use collaborating-with-other-agents).
+  its sandbox, when asked to allow, deny or require approval for its commands, or to record a harness
+  behaviour for later. Not for a harness's own subagents, or for the protocol between two agents (use
+  collaborating-with-other-agents).
 ---
 
 # Running Agent CLIs
 
-Run another agent through a CLI process or a native delegation interface, with only the access its
-task needs, and know afterwards what it did. Configure its harness so that it runs the commands it
-needs with the fewest approval prompts, without letting it run anything the owner would want to
-confirm. Every fact relied on is checked against the harness version and platform it was seen on,
-and every new fact is recorded with them.
+Run another agent through a CLI process, with only the access its task needs, and know afterwards
+what it did. Configure its harness so that it runs the commands it needs with the fewest approval
+prompts, without letting it run anything the owner would want to confirm. Every fact relied on is
+checked against the harness version and platform it was seen on, and every new fact is recorded with
+them.
 
-## When to Use This Skill
-
-- Starting an agent CLI non-interactively: to delegate a task, to get a review, or for an evaluation
-  run.
-- An agent CLI's commands fail inside its sandbox, or it asks for approval too often.
-- The owner asks for commands to be allowed, denied or always confirmed in an agent CLI.
-- A harness behaves in a way its documentation does not describe, and the behaviour should be kept.
-- Native subagent completion, follow-ups or permissions need investigation against the harness's
-  version, tool contract and observed behaviour.
-
-## When Not to Use This Skill
-
-- Routine native delegation already covered by the current harness's tool instructions.
-- What to ask the other agent, and how to treat its answer: use `collaborating-with-other-agents`
-  for external collaboration or `/review-pr-with-agents` for an explicitly invoked pre-review.
-- Driving an agent that is already running in a terminal pane: use the `herdr` skill.
-
-## Native Delegation
-
-Use the current harness's native tools directly, not the subprocess runner below. Read the current
-tool schemas and the matching harness reference before applying a recorded behaviour.
-
-1. Identify the harness, version and platform, and the available native launch and completion tools.
-   Done when their current contracts are known or the unavailable interface is reported.
-2. Apply the calling task's prompt, role, scope and approved session budget. Preserve the user's
-   configured defaults unless they explicitly require overrides. Do not equate a role instruction
-   with enforced tool or filesystem permissions. Done when the request and its actual boundaries are
-   stated.
-3. Launch through the native interface and retain its returned report or task ID. Wait through its
-   completion mechanism; use only IDs it supplies and supported follow-ups. A replacement launch is
-   another session, not a repair message. Done when the result has a completion or failure state.
-4. Preserve the original output and inspect available tool evidence and workspace changes. Record
-   discrepancies, unavailable traces and unexpected execution or reads. Record newly observed facts
-   in the harness reference. Done when completion, scope and verification limits are explicit.
+For a harness's own subagents, use its native tools and their instructions instead, not the runner
+or steps below; the references record where those tools behave unexpectedly. For what to ask an
+external agent and how to treat its answer, use `collaborating-with-other-agents`, and for an agent
+already running in a terminal pane, `herdr`.
 
 ## Running an Agent CLI Process
 
@@ -61,8 +30,7 @@ mechanics: the command built from the references, stdin closed, user-level confi
 where the CLI allows it, a time limit that stops the process tree, and the log, final answer, tool
 calls, diff, commits and metadata saved. `--fresh <root>` runs in a new opaque Git workspace;
 `--help` lists the options. Its settings files and allow lists are still yours to write, and its
-output still yours to check. For another CLI process, follow the steps by hand. These process steps
-do not apply to native tasks.
+output still yours to check. For another CLI, follow the steps by hand.
 
 1. Identify the CLI, its version (`<cli> --version`) and the platform (Windows, macOS or Linux), and
    read the matching file under `references/`. Done when each fact you rely on has been checked

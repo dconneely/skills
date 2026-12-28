@@ -16,7 +16,9 @@ permission rules, or recording a harness behaviour.
 The clause the current description added, for investigating a native subagent's completion,
 follow-ups or permissions, had no effect: neither description loaded the skill for any of the three
 such requests (0 of 12 runs each), and OpenCode loaded it once in 12. Agents answered these
-questions from their own tools and the user's settings instead.
+questions from their own tools and the user's settings instead. That clause has since been removed,
+with the skill's section on native delegation; the shorter description has not been tested.
+"Current" in this note means the description as tested.
 
 Rewording the description for those requests did not help either. A trial that said to load the
 skill before starting an agent in the background, before writing permission rules and when a

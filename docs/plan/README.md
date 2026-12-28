@@ -10,6 +10,72 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
+## Rename securing-by-design to threat-model and make it explicit-only
+
+**Type:** feature - **Importance:** medium - **Effort:** low
+
+The skill found no more weaknesses than the model alone, at 3 to 8 times the cost, and its distinct
+output is a validated threat model, which a user asks for by name (research notes 0012 and 0013).
+Make it load only when invoked, under an imperative name: `threat-model`, or `model-threats` if the
+owner prefers it. Ordinary design-security questions then go to the model unaided; if it is invoked
+with one narrow question, it should answer in the reply rather than write a report. This is a
+breaking change for anyone who installed the skill. Done when no file outside the changelog and the
+research notes uses the old name, its tests pass, and a session loads it when invoked and not for a
+plain design question.
+
+## Make collaborating-with-other-agents explicit-only
+
+**Type:** feature - **Importance:** medium - **Effort:** low
+
+It can start other agents, which cost money, so it should load only when invoked, as
+`collaborate-with-other-agents`. `review-pr-with-agents` tells the agent to use it for external
+reviewers, which an agent cannot be relied on to do with an explicit-only skill (research note
+0013), so first give `review-pr-with-agents` the rules it needs from it, and have
+`running-agent-clis` tell the user to invoke it instead. This is a breaking change for anyone who
+installed the skill. Done when no skill tells the agent to load it, no file outside the changelog
+and the research notes uses the old name, and a session loads it when invoked.
+
+## Merge formatting-markdown into writing-documentation
+
+**Type:** debt - **Importance:** medium - **Effort:** medium
+
+`formatting-markdown` improved nothing measured beyond its fallback format and its rule against
+unapproved downloads (research notes 0007 and 0013). Cut it to those and the order of the hooks, and
+move that into `writing-documentation` as a reference with its two configuration files. Done when a
+trigger test, with the owner's approval of its cost, shows the merged description loading for
+formatting requests about as often as `formatting-markdown` does now, and every other mention of the
+old name is updated. If it loads clearly less often, keep the trimmed skill separate instead.
+
+## Compare review-pr-with-agents with /code-review
+
+**Type:** feature - **Importance:** low - **Effort:** medium
+
+Claude Code's `/code-review` also reviews in a fresh context, and `review-pr-with-agents` has no
+measured catch rate (research notes 0009 and 0013). Following `evaluate-agent-instructions`, compare
+its ensemble and its single-agent mode with `/code-review` on changes with planted faults. If
+single-agent mode finds no more, remove it. First check whether GitHub's Balanced configuration,
+which the ensemble follows, has changed since note 0009.
+
+## Test refining-backlog-items' output
+
+**Type:** debt - **Importance:** medium - **Effort:** medium
+
+Only its triggering has been tested, and much of its long `SKILL.md` explains INVEST and Scrum,
+which a model may already know (research note 0013). Following `evaluate-agent-instructions`,
+compare it with no skill, and with a version cut to the rule against invented requirements, the
+evidence labels, the split between stories and tasks, and the coverage map. Include a source ticket
+whose second obligation is easy to miss. Keep the shorter version if it does no worse.
+
+## Test shorter versions of two writing skills
+
+**Type:** debt - **Importance:** low - **Effort:** medium
+
+Compare each shorter version with the current skill, on the cases that motivated the text as well as
+ordinary ones (research notes 0006, 0008 and 0013). For `writing-documentation`, cut most of "Write
+the Useful Information". For `writing-commit-messages`, keep only the message shape, the search for
+commitlint types, a message per unrelated group and past-tense evidence, and allow a short body
+where there is no reason or measurement to give; count untrue side-effect claims.
+
 ## Find why testing-spring-boot loads for production changes
 
 **Type:** debt - **Importance:** low - **Effort:** low
@@ -22,10 +88,21 @@ what in the description draws those requests, and retest with a held-back set.
 
 **Type:** debt - **Importance:** low - **Effort:** low
 
-The agy facts that need `--dangerously-skip-permissions` were re-run on agy 1.5.32 on 2026-12-16.
-Re-run the few facts still tagged "version not recorded" where a current version can show them. Add
-a Codex reference once `codex` is installed and its `codex exec` flags, so far known only from
-third-party skills, have been run here (research note 0005, Open questions).
+The newest facts are from agy 1.5.32 and Claude Code 2.1.346, while agy 1.6.4 and Claude Code
+2.1.358 were installed on 2026-12-28. Re-run the facts that later work relies on, and the few still
+tagged "version not recorded", where a current version can show them. Add a Codex reference once
+`codex` is installed and its `codex exec` flags, so far known only from third-party skills, have
+been run here (research note 0005, Open questions).
+
+## Stop linking skills twice for Antigravity CLI
+
+**Type:** debt - **Importance:** low - **Effort:** low
+
+Google documents that Antigravity reads `~/.agents/skills/`, so the installer's second link in
+`~/.gemini/antigravity-cli/skills/` looks redundant (research note 0013). With only the shared link,
+check on the installed `agy` that a skill is discovered, loads through `/<skill-name>` and can read
+its references. If so, stop creating the second link, have `install.sh` remove the ones it made, and
+update the specification.
 
 ## Test prepare-for-publication
 

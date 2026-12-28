@@ -42,11 +42,13 @@ Run each suite with `sh`, for example `sh test/install.sh`, or every suite with 
 each needs only POSIX sh, and the checker suites Python 3.9 or later.
 
 `prek install` sets up the hooks, which run on each commit: every hook pinned in the configuration,
-and the suites whose skill or test the commit changes. The local hooks need Gitleaks, actionlint and
-pinact on `PATH`; prek installs the rest. `prek run --all-files` runs them on everything.
+and the suites whose skill or test the commit changes. Gitleaks, actionlint and pinact need to be on
+`PATH`, and lychee for the link check; prek installs the rest. `prek run --all-files` runs them on
+everything.
 
 CI (`.github/workflows/ci.yml`) runs the hooks on every file, Gitleaks over the whole history, and
 every suite and an installer dry run on Ubuntu, macOS and Windows. It skips the personal-details
 check, whose patterns are on each committer's machine, so run
 `prek run --stage manual check-pii-files --all-files` and
-`prek run --stage manual check-pii-history` after adding a pattern. Evaluations follow the how-to.
+`prek run --stage manual check-pii-history` after adding a pattern.
+`prek run --stage manual check-links --all-files` checks links. Evaluations follow the how-to.

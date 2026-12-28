@@ -14,13 +14,6 @@ description: >-
 Create skills that follow the collection rules below, and review skills against the same rules in
 report-first mode. One set of rules serves both, so a skill created here passes its own review.
 
-## When to Use This Skill
-
-- User asks to create a new skill, or to scaffold a publish-ready skill directory.
-- User asks to rewrite an existing skill to meet current standards, or to split large skill detail
-  into `references/`.
-- User asks to lint, review or check a skill directory, or whether a skill is ready to publish.
-
 ## Prerequisites
 
 - Access to the target skills directory.
@@ -43,7 +36,7 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
   no reserved words `anthropic` or `claude`. Anthropic's [skill authoring best practices][naming]
   recommend gerunds without requiring them.
 - `snake_case` for shell and Python scripts.
-- Title-style headings in `SKILL.md` (for example, `## When to Use This Skill`).
+- Title-style headings in `SKILL.md` (for example, `## Creating a Skill`).
 
 ### Files and Layout
 
@@ -59,6 +52,10 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
   `scripts/test_skill.sh`.
 - Explicit-only skills include `agents/openai.yaml` with `policy.allow_implicit_invocation: false`
   for Codex, as well as `disable-model-invocation: true` in `SKILL.md` for hosts that support it.
+- Use no other frontmatter field outside the Agent Skills specification, such as Claude Code's
+  `when_to_use`, `paths`, `context`, `user-invocable` or `hooks`: only some agents read them, and
+  uploads to claude.ai refuse them. `disable-model-invocation` is refused there too, which
+  explicit-only skills accept.
 - If `config.sh` exists, require `templates/config.template.sh` with blank values, a comment for
   each variable, and a note to copy it to `config.sh`. No `config.template.sh` at the skill root.
 
@@ -86,8 +83,8 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 ### Content
 
 - Write the description and body as [writing guidance](references/writing-guidance.md) describes:
-  triggers without a summary of the steps, steps that end on checkable conditions, and only what the
-  agent would not do or know without the skill.
+  triggers without a summary of the steps, steps as prescriptive as the task is fragile, and only
+  what the agent would not do or know without the skill.
 - Fix a spelling finding rather than exempt it, unless the word is quoted text or an identifier.
 - Do not present the `commit` or `push` Git commands as automatic workflow steps.
 
@@ -153,9 +150,9 @@ Run automated review checks for one skill directory.
 - **Usage**: `sh review_skill.sh <skill-directory>`
 - **Example**: `sh review_skill.sh <TARGET_SKILL_DIR>`
 - **Checks**: frontmatter fields and limits, spelling, executable scripts, layout, broken links and
-  unclosed code fences, unreferenced bundled files, symbolic links out of the skill, load-time
-  commands, collectable test files, and heuristic scans for private data. A pass does not replace
-  the manual checklist.
+  unclosed code fences, long references without a contents list, unreferenced bundled files,
+  symbolic links out of the skill, load-time commands, collectable test files, and heuristic scans
+  for private data. A pass does not replace the manual checklist.
 
 ## References
 

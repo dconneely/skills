@@ -30,8 +30,9 @@ GOOD = {
         "has_discussions": False,
         "allow_squash_merge": True,
         "allow_merge_commit": False,
-        "allow_auto_merge": False,
+        "allow_auto_merge": True,
         "delete_branch_on_merge": True,
+        "allow_update_branch": True,
         "security_and_analysis": {
             "secret_scanning": {"status": "enabled"},
             "secret_scanning_push_protection": {"status": "enabled"},
@@ -99,8 +100,9 @@ class PublicTest(unittest.TestCase):
             ("has_discussions", True),
             ("allow_squash_merge", False),
             ("allow_merge_commit", True),
-            ("allow_auto_merge", True),
+            ("allow_auto_merge", False),
             ("delete_branch_on_merge", False),
+            ("allow_update_branch", False),
             ("description", None),
         ):
             with self.subTest(name):
@@ -173,9 +175,21 @@ class OtherOutcomesTest(unittest.TestCase):
         upgrade = Response(403, {"message": "Upgrade to GitHub Pro or make this repository public"})
         results = compare(REPO, "private", fake(
             {"/rulesets?per_page=100": upgrade},
-            {"visibility": "private", "security_and_analysis": None}))
+            {"visibility": "private", "security_and_analysis": None, "allow_auto_merge": False}))
         self.assertEqual([], failing(results))
-        self.assertEqual(["rulesets"], [r.area for r in results if r.status == script.NOT_OFFERED])
+        self.assertEqual(["merging", "rulesets"],
+                         [r.area for r in results if r.status == script.NOT_OFFERED])
+
+    def test_private_merging(self):
+        for name, value, expected in (
+            ("allow_auto_merge", True, []),
+            ("allow_auto_merge", None, ["allow_auto_merge"]),
+            ("allow_update_branch", False, ["allow_update_branch"]),
+        ):
+            with self.subTest(name, value=value):
+                found = failing(compare(REPO, "private", fake(
+                    repo={"visibility": "private", name: value})))
+                self.assertEqual(expected, [detail.split()[0] for detail in found])
 
     def test_archive(self):
         changes = {"/actions/permissions": {"enabled": False}}

@@ -103,6 +103,28 @@ check "skill review: symbolic link out of the skill fails"     review_fails_with
 rm -r "$fixture/references"
 cp "$tmp/SKILL.md.good" "$fixture/SKILL.md"
 
+# A long authored reference needs a contents list; a short or vendored one does not
+mkdir -p "$fixture/references"
+long_reference() {
+    printf '%s\n' --- "$1" --- '# Long' "$2"
+    awk 'BEGIN { for (i = 0; i < 100; i++) print "line" }'
+}
+contents_warning() {
+    review_passes && grep -q 'long.md is 105 lines with no contents list' "$tmp/review.log"
+}
+no_contents_warning() {
+    review_passes && ! grep -q 'no contents list' "$tmp/review.log"
+}
+long_reference 'ownership: authored' '' > "$fixture/references/long.md"
+check "skill review: long reference without a contents list is a warning" contents_warning
+long_reference 'ownership: authored' '## Contents' > "$fixture/references/long.md"
+check "skill review: long reference with a contents list passes" no_contents_warning
+long_reference 'sourceURL: https://example.invalid/x.md' '' > "$fixture/references/long.md"
+check "skill review: long vendored reference needs no contents list" no_contents_warning
+printf '%s\n' --- 'ownership: authored' --- '# Short' > "$fixture/references/long.md"
+check "skill review: short reference needs no contents list" no_contents_warning
+rm -r "$fixture/references"
+
 # A pinned commit hash is not an identifier; a bare long number may be
 echo 'Source: https://example.invalid/blob/0123456789abcdef0123456789abcdef01234567/x.md' \
     >> "$fixture/SKILL.md"

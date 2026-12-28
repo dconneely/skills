@@ -8,6 +8,16 @@ Manual checks for a skill review, after `review_skill.sh` and the collection rul
 The script's scans find candidates for some of these; none of them is settled by the script alone.
 Apply every section, then report as in [Reporting findings](#reporting-findings).
 
+## Contents
+
+- PII and private data
+- Secrets and credentials
+- Safety
+- Contract
+- Reputational and content quality
+- Reporting findings
+- Sources
+
 ## PII and private data
 
 - Real names, email addresses, or Atlassian `accountId` values.
@@ -56,7 +66,11 @@ Review the skill as instructions an agent will execute, not as prose. See
 
 - The description states the cases that load the skill and does not summarise its steps.
 - No other skill in the collection claims the same trigger.
-- Every step ends on a condition the agent can check.
+- The name says what the skill is for without its description, and the body does not repeat the
+  description's cases.
+- Every step whose completion could be misjudged ends on a condition the agent can check.
+- Steps are as prescriptive as the task is fragile.
+- A reference of more than 100 lines starts with a contents list.
 - Every link to a reference says when to read it, and what every run needs is in `SKILL.md`.
 - Each rule appears in one place in the skill.
 - No instruction restates what the agent does by default or can look up cheaply.

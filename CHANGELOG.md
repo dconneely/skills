@@ -13,8 +13,10 @@ or `Security` - never internal refactors.
   there privately or archive. It reviews files, history and metadata for private or regrettable
   content, adds standard hooks, Dependabot configuration and `.gitattributes`, and secures the
   GitHub settings after approval. Its script compares a repository's settings with the baseline
-  without changing them. It can also only review, or only audit. It loads only when invoked
-  explicitly, in agents that support that restriction.
+  without changing them; the baseline includes always suggesting branch updates, and auto-merge on
+  public repositories. It suggests the shared `dconneely/hooks` hooks in place of other Gitleaks,
+  actionlint and link-checking hooks. It can also only review, or only audit. It loads only when
+  invoked explicitly, in agents that support that restriction.
 
 - `review-pr-with-agents`, a portable skill for reviewing a pull request before hosted Copilot
   review: single-agent passes, or three fresh reviewers given the same request, then a separate
@@ -46,6 +48,21 @@ or `Security` - never internal refactors.
   that Herdr is optional.
 
 ### Changed
+
+- `authoring-skills` gives new advice: a name that works without its description, steps as
+  prescriptive as the task is fragile, checkable conditions only where completion could be
+  misjudged, when to use a hook or rule instead of a skill, and which text to retest as models
+  improve. Its template no longer repeats the description's cases in the body, and `review_skill.sh`
+  warns about an authored reference of more than 100 lines without a contents list.
+
+- `running-agent-clis` no longer covers investigating a harness's own subagents, for which it almost
+  never loaded. Its references keep the recorded behaviour of native subagents.
+
+- `evaluate-agent-instructions` says to record whether the model was shown a skill's name and
+  description in a trigger test, since some agents list only names.
+
+- Nine long references that had none start with a contents list, for agents that read only the
+  beginning of a file.
 
 - `update-gradle-dependencies` accepts an explicit cooling-off waiver for an identified update, even
   when the user does not repeat its version; major and minor approvals remain separate.

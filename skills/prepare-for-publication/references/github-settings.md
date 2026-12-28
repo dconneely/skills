@@ -7,6 +7,12 @@ ownership: authored
 The baseline, how to compare a repository with it, and how to apply it. The comparison only reads;
 every command under [Apply](#apply) changes the repository and needs the user's approval.
 
+## Contents
+
+- Compare
+- Baseline
+- Apply: features and merging, Actions, Dependabot, and what waits until it is public
+
 ## Compare
 
 Run the script with Python 3.9 or later, signed in to `gh` as an administrator of the repository.
@@ -30,17 +36,17 @@ regression tests are in `scripts/check_github_settings_tests.py`.
 
 ## Baseline
 
-| Area               | Public and private                                                                 | Only offered when public                                          |
-| ------------------ | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Features           | description set; wiki, projects and discussions off                                |                                                                   |
-| Merging            | squash allowed, merge commits and auto-merge off; merged branches deleted          |                                                                   |
-| Actions            | off where there are no workflows; otherwise selected actions only, pinned to a SHA | approval for every outside contributor's run                      |
-| Workflow token     | read-only; cannot approve pull requests                                            |                                                                   |
-| Dependabot         | alerts and security updates on                                                     |                                                                   |
-| Security           |                                                                                    | secret scanning, push protection, private vulnerability reporting |
-| Default branch     |                                                                                    | ruleset against deletion and force-pushes                         |
-| Code scanning      |                                                                                    | CodeQL default setup, where Actions is on                         |
-| Immutable releases | off, because turning it off later does not release the tags it has already fixed   |                                                                   |
+| Area               | Public and private                                                                          | Only offered when public                                          |
+| ------------------ | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Features           | description set; wiki, projects and discussions off                                         |                                                                   |
+| Merging            | squash allowed, merge commits off; merged branches deleted; branch updates always suggested | auto-merge allowed                                                |
+| Actions            | off where there are no workflows; otherwise selected actions only, pinned to a SHA          | approval for every outside contributor's run                      |
+| Workflow token     | read-only; cannot approve pull requests                                                     |                                                                   |
+| Dependabot         | alerts and security updates on                                                              |                                                                   |
+| Security           |                                                                                             | secret scanning, push protection, private vulnerability reporting |
+| Default branch     |                                                                                             | ruleset against deletion and force-pushes                         |
+| Code scanning      |                                                                                             | CodeQL default setup, where Actions is on                         |
+| Immutable releases | off, because turning it off later does not release the tags it has already fixed            |                                                                   |
 
 An archive is minimal instead: Actions, issues, wiki, projects and discussions off, then archived
 last. Dependabot and private vulnerability reporting are not offered for an archived repository.
@@ -65,7 +71,7 @@ and `false` as booleans and `-f` sends text.
 # Features and merging
 gh api -X PATCH repos/OWNER/REPO -f description='...' -F has_wiki=false -F has_projects=false \
   -F has_discussions=false -F allow_squash_merge=true -F allow_merge_commit=false \
-  -F allow_auto_merge=false -F delete_branch_on_merge=true
+  -F delete_branch_on_merge=true -F allow_update_branch=true
 
 # Actions: off, or restricted
 gh api -X PUT repos/OWNER/REPO/actions/permissions -F enabled=false
@@ -81,6 +87,7 @@ gh api -X PUT repos/OWNER/REPO/vulnerability-alerts
 gh api -X PUT repos/OWNER/REPO/automated-security-fixes
 
 # Once public
+gh api -X PATCH repos/OWNER/REPO -F allow_auto_merge=true
 gh api -X PATCH repos/OWNER/REPO --input assets/secret-scanning.json
 gh api -X PUT repos/OWNER/REPO/private-vulnerability-reporting
 gh api -X PUT repos/OWNER/REPO/actions/permissions/fork-pr-contributor-approval \

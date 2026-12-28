@@ -23,18 +23,10 @@ metadata:
 
 {One paragraph: what the agent achieves with this skill, and the standard the result must meet.}
 
-## When to Use This Skill
-
-- {A distinct case that should load the skill.}
-
-## When Not to Use This Skill
-
-- {The nearest case another skill or the agent's default handles.}
-
 ## Steps
 
-1. {Action}. Done when {a condition the agent can check}.
-2. {Action}. Done when {a condition the agent can check}.
+1. {Action}. Done when {a condition the agent can check, if completion could be misjudged}.
+2. {Action}.
 
 ## Gotchas
 
