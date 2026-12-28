@@ -388,6 +388,31 @@ check_links() {
     fi
 }
 
+# An agent may read only the start of a long reference before deciding whether
+# to go on, so an authored one of more than 100 lines lists its contents.
+check_reference_contents() {
+    echo "--- Reference contents lists ---"
+    missing_contents=0
+    while IFS= read -r file; do
+        case "$file" in
+            "$skill_dir"/references/*) : ;;
+            *) continue ;;
+        esac
+        # Prints the line count of a long file without a contents heading
+        lines=$(awk '
+            tolower($0) ~ /^## (table of )?contents[ \t\r]*$/ { found = 1 }
+            END { if (NR > 100 && !found) print NR }
+        ' "$file")
+        if [ -n "$lines" ]; then
+            echo "  WARNING: $file is $lines lines with no contents list (add ## Contents)."
+            missing_contents=1
+        fi
+    done < "$work_dir/markdown-lines"
+    if [ "$missing_contents" -eq 0 ]; then
+        echo "  Passed (every authored reference over 100 lines lists its contents)."
+    fi
+}
+
 # A bundled file that no other file names is never loaded or run. Matching on
 # the file name alone can miss an orphan, but does not report a used file.
 check_unreferenced_files() {
@@ -504,6 +529,7 @@ fi
 check_config_template
 check_layout
 check_links
+check_reference_contents
 check_unreferenced_files
 check_agent_risks
 

@@ -12,6 +12,14 @@ Examples of the filler and jargon that `scripts/prose_check.py` flags, with a fi
 script's pattern families follow this file; keep the two in step. The examples in the first two
 groups are humanizer's, kept in its US spelling.
 
+## Contents
+
+- Filler: contrasts, closers, openers, rejected options, writing about the document
+- Formatting and hedging: bold labels, stacked qualifiers, missing actor
+- Jargon: inflated words, unfamiliar terms, abbreviations, vague quantities, compressed sentences,
+  varied terms
+- Sources of the local examples
+
 ## Filler
 
 ### Contrast with a claim nobody made

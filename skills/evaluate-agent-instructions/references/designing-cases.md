@@ -6,6 +6,15 @@ ownership: authored
 
 Use this reference when designing the cases for an evaluation of agent instructions.
 
+## Contents
+
+- Start from the promised behaviour
+- Controls and stubs
+- Testing whether a passage can be cut
+- Example cases
+- Trigger test sets
+- Sources
+
 ## Start from the promised behaviour
 
 Identify what the instructions promise, for whom, and where they stop, before choosing files or
@@ -85,6 +94,12 @@ To measure whether a description loads a skill, use a larger set than the starti
   the skill but need something else. An unrelated prompt tests nothing.
 - Realistic prompts, as a user would type them: specific file names, some context, and the odd
   abbreviation or typo.
+
+Record the client and its version, its skill discovery settings, the other skills installed, and
+whether the model was shown the skill's name and description. Some hosts list only names, or drop
+descriptions when the list is too long, and a description that was never shown has not been tested.
+Where you cannot tell, record that. Compare names with descriptions left out, and descriptions with
+the name fixed.
 
 Show the set to the owner before running it. Run each prompt more than once and record how many runs
 loaded the skill, read from the log's tool calls rather than from the answer. When tuning a

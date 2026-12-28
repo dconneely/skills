@@ -11,6 +11,14 @@ modified: "Moved from this skill's SKILL.md, itself modified from the source abo
 Read this before declaring any workflow change done, and work through it to the checklist at the
 end.
 
+## Contents
+
+- The checks, in order
+- The bounded loop
+- Verification checklist
+
+## The Checks, in Order
+
 Never declare a workflow change done from the edit alone. A workflow that parses is not a workflow
 that is safe, and a workflow that is safe is not a workflow that runs.
 

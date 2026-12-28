@@ -7,6 +7,12 @@ ownership: authored
 The baseline, how to compare a repository with it, and how to apply it. The comparison only reads;
 every command under [Apply](#apply) changes the repository and needs the user's approval.
 
+## Contents
+
+- Compare
+- Baseline
+- Apply: features and merging, Actions, Dependabot, and what waits until it is public
+
 ## Compare
 
 Run the script with Python 3.9 or later, signed in to `gh` as an administrator of the repository.

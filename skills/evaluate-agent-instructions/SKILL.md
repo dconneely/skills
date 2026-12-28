@@ -18,14 +18,6 @@ evidence of reliability.
 Start this procedure only when the user explicitly invokes this skill. Invoking it does not approve
 a session budget: agree the evaluation scope and cost before any paid run.
 
-## When to Use This Skill
-
-- Testing whether a skill's description loads it for the requests it should, and not for others.
-- Testing whether a skill, an instruction file or a template improves agents' results over a
-  baseline, or whether a change to it helps, harms or makes no difference.
-- Deciding whether a passage can be cut, by running without it.
-- Planning how many runs a comparison needs, or reading the results of one.
-
 ## When Not to Use This Skill
 
 - Checking a skill's structure, frontmatter or layout: use `authoring-skills`.

@@ -8,6 +8,15 @@ provenance: Original examples and checks; source ideas are cited in sources.md.
 These examples illustrate reasoning, not a mandatory backlog hierarchy or estimate. Names and
 references are fictional. The delivery team and product decision-maker must validate the split.
 
+## Contents
+
+- Choosing a split
+- System-to-system API: boundaries, acceptance examples, rules and questions, coverage check
+- Stories versus tasks
+- Complete decomposition example: from evidence to stories, tasks and a coverage map
+- Review checks
+- Common proposal failures
+
 ## Choosing a split
 
 Use these prompts only when useful. They are alternatives to compare, not steps to apply in order. A

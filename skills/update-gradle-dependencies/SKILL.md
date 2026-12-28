@@ -15,13 +15,7 @@ including the seven-day cooling-off period and its explicit user waiver. Confirm
 bumps separately with the user, and run the project's unit, integration and E2E tests or report
 their omission.
 
-## When to Use This Skill
-
 Start this procedure only when the user explicitly invokes this skill.
-
-- The user asks to update, bump or refresh Gradle dependencies, plugins or the wrapper.
-- The user asks to resolve Dependabot or code-scanning alerts by changing versions.
-- The user asks whether anything is due for update, including a review of recent update commits.
 
 ## When Not to Use This Skill
 
