@@ -13,7 +13,8 @@ or `Security` - never internal refactors.
   there privately or archive. It reviews files, history and metadata for private or regrettable
   content, adds standard hooks, Dependabot configuration and `.gitattributes`, and secures the
   GitHub settings after approval. Its script compares a repository's settings with the baseline
-  without changing them. It suggests the shared `dconneely/hooks` hooks in place of other Gitleaks,
+  without changing them; the baseline includes always suggesting branch updates, and auto-merge on
+  public repositories. It suggests the shared `dconneely/hooks` hooks in place of other Gitleaks,
   actionlint and link-checking hooks. It can also only review, or only audit. It loads only when
   invoked explicitly, in agents that support that restriction.
 

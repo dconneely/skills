@@ -128,14 +128,23 @@ class Checker:
             for name, wanted in (
                 ("allow_squash_merge", True),
                 ("allow_merge_commit", False),
-                ("allow_auto_merge", False),
                 ("delete_branch_on_merge", True),
+                ("allow_update_branch", True),
             ):
                 self.expect("merging", name, repo.get(name), wanted)
+            self.auto_merge(repo.get("allow_auto_merge"))
         if self.public:
             licence = repo.get("license") or {}
             self.add(CHOICE, "features",
                      "licence is " + (licence.get("spdx_id") or "not detected"))
+
+    def auto_merge(self, allowed):
+        if allowed is False and not self.public:
+            # GitHub returns false both when it is off and when the plan lacks it
+            self.add(NOT_OFFERED, "merging",
+                     "allow_auto_merge is false; a private repository needs a paid plan for it")
+        else:
+            self.expect("merging", "allow_auto_merge", allowed, True)
 
     def has_workflows(self):
         response = self.get(self.base + "/contents/.github/workflows")
