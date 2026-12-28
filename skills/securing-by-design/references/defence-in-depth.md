@@ -211,7 +211,8 @@ by source address" rather than "add rate limiting".
 [openai-tm]:
   https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model
 [ncsc]: https://www.ncsc.gov.uk/collection/cyber-security-design-principles
-[saltzer]: https://www.cs.virginia.edu/~evans/cs551/saltzer/
+[saltzer]:
+  https://web.archive.org/web/20261130080459/https://www.cs.virginia.edu/~evans/cs551/saltzer/
 [attack-trees]: https://www.schneier.com/academic/archives/1999/12/attack_trees.html
 [owasp-tm-process]: https://owasp.org/www-community/Threat_Modeling_Process
 [sharp-edges]:

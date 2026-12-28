@@ -228,6 +228,7 @@ normative source wins.
 [owasp-tm]: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
 [owasp-tm-process]: https://owasp.org/www-community/Threat_Modeling_Process
 [stride]: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats
-[saltzer]: https://www.cs.virginia.edu/~evans/cs551/saltzer/
+[saltzer]:
+  https://web.archive.org/web/20261130080459/https://www.cs.virginia.edu/~evans/cs551/saltzer/
 [cisa]: https://www.cisa.gov/securebydesign
 [cheatsheets]: https://cheatsheetseries.owasp.org/index.html
