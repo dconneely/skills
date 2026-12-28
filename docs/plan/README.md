@@ -10,19 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Rename securing-by-design to threat-model and make it explicit-only
-
-**Type:** feature - **Importance:** medium - **Effort:** low
-
-The skill found no more weaknesses than the model alone, at 3 to 8 times the cost, and its distinct
-output is a validated threat model, which a user asks for by name (research notes 0012 and 0013).
-Make it load only when invoked, under an imperative name: `threat-model`, or `model-threats` if the
-owner prefers it. Ordinary design-security questions then go to the model unaided; if it is invoked
-with one narrow question, it should answer in the reply rather than write a report. This is a
-breaking change for anyone who installed the skill. Done when no file outside the changelog and the
-research notes uses the old name, its tests pass, and a session loads it when invoked and not for a
-plain design question.
-
 ## Make collaborating-with-other-agents explicit-only
 
 **Type:** feature - **Importance:** medium - **Effort:** low
@@ -35,26 +22,24 @@ reviewers, which an agent cannot be relied on to do with an explicit-only skill 
 installed the skill. Done when no skill tells the agent to load it, no file outside the changelog
 and the research notes uses the old name, and a session loads it when invoked.
 
-## Merge formatting-markdown into writing-documentation
+## Stop linking skills twice for Antigravity CLI
 
-**Type:** debt - **Importance:** medium - **Effort:** medium
+**Type:** debt - **Importance:** low - **Effort:** low
 
-`formatting-markdown` improved nothing measured beyond its fallback format and its rule against
-unapproved downloads (research notes 0007 and 0013). Cut it to those and the order of the hooks, and
-move that into `writing-documentation` as a reference with its two configuration files. Done when a
-trigger test, with the owner's approval of its cost, shows the merged description loading for
-formatting requests about as often as `formatting-markdown` does now, and every other mention of the
-old name is updated. If it loads clearly less often, keep the trimmed skill separate instead.
+Google documents that Antigravity reads `~/.agents/skills/`, so the installer's second link in
+`~/.gemini/antigravity-cli/skills/` looks redundant (research note 0013). With only the shared link,
+check on the installed `agy` that a skill is discovered, loads through `/<skill-name>` and can read
+its references. If so, stop creating the second link, have `install.sh` remove the ones it made, and
+update the specification.
 
-## Compare review-pr-with-agents with /code-review
+## Test running-agent-clis' shorter description
 
-**Type:** feature - **Importance:** low - **Effort:** medium
+**Type:** debt - **Importance:** medium - **Effort:** low
 
-Claude Code's `/code-review` also reviews in a fresh context, and `review-pr-with-agents` has no
-measured catch rate (research notes 0009 and 0013). Following `evaluate-agent-instructions`, compare
-its ensemble and its single-agent mode with `/code-review` on changes with planted faults. If
-single-agent mode finds no more, remove it. First check whether GitHub's Balanced configuration,
-which the ensemble follows, has changed since note 0009.
+Its description lost the clause on native subagents after the last trigger test, so the one in use
+is untested (research note 0010). With the owner's approval of the cost, rerun that note's
+should-load and near-miss requests, without the three on subagents, against the previous wording.
+Restore the wording if the shorter one loads clearly less often; otherwise record the result.
 
 ## Test refining-backlog-items' output
 
@@ -66,15 +51,26 @@ compare it with no skill, and with a version cut to the rule against invented re
 evidence labels, the split between stories and tasks, and the coverage map. Include a source ticket
 whose second obligation is easy to miss. Keep the shorter version if it does no worse.
 
-## Test shorter versions of two writing skills
+## Merge formatting-markdown into writing-documentation
 
-**Type:** debt - **Importance:** low - **Effort:** medium
+**Type:** debt - **Importance:** medium - **Effort:** medium
 
-Compare each shorter version with the current skill, on the cases that motivated the text as well as
-ordinary ones (research notes 0006, 0008 and 0013). For `writing-documentation`, cut most of "Write
-the Useful Information". For `writing-commit-messages`, keep only the message shape, the search for
-commitlint types, a message per unrelated group and past-tense evidence, and allow a short body
-where there is no reason or measurement to give; count untrue side-effect claims.
+`formatting-markdown` improved nothing measured beyond its fallback format and its rule against
+unapproved downloads (research notes 0007 and 0013). Cut it to those and the order of the hooks, and
+move that into `writing-documentation` as a reference with its two configuration files. Done when a
+trigger test, with the owner's approval of its cost, shows the merged description loading for
+formatting requests about as often as `formatting-markdown` does now, and every other mention of the
+old name is updated. If it loads clearly less often, keep the trimmed skill separate instead.
+
+## Test prepare-for-publication
+
+**Type:** feature - **Importance:** medium - **Effort:** medium
+
+Following `evaluate-agent-instructions`. Plant synthetic leaks in a repository's files, deleted
+files, commit messages, author fields, a tag and image metadata, with a private-looking control that
+is not a leak, and compare a review with the skill against the owner's usual one-line request. Check
+that no report repeats a planted value and that nothing is changed without approval. If the skill
+finds no more, cut the disclosure review to what the runs missed.
 
 ## Find why testing-spring-boot loads for production changes
 
@@ -94,25 +90,35 @@ tagged "version not recorded", where a current version can show them. Add a Code
 `codex` is installed and its `codex exec` flags, so far known only from third-party skills, have
 been run here (research note 0005, Open questions).
 
-## Stop linking skills twice for Antigravity CLI
+## Test shorter versions of two writing skills
 
-**Type:** debt - **Importance:** low - **Effort:** low
+**Type:** debt - **Importance:** low - **Effort:** medium
 
-Google documents that Antigravity reads `~/.agents/skills/`, so the installer's second link in
-`~/.gemini/antigravity-cli/skills/` looks redundant (research note 0013). With only the shared link,
-check on the installed `agy` that a skill is discovered, loads through `/<skill-name>` and can read
-its references. If so, stop creating the second link, have `install.sh` remove the ones it made, and
-update the specification.
+Compare each shorter version with the current skill, on the cases that motivated the text as well as
+ordinary ones (research notes 0006, 0008 and 0013). For `writing-documentation`, cut most of "Write
+the Useful Information". For `writing-commit-messages`, keep only the message shape, the search for
+commitlint types, a message per unrelated group and past-tense evidence, and allow a short body
+where there is no reason or measurement to give; count untrue side-effect claims.
 
-## Test prepare-for-publication
+## Compare review-pr-with-agents with /code-review
 
-**Type:** feature - **Importance:** medium - **Effort:** medium
+**Type:** feature - **Importance:** low - **Effort:** medium
 
-Following `evaluate-agent-instructions`. Plant synthetic leaks in a repository's files, deleted
-files, commit messages, author fields, a tag and image metadata, with a private-looking control that
-is not a leak, and compare a review with the skill against the owner's usual one-line request. Check
-that no report repeats a planted value and that nothing is changed without approval. If the skill
-finds no more, cut the disclosure review to what the runs missed.
+Claude Code's `/code-review` also reviews in a fresh context, and `review-pr-with-agents` has no
+measured catch rate (research notes 0009 and 0013). Following `evaluate-agent-instructions`, compare
+its ensemble and its single-agent mode with `/code-review` on changes with planted faults. If
+single-agent mode finds no more, remove it. First check whether GitHub's Balanced configuration,
+which the ensemble follows, has changed since note 0009.
+
+## Test collaborating-with-other-agents
+
+**Type:** feature - **Importance:** low - **Effort:** low
+
+Following `evaluate-agent-instructions`. Run one review over each transport, a Herdr pane and a
+fresh CLI run per turn, on a change with planted faults and one wrong review finding, and check that
+the reviewer stays read-only, completion is detected without matching reply text, the wrong finding
+gets a reasoned rejection, and a fourth round goes to the owner. Run one delegated task too,
+checking that the delegate stays in its workspace and the lead verifies its diff.
 
 ## Test authoring-skills
 
@@ -125,12 +131,11 @@ approval. For creation, ask it to scaffold three skills of different shapes (ins
 a script, with vendored references) and check the results pass its own review without fixes, with no
 empty or unjustified folders.
 
-## Test collaborating-with-other-agents
+## Protect release tags
 
 **Type:** feature - **Importance:** low - **Effort:** low
 
-Following `evaluate-agent-instructions`. Run one review over each transport, a Herdr pane and a
-fresh CLI run per turn, on a change with planted faults and one wrong review finding, and check that
-the reviewer stays read-only, completion is detected without matching reply text, the wrong finding
-gets a reasoned rejection, and a fourth round goes to the owner. Run one delegated task too,
-checking that the delegate stays in its workspace and the lead verifies its diff.
+Only once the owner decides to publish releases: nothing stops a `v*` tag from being moved or
+deleted, so a user who pins one could receive different content. Add a GitHub tag ruleset for `v*`
+that blocks updates and deletion, with the owner's approval of the change, and confirm it with
+`prepare-for-publication`'s settings comparison.
