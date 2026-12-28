@@ -207,9 +207,8 @@ are not kept here.
   to the owner and six were rejected with evidence.
 - Fingerprints of the read-only clones were unchanged before and after.
 
-After the review, the owner found a leak no reviewer reported: the order of the commits showed what
-the later, generalised code hides, because features were first written for one setup and generalised
-afterwards. The owner squashed the history to one commit.
+No reviewer considered what the order of commits can show, such as code first written for one setup
+and generalised later. Check that separately.
 
 ## Dead ends
 
