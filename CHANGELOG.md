@@ -49,6 +49,12 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- **Breaking:** `securing-by-design` is now `threat-model`, and loads only when invoked explicitly,
+  in agents that support that restriction, because it found no more weaknesses than the model alone
+  at 3 to 8 times the cost. Asked one narrow question, it answers in the reply rather than writing a
+  report. Re-run `install.sh` to replace the old skill's link, or remove the old copy if you
+  installed without a clone.
+
 - `authoring-skills` gives new advice: a name that works without its description, steps as
   prescriptive as the task is fragile, checkable conditions only where completion could be
   misjudged, when to use a hook or rule instead of a skill, and which text to retest as models
@@ -94,12 +100,11 @@ or `Security` - never internal refactors.
 - `running-agent-clis` records that a Claude Code `-p` run can write to its auto-memory folder
   outside its approved tools, and can list the user's other sessions with `ListAgents`.
 
-- `securing-by-design`, `testing-spring-boot`, `authoring-skills` and `refining-backlog-items` have
-  descriptions that say to load them before the plain tasks in their domains, and name them: a
-  security review of a design, a test for a controller or a `@MockBean` fix, a change to a skill's
-  frontmatter or scripts, a story or acceptance criteria for a feature. In Claude Code with
-  `claude-haiku-5-5`, they loaded in 40, 31, 40 and 44 of 48 should-load runs, against 9, 13, 17 and
-  29 before, with one near-miss load added.
+- `testing-spring-boot`, `authoring-skills` and `refining-backlog-items` have descriptions that say
+  to load them before the plain tasks in their domains, and name them: a test for a controller or a
+  `@MockBean` fix, a change to a skill's frontmatter or scripts, a story or acceptance criteria for
+  a feature. In Claude Code with `claude-haiku-5-5`, they loaded in 31, 40 and 44 of 48 should-load
+  runs, against 13, 17 and 29 before, with one near-miss load added.
 
 - `running-agent-clis` records that OpenCode's `execute` tool reaches session and worktree tools
   that no `permission` key covers, and that one run created a Git worktree outside its workspace.

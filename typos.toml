@@ -47,7 +47,7 @@ extend-ignore-re = [
 # sourceURL, and the CWE data.
 extend-exclude = [
   "skills/*/LICENCE",
-  "skills/securing-by-design/assets/cwe-*.txt",
+  "skills/threat-model/assets/cwe-*.txt",
   "skills/securing-github-actions/references/agentic-workflows.md",
   "skills/securing-github-actions/references/permissions-and-secrets.md",
   "skills/securing-github-actions/references/runners.md",

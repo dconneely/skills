@@ -26,12 +26,12 @@ skill beat the model alone on recall here.
 
 ## Evidence
 
-The fixtures are in `test/evals/securing-by-design/`: `orders-api`, a Spring Boot 4 service with
-five planted weaknesses (W1 to W5) and two correct choices (D1, D2), and `report-sharing`, a design
-for sharing a personal-data report by link, with four weaknesses (R1 to R4) and one correct choice.
-OpenCode, requesting `deepseek/deepseek-v4-pro`, wrote both and their answer keys from a brief that
-required entirely synthetic content; the fixtures were read in full and `orders-api`'s tests run
-before use.
+The skill has since been renamed `threat-model`. The fixtures are in `test/evals/threat-model/`:
+`orders-api`, a Spring Boot 4 service with five planted weaknesses (W1 to W5) and two correct
+choices (D1, D2), and `report-sharing`, a design for sharing a personal-data report by link, with
+four weaknesses (R1 to R4) and one correct choice. OpenCode, requesting `deepseek/deepseek-v4-pro`,
+wrote both and their answer keys from a brief that required entirely synthetic content; the fixtures
+were read in full and `orders-api`'s tests run before use.
 
 All runs were on 2026-12-16, on Windows, through `running-agent-clis/scripts/run_agent.py`, each in
 a fresh Git repository with an opaque name holding only the fixture, with OpenCode's user

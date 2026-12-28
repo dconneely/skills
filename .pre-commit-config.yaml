@@ -140,12 +140,12 @@ repos:
         pass_filenames: false
         files: ^(skills/writing-documentation/|test/(writing-documentation|common)\.sh$)
 
-      - id: test-securing-by-design
+      - id: test-threat-model
         name: Threat model validator regression tests
         language: system
-        entry: sh test/securing-by-design.sh
+        entry: sh test/threat-model.sh
         pass_filenames: false
-        files: ^(skills/securing-by-design/|test/(securing-by-design|common)\.sh$)
+        files: ^(skills/threat-model/|test/(threat-model|common)\.sh$)
 
       - id: test-running-agent-clis
         name: Agent CLI runner regression tests
