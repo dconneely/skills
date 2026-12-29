@@ -29,6 +29,7 @@ GOOD = {
         "has_projects": False,
         "has_discussions": False,
         "allow_squash_merge": True,
+        "allow_rebase_merge": True,
         "allow_merge_commit": False,
         "allow_auto_merge": True,
         "delete_branch_on_merge": True,
@@ -53,6 +54,7 @@ GOOD = {
         "default_workflow_permissions": "read",
         "can_approve_pull_request_reviews": False,
     },
+    "/actions/permissions/artifact-and-log-retention": {"days": 30, "maximum_allowed_days": 90},
     "/actions/permissions/fork-pr-contributor-approval": {
         "approval_policy": "all_external_contributors"
     },
@@ -61,10 +63,21 @@ GOOD = {
     "/immutable-releases": {"enabled": False},
     "/private-vulnerability-reporting": {"enabled": True},
     "/code-scanning/default-setup": {"state": "configured"},
-    "/rulesets?per_page=100": [{"id": 1, "target": "branch", "enforcement": "active"}],
+    "/rulesets?per_page=100": [
+        {"id": 1, "target": "branch", "enforcement": "active"},
+        {"id": 2, "target": "tag", "enforcement": "active"},
+    ],
     "/rulesets/1": {
         "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"]}},
         "rules": [{"type": "deletion"}, {"type": "non_fast_forward"}],
+        "name": "Protect main",
+        "bypass_actors": [],
+    },
+    "/rulesets/2": {
+        "conditions": {"ref_name": {"include": ["refs/tags/v*"], "exclude": []}},
+        "rules": [{"type": "deletion"}, {"type": "update"}, {"type": "non_fast_forward"}],
+        "name": "Protect release tags",
+        "bypass_actors": [],
     },
 }
 
@@ -99,6 +112,7 @@ class PublicTest(unittest.TestCase):
             ("has_projects", True),
             ("has_discussions", True),
             ("allow_squash_merge", False),
+            ("allow_rebase_merge", False),
             ("allow_merge_commit", True),
             ("allow_auto_merge", False),
             ("delete_branch_on_merge", False),
@@ -117,6 +131,7 @@ class PublicTest(unittest.TestCase):
              "default_workflow_permissions"),
             ("/actions/permissions/fork-pr-contributor-approval",
              {"approval_policy": "first_time_contributors"}, "approval_policy"),
+            ("/actions/permissions/artifact-and-log-retention", {"days": 90}, "retention"),
             ("/automated-security-fixes", {"enabled": False, "paused": False}, "security updates"),
             ("/automated-security-fixes", {"enabled": True, "paused": True}, "paused"),
             ("/vulnerability-alerts", Response(404, {"message": "Not Found"}), "alerts are off"),
@@ -148,17 +163,44 @@ class PublicTest(unittest.TestCase):
         self.assertEqual(["Actions is on, but there are no workflows"], found)
 
     def test_rulesets_that_do_not_protect(self):
-        listed = GOOD["/rulesets?per_page=100"][0]
-        for name, changes in (
-            ("none", {"/rulesets?per_page=100": []}),
-            ("disabled", {"/rulesets?per_page=100": [dict(listed, enforcement="disabled")]}),
-            ("tags", {"/rulesets?per_page=100": [dict(listed, target="tag")]}),
+        branch, tag = GOOD["/rulesets?per_page=100"]
+        for name, changes, expected in (
+            ("none", {"/rulesets?per_page=100": []}, 5),
+            ("branch only", {"/rulesets?per_page=100": [branch]}, 3),
+            ("tags only", {"/rulesets?per_page=100": [tag]}, 2),
+            ("disabled", {"/rulesets?per_page=100": [
+                dict(branch, enforcement="disabled"), dict(tag, enforcement="disabled")]}, 5),
             ("another branch", {"/rulesets/1": dict(
                 GOOD["/rulesets/1"],
-                conditions={"ref_name": {"include": ["refs/heads/other"]}})}),
+                conditions={"ref_name": {"include": ["refs/heads/other"]}})}, 2),
+            ("other tags", {"/rulesets/2": dict(
+                GOOD["/rulesets/2"],
+                conditions={"ref_name": {"include": ["refs/tags/beta*"]}})}, 3),
+            ("a tag exempted", {"/rulesets/2": dict(
+                GOOD["/rulesets/2"], conditions={"ref_name": {
+                    "include": ["refs/tags/v*"], "exclude": ["refs/tags/v1"]}})}, 3),
+            ("tags can move", {"/rulesets/2": dict(
+                GOOD["/rulesets/2"],
+                rules=[{"type": "deletion"}, {"type": "non_fast_forward"}])}, 1),
         ):
             with self.subTest(name):
-                self.assertEqual(2, len(failing(compare(REPO, "public", fake(changes)))))
+                found = failing(compare(REPO, "public", fake(changes)))
+                self.assertEqual(expected, len(found), found)
+
+    def test_ruleset_bypass(self):
+        actors = [{"actor_type": "RepositoryRole", "bypass_mode": "always"}]
+        for path in ("/rulesets/1", "/rulesets/2"):
+            for value, expected in ((actors, "bypassed by RepositoryRole"),
+                                    (None, "bypass_actors was not returned")):
+                with self.subTest(path, value=value):
+                    found = failing(compare(REPO, "public", fake(
+                        {path: dict(GOOD[path], bypass_actors=value)})))
+                    self.assertEqual(1, len(found), found)
+                    self.assertIn(expected, found[0])
+
+    def test_shorter_retention_passes(self):
+        changes = {"/actions/permissions/artifact-and-log-retention": {"days": 7}}
+        self.assertEqual([], failing(compare(REPO, "public", fake(changes))))
 
     def test_missing_value_is_unknown_not_ok(self):
         results = compare(REPO, "public", fake(repo={"security_and_analysis": None}))

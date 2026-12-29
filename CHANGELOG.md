@@ -13,10 +13,12 @@ or `Security` - never internal refactors.
   there privately or archive. It reviews files, history and metadata for private or regrettable
   content, adds standard hooks, Dependabot configuration and `.gitattributes`, and secures the
   GitHub settings after approval. Its script compares a repository's settings with the baseline
-  without changing them; the baseline includes always suggesting branch updates, and auto-merge on
-  public repositories. It suggests the shared `dconneely/hooks` hooks in place of other Gitleaks,
-  actionlint and link-checking hooks. It can also only review, or only audit. It loads only when
-  invoked explicitly, in agents that support that restriction.
+  without changing them; the baseline includes always suggesting branch updates, squash and rebase
+  merging without merge commits, logs and artefacts kept for at most 30 days, and, on public
+  repositories, auto-merge and rulesets that nobody can bypass for the default branch and `v*` tags.
+  It suggests the shared `dconneely/hooks` hooks in place of other Gitleaks, actionlint and
+  link-checking hooks. It can also only review, or only audit. It loads only when invoked
+  explicitly, in agents that support that restriction.
 
 - `review-pr-with-agents`, a portable skill for reviewing a pull request before hosted Copilot
   review: single-agent passes, or three fresh reviewers given the same request, then a separate

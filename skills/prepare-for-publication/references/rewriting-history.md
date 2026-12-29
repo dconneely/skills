@@ -48,8 +48,8 @@ keeping there, the reliable fix is to delete it and create it again:
 3. Create it again as private, push, and reapply the settings. Done when a fresh clone passes the
    history checks.
 
-Where the repository must be kept, force-push after turning off the `main` rule for that push only,
-turn it back on, and ask GitHub Support to remove the cached commits.
+Where the repository must be kept, turn off the rulesets on the default branch and release tags for
+that push only, force-push, turn them back on, and ask GitHub Support to remove the cached commits.
 
 ## After
 

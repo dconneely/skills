@@ -15,6 +15,7 @@ from collections import namedtuple
 
 OUTCOMES = ("public", "private", "public-archive", "private-archive")
 OK, DIFFERS, CHOICE, NOT_OFFERED, UNKNOWN = "ok", "differs", "choice", "n/a", "unknown"
+RETENTION_DAYS = 30
 
 Result = namedtuple("Result", "status area detail")
 Response = namedtuple("Response", "status body")
@@ -127,6 +128,7 @@ class Checker:
             self.add(CHOICE, "features", "has_issues is " + show(repo.get("has_issues")))
             for name, wanted in (
                 ("allow_squash_merge", True),
+                ("allow_rebase_merge", True),
                 ("allow_merge_commit", False),
                 ("delete_branch_on_merge", True),
                 ("allow_update_branch", True),
@@ -183,7 +185,18 @@ class Checker:
                 patterns = selected.get("patterns_allowed") or []
                 self.add(CHOICE, "actions", "verified creators allowed: {}; also allowed: {}".format(
                     show(selected.get("verified_allowed")), ", ".join(patterns) or "none"))
+        self.retention()
         return True
+
+    def retention(self):
+        body = self.fetch("actions", "/actions/permissions/artifact-and-log-retention")
+        if body is None:
+            return
+        days = body.get("days")
+        if isinstance(days, int) and days <= RETENTION_DAYS:
+            self.add(OK, "actions", f"artefacts and logs are kept for {days} days")
+        else:
+            self.expect("actions", "artefact and log retention in days", days, RETENTION_DAYS)
 
     def token(self):
         body = self.fetch("actions", "/actions/permissions/workflow")
@@ -252,29 +265,47 @@ class Checker:
         listed = self.fetch(area, "/rulesets?per_page=100")
         if listed is None:
             return
-        found = set()
-        tags = False
+        branch, tag = set(), set()
         for item in listed:
-            if item.get("enforcement") != "active":
-                continue
-            if item.get("target") == "tag":
-                tags = True
-                continue
-            if item.get("target") != "branch":
+            target = item.get("target")
+            if item.get("enforcement") != "active" or target not in ("branch", "tag"):
                 continue
             body = self.fetch(area, "/rulesets/{}".format(item["id"]))
             if body is None:
                 continue
-            names = ((body.get("conditions") or {}).get("ref_name") or {}).get("include") or []
+            self.bypass(area, body)
+            names = (body.get("conditions") or {}).get("ref_name") or {}
+            include = names.get("include") or []
+            rules = {rule.get("type") for rule in body.get("rules") or []}
             # A branch named in full needs the default branch's name to judge
-            if "~DEFAULT_BRANCH" in names or "~ALL" in names:
-                found.update(rule.get("type") for rule in body.get("rules") or [])
-        for rule, meaning in (("deletion", "deletion"), ("non_fast_forward", "force-pushes")):
-            if rule in found:
-                self.add(OK, area, "the default branch is protected from " + meaning)
-            else:
-                self.add(DIFFERS, area, "no active ruleset protects the default branch from " + meaning)
-        self.add(CHOICE, area, "a tag ruleset is " + ("active" if tags else "not active"))
+            if target == "branch" and ("~DEFAULT_BRANCH" in include or "~ALL" in include):
+                branch.update(rules)
+            elif (target == "tag" and not names.get("exclude")
+                  and ("refs/tags/v*" in include or "~ALL" in include)):
+                tag.update(rules)
+        deletion, force = ("deletion", "deletion"), ("non_fast_forward", "force-pushes")
+        for subject, found, wanted in (
+            ("the default branch", branch, (deletion, force)),
+            ("v* tags", tag, (deletion, ("update", "being moved"), force)),
+        ):
+            for rule, meaning in wanted:
+                if rule in found:
+                    self.add(OK, area, f"{subject}: protected from {meaning}")
+                else:
+                    self.add(DIFFERS, area,
+                             f"{subject}: no active ruleset protects against {meaning}")
+
+    def bypass(self, area, ruleset):
+        name = ruleset.get("name")
+        actors = ruleset.get("bypass_actors")
+        if actors is None:
+            # GitHub leaves the list out for anyone who cannot edit the ruleset
+            self.add(UNKNOWN, area, f"{name}: bypass_actors was not returned")
+        elif actors:
+            who = ", ".join(sorted({str(actor.get("actor_type")) for actor in actors}))
+            self.add(DIFFERS, area, f"{name}: can be bypassed by {who}")
+        else:
+            self.add(OK, area, f"{name}: nobody can bypass it")
 
 
 def show(value):
