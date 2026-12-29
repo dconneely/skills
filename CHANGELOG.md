@@ -230,4 +230,8 @@ or `Security` - never internal refactors.
 
 ### Fixed
 
+- `running-agent-clis`' runner saves the last answer and cost of a Claude Code run that waited for a
+  background subagent, not the first, unfinished ones, and lists an Antigravity CLI command that ran
+  twice as two calls.
+
 - `writing-commit-messages`' example `Refs:` trailer, which Git did not recognise as a trailer.

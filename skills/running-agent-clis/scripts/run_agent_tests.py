@@ -184,6 +184,7 @@ class LogTest(unittest.TestCase):
                    {"type": "tool_use", "id": "2", "name": "Read", "input": {"file_path": "a"}}]}},
                {"type": "user", "message": {"content": [
                    {"type": "tool_result", "tool_use_id": "2", "is_error": True, "content": "no"}]}},
+               {"type": "result", "result": "waiting", "total_cost_usd": 0.005},
                {"type": "result", "result": "done", "total_cost_usd": 0.01}]
         calls = run_agent.tool_calls("claude", evs)
         self.assertEqual([c["error"] for c in calls], [None, "no"])
@@ -191,14 +192,18 @@ class LogTest(unittest.TestCase):
         self.assertEqual(run_agent.cost("claude", evs), 0.01)
 
     def test_agy(self):
-        evs = [{"step_update": {"step_type": "tool", "step_id": "s", "state": "ACTIVE",
+        evs = [{"step_update": {"step_type": "tool", "step_index": 2, "state": "ACTIVE",
                                 "tool_name": "run_command", "tool_info": {"parameters": {"c": 1}}}},
-               {"step_update": {"step_type": "tool", "step_id": "s", "state": "ERROR",
+               {"step_update": {"step_type": "tool", "step_index": 2, "state": "ERROR",
                                 "tool_name": "run_command",
                                 "tool_info": {"error": {"message": "denied"}}}},
+               {"step_update": {"step_type": "tool", "step_index": 4, "state": "ACTIVE",
+                                "tool_name": "run_command", "tool_info": {"parameters": {"c": 1}}}},
                {"event": "result", "result": {"response": "ok"}}]
         calls = run_agent.tool_calls("agy", evs)
-        self.assertEqual(calls, [{"name": "run_command", "input": {"c": 1}, "error": "denied"}])
+        self.assertEqual(calls, [
+            {"name": "run_command", "input": {"c": 1}, "error": "denied"},
+            {"name": "run_command", "input": {"c": 1}, "error": None}])
         self.assertEqual(run_agent.final_answer("agy", evs), "ok")
 
     def test_opencode(self):

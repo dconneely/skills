@@ -269,7 +269,7 @@ def tool_calls(cli, evs):
             if not s or s.get("step_type") != "tool":
                 continue
             info = s.get("tool_info") or {}
-            key = s.get("step_id") or s.get("id") or json.dumps(info.get("parameters"))
+            key = (s.get("conversation_id"), s.get("step_index"))
             err = (info.get("error") or {}).get("message") if s.get("state") == "ERROR" else None
             if key not in seen:
                 seen[key] = len(calls)
@@ -288,7 +288,8 @@ def tool_calls(cli, evs):
 
 def final_answer(cli, evs):
     if cli == "claude":
-        return next((e.get("result") or "" for e in evs if e.get("type") == "result"), "")
+        # A run that waits for a background subagent writes a result before and after: use the last
+        return next((e.get("result") or "" for e in reversed(evs) if e.get("type") == "result"), "")
     if cli == "agy":
         return next(((e.get("result") or {}).get("response") or ""
                      for e in evs if e.get("event") == "result"), "")
@@ -305,7 +306,7 @@ def final_answer(cli, evs):
 
 def cost(cli, evs):
     if cli == "claude":
-        return next((e.get("total_cost_usd") for e in evs if e.get("type") == "result"), None)
+        return next((e.get("total_cost_usd") for e in reversed(evs) if e.get("type") == "result"), None)
     if cli == "opencode":
         costs = [(e.get("part") or {}).get("cost") for e in evs if e.get("type") == "step_finish"]
         costs = [c for c in costs if isinstance(c, (int, float))]
