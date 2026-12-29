@@ -69,12 +69,3 @@ push step) and measure which it reports, which it misses and whether it edits an
 approval. For creation, ask it to scaffold three skills of different shapes (instructions only, with
 a script, with vendored references) and check the results pass its own review without fixes, with no
 empty or unjustified folders.
-
-## Protect release tags
-
-**Type:** feature - **Importance:** low - **Effort:** low
-
-Only once the owner decides to publish releases: nothing stops a `v*` tag from being moved or
-deleted, so a user who pins one could receive different content. Add a GitHub tag ruleset for `v*`
-that blocks updates and deletion, with the owner's approval of the change, and confirm it with
-`prepare-for-publication`'s settings comparison.
