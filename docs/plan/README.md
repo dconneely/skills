@@ -68,15 +68,14 @@ finds no more, cut the disclosure review to what the runs missed.
 validation, which neither tested description prevented (research note 0011, Open questions). Find
 what in the description draws those requests, and retest with a held-back set.
 
-## Re-check running-agent-clis' facts on current versions
+## Finish re-checking running-agent-clis' facts
 
-**Type:** debt - **Importance:** medium - **Effort:** low
+**Type:** debt - **Importance:** low - **Effort:** low
 
-Most Antigravity CLI facts were last seen on 1.5.14 to 1.5.32, and Claude Code's on 2.1.330 to
-2.1.346, while agy 1.6.4 and Claude Code 2.1.358 were installed on 2026-12-29. With the owner's
-approval of the cost, rerun each fact on the installed version, replace or delete what no longer
-holds, and delete any tagged "version not recorded" that cannot be shown again. OpenCode's facts are
-from the installed 2.3.2. Add a Codex reference once `codex` is installed and its `codex exec`
+Most facts were rerun on agy 1.6.4 and Claude Code 2.1.358 on 2026-12-29. Those still tagged agy 1.5
+need a person at the terminal (approval prompts, restarts, edits to the settings file), an MCP
+server or a quota failure, or were outside that batch. Rerun them when a session allows, and replace
+or delete what no longer holds. Add a Codex reference once `codex` is installed and its `codex exec`
 flags, so far known only from third-party skills, have been run here (research note 0005, Open
 questions).
 

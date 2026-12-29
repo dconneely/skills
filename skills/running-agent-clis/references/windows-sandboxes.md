@@ -26,7 +26,7 @@ token), whichever harness runs it. Each fact names the harness it was seen under
   2026-11-23; observed)
 - Writes to `.git/` are denied, so staging and committing fail with
   `Unable to create '.../index.lock': Permission denied` and must run outside the sandbox. (Git for
-  Windows 2.56.0 under agy 1.5.15, Windows, 2026-11-23; observed)
+  Windows 2.56.0 under agy 1.6.4, Windows, 2026-12-29; observed)
 
 ## Tools installed with Scoop
 
@@ -48,4 +48,4 @@ token), whichever harness runs it. Each fact names the harness it was seen under
 
 - A command given a file outside the workspace failed with `Access is denied.` even when the agent's
   own file tools could edit that file, since the tools and the sandboxed terminal are governed
-  separately. (agy 1.5.15, Windows, 2026-11-23; observed)
+  separately. (agy 1.6.4, Windows, 2026-12-29; observed)

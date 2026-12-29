@@ -29,12 +29,11 @@ or wrong.
     --output-format stream-json --print-timeout 900s -p PROMPT </dev/null
   ```
 
-  `agy models` lists the model names. (agy 1.5.14, Windows, 2026-11-22; observed) The same command
-  without `--dangerously-skip-permissions` and `--settings` runs under the global settings. (agy
-  1.5.22, Windows, 2026-12-06; observed)
+  `agy models` lists the model names. The same command without `--dangerously-skip-permissions` and
+  `--settings` runs under the global settings. (agy 1.6.4, Windows, 2026-12-29; observed)
 
 - On Windows a prompt argument longer than the command-line limit of about 32,000 characters stops
-  the process from starting: a 30,000-character prompt ran and a 40,000-character one failed with
+  the process from starting: a 40,000-character prompt failed with
   `[WinError 206] The filename or extension is too long`. Send a long prompt on stdin instead, as
   one line, with `-p ""` (`-p` needs an argument) and both formats set to `stream-json`:
 
@@ -44,30 +43,31 @@ or wrong.
   ```
 
   where `PROMPT.ndjson` holds `{"event":"user","message":{"role":"user","content":"PROMPT"}}`. The
-  run ends when stdin closes. (agy 1.5.22, Windows, 2026-12-06; observed)
+  run ends when stdin closes. (agy 1.6.4, Windows, 2026-12-29; observed)
 
-- With stdin left open, `agy -p` answered normally in two runs. Redirect it from the null device
-  anyway (`stdin=subprocess.DEVNULL` in Python), as for any agent CLI. (agy 1.5.22, Windows,
-  2026-12-06; observed)
+- With stdin left open, `agy -p` answered normally. Redirect it from the null device anyway
+  (`stdin=subprocess.DEVNULL` in Python), as for any agent CLI. (agy 1.6.4, Windows, 2026-12-29;
+  observed)
 - `--print-timeout` stops the run and returns the partial response, with exit status 3 and an
-  `AGY_ERROR` line whose `status` is `DEADLINE_EXCEEDED` and `reason` is `print_timeout`. A provider
-  quota failure also exits with status 3, with `RESOURCE_EXHAUSTED`, so tell them apart by the
-  status. (agy 1.5.22, Windows, 2026-12-06; observed; quota failure agy 1.5.14, 2026-11-22)
-- Without `--add-dir`, agy used its working directory as the workspace and wrote there. (agy 1.5.22,
-  Windows, 2026-12-06; observed)
+  `AGY_ERROR` line whose `status` is `DEADLINE_EXCEEDED` and `reason` is `print_timeout`. (agy
+  1.6.4, Windows, 2026-12-29; observed) A provider quota failure also exits with status 3, with
+  `RESOURCE_EXHAUSTED`, so tell them apart by the status. (agy 1.5.14, Windows, 2026-11-22;
+  observed)
+- Without `--add-dir`, agy used its working directory as the workspace and wrote there. (agy 1.6.4,
+  Windows, 2026-12-29; observed)
 - Paths given to agy on Windows take the `D:/...` form, not `/d/...`. (agy 1.5.14, Windows,
   2026-11-22; observed)
 
 ## User-level configuration
 
-- agy loads `~/.gemini/GEMINI.md` wherever the session runs, with or without
-  `--disable-slash-commands`, and the user's skills; no flag stops either. (agy 1.5.22, Windows,
-  2026-12-06; observed)
+- agy loads `~/.gemini/GEMINI.md` wherever the session runs, and lists the user's skills to the
+  model, with or without `--disable-slash-commands`; no flag stops either. Asked which instruction
+  files it was given, it answered none although it had followed that file: ask about the file's
+  content instead. (agy 1.6.4, Windows, 2026-12-29; observed)
 - agy honours `disable-model-invocation: true`: such skills are left out of the skill list the model
-  sees, a request matching one's description did not load it, and naming it in the prompt did not
-  either, but a prompt starting with `/<skill-name>` loaded its `SKILL.md`. Without
-  `--dangerously-skip-permissions`, reads of that skill's references, outside the workspace, were
-  refused. (agy 1.5.32, Windows, 2026-12-16; observed)
+  sees, but a prompt starting with `/<skill-name>` loads its `SKILL.md`. (agy 1.6.4, Windows,
+  2026-12-29; observed) A request matching one's description did not load it, and nor did naming it
+  in the prompt. (agy 1.5.32, Windows, 2026-12-16; observed)
 - The user's MCP servers are offered to the model too. Under `-p` without
   `--dangerously-skip-permissions`, a call to one is refused, as headless mode cannot ask for the
   `mcp` permission, and the run can end there with an empty answer, exit status 0, `status`
@@ -75,40 +75,41 @@ or wrong.
   `no output produced`. Treat that as a setup failure and rerun, or allow the server. (agy 1.5.22,
   Windows, 2026-12-06; observed)
 - Under `--disable-slash-commands`, an explicit read of a file under `--add-dir` still succeeds.
-  (agy 1.5.22, Windows, 2026-12-06; observed)
+  (agy 1.6.4, Windows, 2026-12-29; observed)
 
 ## Non-interactive permissions
 
-- `--dangerously-skip-permissions` lets agy's file tools read any path the user can, outside the
-  workspace and every `--add-dir` included, unless a `read_file(<path>)` deny rule in `--settings`
-  covers it: such a rule refused the read with
+- agy's file tools read any path the user can, outside the workspace and every `--add-dir` included,
+  with or without `--dangerously-skip-permissions`, and even with `"allowNonWorkspaceAccess": false`
+  in the `--settings` file. A `read_file(<path>)` deny rule there refused the read with
   `Permission denied for read_file(<path>). Matches user-configured deny rule.` Deny every path the
-  run must not see, or keep it outside every directory the user can read. (agy 1.5.32, Windows,
-  2026-12-16; observed)
-- Under `--dangerously-skip-permissions`, an allow list restricts nothing: a command missing from it
-  ran without a prompt. A deny rule refuses the command and is reported to the model, which carries
-  on with `Permission denied for command(<command>). Matches user-configured deny rule.`; block with
-  deny rules. (agy 1.5.32, Windows, 2026-12-16; observed) Without that flag, a command that no list
-  matched ran in the sandbox, and a deny rule was again reported to the model, which carried on.
-  (agy 1.5.22, Windows, 2026-12-06; observed)
-- `--settings` replaces the global permission lists but not other keys, so a global
-  `enableTerminalSandbox` still applies unless the file turns it off: with the global setting on,
-  `gh api /zen` failed in the sandbox, unable to read gh's own configuration file, and with
-  `"enableTerminalSandbox": false` in the `--settings` file it returned. (agy 1.5.32, Windows,
-  2026-12-16; observed) With the sandbox on, `sh` cannot start on Windows: `sh hello.sh` exited with
-  status 1 and no output. (agy 1.5.22, Windows, 2026-12-06; observed)
+  run must not see, or keep it outside every directory the user can read. (agy 1.6.4, Windows,
+  2026-12-29; observed)
+- An allow list restricts nothing: a command missing from it ran without a prompt under
+  `--dangerously-skip-permissions`, and in the sandbox without that flag. A deny rule refuses the
+  command either way and is reported to the model, which carries on; block with deny rules. The
+  refusal reads `Permission denied for command(<command>). Matches user-configured deny rule.`, with
+  `unsandboxed(<command>)` in place of `command(<command>)` when the sandbox is off. (agy 1.6.4,
+  Windows, 2026-12-29; observed)
+- `--settings` replaces the global permission lists (agy 1.5.32, Windows, 2026-12-16; observed) but
+  not other keys, so a global `enableTerminalSandbox` still applies unless the file turns it off:
+  with the global setting on, `gh api /zen` failed in the sandbox, unable to read gh's own
+  configuration file, and with `"enableTerminalSandbox": false` in the `--settings` file it
+  returned. With the sandbox on, `sh` cannot start on Windows: `sh hello.sh` exited with status 1
+  and no output. (agy 1.6.4, Windows, 2026-12-29; observed)
 - `rg` without a path reads its input, which never closes: agy moves it to a background task, waits
-  for it until `--print-timeout`, then stops it and exits with status 3. Deny it. `ls -a` and
-  `ls docs` returned. (agy 1.5.22, Windows, 2026-12-06; observed) `ls -R` in a workspace of two
-  files and a folder returned at once. (agy 1.5.32, Windows, 2026-12-16; observed)
+  for it until `--print-timeout`, then stops it and exits with status 3. Deny it. `ls -R` hung in
+  the same way with the sandbox off, in two of two runs in a small workspace, and returned at once
+  with it on. (agy 1.6.4, Windows, 2026-12-29; observed)
 
 ## Output
 
 - The default `text` output holds only the final answer. With `--output-format stream-json`, each
   tool call is a `step_update` event (`tool_name`, `tool_info.parameters`), reported as it starts,
   so a call that hung is still listed; the final answer is in the `result` event, with its `status`
-  and `usage`. The `init` event lists the model, working directory and tools. (agy 1.5.22, Windows,
-  2026-12-06; observed)
+  and `usage`. The `init` event lists the model, working directory and tools. A call's updates share
+  a `step_index`; two identical commands differ only in it. (agy 1.6.4, Windows, 2026-12-29;
+  observed)
 
   ```sh
   jq -rR 'fromjson? | select(.event == "result") | .result.response' LOG
@@ -116,7 +117,7 @@ or wrong.
   jq -rR 'fromjson? | .step_update? | select(.step_type == "tool" and .state == "ERROR") | .tool_info.error.message // tostring' LOG
   ```
 
-  (agy 1.5.22, Windows, 2026-12-06; observed)
+  (agy 1.6.4, Windows, 2026-12-29; observed)
 
 - agy reads its own session's step logs under `.system_generated/`, outside the workspace; a check
   for reads outside the workspace has to allow for them. (agy 1.5.14, Windows, 2026-11-22; observed)
@@ -137,17 +138,17 @@ or wrong.
 
 ## Command rules
 
-- A `command(regex:...)` rule has to match the whole command line. A deny or ask pattern written as
-  `(^|[;&| ])git push( |$)` never matched `git push --help` or `Remove-Item -WhatIf x`; allow
-  patterns written as `^...$` over the whole line did match. The documentation also describes
-  per-token anchoring, which these results contradict. (agy 1.5.15, Windows, 2026-11-23; observed)
-- The regular-expression flavour is not documented, so whether `(?i)` works is unknown; spell out
-  both cases with character classes instead. (agy 1.5.15, Windows, 2026-11-23; docs)
+- A `command(regex:...)` rule has to match the whole command line: a deny pattern written as
+  `(^|[;&| ])git stash( |$)` did not refuse `git stash list`, while patterns written over the whole
+  line did match. The documentation also describes per-token anchoring, which this contradicts. (agy
+  1.6.4, Windows, 2026-12-29; observed)
+- The regular-expression flavour is not documented, but `(?i)` works: a deny rule for
+  `regex:(?i)GIT TAG.*` refused `git tag --list`. (agy 1.6.4, Windows, 2026-12-29; observed)
 - A `command(...)` allow rule skips the approval prompt; it gives the sandbox no extra file access.
-  The agent runs a command sandboxed first and, when that fails, retries it outside the sandbox
-  (`BypassSandbox: true`), which an allow rule lets through without a prompt. A command that cannot
-  work inside the sandbox therefore fails once on every use. (agy 1.5.15, Windows, 2026-11-23;
-  observed)
+  The agent runs a command sandboxed first and, when that fails, can retry it outside the sandbox,
+  which an allow rule lets through without a prompt: `sh hello.sh` failed and then ran. A command
+  that cannot work inside the sandbox therefore fails once on every use. (agy 1.6.4, Windows,
+  2026-12-29; observed)
 - Changes to command allow rules took effect without a restart. (agy 1.5.15, Windows, 2026-11-23;
   observed)
 - Deny and ask rules took effect only after agy was restarted. A whole-line deny rule,
@@ -165,7 +166,7 @@ or wrong.
 
 - `read_file(<path>)` and `write_file(<path>)` allow rules give the sandbox read-only or read-write
   access to a folder and everything under it. Write paths with forward slashes. (agy 1.5.15,
-  Windows, 2026-11-23; observed)
+  Windows, 2026-11-23; observed; `read_file` again on agy 1.6.4, 2026-12-29)
 - New `read_file` and `write_file` rules took effect only after agy was restarted and the session
   resumed. (agy 1.5.15, Windows, 2026-11-23; observed)
 

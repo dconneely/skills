@@ -73,7 +73,10 @@ or `Security` - never internal refactors.
   first run, unless the request or an approved plan already gives them.
 
 - `running-agent-clis` describes only current CLI versions: it drops how older ones behaved, and
-  each fact names the latest version it was checked on.
+  each fact names the latest version it was checked on. Most Antigravity CLI and Claude Code facts
+  are re-run on agy 1.6.4 and Claude Code 2.1.358. Corrected: agy reads files outside its workspace
+  even without `--dangerously-skip-permissions`, `ls -R` hangs there with the sandbox off, and
+  `(?i)` works in its rules.
 
 - `running-agent-clis` no longer covers investigating a harness's own subagents, for which it almost
   never loaded. Its references keep the recorded behaviour of native subagents.
