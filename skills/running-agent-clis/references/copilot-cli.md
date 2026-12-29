@@ -50,8 +50,7 @@ below address the agent's native interface; they are not shell commands or hoste
   do not pass `copilot` to the runner or invent flags. The `-p` run above shows that a separate
   non-interactive Copilot process starts and can load a skill, but no procedure for delegating a
   task or review to one has been checked. Running one requires an explicitly approved procedure
-  checked against its current CLI documentation. (Copilot CLI 1.0.120 and 1.0.122, macOS, 2026-12-09
-  and 10; observed)
+  checked against its current CLI documentation. (Copilot CLI 1.0.122, macOS, 2026-12-10; observed)
 
 [guide]: https://docs.github.com/en/copilot/how-tos/copilot-cli
 [commands]: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference

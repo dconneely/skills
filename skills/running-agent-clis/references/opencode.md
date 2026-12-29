@@ -6,9 +6,7 @@ ownership: authored
 
 Facts about OpenCode (`opencode`) that its documentation omits or states ambiguously. Read the
 documentation first: [CLI](https://opencode.ai/docs/cli/) and
-[permissions](https://opencode.ai/docs/permissions/). Its configuration has had two schemas, a
-`permission` object and a `permissions` array, which are not interchangeable; check which the
-installed version reads.
+[permissions](https://opencode.ai/docs/permissions/).
 
 ## Starting it
 

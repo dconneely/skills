@@ -29,11 +29,11 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
     --add-dir DIR -- "$(cat PROMPT_FILE)" </dev/null
   ```
 
-  (claude 2.1.330 and 2.1.337, Windows, 2026-12-06; observed)
+  (claude 2.1.337, Windows, 2026-12-06; observed)
 
 - With stdin left open, `claude -p` waits 3 seconds and prints
   `Warning: no stdin data received in 3s, proceeding without it.` before starting; redirecting stdin
-  from the null device skips it. (claude 2.1.330 and 2.1.337, Windows, 2026-12-06; observed)
+  from the null device skips it. (claude 2.1.337, Windows, 2026-12-06; observed)
 - A prompt placed after a flag that takes several values (`--allowedTools`, `--disallowedTools`,
   `--add-dir`) is refused before the run starts, with exit status 1 and
   `"<prompt>" was read as a value of --allowedTools, not as a prompt`. Put `--` before the prompt.
@@ -42,7 +42,7 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
   `--max-budget-usd` caps the spend of a `-p` run. (claude 2.1.337, Windows, 2026-12-06; docs)
 - `--bare` needs `ANTHROPIC_API_KEY` or an `apiKeyHelper`: on a subscription sign-in it prints
   `Not logged in · Please run /login` and exits with status 1. It also skips `CLAUDE.md` discovery.
-  (claude 2.1.330 and 2.1.337, Windows, 2026-12-06; observed)
+  (claude 2.1.337, Windows, 2026-12-06; observed)
 - With six shell-heavy runs at once, the PowerShell tool timed out, and runs that needed a command
   failed without it; four at once ran cleanly. (claude version not recorded, Windows, 2026-11-22;
   observed)
@@ -77,8 +77,8 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
   2026-11-28; observed)
 - A `--disallowedTools` rule for `PowerShell(gh auth:*)` refused the whole compound command
   `git --version; gh auth status`, with
-  `Permission to use PowerShell with command <command> has been denied.` (claude 2.1.330 and
-  2.1.337, Windows, 2026-12-06; observed)
+  `Permission to use PowerShell with command <command> has been denied.` (claude 2.1.337, Windows,
+  2026-12-06; observed)
 - With only `Skill,Read(./**)` approved, `Write` still succeeded into the session's auto-memory
   folder, `~/.claude/projects/<workspace path>/memory/`, when asked to note something down; writes
   elsewhere outside the workspace were refused. The folder is per working directory, so fresh
@@ -92,13 +92,13 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
 ## Output
 
 - Under `-p`, `--output-format stream-json` needs `--verbose`, or the run stops with
-  `Error: When using --print, --output-format=stream-json requires --verbose`. (claude 2.1.330 and
-  2.1.337, Windows, 2026-12-06; observed)
+  `Error: When using --print, --output-format=stream-json requires --verbose`. (claude 2.1.337,
+  Windows, 2026-12-06; observed)
 - In the `stream-json` log, tool calls are `tool_use` blocks in `assistant` events (`name`,
   `input`); refused or failed calls are `tool_result` blocks with `is_error: true` in `user` events;
   the final answer and cost are in the `result` event (`result`, `total_cost_usd`). The `system`
-  `init` event lists the loaded `skills` and `tools`. (claude 2.1.330 and 2.1.337, Windows,
-  2026-12-06; observed)
+  `init` event lists the loaded `skills` and `tools`. (claude 2.1.337, Windows, 2026-12-06;
+  observed)
 
   ```sh
   jq -rR 'fromjson? | select(.type == "result") | .result' LOG

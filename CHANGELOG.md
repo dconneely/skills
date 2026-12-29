@@ -72,6 +72,9 @@ or `Security` - never internal refactors.
 - `running-agent-clis` says to agree the agent, model and number of runs with the user before the
   first run, unless the request or an approved plan already gives them.
 
+- `running-agent-clis` describes only current CLI versions: it drops how older ones behaved, and
+  each fact names the latest version it was checked on.
+
 - `running-agent-clis` no longer covers investigating a harness's own subagents, for which it almost
   never loaded. Its references keep the recorded behaviour of native subagents.
 

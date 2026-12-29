@@ -38,10 +38,11 @@ calls, diff, commits and metadata saved. `--fresh <root>` runs in a new opaque G
 output still yours to check. For another CLI, follow the steps by hand.
 
 1. Identify the CLI, its version (`<cli> --version`) and the platform (Windows, macOS or Linux), and
-   read the matching file under `references/`. Done when each fact you rely on has been checked
-   against the version and platform it is tagged with; treat a fact from an older version or another
-   platform as a lead to test, not as known. Where there is no reference, read the CLI's `--help`
-   and its documentation, and create the reference as you learn.
+   read the matching file under `references/`. Done when each fact you rely on has been compared
+   with the version and platform it is tagged with: rely on one from the installed version or a few
+   patch releases either side, and treat one from an older version or another platform as a lead to
+   test, not as known. Where there is no reference, read the CLI's `--help` and its documentation,
+   and create the reference as you learn.
 2. Write the prompt to a file with a file tool, outside the target repository. Do not put the prompt
    or a diff into a shell command line, where the shell would expand it. Done when the file holds
    the whole prompt.
@@ -131,10 +132,11 @@ Start each `references/<harness>.md` with links to that harness's official docum
 non-interactive use, permissions, sandboxing and settings, to be read before its facts. Then record
 one bullet per fact, under a heading for its area, ending with a tag:
 `(<harness> <version>, <platform>, <YYYY-MM-DD>; observed)` or `...; docs)` for a documented claim.
-Write `version not recorded` where the version was not kept. A fact that holds across several
-versions or platforms lists each. When a later version contradicts a fact, replace it and tag the
-new version; do not keep both. Keep facts that apply to every harness on a platform, such as how a
-tool fails in any sandbox, in the platform's file instead.
+Describe the current version only: name the latest version the fact was checked on, not each one,
+and list more than one platform where it holds on them. When a later version contradicts a fact,
+replace it, or delete it if nothing useful is left; do not describe how older versions behaved. Do
+not raise a tag's version without rerunning the fact. Keep facts that apply to every harness on a
+platform, such as how a tool fails in any sandbox, in the platform's file instead.
 
 ## Gotchas
 
