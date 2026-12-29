@@ -10,16 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Stop linking skills twice for Antigravity CLI
-
-**Type:** debt - **Importance:** low - **Effort:** low
-
-Google documents that Antigravity reads `~/.agents/skills/`, so the installer's second link in
-`~/.gemini/antigravity-cli/skills/` looks redundant (research note 0013). With only the shared link,
-check on the installed `agy` that a skill is discovered, loads through `/<skill-name>` and can read
-its references. If so, stop creating the second link, have `install.sh` remove the ones it made, and
-update the specification.
-
 ## Test running-agent-clis' shorter description
 
 **Type:** debt - **Importance:** medium - **Effort:** low

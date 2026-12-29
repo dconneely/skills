@@ -64,8 +64,6 @@ check "skills: Copilot uses shared skills without a duplicate directory" \
     [ ! -e "$skill_home/.copilot/skills" ]
 check "skills: absent Claude CLI leaves its skills unlinked" \
     [ ! -e "$skill_home/.claude/skills" ]
-check "skills: absent Antigravity CLI leaves its skills unlinked" \
-    [ ! -e "$skill_home/.gemini/antigravity-cli/skills" ]
 for skill in $skills; do
     check "skills: $skill discoverable through shared link" \
         [ "$skill_home/.agents/skills/$skill/SKILL.md" -ef "$repo_dir/skills/$skill/SKILL.md" ]
@@ -107,11 +105,11 @@ printf '#!/bin/sh\nexit 0\n' > "$cli_bin/claude.exe"
 printf '#!/bin/sh\nexit 0\n' > "$cli_bin/agy"
 chmod +x "$cli_bin/claude.exe" "$cli_bin/agy"
 install_skills_here >/dev/null
+check "skills: Antigravity CLI gets no links of its own" \
+    [ ! -e "$skill_home/.gemini/antigravity-cli/skills" ]
 for skill in $skills; do
     check "skills: Claude CLI links $skill" \
         [ "$skill_home/.claude/skills/$skill" -ef "$repo_dir/skills/$skill" ]
-    check "skills: Antigravity CLI links $skill" \
-        [ "$skill_home/.gemini/antigravity-cli/skills/$skill" -ef "$repo_dir/skills/$skill" ]
 done
 
 rm "$skill_home/.claude/skills/authoring-skills"
@@ -126,7 +124,7 @@ dry_run=0
 install_skills_here >/dev/null
 check "skills: whole conflicting folder preserved outside discovery" \
     [ "$(cat "$skill_home/.claude/skills.bak/authoring-skills/extra.txt")" = private ]
-for agent in .agents .claude .gemini/antigravity-cli; do
+for agent in .agents .claude; do
     for skill in $skills; do
         check "skills: $agent/$skill linked" \
             [ "$skill_home/$agent/skills/$skill" -ef "$repo_dir/skills/$skill" ]
@@ -195,7 +193,7 @@ done
 fake_repo="$tmp/fakerepo"
 skill_home="$tmp/prunehome"
 mkdir -p "$fake_repo/skills/old-skill" "$fake_repo/skills/kept-skill" \
-    "$tmp/elsewhere" "$skill_home/.claude"
+    "$tmp/elsewhere" "$skill_home/.claude" "$skill_home/.gemini/antigravity-cli/skills/own-skill"
 echo old > "$fake_repo/skills/old-skill/SKILL.md"
 echo kept > "$fake_repo/skills/kept-skill/SKILL.md"
 install_fake_skills() {
@@ -203,18 +201,38 @@ install_fake_skills() {
 }
 install_fake_skills >/dev/null
 ln -s "$tmp/elsewhere" "$skill_home/.agents/skills/user-skill"
+# As earlier versions of the installer left Antigravity CLI's own folder
+agy_skills="$skill_home/.gemini/antigravity-cli/skills"
+ln -s "$fake_repo/skills/old-skill" "$agy_skills/old-skill"
+ln -s "$fake_repo/skills/kept-skill" "$agy_skills/kept-skill"
+ln -s "$repo_dir/skills/authoring-skills" "$agy_skills/authoring-skills"
 rm -r "$fake_repo/skills/old-skill" "$tmp/elsewhere"
 dry_run=1
 install_fake_skills >/dev/null
 check "skills: dry run keeps a stale link" [ -L "$skill_home/.agents/skills/old-skill" ]
+check "skills: dry run keeps a redundant link" [ -L "$agy_skills/kept-skill" ]
 dry_run=0
 install_fake_skills >/dev/null
-for agent in .agents .claude .gemini/antigravity-cli; do
+for agent in .agents .claude; do
     check "skills: stale $agent link removed" [ ! -L "$skill_home/$agent/skills/old-skill" ]
     check "skills: current $agent link kept" \
         [ "$skill_home/$agent/skills/kept-skill" -ef "$fake_repo/skills/kept-skill" ]
 done
 check "skills: dangling link outside the repository kept" \
     [ -L "$skill_home/.agents/skills/user-skill" ]
+check "skills: stale Antigravity CLI link removed" absent "$agy_skills/old-skill"
+check "skills: redundant Antigravity CLI link removed" absent "$agy_skills/kept-skill"
+check "skills: Antigravity CLI link to another clone kept" [ -L "$agy_skills/authoring-skills" ]
+check "skills: Antigravity CLI's own skill kept" [ -d "$agy_skills/own-skill" ]
+
+# Antigravity CLI's folder can be a link to the shared one, whose links must
+# not be taken for redundant ones.
+skill_home="$tmp/agysharedhome"
+mkdir -p "$skill_home/.agents/skills" "$skill_home/.gemini/antigravity-cli"
+ln -s "$skill_home/.agents/skills" "$skill_home/.gemini/antigravity-cli/skills"
+install_fake_skills >/dev/null
+install_fake_skills >/dev/null
+check "skills: shared link kept through an aliased Antigravity CLI folder" \
+    [ "$skill_home/.agents/skills/kept-skill" -ef "$fake_repo/skills/kept-skill" ]
 
 unit_finish

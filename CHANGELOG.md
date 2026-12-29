@@ -50,6 +50,9 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `install.sh` no longer links skills into Antigravity CLI's own folder, because it also reads
+  `~/.agents/skills/`. Re-running it removes the links that earlier versions made there.
+
 - **Breaking:** `collaborating-with-other-agents` is now `collaborate-with-other-agents`, and loads
   only when invoked explicitly, in agents that support that restriction, because it can start other
   agents, which cost money. It agrees the agent, model and number of runs before the first one.

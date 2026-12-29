@@ -64,6 +64,10 @@ or wrong.
   model, with or without `--disable-slash-commands`; no flag stops either. Asked which instruction
   files it was given, it answered none although it had followed that file: ask about the file's
   content instead. (agy 1.6.4, Windows, 2026-12-29; observed)
+- agy reads skills from `~/.agents/skills/` as well as `~/.gemini/antigravity-cli/skills/`: with a
+  link only in the first, it listed the skill, loaded it through `/<skill-name>` and read its
+  references. It lists a skill in both folders once, from its own. (agy 1.6.4, Windows, 2026-12-29;
+  observed)
 - agy honours `disable-model-invocation: true`: such skills are left out of the skill list the model
   sees, but a prompt starting with `/<skill-name>` loads its `SKILL.md`. (agy 1.6.4, Windows,
   2026-12-29; observed) A request matching one's description did not load it, and nor did naming it

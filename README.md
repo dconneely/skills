@@ -53,11 +53,10 @@ Update with `npx skills update -g` or `gh skill update --all`. Do not use either
 ### From a clone
 
 This keeps the installed skills in step with the clone. Clone the repository and run `sh install.sh`
-(`-n` previews). It links every skill into `~/.agents/skills/`, which Copilot CLI reads, and into
-Claude Code's and Antigravity CLI's skills folders when `claude` or `agy` is on `PATH`. It runs on
-macOS, Linux and Windows (MSYS2 or Git Bash, with Developer Mode on for symbolic links). Re-run it
-after pulling, or after moving the clone. Re-run it after a skill is renamed to replace the old
-link.
+(`-n` previews). It links every skill into `~/.agents/skills/`, which Copilot CLI and Antigravity
+CLI read, and into Claude Code's skills folder when `claude` is on `PATH`. It runs on macOS, Linux
+and Windows (MSYS2 or Git Bash, with Developer Mode on for symbolic links). Re-run it after pulling,
+or after moving the clone. Re-run it after a skill is renamed to replace the old link.
 
 Anything already in the way is moved to a `skills.bak` folder beside its skills folder. To roll a
 skill back, delete its link and move the folder back. Some skills' scripts need Python 3.9 or later;

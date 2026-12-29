@@ -1,7 +1,7 @@
 #!/bin/sh
 #
-# Links every skill in skills/ into each agent CLI's skills folder, on
-# macOS, Linux and Windows (MSYS2 or Git Bash). POSIX sh. Idempotent: a
+# Links every skill in skills/ into the shared skills folder and Claude
+# Code's, on macOS, Linux and Windows (MSYS2 or Git Bash). POSIX sh. Idempotent: a
 # correct link is left alone, and anything else in the way is moved to a
 # skills.bak folder beside its skills folder. -n/--dry-run previews.
 

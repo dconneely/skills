@@ -95,10 +95,28 @@ prune_skill_links() (
     done
 )
 
+# Removes the link to skill $1 at $2 that earlier versions made in Antigravity
+# CLI's own folder; agy also reads the shared folder, $3. Only a link to this
+# clone's skill goes. If agy's folder is itself a link to the shared one, the
+# link there is the shared link, and stays.
+remove_redundant_link() (
+    source="$1"
+    link="$2"
+    shared="$3"
+    [ -L "$link" ] && [ "$link" -ef "$source" ] || return 0
+    [ "$(dirname "$link")" -ef "$shared" ] && return 0
+    if [ "${dry_run:-0}" = 1 ]; then
+        echo "[dry run] would remove redundant skill link: $link"
+    else
+        echo "removing redundant skill link: $link"
+        rm "$link"
+    fi
+)
+
 # Every folder in skills/ is a skill, so the folder itself is the list.
-# ~/.agents/skills/ is the shared folder, which Copilot CLI reads; Claude
-# Code and Antigravity CLI each get links in their own folder when their
-# command is on PATH. A failed link returns at once: each call says so
+# ~/.agents/skills/ is the shared folder, which Copilot CLI and Antigravity
+# CLI read; Claude Code gets links in its own folder when its command is on
+# PATH. A failed link returns at once: each call says so
 # rather than relying on set -e, which sh ignores while a caller tests the
 # result, as in `if install_skills ...`.
 install_skills() (
@@ -110,9 +128,8 @@ install_skills() (
         if agent_cli_available claude; then
             link_skill "$source" "$HOME/.claude/skills/$skill" || return 1
         fi
-        if agent_cli_available agy; then
-            link_skill "$source" "$HOME/.gemini/antigravity-cli/skills/$skill" || return 1
-        fi
+        remove_redundant_link "$source" "$HOME/.gemini/antigravity-cli/skills/$skill" \
+            "$HOME/.agents/skills" || return 1
     done
     for skills in .agents/skills .claude/skills .gemini/antigravity-cli/skills; do
         prune_skill_links "$repo_root" "$HOME/$skills"
