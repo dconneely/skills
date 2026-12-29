@@ -23,10 +23,10 @@ or `Security` - never internal refactors.
   aggregation task and an optional independent audit of rejected or disputed findings. Before an
   ensemble, it proposes the three reviewers' models and harnesses, preferring at least two different
   ones, and asks the user to confirm them unless a stated preference settles it. Reviewers use a
-  diff-first, evidence-focused workflow. A Copilot CLI adapter uses native review agents;
-  external-process fallbacks use `collaborating-with-other-agents` and `running-agent-clis`. It does
-  not reproduce the hosted prompt or model routing, and has no measured catch rate. It loads only
-  when invoked explicitly, in agents that support that restriction.
+  diff-first, evidence-focused workflow. A Copilot CLI adapter uses native review agents; external
+  processes run through `running-agent-clis`, with their output treated as untrusted. It does not
+  reproduce the hosted prompt or model routing, and has no measured catch rate. It loads only when
+  invoked explicitly, in agents that support that restriction.
 
 - `evaluate-agent-instructions`, a skill for behavioural evaluations of skills, agent instruction
   files and templates: cases with controls and stubs, trigger test sets, isolation from answer keys
@@ -34,10 +34,11 @@ or `Security` - never internal refactors.
   takes over `authoring-skills`' evaluation reference, and `authoring-skills` no longer loads for
   evaluation requests.
 
-- `collaborating-with-other-agents`, a skill for working with a second agent as a reviewer or a
+- `collaborate-with-other-agents`, a skill for working with a second agent as a reviewer or a
   delegate, over an attached pane (through `herdr`) or a fresh CLI run per turn (through
   `running-agent-clis`): model-and-repository identities, a brief for delegated tasks, untrusted
-  review input, reasoned pushback and a limit of three review rounds.
+  review input, reasoned pushback and a limit of three review rounds. It loads only when invoked
+  explicitly, in agents that support that restriction.
 
 - `running-agent-clis` has a runner script, `scripts/run_agent.py`, that starts Claude Code,
   Antigravity CLI or OpenCode from a prompt file with stdin closed, user-level configuration left
@@ -48,6 +49,13 @@ or `Security` - never internal refactors.
   that Herdr is optional.
 
 ### Changed
+
+- **Breaking:** `collaborating-with-other-agents` is now `collaborate-with-other-agents`, and loads
+  only when invoked explicitly, in agents that support that restriction, because it can start other
+  agents, which cost money. It agrees the agent, model and number of runs before the first one.
+  `review-pr-with-agents` no longer needs it, and `running-agent-clis` asks the user to invoke it.
+  Re-run `install.sh` to replace the old skill's link, or remove the old copy if you installed
+  without a clone.
 
 - **Breaking:** `securing-by-design` is now `threat-model`, and loads only when invoked explicitly,
   in agents that support that restriction, because it found no more weaknesses than the model alone
@@ -122,7 +130,7 @@ or `Security` - never internal refactors.
 
 - `running-agent-clis` includes native-delegation mechanics when they need harness-specific
   investigation, rather than excluding all built-in subagents, and its description points to
-  `collaborating-with-other-agents` for the protocol between two agents. Its Copilot CLI reference
+  `collaborate-with-other-agents` for the protocol between two agents. Its Copilot CLI reference
   records native task completion, follow-up and permission behaviour; the subprocess runner remains
   separate and does not support `copilot`.
 

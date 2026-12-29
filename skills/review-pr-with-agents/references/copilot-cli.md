@@ -47,7 +47,8 @@ and to an explicitly requested drop audit, using the relevant template and packe
 ## External processes
 
 For external reviewers in the confirmed roster, or if native delegation is disabled or unavailable,
-start separate agent processes only with the user's approval. Use `collaborating-with-other-agents`
-for the external collaboration protocol and `running-agent-clis` for CLI launch, permissions,
-timeout and captured output. Its subprocess runner is distinct from native delegation; check its
-supported CLIs before choosing it. Do not use Herdr unless the user explicitly requests a pane.
+start separate agent processes only with the user's approval. Follow
+[External Reviewers](../SKILL.md#external-reviewers) for the protocol, and `running-agent-clis` for
+CLI launch, permissions, timeout and captured output. Its subprocess runner is distinct from native
+delegation; check its supported CLIs before choosing it. Do not use Herdr unless the user explicitly
+requests a pane.

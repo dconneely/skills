@@ -5,8 +5,8 @@ description: >-
   behaviour its documentation omits. Use when starting an agent such as Claude Code, Antigravity
   CLI, Codex or OpenCode without a terminal, when one keeps prompting or fails with access denied in
   its sandbox, when asked to allow, deny or require approval for its commands, or to record a harness
-  behaviour for later. Not for a harness's own subagents, or for the protocol between two agents (use
-  collaborating-with-other-agents).
+  behaviour for later. Not for a harness's own subagents, or for the protocol between two agents
+  (invoke collaborate-with-other-agents).
 ---
 
 # Running Agent CLIs
@@ -18,9 +18,10 @@ checked against the harness version and platform it was seen on, and every new f
 them.
 
 For a harness's own subagents, use its native tools and their instructions instead, not the runner
-or steps below; the references record where those tools behave unexpectedly. For what to ask an
-external agent and how to treat its answer, use `collaborating-with-other-agents`, and for an agent
-already running in a terminal pane, `herdr`.
+or steps below; the references record where those tools behave unexpectedly. For an agent already
+running in a terminal pane, use `herdr`. For ongoing review or delegation between two agents, ask
+the user to invoke `/collaborate-with-other-agents`, or their agent's equivalent explicit skill
+invocation: it loads only when they do.
 
 ## Running an Agent CLI Process
 

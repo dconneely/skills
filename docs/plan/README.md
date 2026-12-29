@@ -10,18 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Make collaborating-with-other-agents explicit-only
-
-**Type:** feature - **Importance:** medium - **Effort:** low
-
-It can start other agents, which cost money, so it should load only when invoked, as
-`collaborate-with-other-agents`. `review-pr-with-agents` tells the agent to use it for external
-reviewers, which an agent cannot be relied on to do with an explicit-only skill (research note
-0013), so first give `review-pr-with-agents` the rules it needs from it, and have
-`running-agent-clis` tell the user to invoke it instead. This is a breaking change for anyone who
-installed the skill. Done when no skill tells the agent to load it, no file outside the changelog
-and the research notes uses the old name, and a session loads it when invoked.
-
 ## Stop linking skills twice for Antigravity CLI
 
 **Type:** debt - **Importance:** low - **Effort:** low
@@ -110,7 +98,7 @@ its ensemble and its single-agent mode with `/code-review` on changes with plant
 single-agent mode finds no more, remove it. First check whether GitHub's Balanced configuration,
 which the ensemble follows, has changed since note 0009.
 
-## Test collaborating-with-other-agents
+## Test collaborate-with-other-agents
 
 **Type:** feature - **Importance:** low - **Effort:** low
 
