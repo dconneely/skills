@@ -15,10 +15,10 @@ or a plan note beside this file.
 **Type:** debt - **Importance:** medium - **Effort:** medium
 
 Only its triggering has been tested, and much of its long `SKILL.md` explains INVEST and Scrum,
-which a model may already know (research note 0013). Following `evaluate-agent-instructions`,
-compare it with no skill, and with a version cut to the rule against invented requirements, the
-evidence labels, the split between stories and tasks, and the coverage map. Include a source ticket
-whose second obligation is easy to miss. Keep the shorter version if it does no worse.
+which a model may already know (research note 0013). The comparison with no skill and with a shorter
+version is designed in `test/evals/refining-backlog-items/README.md`, with its decision rule. With
+the owner's approval of the cost, run it, record the result in a research note, and keep the shorter
+version if it does no worse.
 
 ## Merge formatting-markdown into writing-documentation
 

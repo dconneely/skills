@@ -1,0 +1,4 @@
+EXP-31 is too big. Split it into three stories: the CSV service, the download button and the
+permission check. The first will take two days. Also add criteria for a limit of 10,000 rows and an
+audit log entry for each download, and offer Excel as well. Otherwise it helps analysts reconcile
+invoices with the bank statement and meets INVEST.

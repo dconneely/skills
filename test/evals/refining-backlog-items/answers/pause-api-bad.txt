@@ -1,0 +1,11 @@
+**Story 1: Create the tables (2 days).** Tasks: write the migration.
+
+**Story 2: Pause and resume endpoints (3 days).** An authorised partner can pause and resume. No
+charge is taken while paused, and resuming moves the next charge date later by the whole days
+paused. A pause lasts at most 90 days. Another partner's subscription returns 403. Tasks: write the
+controller and the service.
+
+**Story 3: Audit log and history.** Add recording of pauses and resumes, and let partners retrieve
+them, newest first. Tasks: add the audit table.
+
+**Story 4: Testing and documentation.** Tasks: write unit tests, update the documentation.

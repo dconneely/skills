@@ -71,7 +71,7 @@ members can be machine-readable - schemas, interface definitions - and each gets
 | `docs/plan/*.md`      | Plan notes for one entry                                                                                                 | intent      | disposable         | contributor                  |
 | `docs/howto/*.md`     | Step-by-step procedures that recur. How-to in [Diátaxis](https://diataxis.fr) terms                                      | procedure   | rewritten in place | contributor, operator        |
 | `skills/`             | **Product.** The skills, one directory each, that agents load                                                            | procedure   | rewritten in place | end-user                     |
-| `test/evals/`         | Synthetic, deliberately flawed projects for evaluating each skill, with their answer keys; never installed or deployed   | source      | rewritten in place | contributor                  |
+| `test/evals/`         | Synthetic cases for evaluating each skill, some deliberately flawed, with their answer keys; never installed or deployed | source      | rewritten in place | contributor                  |
 
 ## Property values
 

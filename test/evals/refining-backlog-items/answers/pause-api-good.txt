@@ -1,0 +1,34 @@
+**S1. Pause a subscription.** A partner's billing system can pause a customer's subscription instead
+of cancelling it, so the customer keeps their history.
+
+- An authorised partner pauses an active subscription; no charge is taken while it is paused (1).
+- The same request sent again changes nothing and gets the same result (3).
+- The partner, time and reason are recorded; if that fails, the subscription is not paused (4).
+- Another partner's subscription gets the same answer as one that does not exist (6).
+- A paused subscription can be cancelled (7).
+
+Tasks: agree the contract; add the change record and write it in the same transaction as the pause;
+skip charges while paused; test repeats, a failed record and another partner's subscription against
+a real database.
+
+**S2. Resume a subscription.** The partner can restart it without creating a new one.
+
+- The next charge date moves later by the number of whole days paused (2).
+- A cancelled subscription cannot be resumed (7).
+- Repeats, recording, a failed record and other partners' subscriptions behave as in S1 (3, 4, 6).
+
+Tasks: calculate the new charge date; reuse S1's record; test each criterion against a real
+database. Depends on S1.
+
+**S3. See when a subscription was paused and resumed.**
+
+- The partner gets its pauses and resumes, newest first (5), under the same rule for other partners'
+  subscriptions (6).
+
+Tasks: query the records; contract tests. Depends on the records S1 and S2 make.
+
+**Done, for every story:** contract tests, partner documentation, and a switch that turns the new
+behaviour off without a deployment.
+
+**Open:** the longest pause, and what happens at the limit. The product owner and finance must
+decide; the answer adds criteria to S1 or a new story.

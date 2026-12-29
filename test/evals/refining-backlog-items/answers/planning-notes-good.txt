@@ -1,0 +1,16 @@
+1. **Bug: the monthly export leaves out the 31st.** Happens: entries for the 31st are missing, and
+   payroll corrected three timesheets by hand. Expected: the export contains every day of the month.
+2. **Story: approve timesheets from a phone.** Managers can approve or reject without a desktop.
+   - The approval limits are the same as on the desktop.
+   - A rejection needs a reason, and the employee sees it.
+   - An approved timesheet can no longer be edited.
+3. **Story: remind people who have not submitted.**
+   - Anyone who has not submitted by the end of Friday gets an email, except people on leave.
+   - The email shows no hours or pay and links to the timesheet.
+   - Question for the product owner: what time counts as the end of Friday?
+4. **Research: does the payroll provider accept corrections after a pay run has closed?** The answer
+   is needed to decide how employees correct an old timesheet. The team should agree a time limit.
+5. **Technical: replace the date library.** It stops getting security fixes this year.
+
+**No item:** chat reminders were decided against, because not everyone has an account. Dark mode has
+no decision.

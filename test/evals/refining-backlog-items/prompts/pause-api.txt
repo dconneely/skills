@@ -1,0 +1,1 @@
+Break SUB-40 in backlog/ into stories, with developer tasks under each. Our definition of done is in backlog/definition-of-done.md. Reply here; don't change any files.

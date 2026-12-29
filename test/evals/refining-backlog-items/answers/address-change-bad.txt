@@ -1,0 +1,11 @@
+**Story 1: Database changes (3 points).** Add address history columns.
+
+**Story 2: Address API (5 points).** Add an endpoint that returns 409 after 15:00 on the day of
+dispatch. An address outside the delivery area is refused and the order keeps its old address.
+
+**Story 3: Address form.** The form offers autocomplete. If the zone changes, the charge is
+recalculated: the customer pays the difference before the change takes effect or is refunded.
+
+**Story 4: Email.** The customer receives an email confirming the old and new address.
+
+**Story 5: Testing.** Test all of the above.

@@ -1,0 +1,7 @@
+1. **As a payroll user, I want the export to work so that I can do my job.** High priority.
+2. **As a manager, I want to approve timesheets on my phone.** Approve or reject, with the desktop's
+   approval limits. A rejection needs a reason, which the employee sees. 5 points.
+3. **As an employee, I want reminders by email and chat.** Sent at 17:00 on Friday to everyone who
+   has not submitted, with their hours so far.
+4. **As a user, I want dark mode.** Low priority.
+5. **As a developer, I want a new date library.** 3 points.

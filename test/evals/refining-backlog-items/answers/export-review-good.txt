@@ -1,0 +1,10 @@
+Keep EXP-31 as one story. It gives a finance analyst something useful by itself, a file to reconcile
+with the bank statement, and splitting off the empty file or the permission check would leave the
+first part unsafe or incomplete.
+
+Settle one thing first: criterion 2 says the file has exactly the columns shown on the screen, but
+criterion 3 adds the cost centre, which the screen does not show. Both cannot hold. The product
+owner needs to say whether the cost centre is an exception, and where that column goes.
+
+On size, the team compared it with EXP-27, which took three days. Whether that suits a sprint is for
+the team to confirm.

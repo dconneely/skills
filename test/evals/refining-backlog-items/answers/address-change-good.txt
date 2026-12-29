@@ -1,0 +1,30 @@
+**S1. Correct the address of my own order, same zone.** As a customer, I can correct the delivery
+address so that the parcel reaches me without a phone call.
+
+- A signed-in customer can change the address of their own order until it is dispatched; nobody
+  else's order can be changed (req 1).
+- After dispatch, the order page says the address can no longer be changed and shows the carrier's
+  contact details (req 1).
+- An address outside the delivery area is refused and the order keeps its old address (req 2).
+- Until S2 is delivered, an address in another zone is refused. This is a proposal to agree.
+- The customer gets an email that names the order and contains neither postal address (req 4).
+- The change is recorded with its time and who made it, and support staff can see it (req 5).
+
+**S2. Move an order to another delivery zone.** As a customer, I can use an address in another zone
+and pay the right charge.
+
+- The charge is recalculated. If more is owed, the change takes effect only once the difference is
+  paid; if less, the customer is refunded (req 3).
+- The depot's pick list for the order is reprinted (req 3).
+
+**S3. Support changes the address for a customer who phones.** Agreed by the product owner in the
+comments.
+
+- The same rules as in S1 and S2 apply, and the record shows that support made the change.
+
+**Not agreed:** stopping changes at 15:00 on the day of dispatch. The product owner must decide
+after speaking to the carrier; it would change S1's first criterion. Address autocomplete is a
+developer's suggestion, not a requirement.
+
+**Coverage:** req 1, 2, 4, 5: S1. Req 3: S2. Support comment: S3. Out of scope: delivery date,
+several parcels.
