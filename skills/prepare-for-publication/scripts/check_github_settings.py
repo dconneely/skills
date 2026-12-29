@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 from collections import namedtuple
+from urllib.parse import urlsplit
 
 OUTCOMES = ("public", "private", "public-archive", "private-archive")
 OK, DIFFERS, CHOICE, NOT_OFFERED, UNKNOWN = "ok", "differs", "choice", "n/a", "unknown"
@@ -63,6 +64,7 @@ def reason(response):
 class Checker:
     def __init__(self, repo, outcome, get):
         self.base = "repos/" + repo
+        self.owner = repo.split("/")[0]
         self.public = outcome.startswith("public")
         self.archive = outcome.endswith("archive")
         self.get = get
@@ -100,10 +102,13 @@ class Checker:
         self.features(repo)
         actions_on = self.actions()
         self.token()
+        self.pages()
+        self.access()
         if self.archive:
             return self.results
         self.dependabot()
         self.immutable_releases()
+        self.runners()
         if self.public:
             self.secret_scanning(repo)
             self.outside_contributors(actions_on)
@@ -206,6 +211,66 @@ class Checker:
             self.expect("actions", "can_approve_pull_request_reviews",
                         body.get("can_approve_pull_request_reviews"), False)
 
+    def pages(self):
+        # An archived repository's site stays up, so this applies to every outcome
+        response = self.get(self.base + "/pages")
+        if response.status == 404:
+            self.add(OK, "pages", "no Pages site")
+            return
+        if response.status != 200 or not isinstance(response.body, dict):
+            self.add(UNKNOWN, "pages", reason(response))
+            return
+        self.expect("pages", "https_enforced", response.body.get("https_enforced"), True)
+        domain = response.body.get("cname")
+        if domain:
+            state = response.body.get("protected_domain_state")
+            if state == "verified":
+                self.add(OK, "pages", f"the domain {domain} is verified")
+            else:
+                self.add(DIFFERS, "pages",
+                         f"the domain {domain} is not verified (state: {show(state)})")
+
+    def runners(self):
+        body = self.fetch("actions", "/actions/runners?per_page=100")
+        if body is None:
+            return
+        count = body.get("total_count")
+        if self.public or not count:
+            self.expect("actions", "number of self-hosted runners", count, 0)
+        else:
+            names = ", ".join(str(item.get("name")) for item in body.get("runners") or [])
+            self.add(CHOICE, "actions", f"{count} self-hosted runners: {names}")
+
+    def access(self):
+        """One line on who and what else can reach the repository."""
+        area, found, complete = "access", [], True
+        for title, path, key, describe in (
+            ("collaborators", "/collaborators", None, self.person),
+            ("invitations", "/invitations", None, invitation),
+            ("deploy keys", "/keys", None, deploy_key),
+            ("webhooks", "/hooks", None, webhook),
+            ("Actions secrets", "/actions/secrets", "secrets", secret),
+            ("Dependabot secrets", "/dependabot/secrets", "secrets", secret),
+        ):
+            body = self.fetch(area, path + "?per_page=100")
+            if body is None:
+                complete = False
+                continue
+            items = body.get(key) or [] if key else body
+            names = [name for name in map(describe, items) if name]
+            if names:
+                more = " and perhaps more" if len(items) == 100 else ""
+                found.append("{}: {}{}".format(title, ", ".join(names), more))
+        if found:
+            self.add(CHOICE, area, "; ".join(found))
+        elif complete:
+            self.add(CHOICE, area, "only the owner; no invitations, keys, webhooks or secrets")
+
+    def person(self, item):
+        if str(item.get("login")).lower() == self.owner.lower():
+            return None
+        return "{} ({})".format(item.get("login"), item.get("role_name"))
+
     def dependabot(self):
         # 204 when on, which gh reports as success with no body; 404 when off
         response = self.get(self.base + "/vulnerability-alerts")
@@ -306,6 +371,24 @@ class Checker:
             self.add(DIFFERS, area, f"{name}: can be bypassed by {who}")
         else:
             self.add(OK, area, f"{name}: nobody can bypass it")
+
+
+def invitation(item):
+    who = (item.get("invitee") or {}).get("login") or "someone without an account"
+    return "{} ({})".format(who, item.get("permissions"))
+
+
+def deploy_key(item):
+    return "{} ({})".format(item.get("title"), "read" if item.get("read_only") else "write")
+
+
+def webhook(item):
+    # The rest of the address can hold a token
+    return urlsplit((item.get("config") or {}).get("url") or "").hostname or "unknown address"
+
+
+def secret(item):
+    return item.get("name")
 
 
 def show(value):

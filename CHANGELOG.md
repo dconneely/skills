@@ -15,8 +15,10 @@ or `Security` - never internal refactors.
   GitHub settings after approval. Its script compares a repository's settings with the baseline
   without changing them; the baseline includes always suggesting branch updates, squash and rebase
   merging without merge commits, logs and artefacts kept for at most 30 days, and, on public
-  repositories, auto-merge and rulesets that nobody can bypass for the default branch and `v*` tags.
-  It suggests the shared `dconneely/hooks` hooks in place of other Gitleaks, actionlint and
+  repositories, auto-merge, no self-hosted runners and rulesets that nobody can bypass for the
+  default branch and `v*` tags. A GitHub Pages site needs HTTPS and a verified domain. It also lists
+  who and what else has access: collaborators, invitations, deploy keys, webhooks and names of
+  secrets. It suggests the shared `dconneely/hooks` hooks in place of other Gitleaks, actionlint and
   link-checking hooks. It can also only review, or only audit. It loads only when invoked
   explicitly, in agents that support that restriction.
 

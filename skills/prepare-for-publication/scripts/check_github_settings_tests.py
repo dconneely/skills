@@ -58,6 +58,15 @@ GOOD = {
     "/actions/permissions/fork-pr-contributor-approval": {
         "approval_policy": "all_external_contributors"
     },
+    "/pages": {"https_enforced": True, "cname": "docs.example",
+               "protected_domain_state": "verified"},
+    "/actions/runners?per_page=100": {"total_count": 0, "runners": []},
+    "/collaborators?per_page=100": [{"login": "Example-Owner", "role_name": "admin"}],
+    "/invitations?per_page=100": [],
+    "/keys?per_page=100": [],
+    "/hooks?per_page=100": [],
+    "/actions/secrets?per_page=100": {"total_count": 0, "secrets": []},
+    "/dependabot/secrets?per_page=100": {"total_count": 0, "secrets": []},
     "/vulnerability-alerts": None,
     "/automated-security-fixes": {"enabled": True, "paused": False},
     "/immutable-releases": {"enabled": False},
@@ -132,6 +141,13 @@ class PublicTest(unittest.TestCase):
             ("/actions/permissions/fork-pr-contributor-approval",
              {"approval_policy": "first_time_contributors"}, "approval_policy"),
             ("/actions/permissions/artifact-and-log-retention", {"days": 90}, "retention"),
+            ("/pages", dict(GOOD["/pages"], https_enforced=False), "https_enforced"),
+            ("/pages", dict(GOOD["/pages"], protected_domain_state="unverified"), "docs.example"),
+            ("/pages", dict(GOOD["/pages"], protected_domain_state=None), "docs.example"),
+            ("/pages", Response(500, {"message": "broken"}), "HTTP 500"),
+            ("/actions/runners?per_page=100",
+             {"total_count": 1, "runners": [{"name": "box"}]}, "self-hosted runners"),
+            ("/hooks?per_page=100", Response(403, {"message": "Forbidden"}), "HTTP 403"),
             ("/automated-security-fixes", {"enabled": False, "paused": False}, "security updates"),
             ("/automated-security-fixes", {"enabled": True, "paused": True}, "paused"),
             ("/vulnerability-alerts", Response(404, {"message": "Not Found"}), "alerts are off"),
@@ -202,6 +218,41 @@ class PublicTest(unittest.TestCase):
         changes = {"/actions/permissions/artifact-and-log-retention": {"days": 7}}
         self.assertEqual([], failing(compare(REPO, "public", fake(changes))))
 
+    def test_pages_without_a_site_or_a_domain(self):
+        for name, value in (("no site", Response(404, {"message": "Not Found"})),
+                            ("no domain", {"https_enforced": True, "cname": None})):
+            with self.subTest(name):
+                self.assertEqual([], failing(compare(REPO, "public", fake({"/pages": value}))))
+
+    def access(self, changes=None):
+        results = compare(REPO, "public", fake(changes))
+        self.assertEqual([], failing(results))
+        return [r.detail for r in results if r.area == "access"]
+
+    def test_access_by_the_owner_alone(self):
+        self.assertEqual(["only the owner; no invitations, keys, webhooks or secrets"],
+                         self.access())
+
+    def test_access_is_one_line_without_secrets(self):
+        lines = self.access({
+            "/collaborators?per_page=100": [{"login": "helper", "role_name": "write"}],
+            "/invitations?per_page=100": [
+                {"invitee": {"login": "guest"}, "permissions": "read"},
+                {"invitee": None, "permissions": "write"}],
+            "/keys?per_page=100": [{"title": "deploy", "read_only": False}],
+            "/hooks?per_page=100": [{"config": {"url": "https://hooks.example/in?token=abc"}}],
+            "/actions/secrets?per_page=100": {"total_count": 1, "secrets": [{"name": "NPM"}]},
+        })
+        self.assertEqual([(
+            "collaborators: helper (write); "
+            "invitations: guest (read), someone without an account (write); "
+            "deploy keys: deploy (write); webhooks: hooks.example; Actions secrets: NPM")], lines)
+
+    def test_access_that_cannot_all_be_read(self):
+        results = compare(REPO, "public", fake(
+            {"/keys?per_page=100": Response(403, {"message": "Forbidden"})}))
+        self.assertEqual([script.UNKNOWN], [r.status for r in results if r.area == "access"])
+
     def test_missing_value_is_unknown_not_ok(self):
         results = compare(REPO, "public", fake(repo={"security_and_analysis": None}))
         self.assertEqual(2, sum(r.status == script.UNKNOWN for r in results))
@@ -221,6 +272,14 @@ class OtherOutcomesTest(unittest.TestCase):
         self.assertEqual([], failing(results))
         self.assertEqual(["merging", "rulesets"],
                          [r.area for r in results if r.status == script.NOT_OFFERED])
+
+    def test_private_runners_are_listed(self):
+        results = compare(REPO, "private", fake(
+            {"/actions/runners?per_page=100": {"total_count": 1, "runners": [{"name": "box"}]}},
+            {"visibility": "private"}))
+        self.assertEqual([], failing(results))
+        self.assertIn("1 self-hosted runners: box",
+                      [r.detail for r in results if r.status == script.CHOICE])
 
     def test_private_merging(self):
         for name, value, expected in (
