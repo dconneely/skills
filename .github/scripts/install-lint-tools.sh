@@ -39,6 +39,6 @@ fetch https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1
 # No checksums file is published for this one, so this is GitHub's
 # recorded digest. (A comment can't start with its name, which ShellCheck
 # reads as a directive.)
-fetch https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz \
-    8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198 \
-    shellcheck-v0.11.0/shellcheck
+fetch https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz \
+    28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754 \
+    shellcheck-v0.12.0/shellcheck
