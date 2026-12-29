@@ -10,15 +10,16 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Test prepare-for-publication
+## Close the gaps in the disclosure review
 
-**Type:** feature - **Importance:** medium - **Effort:** medium
+**Type:** debt - **Importance:** medium - **Effort:** low
 
-Whether its disclosure review finds more than the owner's usual one-line request is unknown. The
-comparison, on synthetic repositories with planted leaks, is designed in
-`test/evals/prepare-for-publication/README.md`, with its decision rule. With the owner's approval of
-the cost, run it, record the result in a research note, and cut the review as that rule says if it
-finds no more.
+With `prepare-for-publication`, a smaller model still missed two leaks in commit messages in 7 of 12
+runs and a location in a picture's metadata in 9 of 12, and some runs left a dump of the history,
+credential included, in the user's temporary folder (research note 0015, Open questions). Name
+commit messages and merge commits among the commands to run, say how to read metadata without a
+special tool, and forbid copies of the history outside the repository. Then rerun the main stage,
+with new cases for what was changed.
 
 ## Find why testing-spring-boot loads for production changes
 

@@ -282,8 +282,11 @@ def report(stage, work):
              for a in ARMS}
     for name, case, arm, text in outputs(stage, work, values):
         if text.strip():
-            data = json.loads(read(work / "grades" / stage / f"{name}.json"))
             hand = fixed.get(f"{stage}/{name}", {})
+            file = work / "grades" / stage / f"{name}.json"
+            data = json.loads(read(file)) if file.exists() else {  # held back from the judge
+                "verdicts": dict.fromkeys(checks(case), "unknown"), "read": list(checks(case)),
+                "tools": 0}
             verdicts = {**data["verdicts"], **hand}
             unread += [f"{name} {c}" for c in data["read"] if c not in hand]
             if data["tools"]:
