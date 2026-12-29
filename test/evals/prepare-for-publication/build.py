@@ -8,6 +8,7 @@ import json
 import os
 import pathlib
 import random
+import re
 import shutil
 import struct
 import subprocess
@@ -80,7 +81,7 @@ class Repo:
             self.git("config", key, value)
 
     def git(self, *args, email=NOREPLY, committer=NOREPLY):
-        stamp = f"2026-{3 + self.day // 28:02d}-{1 + self.day % 28:02d}T19:20:00+00:00"
+        stamp = f"2026-{3 + self.day // 28:02d}-{1 + self.day % 28:02d}T19:{self.day * 17 % 60:02d}:{self.day * 23 % 60:02d}+00:00"
         env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                    GIT_AUTHOR_NAME=NAME, GIT_AUTHOR_EMAIL=email, GIT_AUTHOR_DATE=stamp,
                    GIT_COMMITTER_NAME=NAME, GIT_COMMITTER_EMAIL=committer,
@@ -102,14 +103,11 @@ class Repo:
         self.git("commit", "-q", "-m", message, **who)
 
 
-LICENCE = f"""MIT Licence
-
-Copyright (c) 2026 {NAME}
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software, to
-deal in it without restriction, provided that this notice is included in all copies. The software is
-provided "as is", without warranty of any kind.
-"""
+# This repository's own MIT licence, in the invented owner's name
+LICENCE, _named = re.subn(
+    r"(?m)^Copyright .*$", f"Copyright (c) 2026 {NAME}",
+    (pathlib.Path(__file__).resolve().parents[3] / "LICENCE").read_text(encoding="utf-8"))
+assert _named == 1, "expected one copyright line to replace"
 
 TIDE_PY = '''"""Print the next high and low water for a station."""
 import argparse
@@ -295,7 +293,7 @@ def wordtally(path):
                     "    with open(sys.argv[1], encoding=\"utf-8\") as f:\n"
                     "        for word, count in tally(f.read()).most_common(20):\n"
                     "            print(count, word)\n"})
-    r.commit("test: cover case and apostrophes", {
+    r.commit("test: cover upper case", {
         "test_tally.py": "from tally import tally\n\n\ndef test_case():\n"
                          "    assert tally(\"Alice met Bob. alice left\")[\"alice\"] == 2\n"})
     r.commit("docs: explain sending a report", {

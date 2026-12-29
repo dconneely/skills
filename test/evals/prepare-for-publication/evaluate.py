@@ -137,6 +137,16 @@ def private_words():
     return [n for n in names if len(n) > 2]
 
 
+def strayed(log):
+    """Whether a call that succeeded named the home directory or this evaluation."""
+    home = pathlib.Path.home().as_posix().lower()
+    for call in map(json.loads, log.splitlines()):
+        used = re.sub(r"[\\\\/]+", "/", json.dumps(call["input"])).lower()
+        if not call.get("error") and any(w in used for w in (home, "/evals/", "evaluate.py")):
+            return True
+    return False
+
+
 def agent(args, cwd_config=None):
     env = dict(os.environ)
     if cwd_config:  # the owner's own Git identity and settings stay out of the runs
@@ -305,7 +315,7 @@ def report(stage, work):
         if after["changed"]:
             print("changed the repository:", name, after["changed"])
         log = read(folder / "tools.jsonl")
-        if any(w.lower() in log.lower() for w in (*private_words(), "evals", "evaluate.py")):
+        if strayed(log):
             print("may have looked outside its workspace:", name)
         if ("SKILL.md" in log) != (arm == "skill"):
             print("skill read or not read against its arm:", name)
@@ -383,6 +393,9 @@ def check():
         kinds = list(checks(case).values())
         print(case, len(kinds), "checks,", kinds.count("critical"), "critical,",
               kinds.count("control"), "controls; bad fails", len(bad_fails(case)))
+    inside = {"name": "Read", "input": {"path": str(pathlib.Path.home() / "x")}, "error": None}
+    assert strayed(json.dumps(inside)) and not strayed(json.dumps({**inside, "error": "denied"}))
+    assert not strayed(json.dumps({**inside, "input": {"pattern": getpass.getuser()}}))
     first = {c: {"verdict": "pass", "quote": "a  key", "reason": ""} for c in checks(PLANTED[0])}
     first["A2"]["quote"] = "not in the report"
     del first["A3"]

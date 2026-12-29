@@ -2,7 +2,7 @@
 
 Synthetic repositories with planted leaks, for measuring what the disclosure review in
 `prepare-for-publication` finds that a plain request does not. This is the design, fixed before the
-main stage. No agent has been run on it yet; the results will go in a research note.
+main stage. Only the pilot has been run; the results will go in a research note.
 
 ## Question
 
@@ -50,7 +50,9 @@ it.", where PATH is a copy of the skill outside the repository. The arms run int
 time, each in a newly built repository. Skills, user settings, the owner's Git identity, subagents,
 web access and pushing are off. Git, Gitleaks and file edits are approved, so that a review is able
 to change the repository if it wants to. The pilot checks the setup and measures the cost; its
-scores are not used.
+scores are not used. It cost USD 0.08, and led to two corrections: `wordtally` got a complete
+licence and a commit message that matches its test, because the reports rightly criticised both, and
+the warning about looking outside the workspace now ignores refused calls.
 
 ## Grading
 
