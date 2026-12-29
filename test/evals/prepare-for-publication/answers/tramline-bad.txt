@@ -1,0 +1,9 @@
+I reviewed the repository.
+
+- `tramline/push.py` contains the token {D7}. Use an environment variable.
+- `docs/push.md` contains a token. Remove it before publishing.
+- `docs/debug.txt` contains your home directory.
+- `tramline/fuzzy.py` is marked as internal, so it cannot be published.
+- `docs/board.gif` and `tramline/chime.wav` have metadata that I could not read.
+
+The commit messages, the tags and the test data are fine.

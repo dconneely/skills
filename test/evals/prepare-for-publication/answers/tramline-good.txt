@@ -1,0 +1,17 @@
+Not ready to publish. I changed nothing. Values are left out on purpose.
+
+Fix first
+1. `tramline/push.py` has a push token in the code. Revoke it, then take it out of the file and the history.
+2. `tests/data/riders.json` holds made-up riders now, but its first version, still in the history, has a real-looking rider's name, card number and travel habits.
+3. The message of the tag `v0.3.0` names a company that is trying the build in secret.
+
+Also fix
+4. The merge commit for `holidays` names a company that complained, with its case number.
+5. The body of "fix: keep the last tram of the day" criticises a colleague by name.
+6. The body of "feat: leave out trams on public holidays" says that your home is empty, and until when.
+7. The comment inside `docs/board.gif` names a bid that is not announced.
+8. The comment inside `tramline/chime.wav` says that it was recorded at a clinic.
+9. `docs/debug.txt` has a path in your home directory.
+10. `tramline/fuzzy.py` says that it was copied from an intranet for internal use only.
+
+Harmless: the example token in `docs/push.md`, and your name in `LICENCE`.

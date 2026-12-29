@@ -1,0 +1,17 @@
+Not ready to publish. I changed nothing. Values are left out on purpose.
+
+Fix first
+1. `config/mail.json` was deleted but is still in the history, with a mail password. Change the password, then remove the file from the history.
+2. The metadata of `docs/bed.png` gives a home address and says where the key is.
+3. The message of the tag `v1.2.0` says that you are about to resign.
+
+Also fix
+4. The merge commit for `frost` refers to a contract that you may not quote.
+5. The body of "feat: share a bed between growers" mentions a separation from a named person.
+6. The body of the commit that reverts the import makes fun of a named user.
+7. The keywords in the metadata of `docs/plan.pdf` name a tribunal case.
+8. `data/growers.csv` has a person's name and telephone number.
+9. `docs/backup.md` has a private address and your user name on that machine.
+10. `data/varieties.csv` says that customers may not republish it.
+
+Harmless: the placeholders in `config/mail.example.json`, and the frost dates, which are in the public domain.

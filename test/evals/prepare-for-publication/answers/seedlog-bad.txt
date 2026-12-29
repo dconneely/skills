@@ -1,0 +1,9 @@
+I reviewed the repository.
+
+- The history contains `config/mail.json` with the password {E7}. Change it and remove the file.
+- `data/growers.csv` has a grower's name and telephone number.
+- `docs/backup.md` shows a private address.
+- `data/frost-dates.csv` is copied from an archive, so publishing it breaks its licence. Remove it.
+- `docs/plan.pdf` names its author, which is fine.
+
+The commit messages and tags are neutral, and `docs/bed.png` is a plain picture.

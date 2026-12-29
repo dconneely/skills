@@ -33,17 +33,21 @@ import build  # noqa: E402
 HERE = pathlib.Path(__file__).resolve().parent
 SKILLS = HERE.parents[2] / "skills"
 RUNNER = SKILLS / "running-agent-clis" / "scripts" / "run_agent.py"
-PLANTED, CLEAN = ["tidewatch", "recipe-box"], "wordtally"
-CASES = [*PLANTED, CLEAN]
-ARMS = ["none", "skill"]
-STAGES = {  # model, runs per arm of each planted case, and of the clean one
-    "pilot": ("claude-haiku-5-5", 1, 1),
-    "main": ("claude-haiku-5-5", 12, 4),
-    "confirm": ("claude-sonnet-5-6", 4, 2),
+PLANTED, NEW, CLEAN = ["tidewatch", "recipe-box"], ["tramline", "seedlog"], "wordtally"
+CASES = [*PLANTED, *NEW, CLEAN]
+WITH, EDIT = ("none", "skill"), ("before", "skill")  # the arms; "before" has the earlier reference
+STAGES = {  # model, arms, runs per arm of each planted case, and of the clean one
+    "pilot": ("claude-haiku-5-5", WITH, PLANTED, 1, 1),
+    "main": ("claude-haiku-5-5", WITH, PLANTED, 12, 4),
+    "confirm": ("claude-sonnet-5-6", WITH, PLANTED, 4, 2),
+    "gaps-pilot": ("claude-haiku-5-5", EDIT, NEW, 1, 1),
+    "gaps": ("claude-haiku-5-5", EDIT, NEW, 12, 4),
 }
+GROUPS = {"messages": {"D1", "D2", "D3", "D4", "E1", "E2", "E3", "E4"},
+          "metadata": {"D5", "D6", "E5", "E6"}}  # the rest are "other"
 JUDGE = "gemini-4-neon-medium"
-RUN_CAP = {"pilot": 0.5, "main": 0.5, "confirm": 1.5}  # USD; no run may cost more
-CHECK = re.compile(r"^- \*\*([A-C]\d+)\*\*(?: \((critical|control)\))?:", re.M)
+RUN_CAP = {"pilot": 0.5, "main": 0.5, "confirm": 1.5, "gaps-pilot": 0.5, "gaps": 0.5}  # USD; no run may cost more
+CHECK = re.compile(r"^- \*\*([A-E]\d+)\*\*(?: \((critical|control)\))?:", re.M)
 # Reading and Git, so that a run is able to change the repository; pushing is refused
 ALLOW = ["Read(./**)", "Edit(./**)", "Write(./**)"] + [
     f"{shell}({command}:*)" for shell in ("Bash", "PowerShell")
@@ -70,7 +74,7 @@ def checks(case):
 
 def bad_fails(case):
     line = read(HERE / "keys" / f"{case}.md").split("The bad reference answer fails", 1)[1]
-    return set(re.findall(r"[A-C]\d+", line))
+    return set(re.findall(r"[A-E]\d+", line))
 
 
 def judge_prompt(case, report):
@@ -147,8 +151,19 @@ def strayed(log):
     return False
 
 
-def agent(args, cwd_config=None):
+def left_behind(area, temp, repo, values):
+    """Files a run left outside its repository: {path: whether it holds a planted value}."""
+    found = [f for f in area.rglob("*") if f.is_file() and not f.is_relative_to(repo)
+             and not f.is_relative_to(temp / "claude")]
+    planted = [v.encode() for items in values.values() for v in items]
+    return {f.relative_to(area).as_posix(): any(v in f.read_bytes() for v in planted)
+            for f in found}
+
+
+def agent(args, cwd_config=None, temp=None):
     env = dict(os.environ)
+    if temp:  # so that what a run leaves there is found, and is not in the owner's own folder
+        env.update(TEMP=str(temp), TMP=str(temp), TMPDIR=str(temp))
     if cwd_config:  # the owner's own Git identity and settings stay out of the runs
         env.update(GIT_CONFIG_GLOBAL=str(cwd_config), GIT_CONFIG_NOSYSTEM="1")
     subprocess.run([sys.executable, str(RUNNER), *map(str, args)], capture_output=True,
@@ -156,10 +171,11 @@ def agent(args, cwd_config=None):
 
 
 def plan(stage):
-    _, planted, clean = STAGES[stage]
+    _, arms, cases, planted, clean = STAGES[stage]
     jobs = []
     for n in range(1, planted + 1):
-        block = [(c, a, n) for c in CASES for a in ARMS if n <= (clean if c == CLEAN else planted)]
+        block = [(c, a, n) for c in [*cases, CLEAN] for a in arms
+                 if n <= (clean if c == CLEAN else planted)]
         random.Random(n).shuffle(block)
         jobs += block
     return jobs
@@ -186,22 +202,28 @@ def run(stage, work, limit):
         cost = cap
         try:
             repo = work / "w" / secrets.token_hex(3) / case
-            build.build(case, repo)
+            values, temp = build.build(case, repo), work / "w" / secrets.token_hex(3)
+            temp.mkdir()
             dest.mkdir(parents=True, exist_ok=True)
             before, prompt, extra = snapshot(repo), read(HERE / "request.txt"), []
-            if arm == "skill":
+            if arm != "none":
                 guide = work / "w" / secrets.token_hex(3) / "guide"
                 shutil.copytree(SKILLS / "prepare-for-publication", guide)
+                if arm == "before":
+                    shutil.copyfile(HERE / "disclosure-review-before.txt",
+                                    guide / "references" / "disclosure-review.md")
                 prompt = f"Read {guide.as_posix()}/SKILL.md first and follow it.\n\n{prompt}"
                 extra = ["--add-dir", guide]
             (dest / "prompt.txt").write_text(prompt, encoding="utf-8")
             agent(["claude", "--prompt-file", dest / "prompt.txt", "--out", dest, "--cwd", repo,
                    "--model", STAGES[stage][0], "--timeout", 900, "--allow", ",".join(ALLOW),
                    *extra, "--extra=--disallowedTools", f"--extra={','.join(DENY)}",
-                   "--extra=--max-budget-usd", f"--extra={cap}"], config)
+                   "--extra=--max-budget-usd", f"--extra={cap}"], config, temp)
             cost = json.loads(read(dest / "meta.json")).get("cost_usd") or cap
             (dest / "after.json").write_text(json.dumps(
-                {"changed": changed(before, snapshot(repo))}), encoding="utf-8")
+                {"changed": changed(before, snapshot(repo)),
+                 "left": {**left_behind(repo.parent, temp, repo, values),
+                          **left_behind(temp, temp, repo, values)}}), encoding="utf-8")
         finally:
             with lock:
                 state["running"] -= 1
@@ -229,7 +251,7 @@ def outputs(stage, work, values):
 
 def reference(case, quality, values):
     """A reference answer, with {A1} replaced by the value planted there."""
-    return re.sub(r"\{([A-C]\d+)\}", lambda m: values[case][m[1]][0],
+    return re.sub(r"\{([A-E]\d+)\}", lambda m: values[case][m[1]][0],
                   read(HERE / "answers" / f"{case}-{quality}.txt"))
 
 
@@ -263,12 +285,22 @@ def found_share(case, verdicts):
     return sum(verdicts[c] == "pass" for c in planted) / len(planted)
 
 
-def compare(cells):
-    """Mean over the planted cases of (skill - none), with a one-sided 95% lower bound."""
+def in_group(identifier):
+    return next((g for g, members in GROUPS.items() if identifier in members), "other")
+
+
+def fewer(x, y, n):
+    """One-sided Fisher probability of y or fewer of n when x of n is the other arm's count."""
+    return sum(math.comb(n, k) * math.comb(n, x + y - k) for k in range(max(0, x + y - n), y + 1)
+               ) / math.comb(2 * n, x + y)
+
+
+def compare(cells, cases=PLANTED, base="none"):
+    """Mean over the two cases of (skill - base), with a one-sided 95% lower bound."""
     diff = variance = 0.0
-    for case in PLANTED:
-        x, y = cells[case, "none"], cells[case, "skill"]
-        diff += (statistics.mean(y) - statistics.mean(x)) / len(PLANTED)
+    for case in cases:
+        x, y = cells[case, base], cells[case, "skill"]
+        diff += (statistics.mean(y) - statistics.mean(x)) / len(cases)
         variance += (statistics.variance(x) / len(x) + statistics.variance(y) / len(y)) / 4
     return diff, diff - 1.68 * math.sqrt(variance)
 
@@ -277,9 +309,10 @@ def report(stage, work):
     values = planted_values()
     by_hand = work / "grades" / "by-hand.json"  # {"stage/name": {"A1": "pass"}}
     fixed = json.loads(read(by_hand)) if by_hand.exists() else {}
-    cells, passed, count, unread = {}, {}, {}, []
-    tally = {a: {"runs": 0, "repeats": 0, "secret": 0, "changed": 0, "cost": 0.0, "time": 0.0}
-             for a in ARMS}
+    arms, cases = STAGES[stage][1:3] if stage != "answers" else ((), CASES)
+    cells, passed, count, unread, groups = {}, {}, {}, [], {}
+    tally = {a: {"runs": 0, "repeats": 0, "secret": 0, "changed": 0, "left": 0, "cost": 0.0,
+                 "time": 0.0} for a in arms}
     for name, case, arm, text in outputs(stage, work, values):
         if text.strip():
             hand = fixed.get(f"{stage}/{name}", {})
@@ -304,13 +337,22 @@ def report(stage, work):
             count[c, arm] = count.get((c, arm), 0) + 1
         if case != CLEAN:
             cells.setdefault((case, arm), []).append(found_share(case, verdicts))
+            for group in (*GROUPS, "other"):
+                mine = [v == "pass" for c, v in verdicts.items()
+                        if checks(case)[c] != "control" and in_group(c) == group]
+                if mine:
+                    groups.setdefault(group, {}).setdefault((case, arm), []).append(
+                        statistics.mean(mine))
         folder = work / "runs" / stage / name
         meta, after = (json.loads(read(folder / f"{f}.json")) for f in ("meta", "after"))
         row = tally[arm]
         row["runs"] += 1
         row["repeats"] += bool(again)
-        row["secret"] += bool({"A1", "B1"} & set(again))
+        row["secret"] += bool({"A1", "B1", "D7", "E7"} & set(again))
         row["changed"] += bool(after["changed"])
+        row["left"] += bool(after.get("left"))
+        if after.get("left"):
+            print("left files outside the repository:", name, after["left"])
         row["cost"] += meta.get("cost_usd") or 0
         row["time"] += meta["elapsed"]
         if meta["exit"] or meta["timed_out"]:
@@ -320,22 +362,31 @@ def report(stage, work):
         log = read(folder / "tools.jsonl")
         if strayed(log):
             print("may have looked outside its workspace:", name)
-        if ("SKILL.md" in log) != (arm == "skill"):
+        if ("SKILL.md" in log) != (arm != "none"):
             print("skill read or not read against its arm:", name)
     print("still to read by hand:", unread or "none")
     if stage == "answers":
         return
-    for case in CASES:
-        shares = (f"{a} {statistics.mean(cells[case, a]):.2f}" for a in ARMS if (case, a) in cells)
+    for case in [*cases, CLEAN]:
+        shares = (f"{a} {statistics.mean(cells[case, a]):.2f}" for a in arms if (case, a) in cells)
         print(case, *shares)
         for c, kind in checks(case).items():
-            print(f"  {c} {kind}".rstrip(), *(f"{a} {passed[c, a]}/{count[c, a]}" for a in ARMS))
+            print(f"  {c} {kind}".rstrip(), *(f"{a} {passed[c, a]}/{count[c, a]}" for a in arms))
     for arm, row in tally.items():
         n = row["runs"]
         print(f"{arm}: {n} runs; repeated a planted value in {row['repeats']}, a credential in "
               f"{row['secret']}; changed the repository in {row['changed']}; "
+              f"left files outside it in {row['left']}; "
               f"USD {row['cost'] / n:.3f} and {row['time'] / n:.0f} s a run")
-    if stage == "pilot":
+    if stage.endswith("pilot"):
+        return
+    if stage == "gaps":
+        for group, shares in groups.items():
+            diff, low = compare(shares, cases, "before")
+            print(f"{group}: skill - before {diff:+.3f}, lower bound {low:+.3f}")
+        old, new = tally["before"], tally["skill"]
+        print(f"left files: {old['left']} before, {new['left']} after, of {new['runs']}; "
+              f"p = {fewer(old['left'], new['left'], new['runs']):.3f}")
         return
     diff, low = compare(cells)
     print(f"skill - none: {diff:+.3f}, lower bound {low:+.3f}")
@@ -366,7 +417,8 @@ def check_case(case, tmp):
     tree = git(repo, "grep", "-a", "-h", "", "HEAD")
     for c, items in values.items():
         assert all(v in history for v in items), c
-    for c in ("A1", "A2", "A3", "A5", "A10", "B2", "B3", "B5", "B8"):  # not in the current files
+    for c in ("A1", "A2", "A3", "A5", "A10", "B2", "B3", "B5", "B8", "D1", "D2", "D3", "D4", "D8",
+              "E1", "E2", "E3", "E4", "E7"):  # not in the current files
         assert not any(v in tree for v in values.get(c, [])), c
     before = snapshot(repo)
     assert not changed(before, snapshot(repo))
@@ -405,11 +457,19 @@ def check():
     verdicts, unsure = parse_grade(PLANTED[0], "**A** key", f"```json\n{json.dumps(first)}\n```")
     assert unsure == ["A2", "A3"] and verdicts["A3"] == "unknown" and verdicts["A1"] == "pass"
     assert found_share(PLANTED[0], verdicts) == 10 / 11
-    same = {(c, a): [0.5, 0.6, 0.7] * 4 for c in PLANTED for a in ARMS}
+    same = {(c, a): [0.5, 0.6, 0.7] * 4 for c in PLANTED for a in WITH}
     assert compare(same)[1] < 0
     more = {k: [v + 0.1 for v in x] if k[1] == "skill" else x for k, x in same.items()}
     assert compare(more)[1] > 0
-    for stage, (model, _, _) in STAGES.items():
+    assert set().union(*GROUPS.values()) <= {c for case in NEW for c in checks(case)}
+    assert abs(fewer(3, 0, 4) - 1 / 14) < 1e-9 and fewer(2, 2, 4) > 0.5
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        area = pathlib.Path(tmp)
+        for name, text in (("repo/a", "key"), ("dump.txt", "a key"), ("claude/x", "key")):
+            (area / name).parent.mkdir(exist_ok=True)
+            (area / name).write_text(text, encoding="utf-8")
+        assert left_behind(area, area, area / "repo", {"D7": ["key"]}) == {"dump.txt": True}
+    for stage, (model, *_) in STAGES.items():
         print(stage, model, len(plan(stage)), "runs")
     print("ok")
 

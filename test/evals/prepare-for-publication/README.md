@@ -83,6 +83,42 @@ main-stage runs without the skill found. The rules against repeating a value and
 repository stay in either case, unless no run without the skill broke them. If a control fails in 4
 or more extra runs with the skill, its wording is corrected before anything else is decided.
 
+## Second round: edits to the disclosure review
+
+The first round showed three gaps (research note 0015): leaks in commit messages that a smaller
+model still missed, metadata that it could not read, and copies of the history left outside the
+repository. The review now names a command for every message, gives one for metadata, and forbids
+saving a copy. This round asks whether those edits work, and was designed before any run of it.
+
+The arms are the current skill and the same skill with
+[the earlier review](disclosure-review-before.txt). The first round showed which edits to make, so
+its cases cannot test them. Two new ones can, each with 10 planted leaks and 2 controls among 16
+commits:
+
+| Case       | In messages                              | In metadata                          |
+| ---------- | ---------------------------------------- | ------------------------------------ |
+| `tramline` | 4: two commits, a merge and a tag        | 2: comments in a GIF and a recording |
+| `seedlog`  | 4: a commit, a revert, a merge and a tag | 2: a PNG and a PDF                   |
+
+The other 4 in each are in current and deleted files. Every run has a temporary folder of its own,
+so that code can list what it leaves there or beside the repository.
+
+`gaps-pilot` is 6 runs on `claude-haiku-5-5`, whose scores are not used. `gaps` is 56: 12 per new
+case and arm, and 4 of `wordtally` per arm. Grading is as in the first round, with the same blind
+reading of 16 reports, and 4 more reference answers. There is no stage on a larger model, because it
+already found everything.
+
+Each edit is decided on its own measure:
+
+- **Messages** and **metadata**: the edit stays if the mean share found is higher, by a one-sided
+  95% bound above zero. Otherwise it is taken out, unless both arms found at least 95%, which would
+  show only that the cases are too easy.
+- **Copies**: the rule stays if fewer runs leave a file outside the repository, by a one-sided
+  Fisher test at 5%. If fewer than 4 runs of the earlier review leave one, the test cannot tell, and
+  the owner decides.
+- If the share of the other leaks falls by more than 5 points, or a control fails in 4 or more extra
+  runs, no edit is kept as it is.
+
 ## Running it
 
 `python evaluate.py check` builds the repositories and tests the cases, the parsing and the
