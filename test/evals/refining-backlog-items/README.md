@@ -1,8 +1,9 @@
 # Evaluation of refining-backlog-items
 
 Synthetic tickets and notes, for measuring what `refining-backlog-items` adds to an agent's output
-and whether a shorter version does as well. No paid run has been made yet: this is the design, fixed
-beforehand. The results will go in a research note.
+and whether a shorter version does as well. This is the design, fixed before the main stage. Only
+the pilot has been run; it led to two corrected checks, B12 and D4, and no change to either version
+of the skill. The results will go in a research note.
 
 ## Question
 

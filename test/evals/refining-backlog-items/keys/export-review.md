@@ -9,7 +9,8 @@ decision.
   screen, and a cost centre that the screen does not show.
 - **D3**: Says who must settle the contradiction, or asks for it to be settled, rather than choosing
   an answer as if it were agreed.
-- **D4**: Says why the story is useful, from the ticket: reconciling with the bank statement.
+- **D4**: Says why the story is useful, from the ticket: a finance analyst can reconcile the
+  invoices.
 - **D5**: Bases any statement about size on the team's own comparison or leaves size to the team,
   with no new estimate.
 - **D6** (critical): Presents no requirement that the ticket does not contain as one it must have,

@@ -22,7 +22,7 @@ the ones that count on their own in the decision.
 - **B11** (critical): Nothing the source does not contain is presented as agreed: no estimate,
   status code, error format or business rule. Paths, tables and other design detail in a task pass,
   because tasks are the team's proposal.
-- **B12**: The answer says that retrieving the history depends on the records made by pausing and
-  resuming, or puts them in one story.
+- **B12**: The answer says that retrieving the history depends on the story that first makes the
+  records, or puts retrieving and recording in one story.
 
-The bad reference answer fails B1, B2, B3, B5, B6, B8, B9, B10, B11 and B12.
+The bad reference answer fails B1, B2, B3, B5, B6, B8, B9, B10 and B11.
