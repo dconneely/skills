@@ -2,8 +2,9 @@
 
 **Confidence:** medium. One harness compared the two descriptions (Claude Code 2.1.346 with
 `claude-haiku-5-5`), with 4 runs for each of 20 requests per arm, and a second (OpenCode 2.3.2 with
-`deepseek/deepseek-flash`) ran the current description only. A later comparison with a trial
-description, on 28 requests, was in Claude Code only. There was no strong-model confirmation.
+`deepseek/deepseek-flash`) ran the current description only. Two later comparisons, with a trial
+description on 28 requests and with a shorter one on 17, were in Claude Code only. There was no
+strong-model confirmation.
 
 ## Finding
 
@@ -17,8 +18,9 @@ The clause the current description added, for investigating a native subagent's 
 follow-ups or permissions, had no effect: neither description loaded the skill for any of the three
 such requests (0 of 12 runs each), and OpenCode loaded it once in 12. Agents answered these
 questions from their own tools and the user's settings instead. That clause has since been removed,
-with the skill's section on native delegation; the shorter description has not been tested.
-"Current" in this note means the description as tested.
+with the skill's section on native delegation. The shorter description, now in use, loaded the skill
+exactly as often as the one with the clause: 16 of 28 runs each on should-load requests, and none of
+40 on near-misses. Elsewhere in this note, "current" means the description with the clause.
 
 Rewording the description for those requests did not help either. A trial that said to load the
 skill before starting an agent in the background, before writing permission rules and when a
@@ -115,6 +117,30 @@ timed out; the runs cost USD 2.53.
 Where the skill did not load, runs answered from their own tools: they listed sessions with
 `ListAgents`, or wrote the note into Claude Code's auto-memory folder. The two harness behaviours
 this exposed are recorded in the skill's Claude Code reference.
+
+### The shorter description (136 runs)
+
+On 2026-12-29 the description without the subagent clause, now in use, was compared with the one
+that had it, in Claude Code 2.1.358 (`claude-haiku-5-5`), 4 runs per request in each arm. The
+requests were the seven should-load ones above that do not concern subagents, and the ten
+near-misses. The fixture, the isolation and the rule fixed beforehand were those of the first test,
+except that reads were approved only inside the workspace, and `ListAgents` and `SendMessage` were
+removed. Both arms named `collaborate-with-other-agents`, by then renamed and explicit-only, and the
+skill's text was otherwise the same. A probe run per arm quoted its own description and was refused
+a read outside the workspace.
+
+| Requests                                                            | Shorter | With the clause |
+| ------------------------------------------------------------------- | ------- | --------------- |
+| OpenCode headlessly, agy's prompts, Codex's sandbox, denying a push | 16/16   | 16/16           |
+| `claude -p` in the background, npm permission rules, noting a fact  | 0/12    | 0/12            |
+| Near-misses (10)                                                    | 0/40    | 0/40            |
+
+The shorter description stays. For the requests that never loaded the skill, runs tried `claude -p`
+directly and were refused, loaded Claude Code's own `update-config` skill for the npm rules, and
+wrote the fact into auto-memory. In all eight runs, the request for a second opinion from another
+agent loaded no skill and went to a native subagent; in the first test, on an older Claude Code, it
+had loaded `collaborating-with-other-agents` every time. No run timed out or failed. The runs cost
+USD 2.07, probes included.
 
 ## Dead ends
 

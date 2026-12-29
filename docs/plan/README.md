@@ -10,15 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Test running-agent-clis' shorter description
-
-**Type:** debt - **Importance:** medium - **Effort:** low
-
-Its description lost the clause on native subagents after the last trigger test, so the one in use
-is untested (research note 0010). With the owner's approval of the cost, rerun that note's
-should-load and near-miss requests, without the three on subagents, against the previous wording.
-Restore the wording if the shorter one loads clearly less often; otherwise record the result.
-
 ## Test refining-backlog-items' output
 
 **Type:** debt - **Importance:** medium - **Effort:** medium
