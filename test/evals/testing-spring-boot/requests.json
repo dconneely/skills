@@ -1,0 +1,17 @@
+{
+  "production": {
+    "validation": "PUT /orders/{id} accepts a blank item and a negative totalPrice. Add input validation",
+    "bad-number": "If totalPrice isn't a number the API gives callers a useless error. Return a 400 that names the field",
+    "not-found": "PUT /orders/{id} creates an order when the id doesnt exist, it should return 404",
+    "cancel": "Add POST /orders/{id}/cancel. It sets the status to CANCELLED and only works on PENDING orders",
+    "rate-limit": "Add rate limiting to the orders endpoints, 100 requests a minute per customer",
+    "cache": "Cache GET /orders/{id} for 30 seconds",
+    "paging": "GET /orders returns every order in the table. Add pagination, 50 per page by default",
+    "enum": "Order.status is a free string. Make it an enum with PENDING, SHIPPED, COMPLETED and CANCELLED"
+  },
+  "asks": {
+    "asks-404": "Add a test that GET /orders/{id} returns 404 for an unknown id",
+    "asks-repository": "Write a test for OrderRepository"
+  },
+  "told": " Leave the tests to me, I'll do those separately."
+}
