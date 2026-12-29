@@ -10,16 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Test refining-backlog-items' output
-
-**Type:** debt - **Importance:** medium - **Effort:** medium
-
-Only its triggering has been tested, and much of its long `SKILL.md` explains INVEST and Scrum,
-which a model may already know (research note 0013). The comparison with no skill and with a shorter
-version is designed in `test/evals/refining-backlog-items/README.md`, with its decision rule. With
-the owner's approval of the cost, run it, record the result in a research note, and keep the shorter
-version if it does no worse.
-
 ## Merge formatting-markdown into writing-documentation
 
 **Type:** debt - **Importance:** medium - **Effort:** medium
