@@ -109,7 +109,7 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 
 1. Run `sh scripts/review_skill.sh <skill-directory>`.
 2. Lint the skill with the repository's hooks or linters. Where the repository has none, lint its
-   authored Markdown with the `formatting-markdown` skill's fallback, its shell scripts with
+   authored Markdown with the `writing-documentation` skill's fallback, its shell scripts with
    ShellCheck and its Python scripts with Ruff.
 3. Note the failures and warnings from both steps.
 4. Classify Markdown ownership before applying style findings. For a reference without frontmatter,

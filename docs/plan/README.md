@@ -10,17 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Merge formatting-markdown into writing-documentation
-
-**Type:** debt - **Importance:** medium - **Effort:** medium
-
-`formatting-markdown` improved nothing measured beyond its fallback format and its rule against
-unapproved downloads (research notes 0007 and 0013). Cut it to those and the order of the hooks, and
-move that into `writing-documentation` as a reference with its two configuration files. Done when a
-trigger test, with the owner's approval of its cost, shows the merged description loading for
-formatting requests about as often as `formatting-markdown` does now, and every other mention of the
-old name is updated. If it loads clearly less often, keep the trimmed skill separate instead.
-
 ## Test prepare-for-publication
 
 **Type:** feature - **Importance:** medium - **Effort:** medium

@@ -176,8 +176,6 @@ Where the sources disagree:
   model, which would argue for keeping it automatic (note 0012).
 - Whether `review-pr-with-agents` finds more than Claude Code's own `/code-review`, which also
   reviews in a fresh context. The skill has no measured catch rate (note 0009).
-- Whether one description can load a merged `writing-documentation` for formatting requests as often
-  as `formatting-markdown` loads now.
 - Whether Codex chooses these skills from their names alone. Codex was not installed here.
 
 [anthropic]: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices

@@ -149,7 +149,7 @@ mkdir -p "$skill_home/.agents/skills" "$tmp/gone-checkout/skills/writing-documen
 ln -s "$tmp/gone-checkout/skills/writing-documentation" "$skill_home/.agents/skills/writing-documentation"
 rm -r "$tmp/gone-checkout"
 echo mine > "$tmp/user-copy/SKILL.md"
-ln -s "$tmp/user-copy" "$skill_home/.agents/skills/formatting-markdown"
+ln -s "$tmp/user-copy" "$skill_home/.agents/skills/refining-backlog-items"
 dry_run=1
 install_skills_here >/dev/null
 check "skills: dry run keeps a dangling link in the way" \
@@ -160,20 +160,20 @@ check "skills: dangling link replaced by the skill" \
     [ "$skill_home/.agents/skills/writing-documentation" -ef "$repo_dir/skills/writing-documentation" ]
 check "skills: dangling link not backed up" absent "$skill_home/.agents/skills.bak/writing-documentation"
 check "skills: live link elsewhere replaced by the skill" \
-    [ "$skill_home/.agents/skills/formatting-markdown" -ef "$repo_dir/skills/formatting-markdown" ]
+    [ "$skill_home/.agents/skills/refining-backlog-items" -ef "$repo_dir/skills/refining-backlog-items" ]
 check "skills: live link elsewhere backed up" \
-    [ "$(cat "$skill_home/.agents/skills.bak/formatting-markdown/SKILL.md")" = mine ]
+    [ "$(cat "$skill_home/.agents/skills.bak/refining-backlog-items/SKILL.md")" = mine ]
 
 # Claude Code can share the common discovery directory rather than hold another copy.
 skill_home="$tmp/sharedhome"
 mkdir -p "$skill_home/.claude"
-for skill in authoring-skills writing-documentation formatting-markdown writing-commit-messages; do
+for skill in authoring-skills writing-documentation refining-backlog-items writing-commit-messages; do
     mkdir -p "$skill_home/.agents/skills/$skill"
     echo shared > "$skill_home/.agents/skills/$skill/SKILL.md"
 done
 ln -s "$skill_home/.agents/skills" "$skill_home/.claude/skills"
 install_skills_here >/dev/null
-for skill in authoring-skills writing-documentation formatting-markdown writing-commit-messages; do
+for skill in authoring-skills writing-documentation refining-backlog-items writing-commit-messages; do
     check "skills: aliased discovery folder reaches tracked $skill" \
         [ "$skill_home/.claude/skills/$skill" -ef "$repo_dir/skills/$skill" ]
     check "skills: aliased original $skill backed up once" \
@@ -182,7 +182,7 @@ done
 check "skills: no duplicate backup through directory alias" \
     [ ! -e "$skill_home/.claude/skills.bak" ]
 install_skills_here >/dev/null
-for skill in authoring-skills writing-documentation formatting-markdown writing-commit-messages; do
+for skill in authoring-skills writing-documentation refining-backlog-items writing-commit-messages; do
     check "skills: repeated $skill install preserves a single backup" \
         [ ! -e "$skill_home/.agents/skills.bak/$skill.1" ]
 done

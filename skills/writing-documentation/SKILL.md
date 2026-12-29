@@ -2,9 +2,11 @@
 name: writing-documentation
 description: >-
   Draft, update, rewrite, summarise or review technical documentation, decision records, reports
-  and guides. Use before writing or rewording any documentation file, even one section, such as a
-  README, a how-to, a reference page or a design note. Not for code comments, docstrings, commit
-  messages or chat replies. Combine with formatting-markdown for Markdown.
+  and guides, and format or lint Markdown (.md) files. Use before writing, rewording, formatting or
+  linting any documentation or Markdown file, even one section or a small change, such as a README,
+  CONTRIBUTING.md, a how-to, a reference page or a design note, and to rewrap a file or fix a
+  markdownlint or Prettier complaint. Not for code comments, docstrings, commit messages or chat
+  replies.
 license: MIT
 metadata:
   adaptedFrom: https://github.com/blader/humanizer/blob/a32f24407364c74c812b43c15926d638bee1e072/SKILL.md
@@ -16,6 +18,17 @@ metadata:
 
 Use this skill for document content and structure, not as a mandatory workflow for every chat reply.
 Follow applicable project instructions, templates, audience requirements and explicit user requests.
+
+## Format Markdown
+
+- Get the user's permission before installing a tool, changing a dependency manifest or running an
+  `npx` command that would download a package. If a tool is missing and you cannot ask, format by
+  hand and report which checks did not run.
+- Use the repository's own formatter and linter, at its pinned versions, on the files in scope only:
+  Prettier first, then markdownlint. Where it has no configuration, wrap prose at 100 columns.
+- Before running either tool, read [formatting Markdown](references/formatting-markdown.md) for the
+  commands and this skill's fallback configuration.
+- When the request is only to format or lint, leave the wording alone and skip the steps below.
 
 ## Establish the Task
 
@@ -118,14 +131,6 @@ alone.
 - Do not leave placeholders, questions or notes to the maintainer in the document, such as `TODO` or
   `[VERIFY]`. Raise what needs the user's judgement in the reply. A document type that records open
   questions, such as a proposal, can still state them as content.
-
-## Compose with Other Writing Skills
-
-- Use `formatting-markdown` for Markdown syntax, source wrapping, formatter discovery and linting.
-  This skill owns the prose; the Markdown skill owns its representation.
-- Use the available skill loader for each applicable skill that is not already loaded. If a
-  companion is unavailable, report the limitation and follow the applicable project instructions.
-- Do not copy companion rules into the document or add process commentary about skill activation.
 
 ## Review Before Delivery
 

@@ -13,7 +13,6 @@ refinement, publishing repositories, and running, working with and evaluating ot
 | `authoring-skills`              | Creates, restructures and reviews skill directories against the Agent Skills specification and this collection's rules                                      |
 | `collaborate-with-other-agents` | Explicit command to work with a second agent as a reviewer or a delegate, over a terminal pane or a fresh CLI run, treating its output as untrusted         |
 | `evaluate-agent-instructions`   | Explicit command to design, conduct and interpret behavioural evaluations of skills, instruction files and templates                                        |
-| `formatting-markdown`           | Formats and lints Markdown to the repository's conventions, with fallback defaults where it has none                                                        |
 | `prepare-for-publication`       | Explicit command to check a repository for regrettable content, add standard hooks and Dependabot, and secure its GitHub settings                           |
 | `refining-backlog-items`        | Drafts, reviews and splits backlog items into outcome-based user stories and developer tasks                                                                |
 | `review-pr-with-agents`         | Explicit command to pre-review PRs with single-agent passes or independent reviewers and consolidation                                                      |
@@ -22,7 +21,7 @@ refinement, publishing repositories, and running, working with and evaluating ot
 | `testing-spring-boot`           | Chooses Spring Boot test slices and Boot 4 / Framework 7 test APIs, and states what each test proves                                                        |
 | `threat-model`                  | Explicit command to threat-model a system, feature or design and turn the result into layered controls, requirements and an action plan                     |
 | `update-gradle-dependencies`    | Explicit command to update a Gradle build's dependencies, plugins, wrapper and overrides                                                                    |
-| `writing-documentation`         | Drafts, updates and reviews technical documentation, decision records, reports and guides                                                                   |
+| `writing-documentation`         | Drafts, updates and reviews technical documentation, reports and guides, and formats Markdown                                                               |
 | `writing-commit-messages`       | Drafts a commit message from staged, local or branch changes in a set Conventional Commits shape, unless agent instructions or validation require otherwise |
 
 ## Install

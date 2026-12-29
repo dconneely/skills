@@ -53,6 +53,12 @@ or `Security` - never internal refactors.
 - `install.sh` no longer links skills into Antigravity CLI's own folder, because it also reads
   `~/.agents/skills/`. Re-running it removes the links that earlier versions made there.
 
+- **Breaking:** `formatting-markdown` is now part of `writing-documentation`, which also loads for
+  formatting and linting Markdown. It keeps the fallback format, the order of tools and the rule
+  against downloading one without permission, and drops general Markdown and accessibility advice.
+  Re-run `install.sh` to remove the old skill's link, or remove the old copy if you installed
+  without a clone.
+
 - **Breaking:** `collaborating-with-other-agents` is now `collaborate-with-other-agents`, and loads
   only when invoked explicitly, in agents that support that restriction, because it can start other
   agents, which cost money. It agrees the agent, model and number of runs before the first one.
@@ -146,11 +152,6 @@ or `Security` - never internal refactors.
   records native task completion, follow-up and permission behaviour; the subprocess runner remains
   separate and does not support `copilot`.
 
-- `formatting-markdown`'s description names Prettier, markdownlint, rewrapping, READMEs,
-  `CONTRIBUTING.md` and docs pages, so Claude Code loads it for more Markdown requests: 17 of 24
-  test runs on the requests the description was tuned on and 5 of 16 on new ones, against 8 and 1
-  with the old description.
-
 - `writing-documentation`'s description says to load it before writing or rewording any
   documentation file, and not for code comments, docstrings, commit messages or chat replies, so
   Claude Code loads it for more documentation requests: 21 of 24 test runs on the requests the
@@ -192,8 +193,8 @@ or `Security` - never internal refactors.
   working directory, and correct facts that changed: agy no longer blocks on open stdin or hangs on
   `ls -a`, and writes to its working directory without `--add-dir`.
 
-- `formatting-markdown`'s convention discovery and `refining-backlog-items`' story refinement end
-  each numbered step on a condition the agent can check.
+- `refining-backlog-items`' story refinement ends each numbered step on a condition the agent can
+  check.
 
 - `testing-spring-boot` is Spring-specific: test slices, Boot 4 and Framework 7 test APIs, and the
   limits of each test's evidence. It drops generic testing advice, rules from one project's

@@ -42,8 +42,8 @@ agent's equivalent explicit skill invocation.
    - Pass `--disable-slash-commands` on both arms or neither, never on one: it disables every
      user-level skill. For instruction tests, pass it on both and let the skill arm read the target
      `SKILL.md` through `--add-dir`. `agy` still loads `~/.gemini/GEMINI.md`, which can name skills
-     such as `writing-documentation` and `formatting-markdown`; when evaluating one it names, use a
-     separate user profile without the reference or record it as a limitation.
+     such as `writing-documentation`; when evaluating one it names, use a separate user profile
+     without the reference or record it as a limitation.
    - Run the probe: one session per arm asked to quote a sentence found only in the target
      `SKILL.md`; the skill arm must quote it and the baseline arm must reply `NONE`.
    - A harness's subagents suit read-only reviews, but their sandbox cannot open another session's

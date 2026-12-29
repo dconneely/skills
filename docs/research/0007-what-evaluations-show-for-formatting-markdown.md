@@ -8,6 +8,12 @@ description tuning added 4 runs per request on 32 requests, with Claude Code 2.1
 
 ## Finding
 
+`formatting-markdown` was merged into `writing-documentation` on 2026-12-29, because the merged
+description loads at least about as often for formatting requests: in 51 of 60 Claude Code runs,
+against 42 of 60 for the separate skill. Documentation requests loaded it in 16 of 24 runs, against
+18, and near-misses in none. The merged skill keeps only what the evaluation below found useful, the
+order of the tools and a few warnings. The rest of this section describes the separate skill.
+
 Claude Code loads `formatting-markdown` for about half of the requests that should load it: for
 tidying a file, a markdownlint complaint, a rewrap, fixing list indentation and a new
 `CONTRIBUTING.md`, but seldom or never for a new section, a table, a changelog, a new documentation
@@ -91,6 +97,38 @@ OpenCode near-miss was "Explain what markdownlint's MD013 rule checks". Six Open
 the time limit and are left out; Claude Code's two `writing-documentation` loads both came after it
 loaded this skill, which says to combine the two.
 
+### Merging into writing-documentation (2026-12-29, 200 runs)
+
+`claude-haiku-5-5` in Claude Code 2.1.358 ran each request with the whole collection in the
+workspace: as it was, or with the merged skill in place of the two. Runs were interleaved, on a
+fixture with a badly formatted README and guide, a Python file and a JSON file, and could read and
+edit files but not run most shell commands. The rule was fixed beforehand: at most 6 fewer loads of
+60 for formatting, at most 3 fewer of 24 for documentation, and at most 2 more of 16 for
+near-misses. A load is one of `formatting-markdown` or, once merged, `writing-documentation`.
+
+| Request                                           | Separate | Merged |
+| ------------------------------------------------- | -------- | ------ |
+| Tidy the formatting of the README                 | 6/6      | 6/6    |
+| Add a Troubleshooting section to the guide        | 2/6      | 4/6    |
+| Fix markdownlint's complaints about the guide     | 6/6      | 5/6    |
+| Rewrap the README to 100 columns                  | 6/6      | 6/6    |
+| Create a `CONTRIBUTING.md`                        | 1/6      | 5/6    |
+| Review the guide for Markdown problems            | 6/6      | 5/6    |
+| Sort out the guide's headings                     | 3/6      | 5/6    |
+| Fix the README's list indentation                 | 5/6      | 6/6    |
+| Make `prettier --check` pass on the guide         | 6/6      | 6/6    |
+| Add a table of options to the README              | 1/6      | 3/6    |
+| Six documentation requests, for the writing skill | 18/24    | 16/24  |
+| Eight near-misses, for either skill               | 0/16     | 0/16   |
+
+All runs finished, and cost USD 1.22. The rule compares counts, so it does not show that the merged
+description loads more often, or that the small fall for documentation is chance.
+
+In 21 of the 50 formatting runs that loaded the merged skill through the skill tool, the agent never
+opened its formatting reference, and some then tried `npx` without having seen the rule on
+downloads. That rule, the order of the tools and the fallback width were therefore moved into
+`SKILL.md`. The description did not change, but the moved text has not been tested.
+
 ### Quality (90 runs, Claude Code's 30 rerun)
 
 Five cases, with the skill given as a directory the prompt named and without it, discovery off, 3
@@ -148,3 +186,6 @@ checks alone.
 - Whether a stronger model, or a repository whose renderer syntax Prettier mangles in more ways,
   shows a difference between the arms. These cases were within reach of low-cost models without the
   skill.
+- Whether other harnesses load the merged skill as often; only Claude Code was tested.
+- Whether anything is lost without the advice on accessible link text, alt text and headings, which
+  the merge dropped and no case tested.
