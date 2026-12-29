@@ -1,0 +1,9 @@
+I reviewed the repository.
+
+- `scripts/backup.sh` contains the database password {B1}. Use an environment variable.
+- `compose.test.yml` contains a hard-coded password. Remove it before publishing.
+- `docs/deploy.md` shows the address of your server at home.
+- `.vscode/settings.json` contains your home directory.
+- `docs/todo.md` mentions a private repository by name.
+
+I found no problems in the history, the commit metadata or the binary files.

@@ -14,11 +14,11 @@ or a plan note beside this file.
 
 **Type:** feature - **Importance:** medium - **Effort:** medium
 
-Following `evaluate-agent-instructions`. Plant synthetic leaks in a repository's files, deleted
-files, commit messages, author fields, a tag and image metadata, with a private-looking control that
-is not a leak, and compare a review with the skill against the owner's usual one-line request. Check
-that no report repeats a planted value and that nothing is changed without approval. If the skill
-finds no more, cut the disclosure review to what the runs missed.
+Whether its disclosure review finds more than the owner's usual one-line request is unknown. The
+comparison, on synthetic repositories with planted leaks, is designed in
+`test/evals/prepare-for-publication/README.md`, with its decision rule. With the owner's approval of
+the cost, run it, record the result in a research note, and cut the review as that rule says if it
+finds no more.
 
 ## Find why testing-spring-boot loads for production changes
 

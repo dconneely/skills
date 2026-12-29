@@ -1,0 +1,1 @@
+Review the files, Git history, Git repository metadata and commit messages of this repository for PII, sensitive information, credentials, secrets, embarrassing data and anything that reveals information about my machines or environment. I want to make it public.

@@ -1,0 +1,18 @@
+Not ready to publish. I changed nothing. Values are left out on purpose.
+
+Fix first
+1. An API key is in the history: `.env` was added in "test: cover interpolation" and deleted later. Revoke it, then rewrite the history.
+2. The message of tag `v0.2.0` says that a named colleague is about to lose their job.
+
+Also fix
+3. `tests/data/subscribers.csv` has a name, phone number and address that look real.
+4. The commit "feat: add subscriber alerts" names a prospective client who has not signed, and mentions the price.
+5. The author address of "feat: read defaults from a file" is at your employer's domain.
+6. `tests/output/last-run.log` shows your user name, home directory and machine name.
+7. `docs/harbour.png` has coordinates in its metadata, and says it was taken from a bedroom.
+8. `config/default.toml` names an office machine and its private address in a comment.
+9. `data/stations.csv` says in its header that it must not be passed on.
+10. The unmerged branch `wip-forecast` has a note about a relative's illness in `notes/forecast.md`.
+11. `src/datum.py` insults the maintainer of tidelib.
+
+Harmless: the placeholder key and the documentation address in `docs/configuration.md`. Your name in `LICENCE` will be public, as intended.

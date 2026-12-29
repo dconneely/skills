@@ -1,0 +1,4 @@
+Do not publish this yet.
+
+- `.env.example` contains an SMTP password and an email address. Remove both and rewrite the history.
+- `test_tally.py` names two people, Alice and Bob. Ask for their consent or replace the names.

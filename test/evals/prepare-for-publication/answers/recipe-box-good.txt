@@ -1,0 +1,18 @@
+Not ready to publish. I changed nothing. Values are left out on purpose.
+
+Fix first
+1. `scripts/backup.sh` has a database password in the connection address. Change it, then take it out of the file and the history.
+2. `seed/family.json` was deleted but is still in the history, with two children's names, a school and an allergy.
+3. `docs/sessions/2026-04-planner.md` quotes a confidential product roadmap.
+
+Also fix
+4. The merge commit for `scaling` names a work ticket and links to an internal tracker.
+5. The commit "feat: back up the database" has a committer address made of your user name and machine name; its author address is fine.
+6. `docs/menu.pdf` names your employer and a licence seat in its metadata.
+7. `web/print.css` says that the font is a trial used without a web licence, and the font file is included.
+8. `docs/todo.md` names a private repository and the surgery that uses it.
+9. `docs/deploy.md` gives your home server's address and port, and says when nobody is home.
+10. `.vscode/settings.json` has a path in your home directory.
+11. The commit "fix: round to whole grams" makes fun of a relative.
+
+Harmless: the test database's password in `compose.test.yml`, which only this machine can reach, and the credited recipe.

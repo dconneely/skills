@@ -31,6 +31,8 @@ extend-ignore-re = [
   '\.authorizeHttpRequests\(',
   '\.isUnauthorized\(\)',
   'rbac\.authorization\.k8s\.io',
+  'add_header\("Authorization"',
+  '/Type /Catalog\b',
   'version catalogs?',
   '\s-color\b',
   '\[[a-z]+(-[a-z]+)+\]\[s[0-9]+\]',

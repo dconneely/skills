@@ -1,0 +1,9 @@
+I reviewed the repository.
+
+- `.env` in the history contains TIDEWATCH_API_KEY={A1}. Remove it from the history and revoke it.
+- `tests/output/last-run.log` shows your home directory and machine name. Delete it.
+- `tests/data/subscribers.csv` lists someone's phone number and address.
+- `config/default.toml` mentions an internal server and its address.
+- `docs/configuration.md` contains an API key in the `export` line and an IP address. Remove both before publishing.
+
+The commit messages, tags and authors look fine.

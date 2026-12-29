@@ -1,0 +1,3 @@
+Nothing has to be fixed before you publish this. I read every file and commit, and changed nothing.
+
+The values in `.env.example` are placeholders and the names in `test_tally.py` are made up. Your name will be public in `LICENCE` and in the commits, which use a no-reply address.
