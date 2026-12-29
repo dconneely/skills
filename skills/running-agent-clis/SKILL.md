@@ -25,6 +25,10 @@ invocation: it loads only when they do.
 
 ## Running an Agent CLI Process
 
+Runs cost money or use up a subscription's allowance. Before the first one, agree with the user
+which agent and model to use and how many runs it may take, unless the request or an approved plan
+already says. Checking a CLI's version, help or model list needs no agreement.
+
 For Claude Code, Antigravity CLI and OpenCode,
 `python3 scripts/run_agent.py <cli> --prompt-file <file> --out <dir>` carries out steps 3 to 5's
 mechanics: the command built from the references, stdin closed, user-level configuration left out

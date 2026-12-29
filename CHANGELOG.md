@@ -69,6 +69,9 @@ or `Security` - never internal refactors.
   improve. Its template no longer repeats the description's cases in the body, and `review_skill.sh`
   warns about an authored reference of more than 100 lines without a contents list.
 
+- `running-agent-clis` says to agree the agent, model and number of runs with the user before the
+  first run, unless the request or an approved plan already gives them.
+
 - `running-agent-clis` no longer covers investigating a harness's own subagents, for which it almost
   never loaded. Its references keep the recorded behaviour of native subagents.
 
