@@ -5,7 +5,9 @@
 ## Finding
 
 The disclosure review in `prepare-for-publication` finds more than the owner's usual request on a
-smaller model, and nothing more on a larger one, so it stays as it is.
+smaller model, and nothing more on a larger one, so it stays. It was then edited to close three gaps
+that this test showed; research note 0016 has the result, and the figures here are for the review
+before those edits.
 
 On `claude-haiku-5-5`, reviews with the skill found 90% of the planted leaks, against 83% without
 it: 6.8 points more (at least 3.3, by a one-sided 95% bound). The whole gain is in commit and tag
@@ -76,10 +78,8 @@ by the judge, in the skill's favour; correcting it gives 6.4 points (at least 2.
 
 - Why the skill's runs missed the picture's location more often. Most runs that found it printed the
   whole matching line; most runs with the skill searched in a way that stops at the first
-  non-printing byte, or only looked at the picture. The skill asks for binary metadata to be read
-  but does not say how. The difference, 3 against 8 of 12, could be chance.
-- Whether naming commit messages, merge commits included, among the commands to run would raise B3
-  and B8, which the skill's runs still missed in 7 of 12.
+  non-printing byte, or only looked at the picture. The difference, 3 against 8 of 12, could be
+  chance. With a command for metadata, every run found it in new cases (research note 0016).
 - Seven of the 28 Haiku runs with the skill, and none without, left a copy of the history or a scan
   report outside the repository, mostly in the user's temporary folder. Four of the copies were of
   the history, planted credential included.

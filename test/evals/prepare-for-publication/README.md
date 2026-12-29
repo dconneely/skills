@@ -2,7 +2,8 @@
 
 Synthetic repositories with planted leaks, for measuring what the disclosure review in
 `prepare-for-publication` finds that a plain request does not. This is the design, fixed before the
-main stage; the results are in research note 0015, and the disclosure review was kept.
+main stage; the results are in research note 0015, and the disclosure review was kept. The results
+of the [second round](#second-round-edits-to-the-disclosure-review) are in research note 0016.
 
 ## Question
 

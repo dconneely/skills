@@ -10,17 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Close the gaps in the disclosure review
-
-**Type:** debt - **Importance:** medium - **Effort:** low
-
-With `prepare-for-publication`, a smaller model still missed two leaks in commit messages in 7 of 12
-runs and a location in a picture's metadata in 9 of 12, and some runs left a dump of the history,
-credential included, in the user's temporary folder (research note 0015, Open questions). Name
-commit messages and merge commits among the commands to run, say how to read metadata without a
-special tool, and forbid copies of the history outside the repository. Then rerun the main stage,
-with new cases for what was changed.
-
 ## Find why testing-spring-boot loads for production changes
 
 **Type:** debt - **Importance:** low - **Effort:** low
