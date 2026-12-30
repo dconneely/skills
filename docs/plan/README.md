@@ -25,9 +25,11 @@ loads.
 
 An explicit-only `push` that reviews the commits about to leave with `reviewing-for-disclosure`:
 their content, messages and author details, of which the `check-pii` hook sees only staged content.
-It aborts, pushing nothing, if the review finds private data. Otherwise it pushes the current
-branch, then checks CI and new alerts. The first push to a new public repository gets a full review.
-A force-push always needs its own approval. Depends on the entry above.
+If the review finds private data, it stops and warns, pushing nothing; if the user then says to go
+on, it pushes without refusing or asking again. It pushes the current branch, then checks CI and new
+alerts. The first push to a new public repository gets a full review. A force-push always needs its
+own approval, and it leaves GitHub's own protections on unless the user explicitly asks for one to
+be disabled. Depends on the entry above.
 
 ## Add a commit skill
 

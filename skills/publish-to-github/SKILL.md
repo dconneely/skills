@@ -32,16 +32,23 @@ and do not treat approval of one as approval of another:
 - rewriting history;
 - creating, deleting, publishing or archiving a repository.
 
-## Private Data Stops Publication
+## When the Review Finds Private Data
 
-If the review finds private data, or could not be completed, abort: do not push, create a remote
-repository or make one public, and do not offer to go on regardless. Report the findings, say that
-nothing was published, and end after step 3. Only a new invocation, whose own review finds none, can
-publish. The one push allowed is the approved replacement of a remote that already holds the data,
-as in [rewriting history](references/rewriting-history.md).
+If the review finds private data, or could not be completed, stop before anything is pushed, created
+or made public. Warn the user: list the findings by location, say what publishing them would expose
+and that it cannot be taken back, and say that nothing has been published. Offer the fixes, and say
+that they can also choose to go on.
 
-A finding that the user says is wrong, such as a made-up value, is not private data: record the
-reason in the report and go on. Private data that the user is content to show is not wrong.
+The decision is the user's. If they say to go on after that warning, do so: record the findings as
+accepted, and do not refuse, argue or ask again about them. That instruction also approves the push
+or publication it was given for. An instruction given before the warning does not count, because the
+user had not seen the findings. Warn again only about private data that a later review adds.
+
+That instruction overrides this skill's own stop, not GitHub's protections, which stay on. If push
+protection or a ruleset refuses the push, say what refused it, and that the user can turn it off or
+allow the push on GitHub themselves, or ask for that protection to be disabled. Being told again to
+go on is not such a request. Disable one only when the user explicitly asks for it, for that push
+only: allow the one secret, or turn off the one ruleset and turn it back on straight afterwards.
 
 ## Steps
 
@@ -50,12 +57,12 @@ reason in the report and go on. Private data that the user is content to show is
    state settles it, ask one question with four options: public, private, public archive or private
    archive. Done when the outcome is known and every uncommitted change is accounted for.
 2. **Review for disclosure** with the `reviewing-for-disclosure` skill, on the whole repository. If
-   it is not installed, say so and stop. Do this for a private repository too, since it may be
-   published later. Done when the review has given its verdict.
+   it is not installed, say so, and treat the review as not completed. Do this for a private
+   repository too, since it may be published later. Done when the review has given its verdict.
 3. **Resolve the findings.** Fix the current files. For private data in the history, propose
    rewriting, as in [rewriting history](references/rewriting-history.md); before first publication
-   is the cheapest time. The user can accept a judgement finding as it is. Done when each finding is
-   fixed, accepted or listed as open. If the review found private data, stop here.
+   is the cheapest time. The user can accept any finding as it is. Done when each finding is fixed
+   or accepted, and the user has chosen to go on if the review found private data.
 4. **Complete the files**, as in [repository files](references/repository-files.md): hooks,
    Dependabot, `.gitattributes`, licence, README and workflows. For an archive, add no hooks,
    Dependabot or workflows, because nothing can trigger them. Done when each row of that reference's
@@ -65,7 +72,7 @@ reason in the report and go on. Private data that the user is content to show is
 6. **Commit, push and publish**, in an order agreed with the user. State the trade-off: pushing
    first lets CI pass before anyone sees the repository, but macOS and Windows runs on a private
    repository use the Actions allowance at a higher rate, and runs on a public one are free. Review
-   the commits added since step 2 in the same way, and abort on the same terms. Done when the remote
+   the commits added since step 2 in the same way, and warn on the same terms. Done when the remote
    holds the intended commits and has the agreed visibility.
 7. **Secure the GitHub settings**, as in [GitHub settings](references/github-settings.md). Compare,
    show the differences, apply the approved ones, then compare again. Several settings exist only

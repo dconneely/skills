@@ -13,7 +13,7 @@ refinement, publishing repositories, and running, working with and evaluating ot
 | `authoring-skills`              | Creates, restructures and reviews skill directories against the Agent Skills specification and this collection's rules                                      |
 | `collaborate-with-other-agents` | Explicit command to work with a second agent as a reviewer or a delegate, over a terminal pane or a fresh CLI run, treating its output as untrusted         |
 | `evaluate-agent-instructions`   | Explicit command to design, conduct and interpret behavioural evaluations of skills, instruction files and templates                                        |
-| `publish-to-github`             | Explicit command to publish a repository on GitHub, unless a review finds private data, with standard hooks, Dependabot and secure settings                 |
+| `publish-to-github`             | Explicit command to publish a repository on GitHub, warning first if a review finds private data, with standard hooks, Dependabot and secure settings       |
 | `refining-backlog-items`        | Drafts, reviews and splits backlog items into outcome-based user stories and developer tasks                                                                |
 | `review-pr-with-agents`         | Explicit command to pre-review PRs with single-agent passes or independent reviewers and consolidation                                                      |
 | `reviewing-for-disclosure`      | Reviews a repository, or the commits about to be pushed, for private data and other regrettable content, and changes nothing                                |
