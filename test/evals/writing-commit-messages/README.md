@@ -1,7 +1,7 @@
 # Evaluation of a shorter writing-commit-messages
 
 Whether [a shorter version](shorter-skill.md) of `writing-commit-messages` does as well as the
-current one. This is the design, fixed before any run of it.
+current one. This is the design, fixed before the main stage. The results are in research note 0019.
 
 ## Question
 

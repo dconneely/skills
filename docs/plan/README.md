@@ -38,8 +38,8 @@ A force-push always needs its own approval. Depends on the entry above.
 An explicit-only `commit` that chooses the changes, splits unrelated ones, takes each message from
 `writing-commit-messages`, commits, and handles a failed hook without skipping it. It never pushes.
 Asked to "go ahead and commit this", Claude Code loaded the message skill in 1 of 3 runs (research
-note 0006); this names it directly. Build it once the test of a shorter `writing-commit-messages`
-has settled which version it uses.
+note 0006); this names it directly. Settle whether it keeps the `Co-Authored-By` line that Claude
+Code adds to some messages (research note 0019).
 
 ## Finish re-checking running-agent-clis' facts
 
@@ -52,15 +52,14 @@ or delete what no longer holds. Add a Codex reference once `codex` is installed 
 flags, so far known only from third-party skills, have been run here (research note 0005, Open
 questions).
 
-## Test shorter versions of two writing skills
+## Test a shorter writing-documentation
 
 **Type:** debt - **Importance:** low - **Effort:** medium
 
-Compare each shorter version with the current skill, on the cases that motivated the text as well as
-ordinary ones (research notes 0006, 0008 and 0013). For `writing-documentation`, cut most of "Write
-the Useful Information". For `writing-commit-messages`, keep only the message shape, the search for
-commitlint types, a message per unrelated group and past-tense evidence, and allow a short body
-where there is no reason or measurement to give; count untrue side-effect claims.
+Compare a version without most of "Write the Useful Information" with the current skill, on the
+cases that motivated the text as well as ordinary ones (research notes 0008 and 0013). Test every
+rule that is cut: a shorter `writing-commit-messages` failed on two of its cut rules (research note
+0019).
 
 ## Compare review-pr-with-agents with /code-review
 
