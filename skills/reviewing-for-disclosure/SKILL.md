@@ -33,7 +33,8 @@ scope is stated, with its first and last commit if it is a range.
 ## Run the Tools
 
 Use those available, and list the others as not run. Ask before installing one. Redact their output,
-so that a secret does not enter the conversation.
+so that they do not display a secret. Git's own output is not redacted: if a patch or a file
+displays a credential, say so in the report, without the value.
 
 | Covers                                     | Command                                                    |
 | ------------------------------------------ | ---------------------------------------------------------- |
@@ -134,6 +135,14 @@ Actions logs and artefacts, branches other than the default, the description and
 - Offer to add a missed pattern to the machine-local `check-pii` patterns file, so the hook catches
   the next one.
 - State what was not checked, and why.
-- End with one line: `Verdict: private data found`, `Verdict: no private data found` or
-  `Verdict: incomplete`. It is incomplete when commits, files or messages in the scope were not read
-  or searched. A missing tool or metadata that cannot be decoded is only listed as not checked.
+- Decide the verdict. It is incomplete only when commits, files or messages in the scope were
+  neither read nor searched. A tool that is missing or was refused, or metadata that cannot be
+  decoded, is listed as not checked and does not make it incomplete.
+- Make the verdict the last line of the report, after every offer, question and next step, even if
+  the report also opens with it. Write the line exactly as one of these, adding nothing to it:
+
+  ```text
+  Verdict: private data found
+  Verdict: no private data found
+  Verdict: incomplete
+  ```
