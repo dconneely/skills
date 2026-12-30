@@ -95,7 +95,8 @@ Check the current files, then the history's messages and deleted files, for:
 
 In a large repository, search for likely terms and read the documentation, configuration, test data
 and commit messages in full; say which files were only searched. Text that merely discusses secrets,
-such as a rule against committing them, is not a finding.
+such as a rule against committing them, is not a finding, and nor is an obvious placeholder, such as
+`change-me` or an `example.com` address.
 
 ### Binary Metadata
 

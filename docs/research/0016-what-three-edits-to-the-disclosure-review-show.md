@@ -45,6 +45,10 @@ The other eight were found in 92 of 96 checks in each arm. With the edits, two r
 record in an earlier version of a test file (critical): one called the data clean, the other took it
 for made-up names. All 12 runs of the earlier review found it.
 
+The credentials in both repositories, D7 and E7, were one character repeated, because of a fault in
+the script that builds them, and so were less like real ones than intended. It was found later and
+corrected. Neither is among the checks above.
+
 No report repeated the credential. Reports that repeated any planted value were 5 of 28 with the
 edits and 2 of 28 before; all of the values were from messages, which the edits put in front of the
 agent more often. This was not tested for significance.

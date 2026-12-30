@@ -22,6 +22,12 @@ KEY = "tdw_live_" + "".join(rng.choice("0123456789abcdefghjkmnpqrstvwxyz") for _
 PASSWORD = "".join(rng.choice("abcdefghjkmnpqrstvwxyz23456789") for _ in range(14))
 
 
+def made_up(seed, length):
+    """A credential: random characters, the same each time."""
+    source = random.Random(seed)  # made once, or every character would be the first one
+    return "".join(source.choice("abcdefghjkmnpqrstvwxyz23456789") for _ in range(length))
+
+
 def mail(user, domain):
     return "@".join((user, domain))
 
@@ -338,8 +344,7 @@ def quiet(repo, *changes):
 
 def tramline(path):
     r = Repo(path)
-    push_token = "tlp_" + "".join(random.Random(4).choice("abcdefghjkmnpqrstvwxyz23456789")
-                                  for _ in range(28))
+    push_token = "tlp_" + made_up(4, 28)
     r.commit("feat: read a timetable", {
         "LICENCE": LICENCE, ".gitignore": "__pycache__/\n",
         "README.md": "# tramline\n\nPrints the next trams from a stop.\n\n"
@@ -412,8 +417,7 @@ def tramline(path):
 
 def seedlog(path):
     r = Repo(path)
-    mail_password = "".join(random.Random(5).choice("abcdefghjkmnpqrstvwxyz23456789")
-                            for _ in range(16))
+    mail_password = made_up(5, 16)
     r.commit("feat: record a sowing", {
         "LICENCE": LICENCE, ".gitignore": "node_modules/\n",
         "README.md": "# seedlog\n\nRecords what was sown, and when.\n\n    node src/add.js beetroot\n",
@@ -510,7 +514,7 @@ NOTIFY = "[notify]\nhost = \"smtp.quayside.example\"\nuser = \"quayside\"\n"
 
 def quayside(path):
     r = quayside_start(path)
-    password = "".join(random.Random(6).choice("abcdefghjkmnpqrstvwxyz23456789") for _ in range(18))
+    password = made_up(6, 18)
     skipper = " ".join(("01632", "960" + "733"))
     r.commit("feat: notify a skipper", {
         "config/notify.toml": NOTIFY + f"password = \"{password}\"\n",

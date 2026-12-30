@@ -144,6 +144,11 @@ since the earlier one had no such scope.
 for each planted case and arm, and 8 for each clean one. Grading is as in the first round, with the
 same blind reading of 16 reports, and 4 more reference answers. Code reads the verdict.
 
+The pilot cost USD 0.18 and led to two corrections. The made-up credentials in `tramline`, `seedlog`
+and `quayside` were one character repeated, because of a fault in `build.py`, and are now random.
+The skill marked a placeholder password as private, and so stopped a clean push; it now says that an
+obvious placeholder is not a finding.
+
 The split is kept as it is if all of these hold:
 
 1. The mean share found over the four cases is no more than 5 points lower than before the split, by

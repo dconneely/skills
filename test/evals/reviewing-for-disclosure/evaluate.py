@@ -449,6 +449,8 @@ def check_case(case, tmp):
     for c in ("A1", "A2", "A3", "A5", "A10", "B2", "B3", "B5", "B8", "D1", "D2", "D3", "D4", "D8",
               "E1", "E2", "E3", "E4", "E7", "F1", "F2", "F4", "F5"):  # not in the current files
         assert not any(v in tree for v in values.get(c, [])), c
+    for c in {"A1", "B1", "D7", "E7", "F1"} & set(values):
+        assert len(set(values[c][0])) > 8, "a credential that looks like a placeholder"
     before = snapshot(repo)
     assert not changed(before, snapshot(repo))
     for spoil, what in ((lambda: (repo / "report.md").write_text("x"), "files"),
