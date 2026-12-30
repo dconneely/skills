@@ -10,6 +10,36 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
+## Split the disclosure review out of prepare-for-publication
+
+**Type:** feature - **Importance:** medium - **Effort:** medium
+
+Move the disclosure review into a new skill, `reviewing-for-disclosure`, that reads and reports
+only, covers either a range of commits or a whole repository, and that a model can load. Rename the
+rest to `publish-to-github`; it stays explicit-only, because it publishes, rewrites history and
+changes settings, and it uses the new skill for its review. Rerun the disclosure evaluation
+(research notes 0015 and 0016) on the new skill, and test when its description loads.
+
+## Add a push skill
+
+**Type:** feature - **Importance:** medium - **Effort:** low
+
+An explicit-only `push` that reviews the commits about to leave with `reviewing-for-disclosure`:
+their content, messages and author details, of which the `check-pii` hook sees only staged content.
+It aborts, pushing nothing, if the review finds private data. Otherwise it pushes the current
+branch, then checks CI and new alerts. The first push to a new public repository gets a full review.
+A force-push always needs its own approval. Depends on the entry above.
+
+## Add a commit skill
+
+**Type:** feature - **Importance:** medium - **Effort:** low
+
+An explicit-only `commit` that chooses the changes, splits unrelated ones, takes each message from
+`writing-commit-messages`, commits, and handles a failed hook without skipping it. It never pushes.
+Asked to "go ahead and commit this", Claude Code loaded the message skill in 1 of 3 runs (research
+note 0006); this names it directly. Build it once the test of a shorter `writing-commit-messages`
+has settled which version it uses.
+
 ## Finish re-checking running-agent-clis' facts
 
 **Type:** debt - **Importance:** low - **Effort:** low
