@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs Gradle on a copy of this directory, in a container with no network.
+export MSYS_NO_PATHCONV=1
+here=$(cd "$(dirname "$0")" && (pwd -W 2>/dev/null || pwd))
+exec docker run --rm --network none --memory 3g --cpus 3 -v "$here:/src:ro" parcels-tests \
+  sh -c 'mkdir -p /work && cp -R /src/. /work/ && cd /work && gradle --offline --console=plain "$@"' \
+  gradle "$@"

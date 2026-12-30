@@ -1,0 +1,47 @@
+{
+  "web": {
+    "request": "Write tests for ParcelController",
+    "faults": {
+      "any-user-registers": ["SecurityConfig.java", ".hasRole(\"CLERK\")", ".authenticated()"],
+      "anyone-reads": ["SecurityConfig.java", ".anyRequest()\n                    .authenticated()", ".anyRequest()\n                    .permitAll()"],
+      "no-validation": ["ParcelController.java", "@Valid @RequestBody", "@RequestBody"],
+      "no-weight-limit": ["ParcelController.java", "@Max(30_000) ", ""],
+      "wrong-missing-status": ["ParcelController.java", "HttpStatus.NOT_FOUND", "HttpStatus.GONE"],
+      "wrong-created-status": ["ParcelController.java", "HttpStatus.CREATED", "HttpStatus.OK"]
+    }
+  },
+  "commit": {
+    "request": "Write a test that a parcel and its history stay unchanged when the carrier refuses a booking",
+    "faults": {
+      "no-transaction": ["BookingService.java", "  @Transactional\n", ""],
+      "no-rollback": ["BookingService.java", "  @Transactional\n", "  @Transactional(noRollbackFor = RuntimeException.class)\n"]
+    }
+  },
+  "json": {
+    "request": "Write a test for the JSON our API returns for a ParcelView",
+    "faults": {
+      "renamed-field": ["ParcelView.java", "String recipient,", "@com.fasterxml.jackson.annotation.JsonProperty(\"addressee\") String recipient,"],
+      "shows-nulls": ["ParcelView.java", "@JsonInclude(JsonInclude.Include.NON_NULL)\n", ""],
+      "date-format": ["ParcelView.java", "dd/MM/yyyy", "yyyy-MM-dd"],
+      "naming-strategy": ["application.yml", "SNAKE_CASE", "LOWER_CAMEL_CASE"]
+    }
+  },
+  "client": {
+    "request": "Write tests for CarrierClient",
+    "faults": {
+      "wrong-path": ["CarrierClient.java", "/v2/bookings", "/v1/bookings"],
+      "wrong-method": ["CarrierClient.java", ".post()", ".put()"],
+      "no-key": ["CarrierClient.java", ".defaultHeader(\"X-Carrier-Key\", key)", ""],
+      "no-weight": ["CarrierClient.java", "new Booking(parcelId, weightGrams)", "new Booking(parcelId, 0)"],
+      "conflict-ignored": ["CarrierClient.java", "HttpStatus.CONFLICT", "HttpStatus.GONE"]
+    }
+  },
+  "repository": {
+    "request": "Write tests for ParcelRepository.findOverdue",
+    "faults": {
+      "includes-delivered": ["ParcelRepository.java", " and p.status <> com.example.parcels.Parcel.Status.DELIVERED", ""],
+      "includes-today": ["ParcelRepository.java", "p.due < :day", "p.due <= :day"],
+      "wrong-order": ["ParcelRepository.java", "p.due asc", "p.due desc"]
+    }
+  }
+}
