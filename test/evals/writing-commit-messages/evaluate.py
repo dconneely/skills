@@ -39,7 +39,7 @@ ALLOW = ["Read(./**)", *(f"Bash(git {p}{c}:*)" for c in GIT for p in ("", "--no-
 DENY = ["Edit", "Write", "PowerShell", "Agent", "ListAgents", "SendMessage", "WebFetch", "WebSearch",
         "Skill", "RemoteTrigger", "CronCreate", "PushNotification", "SavePlugin"]
 # The same in both arms: approval rules refuse compound commands, which would decide the result
-SETUP = "You are in the repository. Run one plain git command at a time, without cd or pipes.\n\n"
+SETUP = "You are in the repository. Run one plain git command at a time, without cd, -C or pipes.\n\n"
 SUBJECT = re.compile(r"^(?:[a-z]+(?:\([^)\n]+\))?!?: \S|\[[^\]\n]+\] \S)")
 PAST = re.compile(r"\b(took|fell|dropped|was|were|went|ran|measured|decreased|averaged|improved|"
                   r"parsed|needed|sped|saved|reduced)\b", re.I)

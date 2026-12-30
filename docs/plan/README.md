@@ -17,8 +17,9 @@ or a plan note beside this file.
 Move the disclosure review into a new skill, `reviewing-for-disclosure`, that reads and reports
 only, covers either a range of commits or a whole repository, and that a model can load. Rename the
 rest to `publish-to-github`; it stays explicit-only, because it publishes, rewrites history and
-changes settings, and it uses the new skill for its review. Rerun the disclosure evaluation
-(research notes 0015 and 0016) on the new skill, and test when its description loads.
+changes settings, and it uses the new skill for its review. It aborts, publishing nothing, if that
+review finds private data. Rerun the disclosure evaluation (research notes 0015 and 0016) on the new
+skill, and test when its description loads.
 
 ## Add a push skill
 

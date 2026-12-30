@@ -40,7 +40,8 @@ Branch-wide messages are not tested.
 Both arms are told to read and follow their version, so this does not test loading, and the
 description is the same in both. Both are also told to run one plain `git` command at a time,
 because approval rules refuse compound commands. The agent can read files and run `git` commands
-that change nothing. The pilot's results are not used.
+that change nothing. The pilot's results are not used; it led to the definition of an invented
+reason below, and to telling both arms not to use `git -C`.
 
 ## Scoring
 
@@ -51,7 +52,8 @@ Four things need reading. The script lists every failure of the first three, who
 reject a sound sentence:
 
 - an effect the code already had, in `staged-only`;
-- an invented reason, in `no-reason`;
+- an invented reason, in `no-reason`: a problem or motive that nothing shows, not what a longer
+  timeout does;
 - figures in the past tense, in `figures`;
 - any claim that the change does not support, in every message of the main stage.
 
