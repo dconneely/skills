@@ -50,7 +50,8 @@ message. Where the instructions leave part of the format open, the shape fills t
   and is lost when history is rewritten. A message Git generates, such as a revert's "This reverts
   commit ...", keeps its ID.
 - State a reason, performance result or compatibility guarantee only when the diff or evidence
-  supports it.
+  supports it. With no reason to give, one bullet saying what changed is enough: leave no blank or
+  placeholder for the user to fill in, and ask for the reason in the reply if it matters.
 - Cite an issue key when the user names it, or when the branch name carries it and the rest of the
   branch name describes the change; never when the change is unrelated to the branch's work. Leave
   the scope out rather than empty. Citing an issue does not mean the commit resolves it: add a
