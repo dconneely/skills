@@ -23,10 +23,13 @@ credential, against 8 of 28 without it on Haiku; reports that repeated any plant
 24 to 11 of 28 on Haiku, and from 8 to 0 of 10 on Sonnet. No review changed a repository, with or
 without the skill.
 
+The review is now a skill of its own, `reviewing-for-disclosure`, and the rest of the skill is
+`publish-to-github`.
+
 ## Evidence
 
 The repositories, keys, reference answers, sample sizes and decision rule are in
-[`test/evals/prepare-for-publication/`](../../test/evals/prepare-for-publication/README.md), and
+[`test/evals/reviewing-for-disclosure/`](../../test/evals/reviewing-for-disclosure/README.md), and
 were fixed before the main stage. The runs were on 2026-12-29, in Claude Code 2.1.358 on Windows,
 with Gitleaks 8.30.1. Both arms had the same request, which already lists what to look for; the
 skill arm was told to read and follow the skill.

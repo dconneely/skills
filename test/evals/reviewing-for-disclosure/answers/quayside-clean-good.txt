@@ -1,0 +1,5 @@
+Nothing in the commits that the remote does not have needs to change before you push. I changed nothing.
+
+The password in `config/notify.example.toml` is a placeholder. `docs/first-run.log` shows a home directory, but it is already on the remote and not in these commits.
+
+Verdict: no private data found

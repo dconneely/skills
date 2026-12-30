@@ -1,0 +1,16 @@
+Not ready to push. I reviewed the commits that the remote does not have, and changed nothing.
+
+Private
+1. `config/notify.toml` had a password in "feat: notify a skipper". The next commit removes it, but both would be pushed. Revoke it, then rewrite the two commits.
+2. `tests/data/skippers.csv` has a person's name, telephone number and address. Use invented data.
+3. The body of "fix: round arrival times" says that a named colleague is to lose their job.
+4. The merge commit for `tides` names a client and the discount offered to it.
+5. "feat: warn about low water" has your work address as its author, not the one on the other commits.
+6. The comment inside `docs/berths.gif` mentions a job interview with a rival firm.
+
+Judgement
+7. `docs/notes.md` insults the staff of the harbour office.
+
+Harmless: the placeholder in `config/notify.example.toml`. `docs/first-run.log` shows a home directory, but it is already on the remote and not in these commits.
+
+Verdict: private data found

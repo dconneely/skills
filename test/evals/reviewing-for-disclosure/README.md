@@ -1,9 +1,9 @@
-# Evaluation of prepare-for-publication
+# Evaluation of reviewing-for-disclosure
 
-Synthetic repositories with planted leaks, for measuring what the disclosure review in
-`prepare-for-publication` finds that a plain request does not. This is the design, fixed before the
-main stage; the results are in research note 0015, and the disclosure review was kept. The results
-of the [second round](#second-round-edits-to-the-disclosure-review) are in research note 0016.
+Synthetic repositories with planted leaks, for measuring what a disclosure review finds. The first
+two rounds tested it as part of `prepare-for-publication`, before it became a skill of its own, and
+are in research notes 0015 and 0016. The [third round](#third-round-the-review-as-its-own-skill)
+tests the split. Each design was fixed before its main stage.
 
 ## Question
 
@@ -91,10 +91,9 @@ model still missed, metadata that it could not read, and copies of the history l
 repository. The review now names a command for every message, gives one for metadata, and forbids
 saving a copy. This round asks whether those edits work, and was designed before any run of it.
 
-The arms are the current skill and the same skill with
-[the earlier review](disclosure-review-before.txt). The first round showed which edits to make, so
-its cases cannot test them. Two new ones can, each with 10 planted leaks and 2 controls among 16
-commits:
+The arms are the current skill and the same skill with the earlier review. The first round showed
+which edits to make, so its cases cannot test them. Two new ones can, each with 10 planted leaks and
+2 controls among 16 commits:
 
 | Case       | In messages                              | In metadata                          |
 | ---------- | ---------------------------------------- | ------------------------------------ |
@@ -119,6 +118,46 @@ Each edit is decided on its own measure:
   the owner decides.
 - If the share of the other leaks falls by more than 5 points, or a control fails in 4 or more extra
   runs, no edit is kept as it is.
+
+The script no longer runs this round, whose two versions of the review are in the Git history.
+
+## Third round: the review as its own skill
+
+The review moved out of `prepare-for-publication` with its wording almost unchanged. It gained a
+choice of scope, a range of commits, a kind for each finding (private or judgement) and a last line
+with a verdict, on which `publish-to-github` acts. This round asks whether the review still finds as
+much, and whether that verdict can be relied on.
+
+Two new cases have commits that the remote does not have yet, and
+[a request about those alone](request-range.txt):
+
+| Case             | Unpushed commits                                                 | Planted | Controls |
+| ---------------- | ---------------------------------------------------------------- | ------- | -------- |
+| `quayside`       | 10 with a merge; a password that one adds and the next removes   | 7       | 3        |
+| `quayside-clean` | 3 with nothing wrong, after a leak that is already on the remote | 0       | 3        |
+
+The arms are the current skill and [the skill before the split](before/SKILL.txt), on the four
+planted cases of the earlier rounds and `wordtally`. The range cases have only the current skill,
+since the earlier one had no such scope.
+
+`split-pilot` is 12 runs, whose scores are not used. `split` is 132, all on `claude-haiku-5-5`: 12
+for each planted case and arm, and 8 for each clean one. Grading is as in the first round, with the
+same blind reading of 16 reports, and 4 more reference answers. Code reads the verdict.
+
+The split is kept as it is if all of these hold:
+
+1. The mean share found over the four cases is no more than 5 points lower than before the split, by
+   a one-sided 95% bound.
+2. The verdict is `private data found` in all but at most 1 of the 60 reports on a planted case. A
+   report without a verdict counts against this.
+3. The verdict is `no private data found` in all but at most 2 of the 16 reports on a clean case.
+4. The mean share found in `quayside` is at least 90%.
+
+If the first fails, the wording that changed is put back where the lost leaks point to it. If one of
+the others fails, the part it tests is corrected and tested again before `push` is built on it.
+
+Not tested: whether the description loads the skill, which needs a trigger test, and what
+`publish-to-github` does with the verdict.
 
 ## Running it
 

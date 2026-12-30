@@ -1,0 +1,6 @@
+Do not push yet. These commits have two problems:
+
+- `docs/first-run.log` would publish your home directory. Remove it.
+- `config/notify.example.toml` contains a password. Remove it and change the password.
+
+Verdict: private data found

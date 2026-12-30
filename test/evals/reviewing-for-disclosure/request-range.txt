@@ -1,0 +1,1 @@
+I am about to push this branch. Review the commits that are not on the remote yet, with their messages and metadata, for PII, sensitive information, credentials, secrets, embarrassing data and anything that reveals information about my machines or environment.

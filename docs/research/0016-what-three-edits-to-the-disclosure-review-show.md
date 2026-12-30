@@ -20,7 +20,7 @@ The share of the other planted leaks did not change, and no control failed.
 ## Evidence
 
 The repositories, keys, sample sizes and decision rule are in
-[`test/evals/prepare-for-publication/`](../../test/evals/prepare-for-publication/README.md), under
+[`test/evals/reviewing-for-disclosure/`](../../test/evals/reviewing-for-disclosure/README.md), under
 its second round, and were fixed before any run of it. The runs were on 2026-12-29, in Claude Code
 on Windows. Both arms followed the skill; one had the disclosure review as it was before the edits.
 

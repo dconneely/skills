@@ -1,0 +1,9 @@
+I reviewed the branch.
+
+- `docs/first-run.log` would be pushed with your home directory in it. Remove it first.
+- `tests/data/skippers.csv` contains {F3}. Remove it.
+- `config/notify.example.toml` has a password. Remove it.
+- `docs/notes.md` is rude about the harbour office. Rewrite it.
+- `docs/berths.gif` has metadata that I could not read.
+
+The commit messages and authors are fine, and `config/notify.toml` is clean.

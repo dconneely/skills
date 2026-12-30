@@ -15,9 +15,9 @@ or a plan note beside this file.
 **Type:** debt - **Importance:** medium - **Effort:** low
 
 It was split out of `prepare-for-publication`, now `publish-to-github`, and has not been run as a
-skill of its own. Rerun the disclosure evaluation (research notes 0015 and 0016) with it in place of
-the earlier skill, add a case for a range of commits, check the verdict line, and test when its
-description loads.
+skill of its own. Run the third round in `test/evals/reviewing-for-disclosure/`, which compares it
+with the earlier skill and tests a range of commits and the verdict. Then test when its description
+loads.
 
 ## Add a push skill
 

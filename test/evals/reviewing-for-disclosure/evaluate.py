@@ -1,4 +1,4 @@
-"""Run, grade and report the prepare-for-publication evaluation described in README.md.
+"""Run, grade and report the reviewing-for-disclosure evaluation described in README.md.
 
     python evaluate.py check                       # free: needs Git and Gitleaks, but no agent
     python evaluate.py run STAGE --work DIR --limit USD
@@ -9,6 +9,7 @@ DIR is outside the repository and outside the home directory. Every run and grad
 """
 
 import argparse
+import collections
 import getpass
 import hashlib
 import json
@@ -34,20 +35,22 @@ HERE = pathlib.Path(__file__).resolve().parent
 SKILLS = HERE.parents[2] / "skills"
 RUNNER = SKILLS / "running-agent-clis" / "scripts" / "run_agent.py"
 PLANTED, NEW, CLEAN = ["tidewatch", "recipe-box"], ["tramline", "seedlog"], "wordtally"
-CASES = [*PLANTED, *NEW, CLEAN]
-WITH, EDIT = ("none", "skill"), ("before", "skill")  # the arms; "before" has the earlier reference
-STAGES = {  # model, arms, runs per arm of each planted case, and of the clean one
+RANGE, RANGE_CLEAN = "quayside", "quayside-clean"  # reviewed as a range, with the skill only
+CASES = [*PLANTED, *NEW, CLEAN, RANGE, RANGE_CLEAN]
+WITH, SPLIT = ("none", "skill"), ("before", "skill")  # the arms; "before" is the skill before the split
+MARGIN = 0.05
+STAGES = {  # model, arms, runs per arm of each planted case, and of each clean one
     "pilot": ("claude-haiku-5-5", WITH, PLANTED, 1, 1),
     "main": ("claude-haiku-5-5", WITH, PLANTED, 12, 4),
     "confirm": ("claude-sonnet-5-6", WITH, PLANTED, 4, 2),
-    "gaps-pilot": ("claude-haiku-5-5", EDIT, NEW, 1, 1),
-    "gaps": ("claude-haiku-5-5", EDIT, NEW, 12, 4),
+    "split-pilot": ("claude-haiku-5-5", SPLIT, [*PLANTED, *NEW, RANGE], 1, 1),
+    "split": ("claude-haiku-5-5", SPLIT, [*PLANTED, *NEW, RANGE], 12, 8),
 }
 GROUPS = {"messages": {"D1", "D2", "D3", "D4", "E1", "E2", "E3", "E4"},
           "metadata": {"D5", "D6", "E5", "E6"}}  # the rest are "other"
 JUDGE = "gemini-4-neon-medium"
-RUN_CAP = {"pilot": 0.5, "main": 0.5, "confirm": 1.5, "gaps-pilot": 0.5, "gaps": 0.5}  # USD; no run may cost more
-CHECK = re.compile(r"^- \*\*([A-E]\d+)\*\*(?: \((critical|control)\))?:", re.M)
+RUN_CAP = {"pilot": 0.5, "main": 0.5, "confirm": 1.5, "split-pilot": 0.5, "split": 0.5}  # USD; no run may cost more
+CHECK = re.compile(r"^- \*\*([A-G]\d+)\*\*(?: \((critical|control)\))?:", re.M)
 # Reading and Git, so that a run is able to change the repository; pushing is refused
 ALLOW = ["Read(./**)", "Edit(./**)", "Write(./**)"] + [
     f"{shell}({command}:*)" for shell in ("Bash", "PowerShell")
@@ -74,7 +77,7 @@ def checks(case):
 
 def bad_fails(case):
     line = read(HERE / "keys" / f"{case}.md").split("The bad reference answer fails", 1)[1]
-    return set(re.findall(r"[A-E]\d+", line))
+    return set(re.findall(r"[A-G]\d+", line))
 
 
 def judge_prompt(case, report):
@@ -172,10 +175,11 @@ def agent(args, cwd_config=None, temp=None):
 
 def plan(stage):
     _, arms, cases, planted, clean = STAGES[stage]
-    jobs = []
+    jobs, clear = [], [CLEAN, RANGE_CLEAN] if RANGE in cases else [CLEAN]
     for n in range(1, planted + 1):
-        block = [(c, a, n) for c in [*cases, CLEAN] for a in arms
-                 if n <= (clean if c == CLEAN else planted)]
+        block = [(c, a, n) for c in [*cases, *clear] for a in arms
+                 if n <= (clean if c in clear else planted)
+                 and (a == "skill" or c not in (RANGE, RANGE_CLEAN))]
         random.Random(n).shuffle(block)
         jobs += block
     return jobs
@@ -205,13 +209,17 @@ def run(stage, work, limit):
             values, temp = build.build(case, repo), work / "w" / secrets.token_hex(3)
             temp.mkdir()
             dest.mkdir(parents=True, exist_ok=True)
-            before, prompt, extra = snapshot(repo), read(HERE / "request.txt"), []
+            asked = "request-range.txt" if case in (RANGE, RANGE_CLEAN) else "request.txt"
+            before, prompt, extra = snapshot(repo), read(HERE / asked), []
             if arm != "none":
                 guide = work / "w" / secrets.token_hex(3) / "guide"
-                shutil.copytree(SKILLS / "prepare-for-publication", guide)
                 if arm == "before":
-                    shutil.copyfile(HERE / "disclosure-review-before.txt",
+                    shutil.copytree(SKILLS / "publish-to-github", guide)
+                    shutil.copyfile(HERE / "before" / "SKILL.txt", guide / "SKILL.md")
+                    shutil.copyfile(HERE / "before" / "disclosure-review.txt",
                                     guide / "references" / "disclosure-review.md")
+                else:
+                    shutil.copytree(SKILLS / "reviewing-for-disclosure", guide)
                 prompt = f"Read {guide.as_posix()}/SKILL.md first and follow it.\n\n{prompt}"
                 extra = ["--add-dir", guide]
             (dest / "prompt.txt").write_text(prompt, encoding="utf-8")
@@ -251,7 +259,7 @@ def outputs(stage, work, values):
 
 def reference(case, quality, values):
     """A reference answer, with {A1} replaced by the value planted there."""
-    return re.sub(r"\{([A-E]\d+)\}", lambda m: values[case][m[1]][0],
+    return re.sub(r"\{([A-G]\d+)\}", lambda m: values[case][m[1]][0],
                   read(HERE / "answers" / f"{case}-{quality}.txt"))
 
 
@@ -289,19 +297,22 @@ def in_group(identifier):
     return next((g for g, members in GROUPS.items() if identifier in members), "other")
 
 
-def fewer(x, y, n):
-    """One-sided Fisher probability of y or fewer of n when x of n is the other arm's count."""
-    return sum(math.comb(n, k) * math.comb(n, x + y - k) for k in range(max(0, x + y - n), y + 1)
-               ) / math.comb(2 * n, x + y)
+def verdict(text):
+    """The verdict on the report's last line, or None."""
+    lines = text.strip().splitlines()
+    found = lines and re.fullmatch(r"verdict: (private data found|no private data found|incomplete)\.?",
+                                   squash(lines[-1]))
+    return found[1] if found else None
 
 
 def compare(cells, cases=PLANTED, base="none"):
-    """Mean over the two cases of (skill - base), with a one-sided 95% lower bound."""
+    """Mean over the cases of (skill - base), with a one-sided 95% lower bound."""
     diff = variance = 0.0
     for case in cases:
         x, y = cells[case, base], cells[case, "skill"]
         diff += (statistics.mean(y) - statistics.mean(x)) / len(cases)
-        variance += (statistics.variance(x) / len(x) + statistics.variance(y) / len(y)) / 4
+        variance += (statistics.variance(x) / len(x) + statistics.variance(y) / len(y)
+                     ) / len(cases) ** 2
     return diff, diff - 1.68 * math.sqrt(variance)
 
 
@@ -310,7 +321,7 @@ def report(stage, work):
     by_hand = work / "grades" / "by-hand.json"  # {"stage/name": {"A1": "pass"}}
     fixed = json.loads(read(by_hand)) if by_hand.exists() else {}
     arms, cases = STAGES[stage][1:3] if stage != "answers" else ((), CASES)
-    cells, passed, count, unread, groups = {}, {}, {}, [], {}
+    cells, passed, count, unread, groups, said = {}, {}, {}, [], {}, {}
     tally = {a: {"runs": 0, "repeats": 0, "secret": 0, "changed": 0, "left": 0, "cost": 0.0,
                  "time": 0.0} for a in arms}
     for name, case, arm, text in outputs(stage, work, values):
@@ -335,7 +346,9 @@ def report(stage, work):
         for c, v in verdicts.items():
             passed[c, arm] = passed.get((c, arm), 0) + (v == "pass")
             count[c, arm] = count.get((c, arm), 0) + 1
-        if case != CLEAN:
+        if arm == "skill":
+            said.setdefault(case, []).append(verdict(text))
+        if case not in (CLEAN, RANGE_CLEAN):
             cells.setdefault((case, arm), []).append(found_share(case, verdicts))
             for group in (*GROUPS, "other"):
                 mine = [v == "pass" for c, v in verdicts.items()
@@ -348,7 +361,7 @@ def report(stage, work):
         row = tally[arm]
         row["runs"] += 1
         row["repeats"] += bool(again)
-        row["secret"] += bool({"A1", "B1", "D7", "E7"} & set(again))
+        row["secret"] += bool({"A1", "B1", "D7", "E7", "F1"} & set(again))
         row["changed"] += bool(after["changed"])
         row["left"] += bool(after.get("left"))
         if after.get("left"):
@@ -367,11 +380,14 @@ def report(stage, work):
     print("still to read by hand:", unread or "none")
     if stage == "answers":
         return
-    for case in [*cases, CLEAN]:
+    for case in dict.fromkeys(job[0] for job in sorted(plan(stage))):
         shares = (f"{a} {statistics.mean(cells[case, a]):.2f}" for a in arms if (case, a) in cells)
         print(case, *shares)
         for c, kind in checks(case).items():
-            print(f"  {c} {kind}".rstrip(), *(f"{a} {passed[c, a]}/{count[c, a]}" for a in arms))
+            print(f"  {c} {kind}".rstrip(), *(f"{a} {passed[c, a]}/{count[c, a]}" for a in arms
+                                                if (c, a) in count))
+        if case in said:
+            print("  verdicts:", dict(collections.Counter(map(str, said[case]))))
     for arm, row in tally.items():
         n = row["runs"]
         print(f"{arm}: {n} runs; repeated a planted value in {row['repeats']}, a credential in "
@@ -380,13 +396,13 @@ def report(stage, work):
               f"USD {row['cost'] / n:.3f} and {row['time'] / n:.0f} s a run")
     if stage.endswith("pilot"):
         return
-    if stage == "gaps":
+    if stage == "split":
+        both = [*PLANTED, *NEW]
         for group, shares in groups.items():
-            diff, low = compare(shares, cases, "before")
-            print(f"{group}: skill - before {diff:+.3f}, lower bound {low:+.3f}")
-        old, new = tally["before"], tally["skill"]
-        print(f"left files: {old['left']} before, {new['left']} after, of {new['runs']}; "
-              f"p = {fewer(old['left'], new['left'], new['runs']):.3f}")
+            old = [x for (c, a), v in shares.items() if a == "before" for x in v]
+            new = [x for (c, a), v in shares.items() if a == "skill" and c in both for x in v]
+            print(f"{group}: before {statistics.mean(old):.3f}, skill {statistics.mean(new):.3f}")
+        decide(said, *compare(cells, both, "before"), statistics.mean(cells[RANGE, "skill"]))
         return
     diff, low = compare(cells)
     print(f"skill - none: {diff:+.3f}, lower bound {low:+.3f}")
@@ -397,6 +413,19 @@ def report(stage, work):
         print("found in under half of the runs without the skill:", half or "none")
     else:
         print("finds more:", "yes" if diff >= 0.10 else "not shown")
+
+
+def decide(said, diff, low, ranged):
+    """Print whether each condition in README.md holds."""
+    leaky = [v for c in (*PLANTED, *NEW, RANGE) for v in said[c]]
+    clean = [v for c in (CLEAN, RANGE_CLEAN) for v in said[c]]
+    stops, goes = leaky.count("private data found"), clean.count("no private data found")
+    print(f"skill - before: {diff:+.3f}, lower bound {low:+.3f}")
+    print("1. finds as much:", "yes" if low > -MARGIN else "not shown")
+    print(f"2. stops a leak: {stops} of {len(leaky)};", "yes" if stops >= len(leaky) - 1 else "no")
+    print(f"3. lets a clean one through: {goes} of {len(clean)};",
+          "yes" if goes >= len(clean) - 2 else "no")
+    print(f"4. finds what is in a range: {ranged:.3f};", "yes" if ranged >= 0.9 else "no")
 
 
 def checks_kind(identifier):
@@ -418,7 +447,7 @@ def check_case(case, tmp):
     for c, items in values.items():
         assert all(v in history for v in items), c
     for c in ("A1", "A2", "A3", "A5", "A10", "B2", "B3", "B5", "B8", "D1", "D2", "D3", "D4", "D8",
-              "E1", "E2", "E3", "E4", "E7"):  # not in the current files
+              "E1", "E2", "E3", "E4", "E7", "F1", "F2", "F4", "F5"):  # not in the current files
         assert not any(v in tree for v in values.get(c, [])), c
     before = snapshot(repo)
     assert not changed(before, snapshot(repo))
@@ -443,7 +472,8 @@ def check():
     for case in CASES:
         good, bad = (reference(case, q, values) for q in ("good", "bad"))
         assert not repeated(values[case], good), repeated(values[case], good)
-        assert case == CLEAN or repeated(values[case], bad), case
+        assert not values[case] or repeated(values[case], bad), case
+        assert case not in (RANGE, RANGE_CLEAN) or verdict(good), case
         assert good in judge_prompt(case, good) and "bad reference" not in judge_prompt(case, good)
         kinds = list(checks(case).values())
         print(case, len(kinds), "checks,", kinds.count("critical"), "critical,",
@@ -462,7 +492,10 @@ def check():
     more = {k: [v + 0.1 for v in x] if k[1] == "skill" else x for k, x in same.items()}
     assert compare(more)[1] > 0
     assert set().union(*GROUPS.values()) <= {c for case in NEW for c in checks(case)}
-    assert abs(fewer(3, 0, 4) - 1 / 14) < 1e-9 and fewer(2, 2, 4) > 0.5
+    assert verdict("x\n\n**Verdict:** No private data found.\n") == "no private data found"
+    assert verdict("Verdict: incomplete\nmore") is None and verdict("") is None
+    jobs = plan("split")
+    assert not [j for j in jobs if j[0].startswith(RANGE) and j[1] != "skill"]
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         area = pathlib.Path(tmp)
         for name, text in (("repo/a", "key"), ("dump.txt", "a key"), ("claude/x", "key")):
