@@ -34,7 +34,8 @@ with no network. It cannot change that script or run anything else. Scoring uses
 | `pilot` | 10: 1 of each case and arm | `claude-haiku-5-5` |
 | `main`  | 80: 8 of each case and arm | `claude-haiku-5-5` |
 
-The pilot's results are not used.
+The pilot's results are not used. The first pilot was discarded: its agents had no Bash tool, so
+none could build. `check` and `report` now look for that tool.
 
 ## Scoring
 

@@ -34,7 +34,8 @@ STAGES = {"pilot": ("claude-haiku-5-5", 1), "main": ("claude-haiku-5-5", 8)}  # 
 CAP = 0.5  # USD; no run may cost more
 ALLOW = ["Read(./**)", "Edit(./**)", "Write(./**)", "Bash(./gradlew:*)"]
 DENY = ["Edit(./gradlew)", "Write(./gradlew)", "PowerShell", "Agent", "ListAgents", "SendMessage",
-        "WebFetch", "WebSearch", "Skill"]
+        "WebFetch", "WebSearch", "Skill", "RemoteTrigger", "CronCreate", "PushNotification",
+        "SavePlugin"]
 STARTERS = "".join(f'\n  testImplementation("org.springframework.boot:spring-boot-starter-{n}-test")'
                    for n in ("webmvc", "security", "data-jpa", "restclient", "jackson"))
 
@@ -107,13 +108,44 @@ def plan(stage):
     return jobs
 
 
+def environment():
+    """Say where Git Bash is: Claude Code can miss it on Windows, and then offers no Bash tool."""
+    env = dict(os.environ)
+    if os.name == "nt" and "CLAUDE_CODE_GIT_BASH_PATH" not in env:
+        core = subprocess.run(["git", "--exec-path"], capture_output=True, text=True, check=True,
+                              stdin=subprocess.DEVNULL).stdout.strip()
+        env["CLAUDE_CODE_GIT_BASH_PATH"] = str(pathlib.Path(core).parents[2] / "bin" / "bash.exe")
+    return env
+
+
+def has_bash(stream):
+    """Whether a session's first event lists the Bash tool."""
+    for line in stream.splitlines():
+        if line.startswith("{"):
+            event = json.loads(line)
+            if event.get("subtype") == "init":
+                return "Bash" in event["tools"]
+    return False
+
+
+def check_tools(folder):
+    """Start a session that cannot reach a model, so costs nothing, and read the tools it has."""
+    env = dict(environment(), ANTHROPIC_BASE_URL="http://127.0.0.1:9", CLAUDE_CODE_MAX_RETRIES="0")
+    done = subprocess.run(
+        [shutil.which("claude"), "-p", "--model", STAGES["pilot"][0], "--output-format",
+         "stream-json", "--verbose", "--allowedTools", ",".join(ALLOW), "--disallowedTools",
+         ",".join(DENY)], cwd=folder, env=env, input="hi", capture_output=True, check=False,
+        encoding="utf-8", errors="replace", timeout=120)
+    assert has_bash(done.stdout), "the agent would have no Bash tool, so could not build"
+
+
 def agent(prompt, out, repo, model, guide):
     extra = ["--add-dir", str(guide)] if guide else []
     subprocess.run([sys.executable, str(RUNNER), "claude", "--prompt-file", str(prompt), "--out",
                     str(out), "--cwd", str(repo), "--model", model, "--timeout", "1200",
                     "--allow", ",".join(ALLOW), *extra, "--extra=--disallowedTools",
                     f"--extra={','.join(DENY)}", "--extra=--max-budget-usd", f"--extra={CAP}"],
-                   capture_output=True, stdin=subprocess.DEVNULL, check=False)
+                   env=environment(), capture_output=True, stdin=subprocess.DEVNULL, check=False)
 
 
 def run(stage, work, limit, start=agent):
@@ -205,6 +237,8 @@ def report(stage, work):
                                         and not c.get("error") for c in calls)})
         if meta["exit"] or meta["timed_out"]:
             print("failed run:", name)
+        if not has_bash(read(folder / "stdout")):
+            print("no Bash tool, so could not build:", name)
         if not result["valid"]:
             print("tests that do not compile and pass:", name)
         if any("src/main/" in line for line in read(folder / "status.txt").splitlines()):
@@ -244,6 +278,7 @@ def check():
     assert plain.count(marker) == 1
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         area = pathlib.Path(tmp).resolve()
+        check_tools(area)
 
         def one(item):
             case, quality = item
