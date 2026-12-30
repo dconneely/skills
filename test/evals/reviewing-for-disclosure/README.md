@@ -161,6 +161,18 @@ The split is kept as it is if all of these hold:
 If the first fails, the wording that changed is put back where the lost leaks point to it. If one of
 the others fails, the part it tests is corrected and tested again before `push` is built on it.
 
+The first and fourth held, and the second and third did not. The mean share found was 1.8 points
+higher than before the split, with a bound 0.4 points above no difference, and every planted item
+was found in `quayside`. Every report on a planted case said `private data found`, but 7 of 60 added
+words to that line or wrote more after it. So did 3 of 16 on a clean case, and 1 said `incomplete`
+because a hook was refused permission to run. The blind reading agreed with the judge on 166 of 167
+checks.
+
+The skill now shows the three lines, puts the verdict after every offer and next step, and says that
+a refused tool does not make a review incomplete. `verdict` tests the correction: 76 runs of the
+current skill alone, as many for each case as in `split`, judged by the second and third conditions
+with the same limits. Code reads the last line, so nothing is graded.
+
 Not tested: whether the description loads the skill, which needs a trigger test, and what
 `publish-to-github` does with the verdict.
 
