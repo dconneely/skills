@@ -10,16 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Test whether testing-spring-boot improves tests
-
-**Type:** debt - **Importance:** low - **Effort:** medium
-
-An agent asked only for a production change wrote a test in 32 of 32 runs, but loaded
-`testing-spring-boot` first in only 1 (research note 0017). Before making it load more often, find
-out whether it improves the tests: compare tests written with and without it, by whether they
-compile, pass and fail when the behaviour is broken. Use a project with no Spring tests to copy from
-as well as one that has them. If it does not help, shorten or remove it.
-
 ## Finish re-checking running-agent-clis' facts
 
 **Type:** debt - **Importance:** low - **Effort:** low

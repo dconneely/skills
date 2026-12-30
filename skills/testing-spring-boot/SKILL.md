@@ -16,63 +16,51 @@ metadata:
 
 # Testing Spring Boot
 
-Choose the narrowest Spring test that proves the requirement, with the APIs of the Boot and
-Framework release the project actually uses, and say what the test does not prove.
+Use the narrowest test that proves the requirement, and tell the user what it does not prove. Take
+the Boot version from the build, and keep the project's build tool, managed versions and existing
+test clients.
 
-## Establish the Stack
+## Boot 4 Slices
 
-1. Read the build and the relevant tests, and record the resolved Boot, Framework, Java, JUnit,
-   persistence and test-client versions. Use the project's build tool and managed versions; do not
-   switch build tools or choose test libraries newer than the BOM manages. Done when the versions
-   are recorded and the chosen test can run on the project's resolved classpath.
+Boot 4 moved most slices to new packages, each in its own test starter. Add the starter as a test
+dependency; of the slices below, `spring-boot-starter-test` alone has only `@JsonTest`. The names
+below are for 4.0; for another release, check its [slice list][slices] and [migration
+guide][migration].
 
-## Choose the Slice
+| To test                       | Use               | Package under `org.springframework.boot` | Starter                               |
+| ----------------------------- | ----------------- | ---------------------------------------- | ------------------------------------- |
+| Controller, validation, rules | `@WebMvcTest`     | `webmvc.test.autoconfigure`              | `spring-boot-starter-webmvc-test`     |
+| JSON as the app configures it | `@JsonTest`       | `test.autoconfigure.json`                | `spring-boot-starter-test`            |
+| Outgoing `RestClient` request | `@RestClientTest` | `restclient.test.autoconfigure`          | `spring-boot-starter-restclient-test` |
+| JPA repository                | `@DataJpaTest`    | `data.jpa.test.autoconfigure`            | `spring-boot-starter-data-jpa-test`   |
+| JDBC SQL and mapping          | `@JdbcTest`       | `jdbc.test.autoconfigure`                | `spring-boot-starter-jdbc-test`       |
 
-Check the [test-slice documentation][slices] for the release in use: annotation packages and starter
-names changed with Boot 4's modularisation.
+- Override a bean with `@MockitoBean`; Boot 4 removed `@MockBean`.
+- Jackson 3 is the default: databind types are under `tools.jackson`, but annotations keep
+  `com.fasterxml.jackson.annotation`.
 
-| Required evidence                                       | Starting point                                                     | What it does not prove                                                      |
-| ------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| Domain or service logic without framework behaviour     | Plain JUnit, existing fixtures and justified Mockito collaborators | Spring wiring, real SQL or authentication.                                  |
-| MVC routing, validation and configured filter behaviour | `@WebMvcTest` with MockMvc or MockMvcTester                        | A real network, the full application or an external identity provider.      |
-| Spring JDBC SQL and mapping                             | `@JdbcTest`, or a deliberately configured integration context      | A service commit, from a test that rolls back.                              |
-| Spring Data JDBC repository behaviour                   | `@DataJdbcTest`, where that abstraction is already used            | A reason to introduce Spring Data JDBC into plain JDBC code.                |
-| JPA repository behaviour                                | `@DataJpaTest`, only for an existing JPA stack                     | A reason to adopt JPA or Hibernate.                                         |
-| Outbound REST client behaviour                          | `@RestClientTest` with the configured mock server                  | The remote system's real semantics or availability.                         |
-| Configured JSON conversion                              | `@JsonTest` with the release's JSON helpers                        | The full HTTP or consumer contract.                                         |
-| Application wiring with real dependencies               | `@SpringBootTest` with Testcontainers                              | Production readiness, or black-box behaviour it does not actually exercise. |
+## Security in Controller Tests
 
-## Boot 4 and Framework 7
+- Add `spring-boot-starter-security-test`. The `spring-security-test` library alone leaves
+  `HttpSecurity` out of the slice, so its context does not start.
+- `@WebMvcTest` does not load a `SecurityFilterChain` from a separate `@Configuration` class: add
+  `@Import` for it. Otherwise the test runs against Boot's default rules, which also answer 401 to
+  an anonymous request, so a wrong rule can pass.
+- Test each rule with a user it allows, a user it refuses and no user. A test that calls the
+  controller directly, or sets `addFilters = false`, checks no rule.
+- `@WithMockUser` and `jwt()` prove permission rules. They do not prove signature, issuer, audience
+  or expiry checks, or integration with the identity provider.
 
-- Use the technology-specific test starters; the [Boot 4 migration guide][migration] lists the
-  module and package moves.
-- Use `@MockitoBean` to override a bean in the context; Boot 4 removed `@MockBean`.
-- MockMvcTester gives AssertJ-style MVC assertions; it is not a real-network client.
-- [RestTestClient][resttestclient] supports several bindings: say which one a test uses, and do not
-  replace an existing test client merely because RestTestClient is newer.
-- Boot 4 defaults to Jackson 3: databind types are under `tools.jackson`, while Jackson annotations
-  keep `com.fasterxml.jackson.annotation`. Check configured helpers and imports rather than mixing
-  Jackson 2 and 3 or renaming packages wholesale.
-
-## Limits of the Evidence
+## What a Passing Test Can Hide
 
 - A test that rolls back, as `@DataJpaTest` and `@JdbcTest` do by default, cannot show that a
-  service commits. For atomic state, history or audit requirements, run the service's own
-  transaction without test-managed rollback, and check the committed state through a separate
-  connection or an approved API.
+  service commits. To prove a commit or a rollback, call the service without a test-managed
+  transaction, then read the committed state separately.
 - A data slice can replace the configured database with an embedded one. Where SQL, constraints or
-  locking matter, keep the real engine (`@AutoConfigureTestDatabase` with `replace` set to `NONE`,
-  and a Testcontainers instance of it), and confirm which database the test used.
-- `@WithMockUser` or the `jwt()` request post-processor isolates permission rules; neither proves
-  signature, issuer, audience or expiry checks, or integration with the identity provider.
-- Keep the configured security filters in tests that need them; disabling them, as
-  `@AutoConfigureMockMvc(addFilters = false)` does, to turn a failure green hides the failure.
-- A `@MockitoBean` mock is not evidence about the real dependency.
-- Cached contexts and static containers keep state between tests. Speed is not a reason to drop
-  per-test isolation or to turn on container reuse globally.
-- Keep full request and response printing, authentication headers, tokens and personal data out of
-  test output and reports.
+  locking matter, use the real engine in Testcontainers with
+  `@AutoConfigureTestDatabase(replace = NONE)`, and confirm which database the test used.
+- Contexts and static containers are reused between tests, so state can leak from one to the next.
+- Printing full requests and responses can put tokens and personal data in test reports.
 
 [slices]: https://docs.spring.io/spring-boot/appendix/test-auto-configuration/slices.html
 [migration]: https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide
-[resttestclient]: https://docs.spring.io/spring-framework/reference/testing/resttestclient.html

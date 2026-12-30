@@ -1,7 +1,7 @@
 # Evaluation of the tests written with testing-spring-boot
 
 Whether `testing-spring-boot` makes an agent write better tests. This is the design, fixed before
-any run of it.
+any run of it. The results are in research note 0018.
 
 ## Question
 

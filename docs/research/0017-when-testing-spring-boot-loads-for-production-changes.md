@@ -49,6 +49,6 @@ reaching the home folder or this evaluation.
 
 ## Open questions
 
-- Whether the missed loads matter. The service already had a test class to copy from, and nothing
-  here compiled, ran or judged the tests, so whether the skill would have improved them is unknown.
+- Whether the missed loads matter. Nothing here compiled, ran or judged the tests. In a later test,
+  being told to follow the skill did not measurably improve tests overall (research note 0018).
 - Whether a project without tests to copy from, or a stronger model, loads the skill more often.

@@ -54,6 +54,11 @@ or `Security` - never internal refactors.
 
 ### Changed
 
+- `testing-spring-boot` is shorter. It names the package and test starter of each Boot 4.0 test
+  slice, and says how to test a service's own security rules in a controller test. It drops general
+  advice, such as when to use plain JUnit, and its notes on MockMvcTester, RestTestClient and Spring
+  Data JDBC.
+
 - `install.sh` no longer links skills into Antigravity CLI's own folder, because it also reads
   `~/.agents/skills/`. Re-running it removes the links that earlier versions made there.
 
