@@ -1,7 +1,8 @@
 # Evaluation of when testing-spring-boot loads
 
 Whether `testing-spring-boot` loads for changes to production code because it is needed. This is the
-design, fixed before any run of it.
+design, fixed before any run of it. The results are in research note 0017, and the description was
+kept.
 
 ## Question
 

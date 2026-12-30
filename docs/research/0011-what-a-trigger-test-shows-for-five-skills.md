@@ -21,7 +21,9 @@ loaded in 26 of 32 runs against 11.
 
 `testing-spring-boot` also loads for some changes to production code that ask for no test, such as
 adding input validation or rate limiting, in 7 of 28 such runs. A description excluding them cut
-that to 4 of 28, short of the 4-load reduction required, and is not adopted.
+that to 4 of 28, short of the 4-load reduction required, and is not adopted. These runs could only
+read; where the agent can edit, it does not load the skill without writing a test (research note
+0017).
 
 The table below is for the earlier descriptions.
 
@@ -237,8 +239,6 @@ refused. The runs cost USD 2.35.
 
 ## Open questions
 
-- What stops `testing-spring-boot` loading for adding input validation, which neither description
-  prevented.
 - Why none of the descriptions loaded its skill for the held-back requests about logging request
   bodies, saving an entity's status, a first release's scope or sharing a draft that mentions a
   token.
