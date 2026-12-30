@@ -154,12 +154,12 @@ repos:
         pass_filenames: false
         files: ^(skills/running-agent-clis/|test/(running-agent-clis|common)\.sh$)
 
-      - id: test-prepare-for-publication
+      - id: test-publish-to-github
         name: Settings comparison regression tests
         language: system
-        entry: sh test/prepare-for-publication.sh
+        entry: sh test/publish-to-github.sh
         pass_filenames: false
-        files: ^(skills/prepare-for-publication/|test/(prepare-for-publication|common)\.sh$)
+        files: ^(skills/publish-to-github/|test/(publish-to-github|common)\.sh$)
 
       - id: pinact
         name: pinact (actions pinned to commit SHAs)

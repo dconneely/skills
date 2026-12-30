@@ -28,8 +28,8 @@ since it lists the values being removed.
 - A replacement can also change code or a decision record. Compare the final tree with the original,
   and expect only the intended differences.
 
-Done when the history checks in [disclosure review](disclosure-review.md) pass on the rewritten
-clone, the tree differs only as intended, and the build and tests pass.
+Done when a review with `reviewing-for-disclosure` finds nothing private in the rewritten clone, the
+tree differs only as intended, and the build and tests pass.
 
 ## Replace the remote
 

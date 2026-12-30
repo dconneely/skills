@@ -31,10 +31,10 @@ The other skills have no output evaluation, apart from the small one of
 `evaluate-agent-instructions` in note 0006, so whether their text is redundant is unknown.
 
 Anthropic's distinction between two kinds of skill says what to do with each. A skill that encodes a
-preference, such as `update-gradle-dependencies`' seven-day wait or `prepare-for-publication`'s
-approvals, stays useful however good the model is, as long as it matches what the owner wants. One
-that adds a capability, such as `testing-spring-boot`'s Spring Boot 4 facts, can become unnecessary,
-and only a comparison with the model alone shows when.
+preference, such as `update-gradle-dependencies`' seven-day wait or `publish-to-github`'s approvals,
+stays useful however good the model is, as long as it matches what the owner wants. One that adds a
+capability, such as `testing-spring-boot`'s Spring Boot 4 facts, can become unnecessary, and only a
+comparison with the model alone shows when.
 
 Against the published limits and advice:
 

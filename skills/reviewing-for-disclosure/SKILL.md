@@ -1,13 +1,36 @@
 ---
-ownership: authored
+name: reviewing-for-disclosure
+description: >-
+  Review a Git repository, or only the commits about to be pushed, for private data and anything
+  else its owner would regret showing: secrets, personal details, employer or client information,
+  machine details and embarrassing content, in files, history, messages and metadata. Use when asked
+  whether a repository or a set of commits is safe to publish, push or share, or to check either for
+  PII or secrets. Reads and reports only. Not for finding vulnerabilities in code.
 ---
 
-# Disclosure review
+# Reviewing for Disclosure
 
 Find what the owner would regret showing, in every place a reader could look. Run the tools first,
 then read for what they cannot judge.
 
-## Run the tools
+Change nothing: no edit, commit, setting or push, even to fix a finding. Report it, and leave the
+fix to the user or to the skill that asked for this review.
+
+## Choose the Scope
+
+- **Whole repository**: the default, and always the scope before a repository is first published or
+  first pushed to a public remote. Every section below applies.
+- **A range of commits**, when the user or the calling skill names one or asks about what is about
+  to be pushed. Without a named range, take the commits that no remote has:
+  `git log HEAD --not --remotes`. Read all of each commit, not only the final difference, because a
+  value added by one commit and removed by the next is still published. Follow
+  [Review a range](#review-a-range) in place of the history commands, and leave out what GitHub
+  already holds.
+
+Uncommitted changes are in neither. If there are any, say that they were not reviewed. Done when the
+scope is stated, with its first and last commit if it is a range.
+
+## Run the Tools
 
 Use those available, and list the others as not run. Ask before installing one. Redact their output,
 so that a secret does not enter the conversation.
@@ -22,9 +45,10 @@ so that a secret does not enter the conversation.
 | Commit messages in full, merges included   | `git log --all --format='%h %s%n%b'`                       |
 | Tags and their messages, branches, remotes | `git for-each-ref`, `git tag -n99`, `git remote -v`        |
 
-The `check-pii` hooks come from the [hooks repository](repository-files.md#hooks). They leave out
-merge commits and the author and committer fields, and read only text. `gitleaks dir` also reads
-ignored files, which are not published; say which findings are in those.
+The `check-pii` hooks come from the [hooks repository](https://github.com/dconneely/hooks), and run
+only where the repository's hook configuration has them. They leave out merge commits and the author
+and committer fields, and read only text. `gitleaks dir` also reads ignored files, which are not
+published; say which findings are in those.
 
 Read the history in the conversation, a commit or a path at a time if it is long. Do not save a copy
 of it, or a scan report, to a file: that file holds what the review found, and is likely to be left
@@ -33,7 +57,22 @@ behind.
 TruffleHog can test whether a credential is live by sending it to the provider. Use
 `--no-verification` unless the user agrees to that.
 
-## Read for judgement
+### Review a range
+
+Replace `BASE..HEAD` with the range. Where no remote has any of the commits, review the whole
+repository instead.
+
+| Covers                                | Command                                                    |
+| ------------------------------------- | ---------------------------------------------------------- |
+| Secrets in the range                  | `gitleaks git --redact -v --log-opts="BASE..HEAD" .`       |
+| Names, emails and full messages       | `git log --format='%h %an <%ae> %cn <%ce>%n%B' BASE..HEAD` |
+| Every change, merge changes included  | `git log -p --cc BASE..HEAD`                               |
+| Files, for binary ones and their type | `git log --name-status BASE..HEAD`                         |
+
+`check-pii-history` has no range: run it, and report only what falls in these commits. Check the
+names of the branch and tags to be pushed too, and the messages of the tags.
+
+## Read for Judgement
 
 Check the current files, then the history's messages and deleted files, for:
 
@@ -58,7 +97,7 @@ In a large repository, search for likely terms and read the documentation, confi
 and commit messages in full; say which files were only searched. Text that merely discusses secrets,
 such as a rule against committing them, is not a finding.
 
-### Binary metadata
+### Binary Metadata
 
 Use `exiftool` if it is installed. Otherwise Git can print each run of readable text (verified on
 Windows), where a search for a field's name may show the name without its value:
@@ -71,7 +110,7 @@ Name every binary type the repository has, and put a branch before `--` to read 
 checked out. Ignore the runs of random characters. A field that is compressed or stored as numbers,
 such as a photograph's GPS position, does not appear, so say that it was not checked.
 
-## Check what GitHub already holds
+## Check What GitHub Already Holds
 
 For a repository with a remote, list these with `gh`, since changing the visibility publishes them
 too: open and closed issues and pull requests with their comments, releases and their assets,
@@ -81,8 +120,19 @@ Actions logs and artefacts, branches other than the default, the description and
 
 - Give each finding its file and line, or its commit and field; what kind of thing it is; why it
   could be regretted; and the smallest fix. Never repeat the value.
+- Mark each finding **private** or **judgement**. Private data is a credential; a personal detail of
+  anyone, the owner included; confidential employer or client information; or a detail of a machine
+  or network. The rest, such as tone, rights and criticism, is judgement. When unsure, mark it
+  private.
+- The author name and address that the remote's published commits already carry, and the owner's
+  name in a licence, are not findings. Before a first publication, report the owner's own author
+  name and address as a judgement finding, for the owner to accept. Any other identity is private.
 - Put a live credential first. Revoking it at the provider comes before anything else, because
   removing it from the repository does not make it safe.
 - Do not ask about each category. Report what was found, and let the user accept or fix it.
 - Offer to add a missed pattern to the machine-local `check-pii` patterns file, so the hook catches
   the next one.
+- State what was not checked, and why.
+- End with one line: `Verdict: private data found`, `Verdict: no private data found` or
+  `Verdict: incomplete`. It is incomplete when commits, files or messages in the scope were not read
+  or searched. A missing tool or metadata that cannot be decoded is only listed as not checked.

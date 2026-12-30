@@ -7,7 +7,7 @@ The test strategy, and - the part that only lives here - what is deliberately **
 - **Skill scripts.** `test/` holds a regression suite for each skill whose scripts check documents
   (`writing-documentation`, `threat-model`), one for `authoring-skills`' review script, one for
   `running-agent-clis`' runner, with a stub in place of an agent CLI, and one for
-  `prepare-for-publication`'s settings comparison, with stub answers in place of GitHub's.
+  `publish-to-github`'s settings comparison, with stub answers in place of GitHub's.
 - **Installation.** `test/install.sh` installs into scratch homes, with stub agent commands on
   `PATH`, and checks every rule in the specification's "Installation": which folders get links,
   backups and their rollback, dangling links, pruning and dry runs. It never touches the real home.
@@ -33,8 +33,8 @@ at one time, not a guarantee. Each research note states its confidence.
   stub; whether those commands still work with a CLI's current version shows only when an evaluation
   or a delegated task runs through it.
 
-- **Applying GitHub settings.** `prepare-for-publication`'s commands that change a repository are
-  not tested, because each needs a real repository to change.
+- **Applying GitHub settings.** `publish-to-github`'s commands that change a repository are not
+  tested, because each needs a real repository to change.
 
 ## Running them
 

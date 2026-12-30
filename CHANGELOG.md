@@ -9,18 +9,22 @@ or `Security` - never internal refactors.
 
 ### Added
 
-- `prepare-for-publication`, a skill for making a Git repository fit to publish on GitHub, keep
-  there privately or archive. It reviews files, history and metadata for private or regrettable
-  content, adds standard hooks, Dependabot configuration and `.gitattributes`, and secures the
-  GitHub settings after approval. Its script compares a repository's settings with the baseline
-  without changing them; the baseline includes always suggesting branch updates, squash and rebase
-  merging without merge commits, logs and artefacts kept for at most 30 days, and, on public
-  repositories, auto-merge, no self-hosted runners and rulesets that nobody can bypass for the
-  default branch and `v*` tags. A GitHub Pages site needs HTTPS and a verified domain. It also lists
-  who and what else has access: collaborators, invitations, deploy keys, webhooks and names of
-  secrets. It suggests the shared `dconneely/hooks` hooks in place of other Gitleaks, actionlint and
-  link-checking hooks. It can also only review, or only audit. It loads only when invoked
-  explicitly, in agents that support that restriction.
+- `reviewing-for-disclosure`, a skill that reviews a whole repository, or only the commits about to
+  be pushed, for private data and other content the owner would regret showing. It changes nothing,
+  never repeats a value it found, and ends with a verdict.
+
+- `publish-to-github`, a skill for publishing a Git repository on GitHub, keeping it there privately
+  or archiving it. It has the repository reviewed by `reviewing-for-disclosure` and publishes
+  nothing if that finds private data. It adds standard hooks, Dependabot configuration and
+  `.gitattributes`, and secures the GitHub settings after approval. Its script compares a
+  repository's settings with the baseline without changing them; the baseline includes always
+  suggesting branch updates, squash and rebase merging without merge commits, logs and artefacts
+  kept for at most 30 days, and, on public repositories, auto-merge, no self-hosted runners and
+  rulesets that nobody can bypass for the default branch and `v*` tags. A GitHub Pages site needs
+  HTTPS and a verified domain. It also lists who and what else has access: collaborators,
+  invitations, deploy keys, webhooks and names of secrets. It suggests the shared `dconneely/hooks`
+  hooks in place of other Gitleaks, actionlint and link-checking hooks. It can also only audit. It
+  loads only when invoked explicitly, in agents that support that restriction.
 
 - `review-pr-with-agents`, a portable skill for reviewing a pull request before hosted Copilot
   review: single-agent passes, or three fresh reviewers given the same request, then a separate

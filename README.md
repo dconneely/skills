@@ -13,9 +13,10 @@ refinement, publishing repositories, and running, working with and evaluating ot
 | `authoring-skills`              | Creates, restructures and reviews skill directories against the Agent Skills specification and this collection's rules                                      |
 | `collaborate-with-other-agents` | Explicit command to work with a second agent as a reviewer or a delegate, over a terminal pane or a fresh CLI run, treating its output as untrusted         |
 | `evaluate-agent-instructions`   | Explicit command to design, conduct and interpret behavioural evaluations of skills, instruction files and templates                                        |
-| `prepare-for-publication`       | Explicit command to check a repository for regrettable content, add standard hooks and Dependabot, and secure its GitHub settings                           |
+| `publish-to-github`             | Explicit command to publish a repository on GitHub, unless a review finds private data, with standard hooks, Dependabot and secure settings                 |
 | `refining-backlog-items`        | Drafts, reviews and splits backlog items into outcome-based user stories and developer tasks                                                                |
 | `review-pr-with-agents`         | Explicit command to pre-review PRs with single-agent passes or independent reviewers and consolidation                                                      |
+| `reviewing-for-disclosure`      | Reviews a repository, or the commits about to be pushed, for private data and other regrettable content, and changes nothing                                |
 | `running-agent-clis`            | Runs agent CLI processes, configures their permissions, sandboxes and settings, and records undocumented behaviour                                          |
 | `securing-github-actions`       | Authors, reviews, hardens and updates GitHub Actions workflows, reusable workflows, composite actions and their pinned actions                              |
 | `testing-spring-boot`           | Chooses Spring Boot test slices and Boot 4 / Framework 7 test APIs, and states what each test proves                                                        |
