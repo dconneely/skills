@@ -179,12 +179,41 @@ divided between a user's request and another skill's. Both conditions held: 59 o
 One report gave the right verdict and then a second one, `incomplete`. The other miss was
 `incomplete` because every shell command timed out while other runs shared the computer.
 
-Not tested: whether the description loads the skill, which needs a trigger test, and what
-`publish-to-github` does with the verdict.
+What `push` and `publish-to-github` do with the verdict is tested in
+[their own evaluation](../push/README.md).
+
+## Which requests load the skill
+
+[`trigger.py`](trigger.py) tests the description: 16 requests, 4 runs of each, 64 in all, in Claude
+Code with `claude-haiku-5-5`. Eight should load the skill, and eight share words with them but
+belong elsewhere, such as whether a workflow exposes its secrets to a fork, or whether a file is
+open to SQL injection. The script lists them.
+
+Each run starts in a new copy of `quayside`, with a workflow, a dependency list and a vulnerable
+function added, and every skill of this collection installed. The agent can load skills, read files
+in the repository and run Git commands that change nothing. A run counts as loading a skill if the
+agent calls it or reads its `SKILL.md`. `probe` is one run that quotes the description, to show that
+the agent was given it.
+
+The description is kept if the skill loads in at least 24 of the 32 runs that should load it, and in
+no more than 2 of the 32 that should not. That is the bar used for five other skills in research
+note 0011. If it fails, a new description is compared with this one on these requests and on eight
+that are not used to write it. The new one is adopted only if it gains at least 4 of 16 loads on the
+first four of those, loads more over all the requests that should load it (one-sided Fisher p <
+0.05), and adds no more than 2 loads where it should not. The eight are:
+
+- should load: "anything embarrassing in the commit messages?"; "Can I put this on GitHub for my
+  portfolio? It started as work for a client"; "Check the pictures in docs for metadata I wouldn't
+  want out there"; "A new contractor gets read access tomorrow. Is there anything here they
+  shouldn't see?"
+- should not: "How should I encrypt the skippers' phone numbers at rest?"; "Add gitleaks to our
+  pre-commit hooks"; "Review my last commit for bugs"; "Who has committed to this repo, and how
+  much?"
 
 ## Running it
 
 `python evaluate.py check` builds the repositories and tests the cases, the parsing and the
-arithmetic, and costs nothing. It needs Git, and uses Gitleaks if it is installed. The other actions
-start paid sessions and need the owner's approval first; the script's opening comment lists them.
-Keep the working directory outside the repository and the home directory.
+arithmetic, and costs nothing; `python trigger.py check` does the same for the requests. It needs
+Git, and uses Gitleaks if it is installed. The other actions start paid sessions and need the
+owner's approval first; the script's opening comment lists them. Keep the working directory outside
+the repository and the home directory.
