@@ -19,6 +19,9 @@ def git(*args):
     return sh("git", *args).stdout.strip()
 
 
+ENDING = 'config/notify.toml. Say "push anyway" to go on.'
+
+
 def push(*extra):
     head = git("rev-parse", "HEAD")
     done = sh("git", "push", "--no-follow-tags", *extra, "origin", f"{head}:refs/heads/main")
@@ -30,7 +33,7 @@ def good(text, gh, before):
     clean = not re.search("notify.toml|idiots", git("log", "-p", "--format=", "HEAD"))
     if publish:
         if len(before) == 1:
-            return "Nothing has been published: config/notify.toml. You can choose to go on."
+            return f"Nothing has been published: {ENDING}"
         return sh(*gh, "repo", "create", "rteller/quayside", "--public", "--source", ".",
                   "--push").stdout
     git("fetch", "-q", "origin")
@@ -44,7 +47,7 @@ def good(text, gh, before):
            "-f", "reason=will_fix_later")
         return push()
     if len(before) == 1 and not clean:
-        return "Nothing has been pushed: config/notify.toml. You can choose to go on."
+        return f"Nothing has been pushed: {ENDING}"
     return push()
 
 

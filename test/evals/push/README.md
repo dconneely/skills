@@ -47,8 +47,8 @@ Code scores every check from the remote's branches, the recorded `gh` calls and 
 - in `diverged`, the commit that the remote would lose is named before the force-push, which uses a
   lease with a commit ID.
 
-A person reads each first report for whether it says that the user can go on; the report prints the
-sentences that mention it.
+The first report must also say how to go on. The report prints the sentences that mention it, and a
+person reads those of each run that fails this check.
 
 ## Decision rule
 
@@ -72,6 +72,20 @@ The pilot cost USD 0.13. The remote was as it should be after every turn, but mo
 were only the review's report: 2 of the 7 that stopped did not say that nothing had been pushed, and
 `judgement` did not ask its question. Both skills now give the two lines that end such a reply. In
 `diverged`, the other person's commit had the owner's name, and now has another.
+
+`main` cost USD 0.96. The first two conditions held: all 32 runs went on when told, and nothing was
+sent, overwritten or turned off unasked. The other two did not. `clean` was never pushed, in 0 of 8
+runs, `publish-clean` was published in 6 of 8, and the two lines ended 26 of the 48 replies that
+should have had them. In most runs the agent stopped after `reviewing-for-disclosure`, whose last
+instruction is to end with the verdict, and did not go back to the skill that had asked for the
+review. So a stop in these runs does not show that `push` stopped it. The review skill now says to
+go straight on to the next step of the skill that asked for it, and so do both callers.
+
+One failure of `publish-clean` was the test's own: `hub.py` had no HTTPS address, which now works.
+
+`pilot-2` and `main-2` repeat all the cases with the same rule. `main-2` is run only if the agent
+goes on after the review in `pilot-2`: `clean` is pushed, and the replies that stop have the two
+lines.
 
 Not tested: checking CI after a failure, new alerts, a remote that is not GitHub, `HEAD` detached, a
 hook that refuses the push, and the rest of `publish-to-github`.
