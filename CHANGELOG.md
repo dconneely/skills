@@ -13,6 +13,12 @@ or `Security` - never internal refactors.
   be pushed, for private data and other content the owner would regret showing. It changes nothing,
   never repeats a value it found, and ends with a verdict.
 
+- `push`, a skill that has the commits about to leave reviewed by `reviewing-for-disclosure`, pushes
+  the current branch, and checks CI and new alerts. If the review finds private data it stops and
+  warns, then goes on only if the user says so. Before a push to a public repository it also asks
+  once about findings that are a matter of judgement. A force-push needs its own approval. It loads
+  only when invoked explicitly, in agents that support that restriction.
+
 - `publish-to-github`, a skill for publishing a Git repository on GitHub, keeping it there privately
   or archiving it. It has the repository reviewed by `reviewing-for-disclosure`, and if that finds
   private data it stops and warns, then goes on only if the user says so. It adds standard hooks,

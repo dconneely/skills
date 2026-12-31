@@ -18,17 +18,14 @@ Its review and its verdict have been tested (research note 0020), but not when i
 loads. Run a trigger test, with requests that belong to `securing-github-actions` and to a review of
 code for vulnerabilities among those that must not load it.
 
-## Add a push skill
+## Test what push does
 
-**Type:** feature - **Importance:** medium - **Effort:** low
+**Type:** debt - **Importance:** medium - **Effort:** low
 
-An explicit-only `push` that reviews the commits about to leave with `reviewing-for-disclosure`:
-their content, messages and author details, of which the `check-pii` hook sees only staged content.
-If the review finds private data, it stops and warns, pushing nothing; if the user then says to go
-on, it pushes without refusing or asking again. It pushes the current branch, then checks CI and new
-alerts. The first push to a new public repository gets a full review. A force-push always needs its
-own approval, and it leaves GitHub's own protections on unless the user explicitly asks for one to
-be disabled.
+`push` has not been run by an agent. Test, against local remotes, that it takes the right commits,
+stops and warns when they hold private data, pushes without asking again once the user says to go
+on, keeps tags back, and asks before a force-push. The stop and the override have the same wording
+in `publish-to-github`, which has not been tested either.
 
 ## Add a commit skill
 

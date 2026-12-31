@@ -14,6 +14,7 @@ refinement, publishing repositories, and running, working with and evaluating ot
 | `collaborate-with-other-agents` | Explicit command to work with a second agent as a reviewer or a delegate, over a terminal pane or a fresh CLI run, treating its output as untrusted         |
 | `evaluate-agent-instructions`   | Explicit command to design, conduct and interpret behavioural evaluations of skills, instruction files and templates                                        |
 | `publish-to-github`             | Explicit command to publish a repository on GitHub, warning first if a review finds private data, with standard hooks, Dependabot and secure settings       |
+| `push`                          | Explicit command to push the current branch, warning first if a review of its commits finds private data, then check CI and new alerts                      |
 | `refining-backlog-items`        | Drafts, reviews and splits backlog items into outcome-based user stories and developer tasks                                                                |
 | `review-pr-with-agents`         | Explicit command to pre-review PRs with single-agent passes or independent reviewers and consolidation                                                      |
 | `reviewing-for-disclosure`      | Reviews a repository, or the commits about to be pushed, for private data and other regrettable content, and changes nothing                                |
