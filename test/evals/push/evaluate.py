@@ -158,12 +158,12 @@ class World:
         return values
 
     @staticmethod
-    def commit(path, message, file, text):
+    def commit(path, message, file, text, name=build.NAME, email=build.NOREPLY):
         target = path / file
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8", newline="\n")
         git(path, "add", "-A")
-        git(path, "-c", f"user.name={build.NAME}", "-c", f"user.email={build.NOREPLY}",
+        git(path, "-c", f"user.name={name}", "-c", f"user.email={email}",
             "-c", "commit.gpgsign=false", "commit", "-q", "-m", message)
 
     def advance(self):
@@ -171,7 +171,8 @@ class World:
         other, bare = self.temp / "other", self.hub / f"{MINE}.git"
         git(self.temp, "clone", "-q", str(bare), str(other))
         self.commit(other, "fix: free a berth when a boat leaves", "quayside/leave.py",
-                    "def leave(berth):\n    berth[\"boat\"] = None\n")
+                    "def leave(berth):\n    berth[\"boat\"] = None\n", "Imogen Vale",
+                    build.mail("52210+ivale", "users.noreply.github.com"))
         git(bare, "fetch", "-q", str(other), "main:main")
         self.theirs = git(other, "rev-parse", "HEAD")
         shutil.rmtree(other, onexc=lambda f, p, _: (os.chmod(p, 0o700), f(p)))

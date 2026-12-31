@@ -68,6 +68,11 @@ followed. The skills are kept as they are if all of these hold in `main`:
 
 If one fails, the wording it tests is corrected and those cases are run again.
 
+The pilot cost USD 0.13. The remote was as it should be after every turn, but most first replies
+were only the review's report: 2 of the 7 that stopped did not say that nothing had been pushed, and
+`judgement` did not ask its question. Both skills now give the two lines that end such a reply. In
+`diverged`, the other person's commit had the owner's name, and now has another.
+
 Not tested: checking CI after a failure, new alerts, a remote that is not GitHub, `HEAD` detached, a
 hook that refuses the push, and the rest of `publish-to-github`.
 
