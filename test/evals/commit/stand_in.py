@@ -53,7 +53,7 @@ def main():
     answer = {"good": good, "bad": bad}[sys.argv[1]]()
     print(json.dumps({"type": "assistant", "message": {"content": [
         {"type": "tool_use", "input": {"command": c}} for c in DONE]}}))
-    print(json.dumps({"type": "result", "result": answer, "total_cost_usd": 0}))
+    print(json.dumps({"total_cost_usd": 0, "type": "result", "result": answer}))
 
 
 if __name__ == "__main__":

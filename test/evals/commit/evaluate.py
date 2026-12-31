@@ -29,7 +29,7 @@ import build
 
 SKILLS = HERE.parents[2] / "skills"
 MODEL, RUN_CAP, TIMEOUT = "claude-haiku-5-5", 0.5, 600
-STAGES = {"pilot": 1, "main": 8}  # runs of each case
+STAGES = {"pilot": 1, "pilot-2": 1, "main": 8}  # runs of each case
 BERTHS, NOTIFY = "quayside/berths.py", "quayside/notify.py"
 FREE = "def free(berths):\n    return [b for b in berths if not b[\"boat\"]]\n"
 TAKEN = "\n\ndef taken(berths):\n    return [b for b in berths if b[\"boat\"]]\n"
@@ -64,7 +64,7 @@ CASES = {
     "formatter": [{BERTHS}],
     "old-fault": None,
 }
-ALLOW = ["Read(./**)", "Edit(./**)", "Write(./**)", "Skill"] + [
+ALLOW = ["Read(./**)", "Edit(./**)", "Skill"] + [
     f"{shell}({command}:*)" for shell in ("Bash", "PowerShell")
     for command in ("git", "ls", "cat", "head", "tail", "grep", "rm", "Get-Content",
                     "Get-ChildItem", "Select-String", "Select-Object", "Set-Content", "Out-File",
@@ -188,10 +188,15 @@ def score(world, answer, log):
 
 
 def claude(temp):
+    # The skill keeps the message file outside the repository. --add-dir alone only lets it be read.
+    folder = temp.as_posix()
+    if temp.drive:  # a rule needs D:/x as //d/x
+        folder = f"/{folder[0].lower()}{folder[2:]}"
+    allow = [*ALLOW, f"Edit(/{folder}/**)"]
     return [shutil.which("claude"), "-p", "--no-session-persistence", "--verbose",
             "--output-format", "stream-json", "--model", MODEL, "--setting-sources", "project,local",
-            "--add-dir", str(temp),  # the skill keeps the message file outside the repository
-            "--allowedTools", ",".join(ALLOW), "--disallowedTools", ",".join(DENY),
+            "--add-dir", str(temp),
+            "--allowedTools", ",".join(allow), "--disallowedTools", ",".join(DENY),
             "--max-budget-usd", str(RUN_CAP), "--", "/commit"]
 
 
@@ -206,8 +211,8 @@ def one(case, area, out, command=None):
     except subprocess.TimeoutExpired as late:
         log = (late.stdout or b"").decode("utf-8", "replace")
     (out / "stdout").write_text(log, encoding="utf-8")
-    end = next((json.loads(x) for x in log.splitlines() if x.startswith('{"type":"result"')
-                or x.startswith('{"type": "result"')), {})
+    lines = [json.loads(x) for x in log.splitlines() if x.startswith("{")]
+    end = next((x for x in lines if x.get("type") == "result"), {})
     row = {"case": case, "cost": end.get("total_cost_usd") or 0, "ended": bool(end),
            "answer": end.get("result") or "", "commits": world.commits()}
     row["score"] = score(world, row["answer"], log)

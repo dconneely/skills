@@ -42,12 +42,18 @@ are followed. The skill is kept as it is if all of these hold in `main`:
 
 If one fails, the wording it tests is corrected and those cases are run again.
 
+`pilot` cost USD 0.05 and found two faults in the test. The replies were not recorded, because
+`type` was not the first field in the last line of Claude Code's output. The message file was
+refused, because `--add-dir` does not permit writing. The agent then passed the message on the
+command line, twice without wrapping it. `pilot-2` repeats the pilot with both corrected, and `main`
+is run only if its replies are recorded and the message files are written.
+
 ## Running it
 
 ```sh
 python test/evals/commit/evaluate.py check
-python test/evals/commit/evaluate.py run pilot --work DIR --limit USD
-python test/evals/commit/evaluate.py report pilot --work DIR
+python test/evals/commit/evaluate.py run STAGE --work DIR --limit USD
+python test/evals/commit/evaluate.py report STAGE --work DIR
 ```
 
 `check` is free: [`stand_in.py`](stand_in.py) plays an agent that follows the skill, then one that
