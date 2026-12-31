@@ -58,6 +58,10 @@ the least-used skills first, Antigravity the largest.
   stop on something that only looks finished. Leave it out where it would only restate the action.
 - Make the condition exhaustive where completeness matters: "every rule applied", "every finding has
   a file and line".
+- Where one skill calls another, say at the end of the called skill how to finish for a user and how
+  for a calling skill, and have the caller name its own next step at the end of the request. The
+  called skill's ending is the newest instruction the agent has read, so an agent told to end with a
+  report can stop there and leave the caller's steps undone.
 - Keep what every run needs in `SKILL.md`, and move what only some runs need into `references/`
   behind a link that says when to read it. The link's wording decides whether the agent follows it.
 

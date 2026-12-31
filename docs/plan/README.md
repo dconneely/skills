@@ -18,13 +18,6 @@ Its review and its verdict have been tested (research note 0020), but not when i
 loads. Run a trigger test, with requests that belong to `securing-github-actions` and to a review of
 code for vulnerabilities among those that must not load it.
 
-## Test what push does
-
-**Type:** debt - **Importance:** medium - **Effort:** low
-
-`push` has not been run by an agent, and nor has the stop in `publish-to-github`, which has the same
-wording. Run the evaluation in `test/evals/push/`, first its pilot, and apply its decision rule.
-
 ## Test what commit does
 
 **Type:** debt - **Importance:** medium - **Effort:** low

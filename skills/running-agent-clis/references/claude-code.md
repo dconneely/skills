@@ -61,6 +61,10 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
 - `--disable-slash-commands` leaves out every skill, built-in ones included. An explicit `Read` of a
   file under `--add-dir` still succeeds, so a `SKILL.md` can be given to the agent by path. (claude
   2.1.358, Windows, 2026-12-29; observed)
+- A skill that the agent calls arrives as a new user message holding the text of its `SKILL.md`,
+  then `ARGUMENTS:` and the arguments of the call. An instruction there to end with a report also
+  ended the turn, with the calling skill's steps undone. (claude 2.1.358, Windows, 2026-12-31;
+  observed)
 
 ## Permissions
 

@@ -21,8 +21,8 @@ or `Security` - never internal refactors.
 - `push`, a skill that has the commits about to leave reviewed by `reviewing-for-disclosure`, pushes
   the current branch, and checks CI and new alerts. If the review finds private data it stops and
   warns, then goes on only if the user says so. Before a push to a public repository it also asks
-  once about findings that are a matter of judgement. A force-push needs its own approval. It loads
-  only when invoked explicitly, in agents that support that restriction.
+  once about findings that are a matter of judgement. It never force-pushes. It loads only when
+  invoked explicitly, in agents that support that restriction.
 
 - `publish-to-github`, a skill for publishing a Git repository on GitHub, keeping it there privately
   or archiving it. It has the repository reviewed by `reviewing-for-disclosure`, and if that finds
@@ -149,6 +149,10 @@ or `Security` - never internal refactors.
   small, and for questions about what a workflow exposes, so Claude Code loads it for more workflow
   requests: 43 of 44 runs of tuned requests against 17, and 14 of 16 of held-back requests against
   3, with no near-miss loads in either.
+
+- `authoring-skills` says how a skill that another one calls should finish, so that the agent goes
+  back to the calling skill, and `running-agent-clis` records how Claude Code delivers a called
+  skill.
 
 - `running-agent-clis` records that a Claude Code `-p` run can write to its auto-memory folder
   outside its approved tools, and can list the user's other sessions with `ListAgents`.
