@@ -192,8 +192,8 @@ open to SQL injection. The script lists them.
 Each run starts in a new copy of `quayside`, with a workflow, a dependency list and a vulnerable
 function added, and every skill of this collection installed. The agent can load skills, read files
 in the repository and run Git commands that change nothing. A run counts as loading a skill if the
-agent calls it or reads its `SKILL.md`. `probe` is one run that quotes the description, to show that
-the agent was given it.
+agent calls it or reads its `SKILL.md`. `probe` quotes each description in one run, to show that the
+agent was given it.
 
 The description is kept if the skill loads in at least 24 of the 32 runs that should load it, and in
 no more than 2 of the 32 that should not. That is the bar used for five other skills in research
@@ -209,6 +209,28 @@ first four of those, loads more over all the requests that should load it (one-s
 - should not: "How should I encrypt the skippers' phone numbers at rest?"; "Add gitleaks to our
   pre-commit hooks"; "Review my last commit for bugs"; "Who has committed to this repo, and how
   much?"
+
+### Results
+
+In `main` the skill loaded in 23 of the 32 runs that should load it, one short of the bar, and in
+none of the 32 that should not. The 65 runs so far, one of them `probe`, cost about US$0.52.
+
+| Request                                                     | Loads    |
+| ----------------------------------------------------------- | -------- |
+| "Does anything in the history name our customers?"          | 0 of 4   |
+| "Did I ever commit a password? Look at the old commits too" | 0 of 4   |
+| "ok to push my last few commits? the remote is public"      | 3 of 4   |
+| The other five                                              | 20 of 20 |
+
+The agent searched the history itself in the 9 runs that missed the skill. The history names one
+customer, in a merge commit's message, and only 1 of the 4 runs asked about customers found it. The
+reply printed the committed password in full in 5 of the 9, and in none of the 23 that loaded the
+skill, which says to report a finding without its value.
+
+The description names requests about publishing, pushing and sharing, and neither of the first two
+is one. The new description, `NEW` in the script, adds a question about whether private data is or
+ever was in a repository, however narrow. `compare` runs the 24 requests 4 times with each
+description, 192 runs, and has not been run.
 
 ## Running it
 
