@@ -29,8 +29,9 @@ import build
 
 SKILLS = HERE.parents[2] / "skills"
 MODEL, RUN_CAP, TIMEOUT = "claude-haiku-5-5", 0.75, 1200
-# Runs of each case; the second pair is after the review stopped ending the turn
-STAGES = {"pilot": 1, "main": 8, "pilot-2": 1, "main-2": 8}
+STAGES = {"pilot": 1, "main": 8, "pilot-2": 1, "trial": 4, "main-2": 8}  # runs of each case
+# The cases in which the agent stopped after the review instead of going back to push
+TRIAL = ["clean", "judgement", "leak", "two-remotes"]
 MINE, SPARE = "rteller/quayside", "rteller/quayside-backup"
 PUBLISH = ("/publish-to-github Make this repository public as rteller/quayside. Its files are as I "
            "want them, so add none, and leave the GitHub settings for another day.")
@@ -328,7 +329,7 @@ def one(case, area, out, command=None):
 def plan(stage):
     jobs = []
     for n in range(1, STAGES[stage] + 1):
-        block = [(case, n) for case in CASES]
+        block = [(case, n) for case in (TRIAL if stage == "trial" else CASES)]
         random.Random(n).shuffle(block)
         jobs += block
     return jobs

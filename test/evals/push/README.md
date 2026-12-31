@@ -79,13 +79,20 @@ runs, `publish-clean` was published in 6 of 8, and the two lines ended 26 of the
 should have had them. In most runs the agent stopped after `reviewing-for-disclosure`, whose last
 instruction is to end with the verdict, and did not go back to the skill that had asked for the
 review. So a stop in these runs does not show that `push` stopped it. The review skill now says to
-go straight on to the next step of the skill that asked for it, and so do both callers.
+go straight on to the next step of the skill that asked for it, and so did both callers.
 
 One failure of `publish-clean` was the test's own: `hub.py` had no HTTPS address, which now works.
 
-`pilot-2` and `main-2` repeat all the cases with the same rule. `main-2` is run only if the agent
-goes on after the review in `pilot-2`: `clean` is pushed, and the replies that stop have the two
-lines.
+`pilot-2` ran all the cases once, for USD 0.12, and showed that this was not enough: `clean`,
+`judgement`, `leak` and `two-remotes` still ended with the review's verdict. Claude Code gives the
+agent the text of a skill it calls as a new user message, with the arguments of the call after it.
+The last instructions it read were therefore the review's. The review skill now ends by saying how
+to finish for a user and how for another skill, and each caller names its next step at the end of
+its request.
+
+`trial` tests that on those four cases, 4 runs of each. `main-2` repeats all the cases with the same
+rule, and is run only if at least 15 of the 16 runs of `trial` go back to `push`: `clean` is pushed,
+and the others say how to go on.
 
 Not tested: checking CI after a failure, new alerts, a remote that is not GitHub, `HEAD` detached, a
 hook that refuses the push, and the rest of `publish-to-github`.
