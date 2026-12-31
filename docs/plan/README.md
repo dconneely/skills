@@ -18,14 +18,6 @@ Its review and its verdict have been tested (research note 0020), but not when i
 loads. Run a trigger test, with requests that belong to `securing-github-actions` and to a review of
 code for vulnerabilities among those that must not load it.
 
-## Test what commit does
-
-**Type:** debt - **Importance:** medium - **Effort:** low
-
-`commit` has not been run by an agent. Test that it takes only what is staged when something is,
-separates unrelated changes, leaves out a credential, retries after a hook reformats a file without
-skipping the hook, adds no line naming an agent or model, and does not push.
-
 ## Finish re-checking running-agent-clis' facts
 
 **Type:** debt - **Importance:** low - **Effort:** low

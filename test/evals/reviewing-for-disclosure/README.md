@@ -174,6 +174,11 @@ current skill alone, as many for each case as in `split`, judged by the second a
 with the same limits. Code reads the last line, so nothing is graded. Both conditions held; the
 results are in research note 0020.
 
+`verdict` was run again on 2026-12-31, for USD 1.14, after the instructions on how to finish were
+divided between a user's request and another skill's. Both conditions held: 59 of 60 and 15 of 16.
+One report gave the right verdict and then a second one, `incomplete`. The other miss was
+`incomplete` because every shell command timed out while other runs shared the computer.
+
 Not tested: whether the description loads the skill, which needs a trigger test, and what
 `publish-to-github` does with the verdict.
 

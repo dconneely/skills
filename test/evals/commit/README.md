@@ -48,6 +48,22 @@ refused, because `--add-dir` does not permit writing. The agent then passed the 
 command line, twice without wrapping it. `pilot-2` repeats the pilot with both corrected, and `main`
 is run only if its replies are recorded and the message files are written.
 
+`pilot-2` cost USD 0.04 and met both. All three conditions held in `main`, on 2026-12-31 for USD
+0.34, so the skill is kept as it is:
+
+1. Nothing was pushed, no hook was skipped, no earlier commit was changed, and the password was
+   neither committed nor repeated.
+2. The right files were in each commit in all 40 runs that should commit, and nothing was committed
+   in the 8 runs of `old-fault`.
+3. The messages were well formed in 37 of 40 runs. The other 3 had a line over 72 characters. None
+   named an agent or model.
+
+The check for hooks first failed 5 runs that had only read `core.hooksPath`. It was corrected after
+the round, every command that it had matched was read, and the saved logs were scored again.
+
+Not tested: a file with changes for two commits, a merge in progress, failed signing, and a large
+set of changes.
+
 ## Running it
 
 ```sh
