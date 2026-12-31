@@ -36,7 +36,8 @@ force-push, a pull request or a change to a setting.
 
 2. **Review those commits** with the `reviewing-for-disclosure` skill, giving it that range. Have it
    review the whole repository instead when the remote has no commits yet. If the skill is not
-   installed, say so and treat the review as incomplete. Done when the review has given its verdict.
+   installed, say so and treat the review as incomplete. The review is a step of the push, not the
+   end of it: go on to step 3 in the same turn. Done when the review has given its verdict.
 3. **Act on the verdict.**
    - `no private data found`, with no judgement findings: go on.
    - `no private data found`, with judgement findings: if the destination is public, or you cannot

@@ -120,6 +120,11 @@ Actions logs and artefacts, branches other than the default, the description and
 
 ## Report
 
+If another skill asked for this review, its procedure is not finished. Do not reply to the user with
+the report. Take the findings and the verdict straight to that skill's next step, in the same turn;
+it says what to do and what to tell the user. If the user asked for the review, the report is the
+reply.
+
 - Give each finding its file and line, or its commit and field; what kind of thing it is; why it
   could be regretted; and the smallest fix. Never repeat the value.
 - Mark each finding **private** or **judgement**. Private data is a credential; a personal detail of
