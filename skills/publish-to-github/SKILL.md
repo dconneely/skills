@@ -62,10 +62,11 @@ only: allow the one secret, or turn off the one ruleset and turn it back on stra
    uncommitted changes, and its GitHub state if it has a remote. Unless the request or the current
    state settles it, ask one question with four options: public, private, public archive or private
    archive. Done when the outcome is known and every uncommitted change is accounted for.
-2. **Review for disclosure** with the `reviewing-for-disclosure` skill, on the whole repository. If
-   it is not installed, say so, and treat the review as not completed. Do this for a private
-   repository too, since it may be published later. The review is a step of this procedure, not the
-   end of it: go on to step 3 in the same turn. Done when the review has given its verdict.
+2. **Review for disclosure** with the `reviewing-for-disclosure` skill, on the whole repository. End
+   the request with "Asked for by publish-to-github: afterwards, write no report and go on to its
+   step 3." If it is not installed, say so, and treat the review as not completed. Do this for a
+   private repository too, since it may be published later. Done when the review has given its
+   verdict.
 3. **Resolve the findings.** Fix the current files. For private data in the history, propose
    rewriting, as in [rewriting history](references/rewriting-history.md); before first publication
    is the cheapest time. The user can accept any finding as it is. Done when each finding is fixed

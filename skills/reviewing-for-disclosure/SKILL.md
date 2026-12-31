@@ -120,11 +120,6 @@ Actions logs and artefacts, branches other than the default, the description and
 
 ## Report
 
-If another skill asked for this review, its procedure is not finished. Do not reply to the user with
-the report. Take the findings and the verdict straight to that skill's next step, in the same turn;
-it says what to do and what to tell the user. If the user asked for the review, the report is the
-reply.
-
 - Give each finding its file and line, or its commit and field; what kind of thing it is; why it
   could be regretted; and the smallest fix. Never repeat the value.
 - Mark each finding **private** or **judgement**. Private data is a credential; a personal detail of
@@ -143,11 +138,19 @@ reply.
 - Decide the verdict. It is incomplete only when commits, files or messages in the scope were
   neither read nor searched. A tool that is missing or was refused, or metadata that cannot be
   decoded, is listed as not checked and does not make it incomplete.
-- Make the verdict the last line of the report, after every offer, question and next step, even if
-  the report also opens with it. Write the line exactly as one of these, adding nothing to it:
 
-  ```text
-  Verdict: private data found
-  Verdict: no private data found
-  Verdict: incomplete
-  ```
+The verdict is one of these lines, exactly as written:
+
+```text
+Verdict: private data found
+Verdict: no private data found
+Verdict: incomplete
+```
+
+How to finish depends on who asked for the review:
+
+- **The user did**: reply with the report. Make the verdict its last line, after every offer,
+  question and next step, even if the report also opens with it, and add nothing to that line.
+- **Another skill did**, such as one that is pushing commits: write no report yet, because your
+  reply would end the turn with that skill's work unfinished. Take the findings and the verdict to
+  its next step now. That step says what to do and what to tell the user.
