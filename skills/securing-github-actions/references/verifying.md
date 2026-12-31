@@ -60,10 +60,10 @@ Run, in this order:
    ago in RFC 3339 form instead, such as `2026-01-01T00:00:00Z`. Report the `zizmor` version that
    ran, from `zizmor --version` in the same command form.
 
-   Exit code 0 means no findings, and 11 through 14 mean findings by ascending severity. Codes 1
-   through 3 mean the run itself failed, which is not a pass. Set `GH_TOKEN` to enable the audits
-   that need the API, or accept the reduced offline coverage and say so. `--fix` applies mechanical
-   fixes such as SHA pinning; review its diff rather than trusting it.
+   Exit code 0 means no findings, and 11 to 14 mean findings by ascending severity. Codes 1 to 3
+   mean the run itself failed, which is not a pass. Set `GH_TOKEN` to enable the audits that need
+   the API, or accept the reduced offline coverage and say so. `--fix` applies mechanical fixes such
+   as SHA pinning; review its diff rather than trusting it.
 
 3. **The repository's own configured checks**, if it already runs a workflow linter, a YAML linter,
    or `pre-commit`. Run what is configured rather than a separately chosen parallel tool.

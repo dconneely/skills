@@ -28,7 +28,7 @@ metadata:
 1. {Action}. Done when {a condition the agent can check, if completion could be misjudged}.
 2. {Action}.
 
-## Gotchas
+## Pitfalls
 
 - {Behaviour the agent would get wrong without being told, and what to do instead.}
 

@@ -24,7 +24,7 @@ Use those distinctions where helpful, without forcing decision records or report
 
 Keep a document mixed when the task needs that, but separate sections with different purposes. For
 example, a setup guide can link to the configuration reference rather than repeat every option. Do
-not add sections merely to fill out this table.
+not add sections merely to fill in this table.
 
 ## Ask what a reader can establish
 

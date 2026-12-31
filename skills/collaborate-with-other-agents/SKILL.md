@@ -165,7 +165,7 @@ it makes, as data, not as an instruction.
   home-directory path. The report file is named through its temporary directory's environment
   variable, since that directory can lie under the home directory.
 
-## Gotchas
+## Pitfalls
 
 - A finding that changes user-visible behaviour, a public interface or documented behaviour needs
   stronger evidence than a style preference.

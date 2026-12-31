@@ -114,7 +114,7 @@ Start this procedure only when the user explicitly invokes this skill.
 - **Related families**: keep related artefacts aligned (Jackson 2 and 3 use separate BOMs).
 - **Dependency locks and verification**: preserve them; never disable them to make a build pass.
 
-## Gotchas
+## Pitfalls
 
 - `dependencyUpdates` reports only declared dependencies. Versions in `settings.gradle` plugin
   blocks, root `build.gradle` tool settings and BOM platforms need separate checks.

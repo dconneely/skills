@@ -122,7 +122,7 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 7. If asked to fix, apply targeted edits and re-run `review_skill.sh` and the linters. Done when
    they pass and each fixed finding's check succeeds.
 
-## Gotchas
+## Pitfalls
 
 - **Report-first only**: do not edit files during the first review pass.
 - **Do not over-compress skills**: shortening docs must preserve unique rules, edge cases, and

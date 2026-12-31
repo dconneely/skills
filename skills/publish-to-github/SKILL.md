@@ -84,7 +84,7 @@ only: allow the one secret, or turn off the one ruleset and turn it back on stra
    checks there. Report the outcome, the findings by location without their values, what was
    changed, what was not checked, and what is left for the user. Done when each of those is stated.
 
-## Gotchas
+## Pitfalls
 
 - Hooks see only what is staged, so a hook that passes on every commit says nothing about content
   that predates it, or predates a pattern added later.

@@ -138,7 +138,7 @@ replace it, or delete it if nothing useful is left; do not describe how older ve
 not raise a tag's version without rerunning the fact. Keep facts that apply to every harness on a
 platform, such as how a tool fails in any sandbox, in the platform's file instead.
 
-## Gotchas
+## Pitfalls
 
 - The agent being configured often cannot read its own settings file, because its file tools refuse
   it. Read and edit the file for it, and give it the exact entries.
