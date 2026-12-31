@@ -27,15 +27,13 @@ stops and warns when they hold private data, pushes without asking again once th
 on, keeps tags back, and asks before a force-push. The stop and the override have the same wording
 in `publish-to-github`, which has not been tested either.
 
-## Add a commit skill
+## Test what commit does
 
-**Type:** feature - **Importance:** medium - **Effort:** low
+**Type:** debt - **Importance:** medium - **Effort:** low
 
-An explicit-only `commit` that chooses the changes, splits unrelated ones, takes each message from
-`writing-commit-messages`, commits, and handles a failed hook without skipping it. It never pushes.
-Asked to "go ahead and commit this", Claude Code loaded the message skill in 1 of 3 runs (research
-note 0006); this names it directly. Settle whether it keeps the `Co-Authored-By` line that Claude
-Code adds to some messages (research note 0019).
+`commit` has not been run by an agent. Test that it takes only what is staged when something is,
+separates unrelated changes, leaves out a credential, retries after a hook reformats a file without
+skipping the hook, adds no line naming an agent or model, and does not push.
 
 ## Finish re-checking running-agent-clis' facts
 

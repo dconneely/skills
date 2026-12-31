@@ -13,6 +13,11 @@ or `Security` - never internal refactors.
   be pushed, for private data and other content the owner would regret showing. It changes nothing,
   never repeats a value it found, and ends with a verdict.
 
+- `commit`, a skill that commits what is staged, or the work in progress, with unrelated changes in
+  separate commits and messages from `writing-commit-messages`. It keeps hooks and signing on, adds
+  no line naming an agent or model unless asked to, and never pushes. It loads only when invoked
+  explicitly, in agents that support that restriction.
+
 - `push`, a skill that has the commits about to leave reviewed by `reviewing-for-disclosure`, pushes
   the current branch, and checks CI and new alerts. If the review finds private data it stops and
   warns, then goes on only if the user says so. Before a push to a public repository it also asks

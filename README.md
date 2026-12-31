@@ -12,6 +12,7 @@ refinement, publishing repositories, and running, working with and evaluating ot
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `authoring-skills`              | Creates, restructures and reviews skill directories against the Agent Skills specification and this collection's rules                                      |
 | `collaborate-with-other-agents` | Explicit command to work with a second agent as a reviewer or a delegate, over a terminal pane or a fresh CLI run, treating its output as untrusted         |
+| `commit`                        | Explicit command to commit local changes, with unrelated ones in separate commits, keeping hooks on and never pushing                                       |
 | `evaluate-agent-instructions`   | Explicit command to design, conduct and interpret behavioural evaluations of skills, instruction files and templates                                        |
 | `publish-to-github`             | Explicit command to publish a repository on GitHub, warning first if a review finds private data, with standard hooks, Dependabot and secure settings       |
 | `push`                          | Explicit command to push the current branch, warning first if a review of its commits finds private data, then check CI and new alerts                      |
