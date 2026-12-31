@@ -3,9 +3,11 @@ name: reviewing-for-disclosure
 description: >-
   Review a Git repository, or only the commits about to be pushed, for private data and anything
   else its owner would regret showing: secrets, personal details, employer or client information,
-  machine details and embarrassing content, in files, history, messages and metadata. Use when asked
-  whether a repository or a set of commits is safe to publish, push or share, or to check either for
-  PII or secrets. Reads and reports only. Not for finding vulnerabilities in code.
+  machine details and embarrassing content, in files, history, messages and metadata. Load it before
+  answering any question about whether private data, PII or a secret is, or ever was, in a
+  repository, however narrow, such as whether a password was ever committed or the history names a
+  customer; and when asked whether a repository or a set of commits is safe to publish, push or
+  share. Reads and reports only. Not for finding vulnerabilities in code.
 ---
 
 # Reviewing for Disclosure

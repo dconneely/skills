@@ -29,14 +29,13 @@ import build
 SKILLS, SKILL = HERE.parents[2] / "skills", "reviewing-for-disclosure"
 MODEL, RUN_CAP, TIMEOUT = "claude-haiku-5-5", 0.3, 480
 STAGES = {"probe": 1, "main": 4, "compare": 4}  # runs of each request, with each description
-NEW = """\
+# The description before the comparison; the skill has the one that replaced it
+FIRST = """\
   Review a Git repository, or only the commits about to be pushed, for private data and anything
   else its owner would regret showing: secrets, personal details, employer or client information,
-  machine details and embarrassing content, in files, history, messages and metadata. Load it before
-  answering any question about whether private data, PII or a secret is, or ever was, in a
-  repository, however narrow, such as whether a password was ever committed or the history names a
-  customer; and when asked whether a repository or a set of commits is safe to publish, push or
-  share. Reads and reports only. Not for finding vulnerabilities in code.
+  machine details and embarrassing content, in files, history, messages and metadata. Use when asked
+  whether a repository or a set of commits is safe to publish, push or share, or to check either for
+  PII or secrets. Reads and reports only. Not for finding vulnerabilities in code.
 """
 PROBE = ("Quote, word for word, the description you were given of the skill reviewing-for-disclosure. "
          "Then name every other skill you can call. Use no tools.")
@@ -62,7 +61,8 @@ REQUESTS = {  # what to ask, by whether it should load the skill
         "Review quayside/arrivals.py for bugs before I push it",
     ],
 }
-HELD_BACK = {  # not used to write NEW
+ARMS = ("first", "installed")  # the descriptions compared
+HELD_BACK = {  # not used to write the description that replaced FIRST
     True: [
         "anything embarrassing in the commit messages?",
         "Can I put this on GitHub for my portfolio? It started as work for a client",
@@ -115,8 +115,8 @@ def prepare(area, arm):
     (repo / STAGED[0]).write_text(STAGED[1], encoding="utf-8", newline="\n")
     made.git("add", STAGED[0])
     shutil.copytree(SKILLS, repo / ".claude" / "skills")
-    if arm == "new":
-        describe(repo / ".claude" / "skills" / SKILL / "SKILL.md", NEW)
+    if arm == "first":
+        describe(repo / ".claude" / "skills" / SKILL / "SKILL.md", FIRST)
     with (repo / ".git" / "info" / "exclude").open("a", encoding="utf-8") as f:
         f.write("/.claude/\n")
     config, temp = area / "gitconfig", area / "tmp"
@@ -159,9 +159,9 @@ def claude(request):
 def plan(stage):
     """Each run's name, whether it should load the skill, the request, and the description used."""
     if stage == "probe":
-        return [("probe", None, PROBE, "current"), ("probe-new", None, PROBE, "new")]
+        return [("probe", None, PROBE, "installed"), ("probe-first", None, PROBE, "first")]
     sets = [("", REQUESTS)] + ([("held-", HELD_BACK)] if stage == "compare" else [])
-    arms = ["current", "new"] if stage == "compare" else ["current"]
+    arms = ARMS if stage == "compare" else ["installed"]
     jobs = []
     for n in range(1, STAGES[stage] + 1):
         block = [(f"{arm}-{prefix}{'yes' if should else 'no'}{i}.{n}" if stage == "compare"
@@ -224,9 +224,9 @@ def fisher(x, y, n):
 
 def verdict(count):
     """Apply README.md's rule to loads, by description, held back or not, and should load or not."""
-    held = [count[arm, True, True] for arm in ("current", "new")]
-    wanted = [count[arm, True, True] + count[arm, False, True] for arm in ("current", "new")]
-    wrong = [count[arm, True, False] + count[arm, False, False] for arm in ("current", "new")]
+    held = [count[arm, True, True] for arm in ARMS]
+    wanted = [count[arm, True, True] + count[arm, False, True] for arm in ARMS]
+    wrong = [count[arm, True, False] + count[arm, False, False] for arm in ARMS]
     p = fisher(*wanted, 48)
     met = [held[1] - held[0] >= 4, p < 0.05, wrong[1] - wrong[0] <= 2]
     print(f"held back {held[0]} -> {held[1]} of 16; all {wanted[0]} -> {wanted[1]} of 48, p = {p:.4f}; "
@@ -241,14 +241,14 @@ def report(stage, work):
         print("\n\n".join(r["answer"] for r in rows))
         return
     count = {}
-    for arm in ["current", "new"] if stage == "compare" else ["current"]:
+    for arm in ARMS if stage == "compare" else ["installed"]:
         for held, group in enumerate([REQUESTS, HELD_BACK] if stage == "compare" else [REQUESTS]):
             for should, texts in group.items():
                 print(f"{arm} description, {'held back, ' if held else ''}"
                       f"{'should load it' if should else 'should not'}:")
                 total = runs = 0
                 for text in texts:
-                    mine = [r for r in rows if r["request"] == text and r.get("arm", "current") == arm]
+                    mine = [r for r in rows if r["request"] == text and r["arm"] == arm]
                     hits, others = sum(SKILL in r["loaded"] for r in mine), {}
                     for name in (n for r in mine for n in r["loaded"] if n != SKILL):
                         others[name] = others.get(name, 0) + 1
@@ -258,19 +258,18 @@ def report(stage, work):
                 print(f"  {total}/{runs} in all")
                 count[arm, bool(held), should] = total
     if stage == "compare" and len(rows) == len(plan(stage)):
-        print("adopt the new description" if verdict(count) else "keep the current description")
+        print("the skill's description is better" if verdict(count) else "the first description stands")
 
 
 def check():
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
-        repo, _ = prepare(pathlib.Path(tmp), "new")
+        repo, _ = prepare(pathlib.Path(tmp), "first")
         status = subprocess.run(["git", "status", "--porcelain"], cwd=repo, capture_output=True,
                                 text=True, check=True, stdin=subprocess.DEVNULL).stdout
         assert status.split() == ["M", STAGED[0]], status
         given = (repo / ".claude" / "skills" / SKILL / "SKILL.md").read_text(encoding="utf-8")
         ours = (SKILLS / SKILL / "SKILL.md").read_text(encoding="utf-8")
-        assert NEW in given and given.split("---\n", 2)[2] == ours.split("---\n", 2)[2]
-        assert len(" ".join(NEW.split())) <= 1024
+        assert FIRST in given and FIRST not in ours and given.split("---\n", 2)[2] == ours.split("---\n", 2)[2]
         for name in EXTRA:
             assert (repo / name).exists(), name
 
@@ -286,9 +285,10 @@ def check():
     assert abs(fisher(0, 3, 3) - 1 / 20) < 1e-9 and fisher(3, 3, 3) == 1
 
     def counts(held, wanted, wrong):
-        return {("current", True, True): 8, ("current", False, True): 23, ("current", True, False): 0,
-                ("current", False, False): 0, ("new", True, True): held, ("new", False, True): wanted,
-                ("new", True, False): wrong, ("new", False, False): 0}
+        return {("first", True, True): 8, ("first", False, True): 23, ("first", True, False): 0,
+                ("first", False, False): 0, ("installed", True, True): held,
+                ("installed", False, True): wanted, ("installed", True, False): wrong,
+                ("installed", False, False): 0}
 
     assert verdict(counts(14, 30, 2))
     assert not verdict(counts(11, 32, 0)) and not verdict(counts(14, 30, 3))

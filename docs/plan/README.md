@@ -10,14 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Test when reviewing-for-disclosure loads
-
-**Type:** debt - **Importance:** medium - **Effort:** low
-
-Its review and its verdict have been tested (research note 0020), but not when its description
-loads. Run a trigger test, with requests that belong to `securing-github-actions` and to a review of
-code for vulnerabilities among those that must not load it.
-
 ## Finish re-checking running-agent-clis' facts
 
 **Type:** debt - **Importance:** low - **Effort:** low
