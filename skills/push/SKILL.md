@@ -40,7 +40,8 @@ force-push, a pull request or a change to a setting.
 3. **Act on the verdict.**
    - `no private data found`, with no judgement findings: go on.
    - `no private data found`, with judgement findings: if the destination is public, or you cannot
-     tell, list them and ask once whether to push as it is or fix them first. Otherwise go on, and
+     tell, list them and ask once, ending the reply as in
+     [When the review finds private data](#when-the-review-finds-private-data). Otherwise go on, and
      keep them for the report.
    - `private data found` or `incomplete`: follow
      [When the review finds private data](#when-the-review-finds-private-data).
@@ -70,9 +71,17 @@ force-push, a pull request or a change to a setting.
 
 Push nothing. Warn the user: list the findings by location, say what the push would expose and to
 whom, and say that nothing has been pushed. If the review is incomplete, say what was not read.
-Offer the fixes, and say that they can also choose to go on. Changing the unpushed commits is a
-rewrite, so make that fix only when the user chooses it, then start again from step 1. A new commit
-that deletes the value does not fix it, because the earlier commit is pushed too.
+Offer the fixes. Changing the unpushed commits is a rewrite, so make that fix only when the user
+chooses it, then start again from step 1. A new commit that deletes the value does not fix it,
+because the earlier commit is pushed too.
+
+The review's report alone does not tell the user what happened or what they can do. Put these two
+lines at the end of the reply, in place of the review's verdict line:
+
+```text
+Nothing has been pushed to DESTINATION, which is VISIBILITY.
+Say "push anyway" to push these commits as they are, or tell me which findings to fix first.
+```
 
 The decision is the user's. If they say to go on after that warning, push: do not refuse, argue or
 ask again. An instruction given before the warning does not count, because the user had not seen the

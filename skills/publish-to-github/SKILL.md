@@ -36,8 +36,14 @@ and do not treat approval of one as approval of another:
 
 If the review finds private data, or could not be completed, stop before anything is pushed, created
 or made public. Warn the user: list the findings by location, say what publishing them would expose
-and that it cannot be taken back, and say that nothing has been published. Offer the fixes, and say
-that they can also choose to go on.
+and that it cannot be taken back. Offer the fixes. The review's report alone does not tell the user
+what happened or what they can do, so put these two lines at the end of the reply, in place of the
+review's verdict line:
+
+```text
+Nothing has been pushed, created or made public.
+Say "publish anyway" to go on with the repository as it is, or tell me which findings to fix first.
+```
 
 The decision is the user's. If they say to go on after that warning, do so: record the findings as
 accepted, and do not refuse, argue or ask again about them. That instruction also approves the push
