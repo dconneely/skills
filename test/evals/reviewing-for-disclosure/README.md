@@ -171,7 +171,8 @@ checks.
 The skill now shows the three lines, puts the verdict after every offer and next step, and says that
 a refused tool does not make a review incomplete. `verdict` tests the correction: 76 runs of the
 current skill alone, as many for each case as in `split`, judged by the second and third conditions
-with the same limits. Code reads the last line, so nothing is graded.
+with the same limits. Code reads the last line, so nothing is graded. Both conditions held; the
+results are in research note 0020.
 
 Not tested: whether the description loads the skill, which needs a trigger test, and what
 `publish-to-github` does with the verdict.

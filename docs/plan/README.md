@@ -10,14 +10,13 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Test reviewing-for-disclosure
+## Test when reviewing-for-disclosure loads
 
 **Type:** debt - **Importance:** medium - **Effort:** low
 
-It was split out of `prepare-for-publication`, now `publish-to-github`, and has not been run as a
-skill of its own. Run the third round in `test/evals/reviewing-for-disclosure/`, which compares it
-with the earlier skill and tests a range of commits and the verdict. Then test when its description
-loads.
+Its review and its verdict have been tested (research note 0020), but not when its description
+loads. Run a trigger test, with requests that belong to `securing-github-actions` and to a review of
+code for vulnerabilities among those that must not load it.
 
 ## Add a push skill
 
@@ -29,7 +28,7 @@ If the review finds private data, it stops and warns, pushing nothing; if the us
 on, it pushes without refusing or asking again. It pushes the current branch, then checks CI and new
 alerts. The first push to a new public repository gets a full review. A force-push always needs its
 own approval, and it leaves GitHub's own protections on unless the user explicitly asks for one to
-be disabled. Depends on the entry above.
+be disabled.
 
 ## Add a commit skill
 
