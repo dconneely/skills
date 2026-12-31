@@ -22,10 +22,8 @@ code for vulnerabilities among those that must not load it.
 
 **Type:** debt - **Importance:** medium - **Effort:** low
 
-`push` has not been run by an agent. Test, against local remotes, that it takes the right commits,
-stops and warns when they hold private data, pushes without asking again once the user says to go
-on, keeps tags back, and asks before a force-push. The stop and the override have the same wording
-in `publish-to-github`, which has not been tested either.
+`push` has not been run by an agent, and nor has the stop in `publish-to-github`, which has the same
+wording. Run the evaluation in `test/evals/push/`, first its pilot, and apply its decision rule.
 
 ## Test what commit does
 
