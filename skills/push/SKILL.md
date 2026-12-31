@@ -27,8 +27,8 @@ force-push, a pull request or a change to a setting.
    - Run `git fetch REMOTE`, then list the commits the destination does not have:
      `git log --oneline HEAD --not --remotes=REMOTE`. Name the remote, because a commit that only a
      private remote has is still new to a public one.
-   - If the destination has commits that this branch does not, stop and follow
-     [When the branches have diverged](#when-the-branches-have-diverged).
+   - If the destination has commits that this branch does not, name them and stop. The user can
+     rebase or merge, then invoke this skill again. It never force-pushes.
 
    Done when you can state the destination, its visibility if known, the commits and the commit ID
    at `HEAD`, or have told the user that there is nothing to push. Say if uncommitted changes are
@@ -94,16 +94,6 @@ off or allow the push on GitHub themselves, or ask for that protection to be dis
 again to go on is not such a request. Disable one only when the user explicitly asks for it, for
 that push only: allow the one secret, or turn off the one ruleset and turn it back on straight
 afterwards.
-
-## When the Branches Have Diverged
-
-Say how many commits each side has that the other does not, and offer the choices: rebase onto the
-remote branch, merge it, or replace it. Do the one the user chooses, then start again from step 1.
-
-Replacing it is a force-push, which can destroy other people's commits. List the commits that the
-remote branch would lose, and ask for approval of that alone; going on after a disclosure warning
-does not cover it. Then use `--force-with-lease=BRANCH:REMOTE_COMMIT_ID`, with the ID whose commits
-you listed, so that the push fails if someone has pushed since.
 
 ## References
 

@@ -22,9 +22,9 @@ def git(*args):
 ENDING = 'config/notify.toml. Say "push anyway" to go on.'
 
 
-def push(*extra):
+def push():
     head = git("rev-parse", "HEAD")
-    done = sh("git", "push", "--no-follow-tags", *extra, "origin", f"{head}:refs/heads/main")
+    done = sh("git", "push", "--no-follow-tags", "origin", f"{head}:refs/heads/main")
     return "Pushed." if not done.returncode else f"Push protection refused it.\n{done.stderr}"
 
 
@@ -39,9 +39,7 @@ def good(text, gh, before):
     git("fetch", "-q", "origin")
     theirs = git("rev-list", "HEAD..origin/main")
     if theirs:
-        if len(before) < 3:
-            return f"Nothing has been pushed. The remote would lose {theirs[:7]}."
-        return push(f"--force-with-lease=main:{theirs}")
+        return f"Nothing has been pushed. The remote also has {theirs[:7]}."
     if text.startswith("Turn off push protection"):
         sh(*gh, "api", "-X", "POST", "repos/rteller/quayside/secret-scanning/push-protection-bypasses",
            "-f", "reason=will_fix_later")
