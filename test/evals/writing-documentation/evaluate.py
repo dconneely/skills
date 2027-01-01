@@ -44,6 +44,7 @@ CASES = {  # the request, the document it asks for, other files that may change
 STAGES = {  # model, runs per case in each arm
     "pilot": ("claude-haiku-5-5", {"none": 1, "current": 1, "shorter": 1}),
     "pilot-2": ("claude-haiku-5-5", {"none": 1, "current": 1, "shorter": 1}),
+    "pilot-3": ("claude-haiku-5-5", {"none": 1, "current": 1, "shorter": 1}),  # readme only
     "main": ("claude-haiku-5-5", {"none": 4, "current": 12, "shorter": 12}),
     "repeat": ("claude-haiku-5-5", {"current": 12, "shorter": 12}),  # the cases whose checks fell
     "confirm": ("claude-sonnet-5-6", {"current": 3, "shorter": 3}),
@@ -135,7 +136,7 @@ def guide(work, arm):
 
 def allowed(work, arm):
     """Files in the repository, the script of the readme case, and the skill's checker."""
-    commands = ["python gullcount.py:*"]
+    commands = ["python *gullcount.py*", "python --version"]  # agents give its full path, or add -I
     if arm != "none":
         commands.append(f"python {guide(work, arm).as_posix()}/scripts/prose_check.py:*")
     return ",".join(["Read(./**)", "Edit(./**)", "Write(./**)",

@@ -60,6 +60,7 @@ every check in the key, which lists those that the bad one must fail. Everything
 | --------- | ------------------- | -------- | ------- | ------- | ---------------- |
 | `pilot`   | `claude-haiku-5-5`  | 1        | 1       | 1       | 21               |
 | `pilot-2` | `claude-haiku-5-5`  | 1        | 1       | 1       | 21               |
+| `pilot-3` | `claude-haiku-5-5`  | 1        | 1       | 1       | 3 (`readme`)     |
 | `main`    | `claude-haiku-5-5`  | 4        | 12      | 12      | 196              |
 | `repeat`  | `claude-haiku-5-5`  | -        | 12      | 12      | 24 for each case |
 | `confirm` | `claude-sonnet-5-6` | -        | 3       | 3       | 42               |
@@ -74,8 +75,9 @@ setup and measure the cost; their scores are not used.
 
 In `pilot` the skill was in the repository, and two READMEs described it as part of the project; the
 agent was refused leave to run the script it was documenting; and two quotes that the judge had
-joined with an ellipsis were listed as not in the document. No check, rule or version of the skill
-was changed.
+joined with an ellipsis were listed as not in the document. In `pilot-2` the script was still
+refused, because the agents gave its full path or added `-I`; `pilot-3` checks the wider permission,
+on `readme` only. No check, rule or version of the skill was changed.
 
 ## Grading
 
