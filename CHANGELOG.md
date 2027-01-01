@@ -183,6 +183,10 @@ or `Security` - never internal refactors.
   records native task completion, follow-up and permission behaviour; the subprocess runner remains
   separate and does not support `copilot`.
 
+- `writing-documentation` is about a sixth shorter. It drops rules that made no measured difference,
+  such as those on inflated words and bold labels, which its checker still flags, and leaves
+  procedures to the agent.
+
 - `writing-documentation`'s description says to load it before writing or rewording any
   documentation file, and not for code comments, docstrings, commit messages or chat replies, so
   Claude Code loads it for more documentation requests: 21 of 24 test runs on the requests the
@@ -243,8 +247,7 @@ or `Security` - never internal refactors.
 
 - `writing-documentation` lists a source's claims before a rewrite or summary and checks the result
   against them, gives examples of simpler words that change the meaning, names an actor or a figure
-  only where the source does, keeps a past possibility apart from a general capability, and puts one
-  instruction in each procedure sentence.
+  only where the source does, and keeps a past possibility apart from a general capability.
 
 - `configuring-agent-harnesses` is now `running-agent-clis`. As well as configuring a harness's
   permissions and sandbox, it starts an agent CLI non-interactively: prompt from a file, stdin

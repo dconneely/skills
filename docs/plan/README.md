@@ -10,15 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Test a shorter writing-documentation
-
-**Type:** debt - **Importance:** low - **Effort:** medium
-
-Compare a version without most of "Write the Useful Information" with the current skill, on the
-cases that motivated the text as well as ordinary ones (research notes 0008 and 0013). Test every
-rule that is cut: a shorter `writing-commit-messages` failed on two of its cut rules (research note
-0019).
-
 ## Compare review-pr-with-agents with /code-review
 
 **Type:** feature - **Importance:** low - **Effort:** medium

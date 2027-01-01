@@ -47,38 +47,17 @@ mandatory interview or template for every writing task.
 
 ## Write the Useful Information
 
-- Before drafting, name the fact, source or decision each planned section carries. Cut a section
-  that has none rather than padding it.
-- Describe the current position rather than narrating how the author reached it. Include history
-  only when it explains a constraint, rejected alternative, obligation or decision the reader needs
-  to understand. Preserve history when the document's purpose requires it, such as a chronology.
-- Remove wording that signals importance without adding a fact. Do not replace it with fragmentary
-  prose or delete meaningful evidence:
-  - a contrast with a claim nobody made ("not X but Y", "this is not X; it is Y");
-  - an opener that announces what follows, and a closing line or recap that restates it;
-  - a list of three made for rhythm rather than because there are three items;
-  - dashes used as general-purpose punctuation;
-  - bold or title case applied to every item rather than to what needs emphasis;
-  - inflated words and claims of importance ("pivotal", "robust", "seamless", "comprehensive");
-  - progress reports and conversational openings.
-- Write for a named reader. Define on first use any term that reader would not use daily, or replace
-  it with plain words. Expand an abbreviation on first use unless every intended reader knows it.
-  Prefer the plain word ("use", not "leverage" or "utilise"), and break up stacks of three or more
-  nouns. Replace a vague quantity ("significantly", "typically") with a figure where the source
-  gives one, and otherwise keep the qualifier rather than inventing a number. Replace a pressure
-  word ("easy", "simply") with what the task takes.
-- Keep each sentence readable on the first pass. Put the action in a verb ("install", not "perform
-  the installation"). Explain a metaphor at once or use the literal action. Do not give software
-  intentions ("the counter decides"); name what acts. Start a paragraph from what the previous one
-  established, and keep a pronoun close to its noun. Rewrite a sentence that needs a second reading
-  with a named subject, action and result, naming the actor only where the source does: do not
-  supply "the team" or "you", and do not turn a recommendation into a command by making it
-  imperative.
-- In a procedure, give one instruction per sentence, with any condition before the action.
-- Avoid headings that merely label a single obvious sentence.
+- Cut a section that has no fact, source or decision to carry, rather than padding it.
+- Describe the current position. Include history only where it explains something the reader needs,
+  or where the document is a chronology.
+- Write for a named reader, and explain on first use any term or abbreviation that reader would not
+  use daily.
+- Name the actor only where the source does: do not supply "the team" or "you", and do not turn a
+  recommendation into a command by making it imperative.
+- Start a paragraph from what the previous one established, and keep a pronoun close to its noun.
 
-[Prose patterns](references/prose-patterns.md) shows each pattern with a fix. Read it when a pattern
-or a checker finding is unclear.
+[Prose patterns](references/prose-patterns.md) shows a fix for each pattern that the checker in
+"Review Before Delivery" flags.
 
 ## Preserve Meaning and Evidence
 
