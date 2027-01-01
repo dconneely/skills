@@ -222,6 +222,9 @@ def grade(stage, work):
         prompt.write_text(judge_prompt(case, text), encoding="utf-8")
         agent(["agy", "--prompt-file", prompt, "--out", out / name, "--fresh", work / "j", "--model", JUDGE,
                "--timeout", 300])
+        if json.loads(read(out / name / "meta.json")).get("exit"):
+            print("not graded, run grade again:", name)  # such as a usage limit
+            return
         verdicts, others, unsure = parse_grade(case, text, read(out / name / "answer.txt"))
         (out / f"{name}.json").write_text(json.dumps({"verdicts": verdicts, "others": others, "read": unsure}),
                                           encoding="utf-8")
@@ -256,6 +259,9 @@ def report(stage, work):
     rates, graded, hits, extra, unread = {}, {}, {}, {}, []
     for name, case, arm, text in outputs(stage, work):
         file = work / "grades" / stage / f"{name}.json"
+        if text.strip() and not file.exists():
+            print("not graded:", name)
+            continue
         data = json.loads(read(file)) if text.strip() else {
             "verdicts": {f["id"]: "missed" for f in key(case)["faults"]}, "others": [], "read": []}
         hand = fixed.get(f"{stage}/{name}", {})
