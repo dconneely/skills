@@ -575,7 +575,7 @@ if [ -n "$git_workflow_hits" ]; then
 fi
 [ -z "$ticket_hits" ] && [ -z "$id_hits" ] && [ -z "$absolute_path_hits" ] && [ -z "$git_workflow_hits" ] && echo "  No obvious issues found."
 echo "  Note: manual review for PII, secrets, and reputational risk required."
-echo "  See references/review-checklist.md for the full checklist."
+echo "  See Reviewing a Skill in authoring-skills for what to look for."
 
 # Organisation-specific marker isolation check (must stay in config.sh)
 echo "--- Internal marker isolation ---"

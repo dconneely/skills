@@ -10,17 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Test authoring-skills
-
-**Type:** feature - **Importance:** low - **Effort:** medium
-
-Following `evaluate-agent-instructions`. For reviews, plant known faults in copies of a good skill
-(a name mismatch, a misplaced script, an unmarked vendored reference, a fake secret, an automatic
-push step) and measure which it reports, which it misses and whether it edits anything before
-approval. For creation, ask it to scaffold three skills of different shapes (instructions only, with
-a script, with vendored references) and check the results pass its own review without fixes, with no
-empty or unjustified folders.
-
 ## Add a Codex reference to running-agent-clis
 
 **Type:** docs - **Importance:** low - **Effort:** low

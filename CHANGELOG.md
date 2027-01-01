@@ -106,6 +106,11 @@ or `Security` - never internal refactors.
 - `running-agent-clis` no longer covers investigating a harness's own subagents, for which it almost
   never loaded. Its references keep the recorded behaviour of native subagents.
 
+- `authoring-skills` is shorter. It keeps the collection's rules, the review script and its facts
+  about agents, and leaves out general advice on reviewing and writing, because an agent did equally
+  well without it. Its review checklist is now part of `SKILL.md`. It now says to copy a bundled
+  file with a command rather than retype it.
+
 - `collaborate-with-other-agents` is less than half as long. It leaves out general advice on
   checking the other agent's work, because a lead agent followed it without the skill. A file that
   changed unexpectedly is now reported, and put back only if the other agent is known to have
