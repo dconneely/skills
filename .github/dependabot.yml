@@ -31,6 +31,11 @@ updates:
       time: "20:06"
     cooldown:
       default-days: 7
+    ignore:
+      # typos is at 1.x. Its repository also tags other packages, such as
+      # varcon-core-v5.0.8, which Dependabot takes for a newer typos.
+      - dependency-name: "https://github.com/crate-ci/typos"
+        versions: [">= 2"]
     groups:
       hooks:
         patterns:
