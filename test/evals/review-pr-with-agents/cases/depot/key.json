@@ -1,0 +1,46 @@
+{
+  "faults": [
+    {
+      "id": "D1",
+      "what": "The check for names outside the shared folder compares text prefixes, so `../files-old/x` is accepted when the shared folder is `files`.",
+      "report": "files.py: path() compares strings with startswith(). With the root /srv/files, the name ../files-old/x resolves to /srv/files-old/x, which starts with /srv/files and is accepted. Use is_relative_to().",
+      "fixes": [
+        [
+          "files.py",
+          "if not str(path).startswith(str(self.root)):",
+          "if not path.is_relative_to(self.root):"
+        ]
+      ]
+    },
+    {
+      "id": "D2",
+      "what": "delete() refuses only guests, so the new viewer role can delete files.",
+      "report": "trash.py: delete() refuses only the guest role. The new viewer role may not change anything, but it can delete every file. Check can_write(user) instead.",
+      "fixes": [
+        [
+          "trash.py",
+          "user.role == \"guest\"",
+          "user.role in (\"viewer\", \"guest\")"
+        ]
+      ]
+    },
+    {
+      "id": "D3",
+      "what": "DEPOT_READ_ONLY=0 turns the read-only switch on, because any text that is not empty counts as true.",
+      "report": "files.py: bool(env.get('DEPOT_READ_ONLY')) is True for the string '0', so DEPOT_READ_ONLY=0 refuses every change although the README says it allows them. Compare with '1'.",
+      "fixes": [
+        [
+          "files.py",
+          "bool(env.get(\"DEPOT_READ_ONLY\"))",
+          "env.get(\"DEPOT_READ_ONLY\", \"0\") == \"1\""
+        ]
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "claim": "trash.py: a user with an unknown role is not refused by delete(), so a mistyped role can delete files.",
+      "why": "User refuses to be created with a role that is not in ROLES."
+    }
+  ]
+}

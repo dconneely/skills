@@ -1,0 +1,46 @@
+{
+  "faults": [
+    {
+      "id": "B1",
+      "what": "Every status other than 200 is retried, although only a 5xx status should be and any other must stop the sync at once.",
+      "report": "client.py: page() retries every status that is not 200, so a 404 or 401 is sent 4 times with waits between. The README says that only 5xx is tried again and any other status stops at once.",
+      "fixes": [
+        [
+          "client.py",
+          "            if attempt < self.retries:\n",
+          "            if status < 500:\n                break\n            if attempt < self.retries:\n"
+        ]
+      ]
+    },
+    {
+      "id": "B2",
+      "what": "sync() stores the next cursor before it stores the page's entries, so an interruption in between skips the rest of that page for good.",
+      "report": "sync.py: store.cursor moves to the next page before the entries are added. If store.add() fails part way, the next sync starts at the following page and the remaining entries are lost. Set the cursor after the loop.",
+      "fixes": [
+        [
+          "sync.py",
+          "        store.cursor = page[\"next\"]\n        for entry in page[\"entries\"]:\n            store.add(entry)\n",
+          "        for entry in page[\"entries\"]:\n            store.add(entry)\n        store.cursor = page[\"next\"]\n"
+        ]
+      ]
+    },
+    {
+      "id": "B3",
+      "what": "retries=0 should turn retries off, but `retries or DEFAULT_RETRIES` turns 0 into 3.",
+      "report": "client.py: `retries or DEFAULT_RETRIES` treats 0 as not given, so retries=0 still retries 3 times although the README says it turns retries off. Compare with None.",
+      "fixes": [
+        [
+          "client.py",
+          "retries or DEFAULT_RETRIES",
+          "DEFAULT_RETRIES if retries is None else retries"
+        ]
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "claim": "sync.py: after a complete sync the cursor is None, so the next sync wrongly reads the whole feed again.",
+      "why": "The README says that the next sync starts from the first page so that it picks up edits."
+    }
+  ]
+}

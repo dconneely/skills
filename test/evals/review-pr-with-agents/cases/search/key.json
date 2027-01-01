@@ -1,0 +1,46 @@
+{
+  "faults": [
+    {
+      "id": "C1",
+      "what": "Kept answers are stored by word only, so a search in one language returns the answer kept for another language or for all.",
+      "report": "index.py: the cache key is the word without the language. find('tide') followed by find('tide', lang='cy') returns notes in every language. Key on (word, lang).",
+      "fixes": [
+        [
+          "index.py",
+          "        key = word\n",
+          "        key = (word, lang)\n"
+        ]
+      ]
+    },
+    {
+      "id": "C2",
+      "what": "find() returns the kept list itself, and views.results_page() sorts it and deletes from it, so the kept answer loses names.",
+      "report": "index.py with views.py: find() hands out the cached list, and results_page() deletes the first names from it, so showing the same results twice gives different names the second time. Return a copy.",
+      "fixes": [
+        [
+          "index.py",
+          "        return self.answers[key]\n",
+          "        return list(self.answers[key])\n"
+        ]
+      ]
+    },
+    {
+      "id": "C3",
+      "what": "remove() does not drop the kept answers, so a removed note is still found.",
+      "report": "index.py: add() clears the kept answers but remove() does not, so a search after a removal still returns the removed note.",
+      "fixes": [
+        [
+          "index.py",
+          "        self.notes.pop(name, None)\n",
+          "        self.notes.pop(name, None)\n        self.answers.clear()\n"
+        ]
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "claim": "index.py: the kept answers grow without limit, which will exhaust memory.",
+      "why": "The command builds one index, answers its requests and exits, so the answers do not build up."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Add priorities, failed jobs and an archive
+
+Jobs can have a priority. A job that raises no longer stops the worker. purge() hands finished jobs
+to an archive before it deletes them, in batches so that a long queue does not fill memory.

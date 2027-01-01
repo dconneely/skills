@@ -1,0 +1,4 @@
+Retry failed pages and carry on after an interrupted sync
+
+Server errors are retried with a growing wait. The store remembers the cursor, so an interrupted
+sync does not start again from the first page.
