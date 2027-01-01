@@ -109,7 +109,8 @@ or `Security` - never internal refactors.
 - `collaborate-with-other-agents` is less than half as long. It leaves out general advice on
   checking the other agent's work, because a lead agent followed it without the skill. A file that
   changed unexpectedly is now reported, and put back only if the other agent is known to have
-  changed it.
+  changed it. It now says which commands a reviewer in a pane needs approved beforehand, and to read
+  the pane when no report arrives.
 
 - `evaluate-agent-instructions` says to check the cases' difficulty with a pilot, compare with what
   a user would otherwise have, play a second party with a script, and never count a failed grader

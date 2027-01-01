@@ -52,6 +52,14 @@ or wrong.
   `AGY_ERROR` line whose `status` is `DEADLINE_EXCEEDED` and `reason` is `print_timeout`. (agy
   1.6.4, Windows, 2026-12-29; observed) A provider quota failure also exits with status 3, with
   `RESOURCE_EXHAUSTED`, so tell them apart by the status. (agy 1.6.7, Windows, 2027-01-01; observed)
+- In a terminal, agy first asks whether to trust a new folder. With `--sandbox --mode accept-edits`
+  it then wrote files without asking, but asked before `git log` and `git show`. One whole-line
+  `command(regex:...)` allow rule in a `--settings` file, covering read-only Git commands and the
+  tests, let two reviews finish without a prompt. Herdr 0.9.5 reported agy as `idle` while it waited
+  for approval of a command. (agy 1.6.7, Windows, 2027-01-01; observed)
+- `herdr agent start` refused an idle pane with `agent_pane_busy` where PowerShell runs through a
+  Scoop shim. `herdr pane run` with the `agy` command, then `herdr agent rename`, worked. (agy
+  1.6.7, Herdr 0.9.5, Windows, 2027-01-01; observed)
 - Without `--add-dir`, agy used its working directory as the workspace and wrote there. (agy 1.6.4,
   Windows, 2026-12-29; observed)
 - On Windows, give `--add-dir` a path as `D:/...` or `D:\...`. One as `/d/...` was dropped without

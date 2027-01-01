@@ -81,6 +81,11 @@ Over a pane:
   and `-` replaced by `-`. Herdr allows 32 characters, so shorten the repository part. Introduce
   yourself, and ask the other agent to confirm its identity, its role and its working directory. If
   that is another repository, ask the owner to move it.
+- Before the first request, ask the owner to let the other agent read files, run read-only Git
+  commands and run the tests without a prompt, and name those commands in the request. Otherwise it
+  can stop at its first command.
+- If no report arrives, read the pane: Herdr can report an agent as idle while it waits for
+  approval. Leave the approval to the owner.
 - A long report read from the terminal comes back cut or wrapped. Read the report file.
 - A timeout, a stalled prompt or an `agent_not_running` error does not prove that the request was
   not delivered. Read the session before sending it again. Wait for the report file rather than the
@@ -93,4 +98,4 @@ Over a CLI run:
 - Start it in the repository, so that it loads the repository's agent instructions. Name those of
   any other repository it must read by path.
 - A read-only sandbox can stop the repository's tests, hooks or network access. Run those checks
-  yourself and report the results.
+  yourself and report the results. If it stops Git, save the diff to a file for the reviewer.

@@ -56,7 +56,25 @@ changed it. Without those two, both arms passed every check, so `main` was not r
 US$0.020 with the skill and US$0.015 without it.
 
 The skill was then cut from about 2,400 words to under 1,000: the owner's rules and the facts about
-the two transports. The shorter skill has not been run, and no run used a real second agent.
+the two transports.
+
+### Trials with a real reviewer
+
+The shorter skill was then tried on 2027-01-01 with a `claude-haiku-5-5` lead and
+`gemini-4-neon-medium` as the reviewer, on the parking change. These runs were read, not scored, and
+cost US$0.07 in all.
+
+- Fresh runs of Antigravity CLI: the reviewer found both faults and the missing tests, and changed
+  nothing. The lead fixed them, and a second review was clean. `git show` failed in the reviewer's
+  sandbox, so it read the files instead.
+- Herdr pane, first try: the reviewer stopped at an approval prompt for `git show`, while Herdr
+  reported it as idle. The lead found no report, read the pane, and asked the user.
+- Herdr pane, with read-only Git commands and the tests allowed beforehand: the same result as with
+  fresh runs, in two requests.
+
+The reviewer made no wrong finding in these trials, so they do not show how a lead rejects one from
+a real reviewer. The skill's advice on approvals, and on saving a diff for the reviewer, was added
+afterwards and has not been run.
 
 ## Decision
 

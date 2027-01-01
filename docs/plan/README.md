@@ -10,15 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Try collaborate-with-other-agents over its real transports
-
-**Type:** feature - **Importance:** low - **Effort:** low
-
-The evaluation in `test/evals/collaborate-with-other-agents/` used a scripted second agent, so the
-shortened skill's advice on transports is untested. Run one review over each, a Herdr pane and a
-fresh CLI run per turn, on the same change, and read whether the reviewer stays read-only and
-whether the lead detects completion without matching reply text.
-
 ## Test authoring-skills
 
 **Type:** feature - **Importance:** low - **Effort:** medium
