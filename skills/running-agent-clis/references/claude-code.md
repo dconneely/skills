@@ -57,7 +57,8 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
   2026-12-29; observed)
 - `--safe-mode` leaves out user and project `CLAUDE.md`, user skills, plugins and hooks wherever the
   session runs, and keeps the OAuth sign-in. Built-in skills stay unless `--disable-slash-commands`
-  is added too. (claude 2.1.337, Windows, 2026-12-06; observed)
+  is added too. The `init` event still lists the plugins. (claude 2.1.358, Windows, 2027-01-01;
+  observed)
 - `--disable-slash-commands` leaves out every skill, built-in ones included. An explicit `Read` of a
   file under `--add-dir` still succeeds, so a `SKILL.md` can be given to the agent by path. (claude
   2.1.358, Windows, 2026-12-29; observed)
@@ -72,6 +73,9 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
   allowed command needs both forms: `Bash(sh tools/x.sh),PowerShell(sh tools/x.sh)`. With only the
   `Bash` form, the PowerShell call was refused. Probe with a command that is not read-only:
   `git status` runs with no allow rule at all. (claude 2.1.358, Windows, 2026-12-29; observed)
+- `--add-dir` lets the agent read a directory, not write to it. To allow writing, add an `Edit` rule
+  with the path from the root, such as `Edit(//d/work/out/**)` for `D:\work\out`; a `Write(...)`
+  rule with a path had no effect. (claude 2.1.358, Windows, 2026-12-31; observed)
 - An allow rule for `python -m unittest:*` refused `python -B -m unittest`. Agents add flags of
   their own like this, so allow the variants the model uses. (claude 2.1.358, Windows, 2026-12-29;
   observed)

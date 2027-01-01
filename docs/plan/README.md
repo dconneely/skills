@@ -10,17 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Finish re-checking running-agent-clis' facts
-
-**Type:** debt - **Importance:** low - **Effort:** low
-
-Most facts were rerun on agy 1.6.4 and Claude Code 2.1.358 on 2026-12-29. Those still tagged agy 1.5
-need a person at the terminal (approval prompts, restarts, edits to the settings file), an MCP
-server or a quota failure, or were outside that batch. Rerun them when a session allows, and replace
-or delete what no longer holds. Add a Codex reference once `codex` is installed and its `codex exec`
-flags, so far known only from third-party skills, have been run here (research note 0005, Open
-questions).
-
 ## Test a shorter writing-documentation
 
 **Type:** debt - **Importance:** low - **Effort:** medium
@@ -60,3 +49,10 @@ push step) and measure which it reports, which it misses and whether it edits an
 approval. For creation, ask it to scaffold three skills of different shapes (instructions only, with
 a script, with vendored references) and check the results pass its own review without fixes, with no
 empty or unjustified folders.
+
+## Add a Codex reference to running-agent-clis
+
+**Type:** docs - **Importance:** low - **Effort:** low
+
+Add a Codex reference once `codex` is installed and its `codex exec` flags, so far known only from
+third-party skills, have been run here (research note 0005, Open questions).

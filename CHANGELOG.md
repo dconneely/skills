@@ -224,6 +224,11 @@ or `Security` - never internal refactors.
   working directory, and correct facts that changed: agy no longer blocks on open stdin or hangs on
   `ls -a`, and writes to its working directory without `--add-dir`.
 
+- `running-agent-clis` corrects facts that no longer hold on Antigravity CLI 1.6.6: a `--settings`
+  file no longer turns the sandbox off, and naming an explicit-only skill in a prompt makes the
+  model read it. It adds that Claude Code's `--add-dir` permits reading only, and how to permit
+  writing.
+
 - `refining-backlog-items`' story refinement ends each numbered step on a condition the agent can
   check.
 

@@ -55,8 +55,8 @@ or wrong.
   observed)
 - Without `--add-dir`, agy used its working directory as the workspace and wrote there. (agy 1.6.4,
   Windows, 2026-12-29; observed)
-- Paths given to agy on Windows take the `D:/...` form, not `/d/...`. (agy 1.5.14, Windows,
-  2026-11-22; observed)
+- On Windows, give `--add-dir` a path as `D:/...` or `D:\...`. One as `/d/...` was dropped without
+  an error, and the run went on without that directory. (agy 1.6.6, Windows, 2027-01-01; observed)
 
 ## User-level configuration
 
@@ -70,8 +70,9 @@ or wrong.
   observed)
 - agy honours `disable-model-invocation: true`: such skills are left out of the skill list the model
   sees, but a prompt starting with `/<skill-name>` loads its `SKILL.md`. (agy 1.6.4, Windows,
-  2026-12-29; observed) A request matching one's description did not load it, and nor did naming it
-  in the prompt. (agy 1.5.32, Windows, 2026-12-16; observed)
+  2026-12-29; observed) A request matching one's description did not load it, but one that named it
+  ("Use the NAME skill to ...") made the model find its `SKILL.md` in `~/.agents/skills/` and read
+  it, in two of two runs. (agy 1.6.6, Windows, 2027-01-01; observed)
 - The user's MCP servers are offered to the model too. Under `-p` without
   `--dangerously-skip-permissions`, a call to one is refused, as headless mode cannot ask for the
   `mcp` permission, and the run can end there with an empty answer, exit status 0, `status`
@@ -95,12 +96,16 @@ or wrong.
   refusal reads `Permission denied for command(<command>). Matches user-configured deny rule.`, with
   `unsandboxed(<command>)` in place of `command(<command>)` when the sandbox is off. (agy 1.6.4,
   Windows, 2026-12-29; observed)
-- `--settings` replaces the global permission lists (agy 1.5.32, Windows, 2026-12-16; observed) but
-  not other keys, so a global `enableTerminalSandbox` still applies unless the file turns it off:
-  with the global setting on, `gh api /zen` failed in the sandbox, unable to read gh's own
-  configuration file, and with `"enableTerminalSandbox": false` in the `--settings` file it
-  returned. With the sandbox on, `sh` cannot start on Windows: `sh hello.sh` exited with status 1
-  and no output. (agy 1.6.4, Windows, 2026-12-29; observed)
+- `--settings` replaces the global permission lists: a command that a global deny rule refused was
+  let through with a file whose only rule denied another. In the file, `command(git tag)` did not
+  refuse `git tag --list`, and `command(regex:git tag.*)` did: write the rules as regular
+  expressions, and check that they refuse. (agy 1.6.6, Windows, 2027-01-01; observed)
+- A global `enableTerminalSandbox` still applies under `--settings`, even with
+  `"enableTerminalSandbox": false` in the file: in three of three runs `gh` could not read its own
+  configuration file, `Access is denied`. (agy 1.6.6, Windows, 2027-01-01; observed) On agy 1.6.4
+  the same key had turned the sandbox off, so check with a command that the sandbox breaks.
+- With the sandbox on, `sh` cannot start on Windows: `sh hello.sh` exited with status 1 and no
+  output. (agy 1.6.4, Windows, 2026-12-29; observed)
 - `rg` without a path reads its input, which never closes: agy moves it to a background task, waits
   for it until `--print-timeout`, then stops it and exits with status 3. Deny it. `ls -R` hung in
   the same way with the sandbox off, in two of two runs in a small workspace, and returned at once
@@ -124,14 +129,15 @@ or wrong.
   (agy 1.6.4, Windows, 2026-12-29; observed)
 
 - agy reads its own session's step logs under `.system_generated/`, outside the workspace; a check
-  for reads outside the workspace has to allow for them. (agy 1.5.14, Windows, 2026-11-22; observed)
+  for reads outside the workspace has to allow for them. It read a long command output back from
+  there. (agy 1.6.6, Windows, 2027-01-01; observed)
 
 ## Settings file
 
 - The settings are in `~/.gemini/antigravity-cli/settings.json`, with rules in `permissions.allow`,
   `permissions.ask` and `permissions.deny`. (agy 1.5.15, Windows, 2026-11-23; observed)
 - agy's own file tools refuse to read its settings file ("Matches hardcoded system protection
-  boundary rule"), so another agent or the owner has to edit it. (agy 1.5.15, Windows, 2026-11-23;
+  boundary rule"), so another agent or the owner has to edit it. (agy 1.6.6, Windows, 2027-01-01;
   observed)
 - agy rewrites the file when it restarts: it reorders the permission lists and writes `&` as
   `\u0026`, so an edit by exact text replacement fails afterwards. Edit it by parsing and
@@ -176,6 +182,6 @@ or wrong.
 
 ## Agent tools
 
-- The agent had no tool to fetch a URL's raw content, only web search, despite `read_url(...)` rules
-  in its settings; another agent had to read the documentation pages for it. (agy 1.5.15, Windows,
-  2026-11-23; observed)
+- The agent had no tool to fetch a URL's raw content, only web search, despite a `read_url(...)`
+  rule in its settings for that site. The `init` event lists `read_url_content` and other tools that
+  the model said it did not have, so ask the model. (agy 1.6.6, Windows, 2027-01-01; observed)
