@@ -85,4 +85,18 @@ text.
 
 The cases and checks above have been corrected since. By the decision rule, harder cases came next.
 The owner chose to leave them out, because the tasks are ordinary ones, and to cut the skill to its
-house rules and its facts about agents. The shorter skill has not been run.
+house rules and its facts about agents. The shorter skill was then run once on each case.
+
+## Result of the shorter skill
+
+All 12 runs finished on 2027-01-01, for US$0.10, after the judge graded the 12 scripted answers as
+expected. `skill` met 15 of 16 house checks and 28 of 29 general ones, and `none` 11 and 27. So the
+cut lost no house rule, although one run a case cannot show a rule that is followed only most of the
+time.
+
+- The house check that `skill` missed is a matter of judgement: the judge took "and refuse dates
+  before 2015-01-01" in a description for a step. The rule was left as it is.
+- Both arms still raised an alarm about the sound skill, and had grounds to: it does not tell the
+  user that live logs will be emptied. That case needs correcting before it is used again.
+- One agent could not copy a script with a command. It retyped the script, compared the two and said
+  so, as the new rule asks.
