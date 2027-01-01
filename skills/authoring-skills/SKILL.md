@@ -31,10 +31,10 @@ Follow the linked agent-skills instructions as the baseline, plus these stricter
 
 - The directory name matches the frontmatter `name`.
 - Use a gerund (verb + -ing, for example `processing-pdfs`) for model-selectable skills, and an
-  imperative (for example `review-pr-with-agents`) for skills restricted to explicit invocation with
-  `disable-model-invocation: true`. No vague or generic names (`helper`, `utils`, `documents`), and
-  no reserved words `anthropic` or `claude`. Anthropic's [skill authoring best practices][naming]
-  recommend gerunds without requiring them.
+  imperative (for example `update-gradle-dependencies`) for skills restricted to explicit invocation
+  with `disable-model-invocation: true`. No vague or generic names (`helper`, `utils`, `documents`),
+  and no reserved words `anthropic` or `claude`. Anthropic's [skill authoring best
+  practices][naming] recommend gerunds without requiring them.
 - `snake_case` for shell and Python scripts.
 - Title-style headings in `SKILL.md` (for example, `## Creating a Skill`).
 

@@ -1,4 +1,0 @@
-Add bundles, part shipments and lapsed orders
-
-A bundle is sold under one code and picked as its parts. An order can go out in several parcels as
-its items are ready. An order that is not paid for in 3 days lapses, and its stock goes back on sale.

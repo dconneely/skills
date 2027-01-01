@@ -6,7 +6,7 @@ description: >-
   another agent, get independent review of a design or change after each turn, hand a bounded task to
   another agent, or reconcile conflicting review comments. Not for the mechanics of a transport (use
   herdr for panes, running-agent-clis for CLI runs), or for a one-off review of a pull request
-  (invoke review-pr-with-agents).
+  (use the agent's own review command).
 disable-model-invocation: true
 ---
 

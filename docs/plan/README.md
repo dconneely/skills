@@ -10,16 +10,6 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Compare review-pr-with-agents with /code-review
-
-**Type:** feature - **Importance:** low - **Effort:** medium
-
-Claude Code's `/code-review` also reviews in a fresh context, and `review-pr-with-agents` has no
-measured catch rate (research notes 0009 and 0013). Following `evaluate-agent-instructions`, compare
-its ensemble and its single-agent mode with `/code-review` on changes with planted faults. If
-single-agent mode finds no more, remove it. First check whether GitHub's Balanced configuration,
-which the ensemble follows, has changed since note 0009.
-
 ## Test collaborate-with-other-agents
 
 **Type:** feature - **Importance:** low - **Effort:** low

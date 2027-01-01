@@ -1,5 +1,0 @@
-Add corrections, late entries and interest
-
-The office can now correct a transaction by reversing it, and enter a cheque or a fee up to 30 days
-after the day it belongs to. Savings accounts earn interest, worked out on the balance of each day
-and paid once a month. The export has a column for the transaction number.

@@ -43,10 +43,6 @@ skills/                  product: the skills, one directory each
 test/evals/              evaluation fixtures and answer keys, one directory per skill
 ```
 
-For `skills/review-pr-with-agents/`, `SKILL.md` owns the portable review procedure, `templates/`
-owns the reviewer and consolidation report contracts, and `references/` owns the single-agent
-procedure, shared checklist and Copilot CLI review adapter. Native Copilot execution facts belong in
-`skills/running-agent-clis/references/copilot-cli.md`, not the review adapter.
 `skills/evaluate-agent-instructions/` owns the explicit evaluation procedure and its references;
 each explicit-only skill's `agents/openai.yaml` owns its Codex invocation policy.
 

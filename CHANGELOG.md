@@ -37,16 +37,6 @@ or `Security` - never internal refactors.
   hooks in place of other Gitleaks, actionlint and link-checking hooks. It can also only audit. It
   loads only when invoked explicitly, in agents that support that restriction.
 
-- `review-pr-with-agents`, a portable skill for reviewing a pull request before hosted Copilot
-  review: single-agent passes, or three fresh reviewers given the same request, then a separate
-  aggregation task and an optional independent audit of rejected or disputed findings. Before an
-  ensemble, it proposes the three reviewers' models and harnesses, preferring at least two different
-  ones, and asks the user to confirm them unless a stated preference settles it. Reviewers use a
-  diff-first, evidence-focused workflow. A Copilot CLI adapter uses native review agents; external
-  processes run through `running-agent-clis`, with their output treated as untrusted. It does not
-  reproduce the hosted prompt or model routing, and has no measured catch rate. It loads only when
-  invoked explicitly, in agents that support that restriction.
-
 - `evaluate-agent-instructions`, a skill for behavioural evaluations of skills, agent instruction
   files and templates: cases with controls and stubs, trigger test sets, isolation from answer keys
   and earlier runs, how many runs and which significance test, grading, models and reporting. It
@@ -89,9 +79,8 @@ or `Security` - never internal refactors.
 - **Breaking:** `collaborating-with-other-agents` is now `collaborate-with-other-agents`, and loads
   only when invoked explicitly, in agents that support that restriction, because it can start other
   agents, which cost money. It agrees the agent, model and number of runs before the first one.
-  `review-pr-with-agents` no longer needs it, and `running-agent-clis` asks the user to invoke it.
-  Re-run `install.sh` to replace the old skill's link, or remove the old copy if you installed
-  without a clone.
+  `running-agent-clis` asks the user to invoke it. Re-run `install.sh` to replace the old skill's
+  link, or remove the old copy if you installed without a clone.
 
 - **Breaking:** `securing-by-design` is now `threat-model`, and loads only when invoked explicitly,
   in agents that support that restriction, because it found no more weaknesses than the model alone
@@ -269,6 +258,11 @@ or `Security` - never internal refactors.
   `infra` and `spike`.
 
 ### Removed
+
+- **Breaking:** `review-pr-with-agents`, because on small changes with planted faults it found about
+  as many as Claude Code's `/code-review` at 3 to 5 times the cost. Use `/code-review`, or ask for a
+  review in agents without such a command. Re-run `install.sh` to remove the skill's link, or remove
+  the copy if you installed without a clone.
 
 - `writing-ste`, which no local session had invoked outside its own maintenance and evaluation. Its
   general meaning-preservation rules are now in `writing-documentation`. Re-run `install.sh` to

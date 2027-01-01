@@ -73,9 +73,9 @@ offered in every session. For three of them the evidence for that is weak:
   design-security question loses little without it. What it adds, a validated threat model, is
   something a user asks for by name.
 - `collaborating-with-other-agents` can start other agents, which cost money, as the explicit-only
-  `review-pr-with-agents` does. It loaded in 25 of 32 Claude Code runs (note 0011), but in none of 4
-  for delegating a rename to OpenCode. Loading it only on request would also withhold its
-  untrusted-input rules when a user pastes in another agent's review.
+  `review-pr-with-agents` did until it was removed (note 0023). It loaded in 25 of 32 Claude Code
+  runs (note 0011), but in none of 4 for delegating a rename to OpenCode. Loading it only on request
+  would also withhold its untrusted-input rules when a user pastes in another agent's review.
 - `formatting-markdown` and `writing-documentation` each tell the agent to combine it with the
   other, and the first made no measured difference to quality beyond its fallback format and
   download rule (note 0007). Their triggers differ, though: `formatting-markdown` loaded in 4 of 4
@@ -86,8 +86,9 @@ offered in every session. For three of them the evidence for that is weak:
 An agent cannot be relied on to load an explicit-only skill that another skill names. Claude Code
 blocks the load unless the user's message contains `/<skill-name>`, Copilot CLI 1.0.122 refused one
 in a `-p` run, and Antigravity CLI 1.5.32 loaded one only when the prompt started with
-`/<skill-name>`. `review-pr-with-agents` tells the agent to use `collaborating-with-other-agents`
-for external reviewers, so that instruction would stop working if the second became explicit-only.
+`/<skill-name>`. `review-pr-with-agents` told the agent to use `collaborating-with-other-agents` for
+external reviewers, so that instruction would have stopped working once the second became
+explicit-only.
 
 The other divisions hold. `running-agent-clis` is apart from `collaborating-with-other-agents`
 because its facts go stale with each CLI release (note 0005). `evaluate-agent-instructions` is
@@ -174,8 +175,6 @@ Where the sources disagree:
   `~/.agents/skills/`.
 - Whether `securing-by-design` finds more than the model alone on harder designs or with a weaker
   model, which would argue for keeping it automatic (note 0012).
-- Whether `review-pr-with-agents` finds more than Claude Code's own `/code-review`, which also
-  reviews in a fresh context. The skill has no measured catch rate (note 0009).
 - Whether Codex chooses these skills from their names alone. Codex was not installed here.
 
 [anthropic]: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices

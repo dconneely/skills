@@ -17,7 +17,6 @@ refinement, publishing repositories, and running, working with and evaluating ot
 | `publish-to-github`             | Explicit command to publish a repository on GitHub, warning first if a review finds private data, with standard hooks, Dependabot and secure settings       |
 | `push`                          | Explicit command to push the current branch, warning first if a review of its commits finds private data, then check CI and new alerts                      |
 | `refining-backlog-items`        | Drafts, reviews and splits backlog items into outcome-based user stories and developer tasks                                                                |
-| `review-pr-with-agents`         | Explicit command to pre-review PRs with single-agent passes or independent reviewers and consolidation                                                      |
 | `reviewing-for-disclosure`      | Reviews a repository, or the commits about to be pushed, for private data and other regrettable content, and changes nothing                                |
 | `running-agent-clis`            | Runs agent CLI processes, configures their permissions, sandboxes and settings, and records undocumented behaviour                                          |
 | `securing-github-actions`       | Authors, reviews, hardens and updates GitHub Actions workflows, reusable workflows, composite actions and their pinned actions                              |

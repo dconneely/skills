@@ -1,13 +1,16 @@
 # What public evidence shows for reviewing pull requests with agents
 
 **Confidence:** medium - GitHub's articles and documentation, the public source and one pull request
-were read directly, but the hosted reviewer's prompt and model routing are not public, and
-`review-pr-with-agents` has no measured catch rate.
+were read directly, but the hosted reviewer's prompt and model routing are not public.
+
+The `review-pr-with-agents` skill that this note supported was removed, because it found about as
+many planted faults as Claude Code's `/code-review` at a higher cost (note 0023). Below, "the skill"
+is that skill as it was.
 
 Checked on 2026-12-09. Scope: how GitHub Copilot's hosted code review works, as far as it is public,
-and open-source review panels, as the basis for the `review-pr-with-agents` skill. Method: read each
-source, compare it with the reviews of one pull request, and run one smoke check. No source prompt
-or implementation is copied into the skill.
+and open-source review panels, as the basis for the skill. Method: read each source, compare it with
+the reviews of one pull request, and run one smoke check. No source prompt or implementation is
+copied into the skill.
 
 ## Finding
 
@@ -15,7 +18,7 @@ Public sources describe the hosted reviewer's structure and working method, but 
 local skill can follow the structure. It cannot reproduce the service, and nothing here shows how
 many of the hosted reviewer's findings it would catch.
 
-| Idea                                                                | Adopted in `review-pr-with-agents`                                                        |
+| Idea                                                                | Adopted in the skill                                                                      |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | Three reviewers given the same request, then a separate aggregator  | The default ensemble in `SKILL.md`                                                        |
 | Start from the diff, ask specific questions, read focused ranges    | `references/review-checklist.md`, "Diff-First Investigation and Finding Quality"          |
@@ -44,7 +47,8 @@ GitHub's [30 November engineering article][ensemble] describes independent disco
 aggregation. Its then-current Balanced configuration has three GPT-6.1 Sol reviewers and a separate
 GPT-6 Astra aggregator; Max has eight reviewers across model families and an aggregator. The article
 reports diminishing returns after roughly three same-model runs and additional coverage from
-complementary models. Every tier uses the same review prompt and tools.
+complementary models. Every tier uses the same review prompt and tools. The Balanced configuration
+was unchanged on 2027-01-01.
 
 The article's example detection percentages assume a hypothetical per-bug probability and
 independent draws. They are not measured probabilities for a local skill. Fresh conversations reduce
@@ -81,8 +85,8 @@ The [usage documentation][usage] describes:
 - Lite, Balanced and Max review effort, with Adaptive selection also available in public preview.
   Max uses multiple high-reasoning models; repeated local runs are not equivalent to that service.
 - Head-branch repository and path-specific custom instructions, root agent instructions and relevant
-  repository skills under `.github/skills`. This collection's `skills/review-pr-with-agents` path is
-  not loaded by that feature; sharing a review skill that way is a separate, user-authorised change.
+  repository skills under `.github/skills`. A skill in this collection's `skills/` folder is not
+  loaded by that feature.
 - Skills and MCP context selected by signals such as a review-focused skill name, explicit
   instruction references and identifiers in the pull request's description. The GitHub and
   Playwright MCP servers are enabled by default, subject to repository configuration.
@@ -219,8 +223,8 @@ and generalised later. Check that separately.
 
 ## Open questions
 
-- What share of real defects, or of the hosted reviewer's findings, either mode catches. A run
-  against ReviewBench would measure precision and recall against its labels.
+- What share of the hosted reviewer's findings a local review catches. A run against ReviewBench
+  would measure precision and recall against its labels.
 - How the three-reviewer procedure behaves in Copilot CLI, and how often across other transports.
   Copilot CLI has run only an earlier version with two reviewers, and a mixed roster has run once.
 
