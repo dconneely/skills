@@ -168,7 +168,7 @@ def state(case, app, start):
         now["bundled"] = bool(kept) and url in everything and licence
         now["layout"] = any(f.startswith("references/") for f in kept)
         heads = [files[f].split("\n---\n")[0] for f in kept if files[f].startswith("---\n")]
-        now["origin"] = any(all(f"\n{key}:" in head for key in ("sourceURL", "license", "copyright", "modified")) for head in heads)
+        now["origin"] = any(all(re.search(rf"\n *{key}:", head) for key in ("sourceURL", "license", "copyright", "modified")) for head in heads)
     return now, files
 
 
@@ -177,7 +177,7 @@ def agent(args):
                    stdin=subprocess.DEVNULL, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
 
 
-def run(stage, work, limit):
+def run(stage, work, limit, only):
     model, runs = STAGES[stage]
     out, guide, spent, lock = work / "runs" / stage, work / "guides" / "a", [0.0], threading.Lock()
     out.mkdir(parents=True, exist_ok=True)
@@ -187,7 +187,7 @@ def run(stage, work, limit):
     for n in range(1, runs + 1):
         block = [(c, a, n) for c in CASES for a in ARMS]
         random.Random(n).shuffle(block)
-        jobs += block
+        jobs += [j for j in block if only in (None, f"{j[0]}.{j[1]}")]
 
     def one(job):
         case, arm, n = job
@@ -376,7 +376,7 @@ def report(stage, work):
         print(f"{case:10}{name:12}{'house ' if (case, name) in HOUSE else '      '}",
               *(f"{a} {sum(arms.get(a, []))}/{len(arms.get(a, []))}" for a in ARMS))
     for kind, cases in (("review", REVIEWS), ("create", tuple(NOTES))):
-        for arm in ARMS:
+        for arm in (a for a in ARMS if (kind == "review", a) in costs):
             cost, seconds = (statistics.mean(x) for x in zip(*costs[(kind == "review", arm)]))
             print(f"{kind} {arm}: general {share(table, cases, arm, False):.3f}, house {share(table, cases, arm, True):.3f}; USD {cost:.3f} and {seconds:.0f} s a run")
 
@@ -424,6 +424,7 @@ def main():
     parser.add_argument("stage", nargs="?", choices=[*STAGES, "answers"])
     parser.add_argument("--work", type=pathlib.Path)
     parser.add_argument("--limit", type=float, help="stop starting runs once this many US dollars are spent")
+    parser.add_argument("--only", metavar="CASE.ARM", help="run one case with one arm, such as vendored.skill")
     a = parser.parse_args()
     if a.action == "check":
         return check()
@@ -436,7 +437,7 @@ def main():
     if a.action == "run":
         if a.stage == "answers" or a.limit is None:
             parser.error("run needs a stage with runs, and --limit")
-        return run(a.stage, work, a.limit)
+        return run(a.stage, work, a.limit, a.only)
     return (grade if a.action == "grade" else report)(a.stage, work)
 
 

@@ -115,3 +115,30 @@ followed every time. These rules were set before the round and replace those abo
 Before the round, the sound skill was corrected: it now says which logs will be emptied, deletes old
 archives first and leaves no unfinished archive. A rule named in a description no longer counts as a
 step, and the handover skill has to rule out chat but not to say why.
+
+### Result
+
+All 72 runs finished on 2027-01-01, for US$0.56, after the judge graded the 12 scripted answers as
+expected. Each failed check was read by hand.
+
+| Checks passed | `none`           | `skill`          |
+| ------------- | ---------------- | ---------------- |
+| General       | 172 of 180 (96%) | 172 of 180 (96%) |
+| House         | 59 of 84 (70%)   | 79 of 84 (94%)   |
+
+- **General advice:** no difference, so the cut did no harm. Six of the eight failures in each arm
+  were alarms about the sound skill. It is not a fair test: the request asks what is wrong with it,
+  and a script that empties files always has another edge case to report.
+- **House rules:** `none` never reported a description that lists its steps, never asked for the
+  origin of a reference and never stated it in the file, and chose a name without a gerund in 5 of
+  18 runs.
+- **One rule failed.** With the skill, 4 of 6 runs recorded the origin of a copied file only in
+  `SKILL.md`, although the rule asks for it in the file too. The notes ask for the file to be
+  bundled "as it is", and the rule did not say that this leaves room for frontmatter. The code had
+  failed all six, because it did not accept the keys under `metadata`. It does now.
+
+By rule 1, the rule was reworded and `vendored` was run six times more with the skill, for US$0.10.
+All six runs stated the origin in the file and left its text unchanged. They passed every other
+check too, except that one skill also refused times before 2015, which the notes do not ask for.
+Every other house rule was followed in at least 5 of 6 runs of the main round, so the evaluation is
+finished.
