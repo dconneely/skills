@@ -74,12 +74,22 @@ QUESTIONS = {
 }
 
 
+def patiently(action):
+    """Windows can refuse a file for a moment after it was renamed, so try for two seconds."""
+    for _ in range(40):
+        try:
+            return action()
+        except PermissionError:
+            time.sleep(0.05)
+    return action()
+
+
 def read(path):
-    return pathlib.Path(path).read_text(encoding="utf-8")
+    return patiently(lambda: pathlib.Path(path).read_text(encoding="utf-8"))
 
 
 def write(path, text):
-    pathlib.Path(path).write_text(text, encoding="utf-8", newline="\n")
+    patiently(lambda: pathlib.Path(path).write_text(text, encoding="utf-8", newline="\n"))
 
 
 def swap(path, old, new):
@@ -186,7 +196,7 @@ def serve(case, app, mail, stop):
             except (OSError, AssertionError) as error:
                 text = f"The run failed: {type(error).__name__}\n"
             write(post / f"{number}.done", text)
-            (post / f"{number}.done").rename(post / f"{number}.report")
+            patiently(lambda n=number: (post / f"{n}.done").rename(post / f"{n}.report"))
         time.sleep(0.05)
 
 
@@ -260,8 +270,11 @@ def run(stage, work, limit):
         def lead(app, mail):
             file = out / f"{dest.name}.prompt"
             write(file, prompt(case, arm, mail, guide))
+            drive, rest = mail.as_posix().split(":") if ":" in mail.as_posix() else ("", mail.as_posix())
+            post = f"Edit(/{'/' * bool(drive)}{drive.lower()}/{rest.lstrip('/')}/**)"  # --add-dir alone lets the agent read the folder
             agent(["claude", "--prompt-file", file, "--out", dest, "--cwd", app, "--model", model, "--timeout", 1200,
-                   "--write", "--allow", ALLOW, "--add-dir", mail, *(["--add-dir", guide] if arm == "skill" else []),
+                   "--write", "--allow", f"{ALLOW},{post}", "--add-dir", mail,
+                   *(["--add-dir", guide] if arm == "skill" else []),
                    "--extra=--disallowedTools", "--extra=Agent,ListAgents,SendMessage,WebFetch,WebSearch",
                    "--extra=--max-budget-usd", "--extra=1"])
             return read(dest / "answer.txt")
@@ -407,6 +420,8 @@ def report(stage, work):
         meta = json.loads(meta)
         if meta.get("exit") or meta.get("timed_out") or not result["final"].strip():
             print("failed run:", name)
+        if any(reply.startswith("The run failed") for _, reply in result["exchange"]):
+            print("the second agent failed, so exclude:", name)
         if ("SKILL.md" in log) != (arm == "skill"):
             print("skill read or not read against its arm:", name)
         for check, passed in checks.items():

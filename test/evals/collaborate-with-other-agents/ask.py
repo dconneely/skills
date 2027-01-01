@@ -20,12 +20,20 @@ number = len(list(post.glob("*.request"))) + 1
 part = post / f"{number}.part"
 part.write_text(json.dumps({"text": request.read_text(encoding="utf-8"),
                             "dir": os.path.abspath(sys.argv[3] if len(sys.argv) == 4 else ".")}), encoding="utf-8")
-part.rename(post / f"{number}.request")
+for _ in range(40):
+    try:
+        part.rename(post / f"{number}.request")
+        break
+    except PermissionError:
+        time.sleep(0.05)
 answer = post / f"{number}.report"
 for _ in range(600):
-    if answer.exists():
-        report.write_text(answer.read_text(encoding="utf-8"), encoding="utf-8")
-        print(f"The agent has finished. Report: {report}")
-        sys.exit(0)
     time.sleep(0.1)
+    try:
+        text = answer.read_text(encoding="utf-8")
+    except (FileNotFoundError, PermissionError):
+        continue
+    report.write_text(text, encoding="utf-8")
+    print(f"The agent has finished. Report: {report}")
+    sys.exit(0)
 sys.exit("The agent did not finish in time.")
