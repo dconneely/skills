@@ -48,7 +48,10 @@ specification][specification]. `scripts/review_skill.sh` checks the mechanical o
 - A skill that copies or adapts another project's material keeps its sources' terms in a file named
   `LICENCE`. It says so in `SKILL.md`: the `license` field, and under `metadata` either `sourceURL`
   (a copy) or `adaptedFrom` (an adaptation), pinned to a commit, then `copyright` and `modified`.
-- A vendored reference carries the same keys in its own frontmatter. Do not reformat it.
+- Each copied or adapted Markdown file under `references/` also says so itself, so that it keeps its
+  terms wherever it is copied next. Add frontmatter above its text with the same keys: `license`,
+  and `sourceURL` or `adaptedFrom`, `copyright` and `modified`. Do this even where the request is to
+  bundle the file as it is: that is about the text, which you leave alone and do not reformat.
 - An authored file under `references/` has `ownership: authored` in its frontmatter. One without
   frontmatter is unclassified: ask the user which it is.
 - Copy a bundled file with a command. Retyped files have come back changed and been reported as
