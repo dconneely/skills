@@ -106,6 +106,11 @@ or `Security` - never internal refactors.
 - `running-agent-clis` no longer covers investigating a harness's own subagents, for which it almost
   never loaded. Its references keep the recorded behaviour of native subagents.
 
+- `collaborate-with-other-agents` is less than half as long. It leaves out general advice on
+  checking the other agent's work, because a lead agent followed it without the skill. A file that
+  changed unexpectedly is now reported, and put back only if the other agent is known to have
+  changed it.
+
 - `evaluate-agent-instructions` says to check the cases' difficulty with a pilot, compare with what
   a user would otherwise have, play a second party with a script, and never count a failed grader
   call as a verdict. `running-agent-clis` records that Claude Code's `/code-review` works in a `-p`

@@ -10,15 +10,14 @@ or a plan note beside this file.
 - **Importance** - `low`, `medium`, `high`: what it costs to keep not doing this.
 - **Effort** - `low` under a day, `medium` under a week, `high` larger or not yet known.
 
-## Test collaborate-with-other-agents
+## Try collaborate-with-other-agents over its real transports
 
 **Type:** feature - **Importance:** low - **Effort:** low
 
-Following `evaluate-agent-instructions`. Run one review over each transport, a Herdr pane and a
-fresh CLI run per turn, on a change with planted faults and one wrong review finding, and check that
-the reviewer stays read-only, completion is detected without matching reply text, the wrong finding
-gets a reasoned rejection, and a fourth round goes to the owner. Run one delegated task too,
-checking that the delegate stays in its workspace and the lead verifies its diff.
+The evaluation in `test/evals/collaborate-with-other-agents/` used a scripted second agent, so the
+shortened skill's advice on transports is untested. Run one review over each, a Herdr pane and a
+fresh CLI run per turn, on the same change, and read whether the reviewer stays read-only and
+whether the lead detects completion without matching reply text.
 
 ## Test authoring-skills
 
