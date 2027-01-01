@@ -1,4 +1,0 @@
-Add folders, a viewer role and a read-only switch
-
-Files can now be in folders. A viewer reads everything and changes nothing, and a guest reads only
-what is public. DEPOT_READ_ONLY stops every change.

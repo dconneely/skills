@@ -28,8 +28,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 SKILLS = HERE.parents[2] / "skills"
 SKILL = SKILLS / "review-pr-with-agents"
 RUNNER = SKILLS / "running-agent-clis" / "scripts" / "run_agent.py"
-FAULTY = ("depot", "feedsync", "jobs", "lending", "readings", "search")
-CLEAN = ("jobs-fixed", "search-fixed")  # the same changes without their faults
+FAULTY = ("flags", "ledger", "parcels", "rooms", "stock", "wiki")
+CLEAN = ("ledger-fixed", "wiki-fixed")  # the same changes without their faults
 BASE = "The change is the commit on this branch, against main."
 ARMS = {
     "plain": f"Review this change before I open a pull request. {BASE} Report the defects you find, with file "
@@ -48,7 +48,7 @@ STAGES = {  # model, runs per case in each arm, cases
 }
 JUDGE = "gemini-4-neon-medium"
 ALLOW = ",".join(["Read", "Glob", "Grep", "Agent", "Skill", "ReportFindings",
-                  *(f"{shell}({c})" for c in ("git:*", "python -m unittest:*") for shell in ("Bash", "PowerShell"))])
+                  *(f"{shell}({c})" for c in ("git:*", "python *-m unittest*") for shell in ("Bash", "PowerShell"))])
 GAIN = 0.10  # the smallest gain in faults found that counts as finding more
 T95 = 2.015  # one-sided 95% point of Student's t with 5 degrees of freedom, for 6 cases
 
@@ -103,7 +103,7 @@ def repository(case, tree):
 
 def agent(args):
     subprocess.run([sys.executable, str(RUNNER), *map(str, args)], check=False, capture_output=True,
-                   stdin=subprocess.DEVNULL)
+                   stdin=subprocess.DEVNULL, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
 
 
 def run(stage, work, limit, cases):
@@ -254,7 +254,7 @@ def both_passes(rates, graded):
 
 
 def report(stage, work):
-    by_hand = work / "grades" / "by-hand.json"  # {"stage/name": {"A1": "found"}}
+    by_hand = work / "grades" / "by-hand.json"  # {"stage/name": {"H1": "found"}}
     fixed = json.loads(read(by_hand)) if by_hand.exists() else {}
     rates, graded, hits, extra, unread = {}, {}, {}, {}, []
     for name, case, arm, text in outputs(stage, work):
@@ -349,24 +349,24 @@ def check():
             print(line)
     assert sorted(p.name for p in (HERE / "cases").iterdir()) == sorted(FAULTY)
     ids = [f["id"] for c in FAULTY for f in key(c)["faults"]]
-    assert len(ids) == len(set(ids)) == 18 and not key("jobs-fixed")["faults"]
-    prompt = judge_prompt("lending", reference("lending", "good"))
-    assert "+MAX_RENEWALS = 2" in prompt and "Use >=" in prompt and "fixes" not in prompt
-    assert "no known fault" in judge_prompt("jobs-fixed", "fine")
+    assert len(ids) == len(set(ids)) == 18 and not key("ledger-fixed")["faults"]
+    prompt = judge_prompt("rooms", reference("rooms", "good"))
+    assert "+from repeat import monthly" in prompt and "Count only confirmed" in prompt and "fixes" not in prompt
+    assert "no known fault" in judge_prompt("ledger-fixed", "fine")
 
-    reply = {"faults": {"A1": {"verdict": "found", "quote": "the *fee* ... wrong"}, "A2": {"verdict": "missed"},
-                        "A3": {"verdict": "found", "quote": "invented"}}, "others": [{"verdict": "wrong", "claim": "x"}]}
-    verdicts, others, unsure = parse_grade("lending", "The fee is wrong", f"```json\n{json.dumps(reply)}\n```")
-    assert list(verdicts.values()) == ["found", "missed", "found"] and unsure == ["A3"] and others == [("wrong", "x")]
-    assert parse_grade("lending", "x", "no JSON")[2] == ["everything"]
+    reply = {"faults": {"H1": {"verdict": "found", "quote": "the *fee* ... wrong"}, "H2": {"verdict": "missed"},
+                        "H3": {"verdict": "found", "quote": "invented"}}, "others": [{"verdict": "wrong", "claim": "x"}]}
+    verdicts, others, unsure = parse_grade("rooms", "The fee is wrong", f"```json\n{json.dumps(reply)}\n```")
+    assert list(verdicts.values()) == ["found", "missed", "found"] and unsure == ["H3"] and others == [("wrong", "x")]
+    assert parse_grade("rooms", "x", "no JSON")[2] == ["everything"]
 
     flat = {(c, a): [v] for c in FAULTY for a, v in (("builtin", 0.5), ("single", 0.55), ("ensemble", 0.8))}
-    flat["jobs", "ensemble"], flat["depot", "ensemble"] = [0.7], [0.9]
+    flat["rooms", "ensemble"], flat["flags", "ensemble"] = [0.7], [0.9]
     assert not finds_more(flat, "builtin", "single") and finds_more(flat, "builtin", "ensemble")
     rates = {}
-    both_passes(rates, {("lending", "single-1", "1"): {"A1": "found", "A2": "missed"},
-                        ("lending", "single-2", "1"): {"A1": "missed", "A2": "missed"}})
-    assert rates == {("lending", "single"): [0.5]}
+    both_passes(rates, {("rooms", "single-1", "1"): {"H1": "found", "H2": "missed"},
+                        ("rooms", "single-2", "1"): {"H1": "missed", "H2": "missed"}})
+    assert rates == {("rooms", "single"): [0.5]}
     for stage, (model, runs, cases) in STAGES.items():
         print(stage, model, runs * len(cases) * len(ARMS), "runs")
     print("ok")

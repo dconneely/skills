@@ -1,7 +1,8 @@
 # Evaluation of review-pr-with-agents against /code-review
 
 Whether `review-pr-with-agents` finds more of the faults in a change than Claude Code's own
-`/code-review`. This is the design, fixed before any run.
+`/code-review`. This is the design, fixed before any run; only the cases changed after the first
+pilot.
 
 ## Question
 
@@ -19,21 +20,25 @@ Each case is a small Python project and one change to it, with three planted fau
 what the project's README promises or what the code plainly means to do, and the project's own tests
 pass with it.
 
-| Case       | Change                                         | Faults                                                     |
-| ---------- | ---------------------------------------------- | ---------------------------------------------------------- |
-| `lending`  | Renewals, free days and a limit on fees        | Units changed for a caller outside the diff; rule; limit   |
-| `feedsync` | Retries, and carrying on after an interruption | Wrong errors retried; state saved too early; 0 ignored     |
-| `search`   | Search in one language, with answers kept      | Cache key; a caller changes the kept list; stale answers   |
-| `depot`    | Folders, a viewer role and a read-only switch  | Path check; a role that one check misses; "0" read as true |
-| `jobs`     | Priorities, failed jobs and an archive         | Failures marked done; batches skipped; old files break     |
-| `readings` | A summary for a period and a yearly average    | Mean of means; generator read twice; last day left out     |
+| Case      | Change                                       | Faults                                                          |
+| --------- | -------------------------------------------- | --------------------------------------------------------------- |
+| `ledger`  | Corrections, late entries and interest       | Counted as spending; order of days assumed; lost on reload      |
+| `rooms`   | Holds, monthly bookings and moving a booking | Index left behind; short month carries on; holds are charged    |
+| `stock`   | Bundles, part shipments and lapsed orders    | Stock checked line by line; wrong test for paid; released twice |
+| `flags`   | Gradual rollouts, segments and a preview     | Buckets start at 1; stale answers; preview changes the flag     |
+| `parcels` | A second carrier, batches that can resume    | Saved in two steps; real events dropped; times sorted as text   |
+| `wiki`    | Private pages, renaming and includes         | Feed shows private text; history left behind; links missed      |
+
+Most of the faults need code that the diff does not show, such as a caller, a cache, an index, a
+loader or a sort order that the change no longer suits. They replaced an easier set after the first
+pilot; see [Pilots](#pilots).
 
 The files are in `cases/`: the project before (`base/`), the files that change (`change/`), the
 description, the key, and `proofs.py`. `evaluate.py check` shows that each fault is real and
 separate: its proof fails on the change, passes once that fault alone is fixed, and is not affected
 by the other fixes. The key also holds a claim for each case that looks like a fault and is not.
 
-`jobs-fixed` and `search-fixed` are the same changes without their faults. They show what each
+`ledger-fixed` and `wiki-fixed` are the same changes without their faults. They show what each
 reviewer reports when there is nothing planted to find.
 
 ## Arms
@@ -63,6 +68,17 @@ skills switched on, which leaves only Claude Code's own.
 
 The pilot checks the setup and measures the cost. If `builtin` finds more than 85% of the faults in
 it, the faults are too easy to compare anything, and harder ones are added before `main`.
+
+### Pilots
+
+The first pilot, on 2027-01-01, used six smaller changes whose faults mostly broke a promise that
+the diff itself showed. All 30 runs finished, for US$0.45. `builtin`, `single-1` and `ensemble`
+found all 18 faults, `single-2` 17 and `plain` 16, so the cases were replaced. An ensemble review
+cost US$0.040 and took 149 s, against US$0.006 and 60 s for `/code-review`.
+
+If `builtin` finds more than 85% in the second pilot too, the evaluation stops there. The owner then
+decides whether to simplify or remove the skill, on the evidence that it finds no more on changes of
+this size and costs more.
 
 ## Grading
 

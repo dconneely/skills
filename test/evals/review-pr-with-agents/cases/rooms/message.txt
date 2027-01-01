@@ -1,0 +1,4 @@
+Add holds, monthly bookings and moving a booking
+
+A club can hold a room while it makes up its mind, and then confirm or release it. A booking can be
+repeated every month. The desk can move a booking to another time or room without cancelling it.

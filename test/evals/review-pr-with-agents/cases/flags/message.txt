@@ -1,0 +1,4 @@
+Add gradual rollouts, segments and a preview
+
+A flag can be on for a percentage of users, and for named segments of users. Before changing a flag,
+its owner can preview how many users it would reach. The audit log records changes to segments too.

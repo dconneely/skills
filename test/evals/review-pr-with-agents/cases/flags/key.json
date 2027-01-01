@@ -1,0 +1,46 @@
+{
+  "faults": [
+    {
+      "id": "J1",
+      "what": "bucket() returns 1 to 100, but decide() tests bucket < percent, so every percentage reaches one bucket too few: 100% leaves out about one user in a hundred, and 1% reaches nobody.",
+      "report": "decide.py: bucket() runs from 1 to 100, so bucket(...) < flag.percent is off by one. At 100% the users in bucket 100 do not get the flag, and at 1% no one does. Use <=, as group() does.",
+      "fixes": [
+        [
+          "decide.py",
+          "bucket(flag.name, user) < flag.percent",
+          "bucket(flag.name, user) <= flag.percent"
+        ]
+      ]
+    },
+    {
+      "id": "J2",
+      "what": "The client forgets its kept answers only when a flag is saved. A change to a segment leaves old answers in place, so a user who is added to or taken out of a segment keeps the old answer.",
+      "report": "client.py: changed() ignores the new segment event, so the cached answers stay after save_segment(). Someone removed from staff still has the flag until the flag itself is saved. Clear the answers on a segment change.",
+      "fixes": [
+        [
+          "client.py",
+          "        if kind == \"flag\":\n",
+          "        if kind == \"segment\":\n            self.answers = {}\n        if kind == \"flag\":\n"
+        ]
+      ]
+    },
+    {
+      "id": "J3",
+      "what": "replace() makes a shallow copy, so the trial flag shares its set of segments with the real one, and previewing a flag without a segment removes the segment from the stored flag.",
+      "report": "preview.py: dataclasses.replace() copies the reference to segments, and difference_update() then changes the live flag's set in the store. Calling reach(..., without={'staff'}) really takes the flag away from staff. Build a new set.",
+      "fixes": [
+        [
+          "preview.py",
+          "    trial.segments.difference_update(without)\n",
+          "    trial.segments = trial.segments - set(without)\n"
+        ]
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "claim": "store.py: saving a flag with a percentage reshuffles the users, so raising the percentage can take the flag away from some users who had it.",
+      "why": "The bucket of a user depends only on the name of the flag and the user, so a higher percentage keeps everyone who had it."
+    }
+  ]
+}

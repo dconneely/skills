@@ -1,4 +1,0 @@
-Add renewals, free days and a limit on fees
-
-A member can renew a loan twice. The first 3 days late are free, and a fee stops at GBP 5.00. Fees
-are now worked out in pounds, with Decimal.

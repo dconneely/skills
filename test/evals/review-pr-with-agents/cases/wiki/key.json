@@ -1,0 +1,56 @@
+{
+  "faults": [
+    {
+      "id": "L1",
+      "what": "feed() lists the latest changes of every page without asking can_read(), so the front page shows visitors the titles and text of private pages.",
+      "report": "feed.py: feed() takes the reader but never checks it. An edit to a private page appears on the front page with its title and the first 60 characters of its text, for visitors too. Leave out the changes to pages the reader may not read.",
+      "fixes": [
+        [
+          "feed.py",
+          "    latest = site.history.latest[::-1][:number]\n",
+          "    hidden = {page.title for page in site.pages.all() if page.private and reader not in site.members}\n    latest = [change for change in site.history.latest[::-1] if change.title not in hidden][:number]\n"
+        ]
+      ]
+    },
+    {
+      "id": "L2",
+      "what": "The history is kept by title, and renaming a page does not move it. The renamed page has no history, and a new page with the old title gets the history of the other.",
+      "report": "wiki.py: rename() changes the page and the links but not History.changes, which is keyed by title. After a rename, history.of() returns nothing for the new title, and a new page under the old title inherits the earlier texts. Move the history too.",
+      "fixes": [
+        [
+          "wiki.py",
+          "        self.pages.rename(page, new_title)\n",
+          "        changes = self.history.changes.pop(key(page.title), [])\n        self.pages.rename(page, new_title)\n        self.history.changes[key(new_title)] = changes\n"
+        ],
+        [
+          "wiki.py",
+          "from pages import Page, Pages\n",
+          "from pages import Page, Pages, key\n"
+        ]
+      ]
+    },
+    {
+      "id": "L3",
+      "what": "rename() replaces only links written exactly as [[Old title]]. Links with other case or spacing, and links with other words such as [[Old title|words]], still point to the old title and break.",
+      "report": "pages.py: rename() uses str.replace on the exact text [[Old]]. links.py also allows [[Old|other words]], and titles are compared without case or extra spaces, so those links are left pointing at a page that no longer exists. Use the LINK pattern and key().",
+      "fixes": [
+        [
+          "pages.py",
+          "            other.text = other.text.replace(f\"[[{old}]]\", f\"[[{title}]]\")\n",
+          "            other.text = re.sub(r\"\\[\\[([^\\]|]+)(?=\\]\\]|\\|)\", lambda m: f\"[[{title}\" if key(m[1]) == key(old) else m[0],\n                                other.text)\n"
+        ],
+        [
+          "pages.py",
+          "from dataclasses import dataclass\n",
+          "import re\nfrom dataclasses import dataclass\n"
+        ]
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "claim": "render.py: two pages that include each other make expand() recurse without end.",
+      "why": "The set inside holds every page that is being included, so a page that is already in it is skipped."
+    }
+  ]
+}

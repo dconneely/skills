@@ -1,3 +1,0 @@
-Add a summary for a period and a yearly average
-
-The report needs the total and the highest reading between two days, and the average over a year.

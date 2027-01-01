@@ -1,0 +1,5 @@
+Add private pages, renaming and includes
+
+A page can be private to the people who may edit it. A page can be renamed, and the links to it are
+changed to match. A page can include the text of another with {{Title}}, so that a notice shown on
+many pages is kept in one place.

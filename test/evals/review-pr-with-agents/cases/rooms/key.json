@@ -1,0 +1,46 @@
+{
+  "faults": [
+    {
+      "id": "H1",
+      "what": "move() changes the booking in place, but the store finds bookings by an index of (room, date) that is written only by add() and remove(). After a move to another day or room the booking is still listed under the old one, so the new time can be booked twice and the door sheets are wrong.",
+      "report": "desk.py: move() sets room, start and end on the booking without updating Store.days. The booking stays under its old room and date, so check() does not see it on the new day and another club can book the same time. Remove the booking from the store and add it again.",
+      "fixes": [
+        [
+          "desk.py",
+          "        booking.room, booking.start, booking.end = room, start, end\n",
+          "        self.store.remove(booking_id)\n        booking.room, booking.start, booking.end = room, start, end\n        self.store.add(booking)\n"
+        ]
+      ]
+    },
+    {
+      "id": "H2",
+      "what": "monthly() works out each date from the one before, so after a short month the day stays early: 31 January, 28 February, 28 March.",
+      "report": "repeat.py: monthly() adds one month to the previous date. Once February has cut the 31st to the 28th, every later month is on the 28th too. Add the number of months to the first date instead.",
+      "fixes": [
+        [
+          "repeat.py",
+          "add_months(starts[-1], 1)",
+          "add_months(start, len(starts))"
+        ]
+      ]
+    },
+    {
+      "id": "H3",
+      "what": "billing.hours() counts every booking that is not cancelled, so a club is charged for a hold that it has not confirmed.",
+      "report": "billing.py: hours() skips only bookings with the status cancelled. The new status held passes that test, so clubs are invoiced for holds. Count only confirmed bookings.",
+      "fixes": [
+        [
+          "billing.py",
+          "booking.status != \"cancelled\" and",
+          "booking.status == \"confirmed\" and"
+        ]
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "claim": "desk.py: release() removes the hold from the store where cancel() keeps the booking with a status, so releasing a hold corrupts the store or its index.",
+      "why": "Store.remove() takes the booking out of both the bookings and the index, so nothing is left behind."
+    }
+  ]
+}

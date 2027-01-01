@@ -1,4 +1,0 @@
-Search in one language, and keep answers
-
-find() takes an optional language. Answers are kept until the notes change, because the same word is
-often asked for again.

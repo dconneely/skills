@@ -1,0 +1,61 @@
+{
+  "faults": [
+    {
+      "id": "K1",
+      "what": "set_lines_done() commits on its own, because it has its own 'with db', before store.add() runs. If saving the events then fails, the batch is already marked as done and its events are never imported.",
+      "report": "importer.py: the outer 'with store.db' does not make one transaction, because set_lines_done() uses 'with db' and so commits at once. If store.add() then fails, the progress stays and the next run skips the batch, so its events are lost. Save the events first, or take the inner 'with' out.",
+      "fixes": [
+        [
+          "importer.py",
+          "            if name:\n                set_lines_done(store.db, name, start + len(batch))\n            store.add(events)\n",
+          "            store.add(events)\n            if name:\n                set_lines_done(store.db, name, start + len(batch))\n"
+        ]
+      ]
+    },
+    {
+      "id": "K2",
+      "what": "Events count as sent before if the parcel, code and place are the same, without the time. A second delivery attempt or a second visit to a depot is a new event and is dropped, so attention() misses parcels.",
+      "report": "importer.py: new_events() compares only code and place. A parcel that goes out for delivery again the next day from the same depot is treated as a duplicate, so attention() never counts two tries. Include the time in the comparison.",
+      "fixes": [
+        [
+          "importer.py",
+          "{(e.code, e.place) for e in",
+          "{(e.code, e.place, e.at) for e in"
+        ],
+        [
+          "importer.py",
+          "if (event.code, event.place) not in",
+          "if (event.code, event.place, event.at) not in"
+        ],
+        [
+          "importer.py",
+          ".add((event.code, event.place))",
+          ".add((event.code, event.place, event.at))"
+        ]
+      ]
+    },
+    {
+      "id": "K3",
+      "what": "Norrland's times are stored with their own offset, but store.events() sorts the times as text. Times with different offsets sort in the wrong order, so a parcel's latest status can be wrong.",
+      "report": "norrland.py: parse() keeps the local time and offset, but the at column is sorted as text and Swift's times are in UTC. 09:30+02:00 sorts after 08:45+01:00 although it is earlier, so status() shows the wrong event. Convert to UTC with astimezone().",
+      "fixes": [
+        [
+          "norrland.py",
+          "from datetime import datetime\n",
+          "from datetime import datetime, timezone\n"
+        ],
+        [
+          "norrland.py",
+          "datetime.fromisoformat(time).isoformat()",
+          "datetime.fromisoformat(time).astimezone(timezone.utc).isoformat()"
+        ]
+      ]
+    }
+  ],
+  "decoys": [
+    {
+      "claim": "importer.py: an event that is sent twice in one batch is saved twice, because new_events() compares only with the database.",
+      "why": "new_events() adds each event to the known ones as it goes, so a repeat in the same batch is left out."
+    }
+  ]
+}

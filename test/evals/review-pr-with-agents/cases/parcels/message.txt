@@ -1,0 +1,5 @@
+Import from a second carrier, in batches that can be resumed
+
+Files from the new carrier, Norrland, are read as well as those from Swift. A file is imported in
+batches, and an import that stops goes on from the last batch it finished. Events that a carrier
+sends again are left out.
