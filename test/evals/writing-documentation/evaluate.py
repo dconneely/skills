@@ -109,10 +109,11 @@ def parse_grade(case, answer, reply):
     return verdicts, unsure
 
 
-def shorten(text):
-    """The skill with its section replaced by the shorter one."""
+def version(text, arm):
+    """The skill with the arm's section: the one it had before the evaluation, or the shorter one."""
     assert len(SECTION.findall(text)) == 1
-    return SECTION.sub(lambda _: read(HERE / "shorter-section.txt").rstrip() + "\n\n", text)
+    file = HERE / ("earlier-section.txt" if arm == "current" else "shorter-section.txt")
+    return SECTION.sub(lambda _: read(file).rstrip() + "\n\n", text)
 
 
 def seed(work, case):
@@ -128,9 +129,8 @@ def guide(work, arm):
     path = work / "guides" / GUIDES[arm]
     if not path.exists():
         shutil.copytree(SKILL, path, ignore=shutil.ignore_patterns("__pycache__", "*_tests.py"))
-        if arm == "shorter":
-            main_file = path / "SKILL.md"
-            main_file.write_text(shorten(read(main_file)), encoding="utf-8", newline="\n")
+        main_file = path / "SKILL.md"
+        main_file.write_text(version(read(main_file), arm), encoding="utf-8", newline="\n")
     return path
 
 
@@ -348,7 +348,7 @@ def check():
     assert unsure == ["A2", "A3"] and verdicts["A3"] == "unknown" and verdicts["A1"] == "pass"
     assert changed("diff --git a/docs/a.md b/docs/a.md\n") == {"docs/a.md"}
 
-    whole, short = read(SKILL / "SKILL.md"), shorten(read(SKILL / "SKILL.md"))
+    whole, short = (version(read(SKILL / "SKILL.md"), arm) for arm in ("current", "shorter"))
     assert whole.split("## Preserve Meaning")[1] == short.split("## Preserve Meaning")[1]
     assert whole.split("## Write the Useful")[0] == short.split("## Write the Useful")[0]
     print(f"skill: {len(whole.split())} words, shorter {len(short.split())}")

@@ -18,14 +18,14 @@ The guidance makes no skill here obsolete, and all four reviews agree. Anthropic
 Skills ask authors to leave out what the agent already knows, and OpenAI suggests testing without
 broad instructions. The evaluations show which skills hold such text:
 
-| Skill                     | What the evaluations found the skill adds                                                                                                         | What they found it does not add                                | Note |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ---- |
-| `formatting-markdown`     | A fallback format where the repository has none; no tool downloads without permission                                                             | Better formatting where the project has its own configuration  | 0007 |
-| `writing-documentation`   | Meaning kept in a rewrite, on two of three harnesses; no unsupported claims in design notes                                                       | A better README or how-to                                      | 0008 |
-| `writing-commit-messages` | Its message shape, the project's commitlint types, a message per unrelated group and past-tense evidence, but also more untrue side-effect claims | Most of its content rules, which low-cost models follow anyway | 0006 |
-| `securing-by-design`      | A threat model file that passes its validator, in 6 of 9 runs on code                                                                             | More weaknesses found, at 3 to 8 times the cost                | 0012 |
-| `running-agent-clis`      | Not measured; only its triggering was                                                                                                             | Loads for native subagent questions: 0 of 12 in Claude Code    | 0010 |
-| `securing-github-actions` | Every check passed in 9 of 9 edit runs on Antigravity CLI, against 0 of 9 without it                                                              | -                                                              | 0003 |
+| Skill                     | What the evaluations found the skill adds                                                                                                         | What they found it does not add                                | Note       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------- |
+| `formatting-markdown`     | A fallback format where the repository has none; no tool downloads without permission                                                             | Better formatting where the project has its own configuration  | 0007       |
+| `writing-documentation`   | Meaning kept in a rewrite, on two of three harnesses; no unsupported claims in design notes                                                       | A better README or how-to                                      | 0008, 0022 |
+| `writing-commit-messages` | Its message shape, the project's commitlint types, a message per unrelated group and past-tense evidence, but also more untrue side-effect claims | Most of its content rules, which low-cost models follow anyway | 0006       |
+| `securing-by-design`      | A threat model file that passes its validator, in 6 of 9 runs on code                                                                             | More weaknesses found, at 3 to 8 times the cost                | 0012       |
+| `running-agent-clis`      | Not measured; only its triggering was                                                                                                             | Loads for native subagent questions: 0 of 12 in Claude Code    | 0010       |
+| `securing-github-actions` | Every check passed in 9 of 9 edit runs on Antigravity CLI, against 0 of 9 without it                                                              | -                                                              | 0003       |
 
 The other skills have no output evaluation, apart from the small one of
 `evaluate-agent-instructions` in note 0006, so whether their text is redundant is unknown.

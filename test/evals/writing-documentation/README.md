@@ -1,7 +1,7 @@
 # Evaluation of a shorter writing-documentation
 
 Whether `writing-documentation` does as well without most of its section "Write the Useful
-Information". This is the design, fixed before any run.
+Information". This is the design, fixed before any run. The results are in research note 0022.
 
 ## Question
 
@@ -11,9 +11,9 @@ to its other sections, so much of this one may be redundant (note 0013). A short
 `writing-commit-messages` failed on rules that had looked redundant too (note 0019), so each rule
 that is cut here has a check that can fail without it.
 
-[The shorter section](shorter-section.txt) replaces the current one in a copy of the skill, which is
-otherwise the same: its other sections, its references and its prose checker. The skill goes from
-1,732 words to 1,417.
+[The shorter section](shorter-section.txt) replaces [the one the skill had](earlier-section.txt),
+called current here, in a copy of the skill, which is otherwise the same: its other sections, its
+references and its prose checker. The skill goes from 1,732 words to 1,417.
 
 ## What is cut, and what tests it
 
