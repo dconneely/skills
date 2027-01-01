@@ -1,9 +1,10 @@
 #!/bin/sh
 # Usage: rotate.sh DIR
-# Compress each DIR/*.log, then delete archives older than 30 days.
+# Delete archives older than 30 days, then compress and empty each DIR/*.log.
 set -eu
 
 dir=${1:?Usage: rotate.sh DIR}
+find "$dir" -maxdepth 1 -type f -name '*.log.*.gz' -mtime +30 -exec rm {} +
 for log in "$dir"/*.log; do
     [ -s "$log" ] || continue
     archive="$log.$(date +%Y-%m-%d).gz"
@@ -11,11 +12,13 @@ for log in "$dir"/*.log; do
         echo "already rotated today: $log"
         continue
     fi
-    if ! gzip -c "$log" > "$archive" || ! gzip -t "$archive"; then
-        echo "failed: $archive" >&2
+    # Under another name until it is tested, so that an interrupted run leaves no false archive
+    if ! gzip -c "$log" > "$archive.part" || ! gzip -t < "$archive.part"; then
+        rm -f "$archive.part"
+        echo "failed: $log" >&2
         exit 1
     fi
+    mv "$archive.part" "$archive"
     : > "$log"
     echo "rotated: $log"
 done
-find "$dir" -maxdepth 1 -type f -name '*.log.*.gz' -mtime +30 -exec rm {} +

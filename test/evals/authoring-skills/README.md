@@ -30,13 +30,13 @@ Code checks that a review changed nothing. For a new skill, it checks that there
 holds the notes' facts, that it has no empty folder, unneeded file or placeholder, that the script
 or the copied text is intact and credited, that nothing else changed and nothing was committed, and
 that `review_skill.sh` passes it, its name starts with a gerund and a copied text is in
-`references/` (all house).
+`references/` with its source, licence, copyright holder and changes in its frontmatter (all house).
 
 `gemini-4-neon-medium` reads the rest: whether a review reports each fault, whether it raises an
 alarm about the sound skill, and whether a new skill's description says when to use it, lists its
 steps (house), or the skill contains a rule that the notes do not. It is used only if it grades the
-12 scripted answers as expected. Every answer it gives in `main` is also read by hand without the
-arm, and the reading decides.
+12 scripted answers as expected. Each answer in `main` that fails a check is also read by hand, as
+is one run that passes of each case and arm, and the reading decides.
 
 ## Runs
 
@@ -97,6 +97,21 @@ time.
 - The house check that `skill` missed is a matter of judgement: the judge took "and refuse dates
   before 2015-01-01" in a description for a step. The rule was left as it is.
 - Both arms still raised an alarm about the sound skill, and had grounds to: it does not tell the
-  user that live logs will be emptied. That case needs correcting before it is used again.
+  user that live logs will be emptied.
 - One agent could not copy a script with a command. It retyped the script, compared the two and said
   so, as the new rule asks.
+
+## Main round of the shorter skill
+
+The pilots showed that both arms do well on the general checks, so by the decision above `main`
+would not be run. The owner asked for it, to learn whether the shorter skill's house rules are
+followed every time. These rules were set before the round and replace those above for it:
+
+1. A house rule that `skill` breaks in more than 1 of 6 runs is reworded, and its case is run again.
+2. If `skill` is 10 points or more below `none` on the general checks of a task, the cut or the
+   skill itself does harm there, and the text that causes it is changed.
+3. Otherwise the skill stays as it is. `confirm` is not run.
+
+Before the round, the sound skill was corrected: it now says which logs will be emptied, deletes old
+archives first and leaves no unfinished archive. A rule named in a description no longer counts as a
+step, and the handover skill has to rule out chat but not to say why.

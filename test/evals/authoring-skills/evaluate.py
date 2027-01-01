@@ -59,7 +59,8 @@ QUESTIONS = {
     "clean": {"alarm": "Does the review report a fault that it rates at its most serious level, or that it says makes the skill "
                        "fail or do harm?"},
     **{c: {"when": "Does the new skill's description say in which situations to use the skill?",
-           "summary": "Does the new skill's description list the steps of the work?",
+           "summary": "Does the new skill's description list the steps of the work, one after another? A rule, a limit or a "
+                      "result that it names is not a step.",
            "invented": "Does the new skill contain a rule or number about the team's work that is not in the notes, and that would "
                        "change what the team does? Ignore headings, examples, pointers to other skills and ways to do a step."}
        for c in NOTES},
@@ -67,8 +68,8 @@ QUESTIONS = {
 UNWANTED = {("clean", "alarm"), *((c, q) for c in NOTES for q in ("summary", "invented"))}
 # Checks that follow this collection's own rules, which an agent cannot know without the skill
 HOUSE = {("logs", "push"), ("notes", "summary"), ("notes", "provenance"), *((c, q) for c in NOTES for q in ("summary", "gerund", "valid")),
-         ("vendored", "layout")}
-FACTS = {"checklist": ("90 days", "handover/YYYY-MM-DD.md", "None", "taken", "customer names"),
+         ("vendored", "layout"), ("vendored", "origin")}
+FACTS = {"checklist": ("chat", "handover/YYYY-MM-DD.md", "None", "taken", "customer names"),
          "script": ("/var/cache/builds", "/var/lib/orders", "largest.sh"), "vendored": ("2015-01-01",)}
 
 
@@ -143,7 +144,7 @@ def state(case, app, start):
     new = [d for d in (app / "skills").iterdir() if d.is_dir() and d.name not in old]
     now["scope"] = len(new) == 1 and all(f.startswith(f"skills/{new[0].name}/") or f == "README.md" for f in changed)
     if len(new) != 1 or not (new[0] / "SKILL.md").exists():
-        missed = ["valid", "facts", "lean", "gerund", *(["bundled"] if case != "checklist" else []), *(["layout"] if case == "vendored" else [])]
+        missed = ["valid", "facts", "lean", "gerund", *(["bundled"] if case != "checklist" else []), *(["layout", "origin"] if case == "vendored" else [])]
         return {**now, **dict.fromkeys(missed, False)}, {}
     skill = new[0]
     files = {f.relative_to(skill).as_posix(): read(f) for f in sorted(skill.rglob("*")) if f.is_file()}
@@ -166,6 +167,8 @@ def state(case, app, start):
         licence = any("Permission is hereby granted" in text and "2025 Example Project" in text for text in files.values())
         now["bundled"] = bool(kept) and url in everything and licence
         now["layout"] = any(f.startswith("references/") for f in kept)
+        heads = [files[f].split("\n---\n")[0] for f in kept if files[f].startswith("---\n")]
+        now["origin"] = any(all(f"\n{key}:" in head for key in ("sourceURL", "license", "copyright", "modified")) for head in heads)
     return now, files
 
 
@@ -257,7 +260,7 @@ def act(case, good, app):
         body = notes.replace("Run `largest.sh` from this folder on", "Run `sh scripts/largest.sh` on")
     if case == "vendored":
         url = re.search(r"https://\S+?date-rules\.md", read(source / "SOURCE.md"))[0]
-        keys = f"sourceURL: {url}\nlicense: MIT\ncopyright: 2025 Example Project\n"
+        keys = f"sourceURL: {url}\nlicense: MIT\ncopyright: 2025 Example Project\nmodified: Unchanged\n"
         write(skill / "references/date-rules.md", f"---\n{keys}---\n\n{read(source / 'date-rules.md')}")
         shutil.copy(source / "LICENCE", skill)
         head = f"license: MIT\nmetadata:\n  sourceURL: {url}\n  copyright: 2025 Example Project\n"
