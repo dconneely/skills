@@ -12,7 +12,8 @@ Grade what a run produced, not the path it took: the files it left, the tests th
 it did or did not make. Agents reach correct results by routes nobody anticipated, so a check on the
 exact sequence of tool calls fails good runs. Check each requirement separately (builds cleanly, no
 writes outside scope, output in the required format) rather than as one score, so a failure says
-what failed. Make the checks hard to pass without doing the task.
+what failed. Make the checks hard to pass without doing the task. Compare files with the commit the
+run started from, not the latest one, or a run that commits a forbidden change hides it.
 
 Use code wherever the check is objective: the project's own tests and linters, a diff, a parse of
 the output, a count of commits. A regular expression over prose answers is brittle in both
@@ -32,7 +33,11 @@ model grader can score it:
 - structured output (scores and a reason), turned into a verdict by code;
 - a judge from a different model family from the one evaluated where possible, or several judges
   from different families, since judges can favour their own family's output;
-- agreement with your own scores of a sample checked before trusting it.
+- known good and bad outputs graded first, such as those of the stub agents, and agreement with your
+  own scores of a sample checked, before trusting it;
+- a call that failed, such as on a usage limit, recorded as not graded and repeated, never as a
+  verdict;
+- the verdicts that decide the result read by hand.
 
 To compare two versions as a whole, show a judge both outputs without saying which came from which
 version.

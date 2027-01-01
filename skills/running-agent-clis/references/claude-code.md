@@ -43,6 +43,10 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
 - `--bare` needs `ANTHROPIC_API_KEY` or an `apiKeyHelper`: on a subscription sign-in it prints
   `Not logged in · Please run /login` and exits with status 1. Its `--help` says that it also skips
   `CLAUDE.md` discovery. (claude 2.1.358, Windows, 2026-12-29; observed)
+- A built-in command works as the prompt of a `-p` run if `--disable-slash-commands` is left out:
+  `/code-review high main...HEAD` reviewed the branch in 12 of 12 runs on `claude-haiku-5-5`. It
+  gave its findings in the final answer, and used neither subagents nor `ReportFindings`. (claude
+  2.1.358, Windows, 2027-01-01; observed)
 
 ## User-level configuration
 
@@ -78,6 +82,8 @@ documentation first: [headless use](https://code.claude.com/docs/en/headless),
   rule with a path had no effect. (claude 2.1.358, Windows, 2026-12-31; observed)
 - An allow rule for `python -m unittest:*` refused `python -B -m unittest`. Agents add flags of
   their own like this, so allow the variants the model uses. (claude 2.1.358, Windows, 2026-12-29;
+  observed) For a script, `PowerShell(python *tool.py*)` also allowed its full path and `-I`. A
+  command that changed directory first was still refused. (claude 2.1.358, Windows, 2027-01-01;
   observed)
 - A `--disallowedTools` rule for `PowerShell(git tag:*)` refused the whole compound command
   `git --version; git tag --list`, with

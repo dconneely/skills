@@ -106,6 +106,11 @@ or `Security` - never internal refactors.
 - `running-agent-clis` no longer covers investigating a harness's own subagents, for which it almost
   never loaded. Its references keep the recorded behaviour of native subagents.
 
+- `evaluate-agent-instructions` says to check the cases' difficulty with a pilot, compare with what
+  a user would otherwise have, play a second party with a script, and never count a failed grader
+  call as a verdict. `running-agent-clis` records that Claude Code's `/code-review` works in a `-p`
+  run, and which allow rule for a script covers its full path.
+
 - `evaluate-agent-instructions` says to record whether the model was shown a skill's name and
   description in a trigger test, since some agents list only names.
 

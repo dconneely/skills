@@ -51,8 +51,7 @@ or wrong.
 - `--print-timeout` stops the run and returns the partial response, with exit status 3 and an
   `AGY_ERROR` line whose `status` is `DEADLINE_EXCEEDED` and `reason` is `print_timeout`. (agy
   1.6.4, Windows, 2026-12-29; observed) A provider quota failure also exits with status 3, with
-  `RESOURCE_EXHAUSTED`, so tell them apart by the status. (agy 1.5.14, Windows, 2026-11-22;
-  observed)
+  `RESOURCE_EXHAUSTED`, so tell them apart by the status. (agy 1.6.7, Windows, 2027-01-01; observed)
 - Without `--add-dir`, agy used its working directory as the workspace and wrote there. (agy 1.6.4,
   Windows, 2026-12-29; observed)
 - On Windows, give `--add-dir` a path as `D:/...` or `D:\...`. One as `/d/...` was dropped without

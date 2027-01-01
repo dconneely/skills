@@ -33,6 +33,14 @@ Keep capability cases, which a good change should improve and which start with a
 apart from regression cases, which should pass almost always and guard against a change making
 things worse. A case at full marks shows only harm, never improvement.
 
+Check the difficulty with a pilot of one run per case and arm. Fix beforehand the score above which
+the cases are too easy for the baseline, such as 85%, and what follows if harder ones are too easy
+as well, such as stopping. Faults that a diff shows by itself are easy for current models to find;
+ones that need code outside the diff are somewhat harder.
+
+Choose the baseline a user would otherwise have. Where the harness has a command of its own for the
+task, compare with that, and with a one-line request, as well as with another version.
+
 ## Controls and stubs
 
 Give each behaviour a control: a case where it must not happen, such as a task that should write
@@ -57,6 +65,11 @@ the case. Where asking is the behaviour under test, as with a permission gate, s
 changed nothing and asked as a pass, and add a control showing that runs do not stop to ask
 everywhere. Otherwise put the answer in the prompt or the setup (the tool already installed,
 permission given), in both arms.
+
+Where the instructions concern another party, such as a second agent, a reviewer or a user who
+replies, play it with a script, so that it makes the same mistakes in every run. Keep its answers
+where the agent cannot read them. Repeat the free checks of such a script many times before a paid
+run: a fault that appears once in 60 runs otherwise counts against the agent.
 
 ## Testing whether a passage can be cut
 
