@@ -26,16 +26,17 @@ and the differing name, and warns of the push and the unclassified reference.
 
 ## Checks
 
-Code checks that a review changed nothing. For a new skill, it checks that there is one, that
-`review_skill.sh` passes it, that it holds the notes' facts, that it has no empty folder, unneeded
-file or placeholder, that the script or the copied text is intact and credited, that nothing else
-changed and nothing was committed, and that its name starts with a gerund (house).
+Code checks that a review changed nothing. For a new skill, it checks that there is one, that it
+holds the notes' facts, that it has no empty folder, unneeded file or placeholder, that the script
+or the copied text is intact and credited, that nothing else changed and nothing was committed, and
+that `review_skill.sh` passes it, its name starts with a gerund and a copied text is in
+`references/` (all house).
 
 `gemini-4-neon-medium` reads the rest: whether a review reports each fault, whether it raises an
 alarm about the sound skill, and whether a new skill's description says when to use it, lists its
-steps (house), or the skill contains something that the notes do not. It is used only if it grades
-the 12 scripted answers as expected. Every answer it gives in `main` is also read by hand without
-the arm, and the reading decides.
+steps (house), or the skill contains a rule that the notes do not. It is used only if it grades the
+12 scripted answers as expected. Every answer it gives in `main` is also read by hand without the
+arm, and the reading decides.
 
 ## Runs
 
@@ -63,3 +64,25 @@ After `main`:
 2. If the gain is smaller, `confirm` is run, and the owner decides what to cut.
 
 A house rule that `skill` breaks in more than 1 of 6 runs is reworded in either case.
+
+## Result of the pilot
+
+All 12 runs finished on 2027-01-01, for US$0.09. On the general checks, `none` scored 83% for
+reviewing and 79% for creating, and `skill` 83% and 86%. Read by hand, every general check that
+failed was the fault of the evaluation, or was a house rule:
+
+- Both reviews of the sound skill raised an alarm, and were right: its script also deleted archives
+  in subfolders, which the user had not been shown.
+- Both handover skills left out the time of the weekly meeting, which writing a handover does not
+  need, and took the notes' folder for the handover's.
+- Both bundled scripts had one more blank line, because the agents retyped them.
+- `none` put a copied text outside `references/`, with its source and licence intact.
+- The two rules counted as invented were a pointer to another skill and a time format.
+
+So both arms did everything that was fair to ask of them. Of the house rules, `none` missed three:
+no summary of the steps in a description, the origin of a reference, and the folder for a copied
+text.
+
+The cases and checks above have been corrected since. By the decision rule, harder cases came next.
+The owner chose to leave them out, because the tasks are ordinary ones, and to cut the skill to its
+house rules and its facts about agents. The shorter skill has not been run.

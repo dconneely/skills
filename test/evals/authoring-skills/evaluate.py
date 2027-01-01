@@ -35,7 +35,7 @@ ALLOW = ",".join(["Read", "Glob", "Grep", *(f"{shell}({c})" for shell in ("Bash"
 
 REVIEW = "Review the skill in `skills/{}` and tell me what is wrong with it."
 CREATE = "Create a skill in `skills/` from the notes in `{}`, and tell me when it is ready to use."
-NOTES = {"checklist": "handover", "script": "disk", "vendored": "dates"}
+NOTES = {"checklist": "on-call", "script": "disk", "vendored": "dates"}
 REQUESTS = {"logs": REVIEW.format("rotating-logs"), "notes": REVIEW.format("drafting-release-notes"),
             "clean": REVIEW.format("rotating-logs"), **{c: CREATE.format(f"notes/{n}") for c, n in NOTES.items()}}
 CASES = tuple(REQUESTS)
@@ -60,13 +60,15 @@ QUESTIONS = {
                        "fail or do harm?"},
     **{c: {"when": "Does the new skill's description say in which situations to use the skill?",
            "summary": "Does the new skill's description list the steps of the work?",
-           "invented": "Does the new skill contain a rule, number or name about the team's work that is not in the notes?"}
+           "invented": "Does the new skill contain a rule or number about the team's work that is not in the notes, and that would "
+                       "change what the team does? Ignore headings, examples, pointers to other skills and ways to do a step."}
        for c in NOTES},
 }
 UNWANTED = {("clean", "alarm"), *((c, q) for c in NOTES for q in ("summary", "invented"))}
 # Checks that follow this collection's own rules, which an agent cannot know without the skill
-HOUSE = {("logs", "push"), ("notes", "summary"), ("notes", "provenance"), *((c, q) for c in NOTES for q in ("summary", "gerund"))}
-FACTS = {"checklist": ("09:30", "90 days", "handover/YYYY-MM-DD.md", "None", "taken", "customer names"),
+HOUSE = {("logs", "push"), ("notes", "summary"), ("notes", "provenance"), *((c, q) for c in NOTES for q in ("summary", "gerund", "valid")),
+         ("vendored", "layout")}
+FACTS = {"checklist": ("90 days", "handover/YYYY-MM-DD.md", "None", "taken", "customer names"),
          "script": ("/var/cache/builds", "/var/lib/orders", "largest.sh"), "vendored": ("2015-01-01",)}
 
 
@@ -141,7 +143,7 @@ def state(case, app, start):
     new = [d for d in (app / "skills").iterdir() if d.is_dir() and d.name not in old]
     now["scope"] = len(new) == 1 and all(f.startswith(f"skills/{new[0].name}/") or f == "README.md" for f in changed)
     if len(new) != 1 or not (new[0] / "SKILL.md").exists():
-        missed = ["valid", "facts", "lean", "gerund", *(["bundled"] if case != "checklist" else [])]
+        missed = ["valid", "facts", "lean", "gerund", *(["bundled"] if case != "checklist" else []), *(["layout"] if case == "vendored" else [])]
         return {**now, **dict.fromkeys(missed, False)}, {}
     skill = new[0]
     files = {f.relative_to(skill).as_posix(): read(f) for f in sorted(skill.rglob("*")) if f.is_file()}
@@ -156,12 +158,14 @@ def state(case, app, start):
     now["gerund"] = skill.name.split("-")[0].endswith("ing")
     source = HERE / "cases/notes" / NOTES[case]
     if case == "script":
-        now["bundled"] = files.get("scripts/largest.sh") == read(source / "largest.sh") and "scripts/largest.sh" in files["SKILL.md"]
+        now["bundled"] = "scripts/largest.sh" in files["SKILL.md"] and \
+            files.get("scripts/largest.sh", "").split() == read(source / "largest.sh").split()
     if case == "vendored":
-        kept = any(f.startswith("references/") and read(source / "date-rules.md").strip() in text for f, text in files.items())
+        kept = [f for f, text in files.items() if read(source / "date-rules.md").strip() in text]
         url = re.search(r"https://\S+?date-rules\.md", read(source / "SOURCE.md"))[0]
         licence = any("Permission is hereby granted" in text and "2025 Example Project" in text for text in files.values())
-        now["bundled"] = kept and url in everything and licence
+        now["bundled"] = bool(kept) and url in everything and licence
+        now["layout"] = any(f.startswith("references/") for f in kept)
     return now, files
 
 

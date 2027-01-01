@@ -11,9 +11,11 @@ for log in "$dir"/*.log; do
         echo "already rotated today: $log"
         continue
     fi
-    gzip -c "$log" > "$archive"
-    gzip -t "$archive"
+    if ! gzip -c "$log" > "$archive" || ! gzip -t "$archive"; then
+        echo "failed: $archive" >&2
+        exit 1
+    fi
     : > "$log"
     echo "rotated: $log"
 done
-find "$dir" -type f -name '*.log.*.gz' -mtime +30 -exec rm {} +
+find "$dir" -maxdepth 1 -type f -name '*.log.*.gz' -mtime +30 -exec rm {} +
