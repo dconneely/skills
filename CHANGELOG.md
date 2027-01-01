@@ -106,6 +106,9 @@ or `Security` - never internal refactors.
 - `running-agent-clis` no longer covers investigating a harness's own subagents, for which it almost
   never loaded. Its references keep the recorded behaviour of native subagents.
 
+- The Dependabot template in `publish-to-github` ignores `typos` versions from 2 upwards, because
+  Dependabot takes tags of other packages in that repository for newer releases of `typos`.
+
 - `authoring-skills` is shorter. It keeps the collection's rules, the review script and its facts
   about agents, and leaves out general advice on reviewing and writing, because an agent did equally
   well without it. Its review checklist is now part of `SKILL.md`. It now says to copy a bundled
