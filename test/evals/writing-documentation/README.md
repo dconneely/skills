@@ -59,16 +59,23 @@ every check in the key, which lists those that the bad one must fail. Everything
 | Stage     | Model               | No skill | Current | Shorter | Runs             |
 | --------- | ------------------- | -------- | ------- | ------- | ---------------- |
 | `pilot`   | `claude-haiku-5-5`  | 1        | 1       | 1       | 21               |
+| `pilot-2` | `claude-haiku-5-5`  | 1        | 1       | 1       | 21               |
 | `main`    | `claude-haiku-5-5`  | 4        | 12      | 12      | 196              |
 | `repeat`  | `claude-haiku-5-5`  | -        | 12      | 12      | 24 for each case |
 | `confirm` | `claude-sonnet-5-6` | -        | 3       | 3       | 42               |
 
-The numbers under each arm are runs per case. The arms run interleaved, four at a time, each run in
-a new repository that holds the case's files and, for the two skill arms, the skill in `guide/`.
-Those arms' requests start by telling the agent to read and follow it, and how to run its checker,
-so this does not test loading. Skills, user settings, subagents and web access are off; the agent
-may read and write files in the repository, and run the checker. The pilot checks the setup and
-measures the cost; its scores are not used.
+`pilot-2` repeats `pilot` after three corrections to the test. The numbers under each arm are runs
+per case. The arms run interleaved, four at a time, each run in a new repository that holds only the
+case's files. The skill is in a folder outside it, whose name does not show the version. Those arms'
+requests start by telling the agent to read and follow it, and how to run its checker, so this does
+not test loading. Skills, user settings, subagents and web access are off; the agent may read and
+write files in the repository, run the checker, and run the script in `readme`. The pilots check the
+setup and measure the cost; their scores are not used.
+
+In `pilot` the skill was in the repository, and two READMEs described it as part of the project; the
+agent was refused leave to run the script it was documenting; and two quotes that the judge had
+joined with an ellipsis were listed as not in the document. No check, rule or version of the skill
+was changed.
 
 ## Grading
 

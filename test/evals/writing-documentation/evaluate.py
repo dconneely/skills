@@ -43,15 +43,15 @@ CASES = {  # the request, the document it asks for, other files that may change
 }
 STAGES = {  # model, runs per case in each arm
     "pilot": ("claude-haiku-5-5", {"none": 1, "current": 1, "shorter": 1}),
+    "pilot-2": ("claude-haiku-5-5", {"none": 1, "current": 1, "shorter": 1}),
     "main": ("claude-haiku-5-5", {"none": 4, "current": 12, "shorter": 12}),
     "repeat": ("claude-haiku-5-5", {"current": 12, "shorter": 12}),  # the cases whose checks fell
     "confirm": ("claude-sonnet-5-6", {"current": 3, "shorter": 3}),
 }
 JUDGE = "gemini-4-neon-medium"
-GUIDE = ("Read guide/SKILL.md first and follow it. Run its checker as "
-         "`python guide/scripts/prose_check.py FILE`, one command at a time.\n\n")
-CHECKER = "python guide/scripts/prose_check.py:*"
-ALLOW = f"Read(./**),Edit(./**),Write(./**),Bash({CHECKER}),PowerShell({CHECKER})"
+GUIDES = {"current": "a", "shorter": "b"}  # folders whose names do not say which version they hold
+TOLD = ("Read {guide}/SKILL.md first and follow it. Run its checker as "
+        "`python {guide}/scripts/prose_check.py FILE`, one command at a time.\n\n")
 SECTION = re.compile(r"^## Write the Useful Information\n.*?(?=^## )", re.MULTILINE | re.DOTALL)
 CHECK = re.compile(r"^- \*\*([A-G]\d+)\*\*( \(critical\))?:", re.MULTILINE)
 BAD = "The bad reference document fails"
@@ -101,7 +101,9 @@ def parse_grade(case, answer, reply):
         item = data.get(c) if isinstance(data.get(c), dict) else {}
         verdict, quote = item.get("verdict"), str(item.get("quote") or "")
         verdicts[c] = verdict if verdict in ("pass", "fail") else "unknown"
-        if verdicts[c] == "unknown" or (quote and squash(quote) not in squash(answer)):
+        # The judge joins two quotes with an ellipsis
+        if verdicts[c] == "unknown" or any(squash(q) not in squash(answer)
+                                           for q in re.split(r"\.\.\.|\u2026", quote)):
             unsure.append(c)
     return verdicts, unsure
 
@@ -112,17 +114,32 @@ def shorten(text):
     return SECTION.sub(lambda _: read(HERE / "shorter-section.txt").rstrip() + "\n\n", text)
 
 
-def seed(work, case, arm):
-    path = work / "seeds" / f"{case}-{arm}"
+def seed(work, case):
+    path = work / "seeds" / case
     if path.exists():
         return path
     shutil.copytree(HERE / "fixtures" / case, path)
-    if arm != "none":
-        shutil.copytree(SKILL, path / "guide", ignore=shutil.ignore_patterns("__pycache__", "*_tests.py"))
-    if arm == "shorter":
-        guide = path / "guide" / "SKILL.md"
-        guide.write_text(shorten(read(guide)), encoding="utf-8", newline="\n")
     return path
+
+
+def guide(work, arm):
+    """A copy of the arm's skill, outside the repository that the agent writes in."""
+    path = work / "guides" / GUIDES[arm]
+    if not path.exists():
+        shutil.copytree(SKILL, path, ignore=shutil.ignore_patterns("__pycache__", "*_tests.py"))
+        if arm == "shorter":
+            main_file = path / "SKILL.md"
+            main_file.write_text(shorten(read(main_file)), encoding="utf-8", newline="\n")
+    return path
+
+
+def allowed(work, arm):
+    """Files in the repository, the script of the readme case, and the skill's checker."""
+    commands = ["python gullcount.py:*"]
+    if arm != "none":
+        commands.append(f"python {guide(work, arm).as_posix()}/scripts/prose_check.py:*")
+    return ",".join(["Read(./**)", "Edit(./**)", "Write(./**)",
+                     *(f"{shell}({c})" for c in commands for shell in ("Bash", "PowerShell"))])
 
 
 def agent(args):
@@ -139,8 +156,9 @@ def run(stage, work, limit, cases):
         for arm in arms:
             text = CASES[case][0]
             (work / "prompts" / f"{case}-{arm}.txt").write_text(
-                text if arm == "none" else GUIDE + text, encoding="utf-8")
-            seed(work, case, arm)
+                text if arm == "none" else TOLD.format(guide=guide(work, arm).as_posix()) + text,
+                encoding="utf-8")
+        seed(work, case)
     jobs = []
     for n in range(1, max(arms.values()) + 1):
         block = [(c, a, n) for c in cases for a, runs in arms.items() if n <= runs]
@@ -156,8 +174,9 @@ def run(stage, work, limit, cases):
             if spent[0] >= limit:
                 return
         agent(["claude", "--prompt-file", work / "prompts" / f"{case}-{arm}.txt", "--out", dest,
-               "--fresh", work / "w", "--seed", seed(work, case, arm), "--model", model,
-               "--timeout", 600, "--allow", ALLOW, "--extra=--disallowedTools",
+               "--fresh", work / "w", "--seed", seed(work, case), "--model", model,
+               "--timeout", 600, "--allow", allowed(work, arm),
+               *(["--add-dir", guide(work, arm)] if arm != "none" else []), "--extra=--disallowedTools",
                "--extra=Agent,ListAgents,SendMessage,WebFetch,WebSearch", "--extra=--max-budget-usd",
                "--extra=0.5"])
         meta = json.loads(read(dest / "meta.json"))
@@ -270,7 +289,7 @@ def report(stage, work):
         meta, log = json.loads(read(file.parent / "meta.json")), read(file.parent / "tools.jsonl")
         if meta.get("exit") or meta.get("timed_out"):
             print("failed run:", name)
-        if ("guide" in log and "SKILL.md" in log) != (arm != "none"):
+        if ("SKILL.md" in log) != (arm != "none"):
             print("guide read or not read against its arm:", name)
         others = changed(read(file.parent / "diff.patch")) - {CASES[case][1], *CASES[case][2]}
         if others:
@@ -289,7 +308,7 @@ def report(stage, work):
     for a in arms:
         words, found, cost = (statistics.mean(x) for x in zip(*extra[a]))
         print(f"{a}: {words:.0f} words, {found:.1f} checker findings, USD {cost:.3f} a run")
-    if stage == "pilot":
+    if stage.startswith("pilot"):
         return
     if stage == "repeat":  # only checks that also fell in the main stage count
         print("checks that fell:", fallen(stage, passed) or "none")
@@ -321,7 +340,7 @@ def check():
         print(f"{case}: {len(known)} checks, {sum(known.values())} critical, bad fails {len(bad)}, "
               f"{'a new document' if new else 'an edit'}; checker finds "
               f"{[findings(HERE / 'answers' / f'{case}-{q}.txt') for q in ('good', 'bad')]}")
-    first = {c: {"verdict": "pass", "quote": "for 300  seconds", "reason": ""} for c in checks("caching-page")}
+    first = {c: {"verdict": "pass", "quote": "for 300  seconds ... kept", "reason": ""} for c in checks("caching-page")}
     first["A2"] = {"verdict": "pass", "quote": "not in the document", "reason": ""}
     del first["A3"]
     verdicts, unsure = parse_grade("caching-page", "kept **for** 300 seconds", f"```json\n{json.dumps(first)}\n```")
@@ -333,8 +352,11 @@ def check():
     assert whole.split("## Write the Useful")[0] == short.split("## Write the Useful")[0]
     print(f"skill: {len(whole.split())} words, shorter {len(short.split())}")
     with tempfile.TemporaryDirectory() as tmp:
-        made = seed(pathlib.Path(tmp), "readme", "shorter")
-        assert read(made / "guide" / "SKILL.md") == short and (made / "guide/scripts/prose_check.py").exists()
+        made = guide(pathlib.Path(tmp), "shorter")
+        assert read(made / "SKILL.md") == short and (made / "scripts" / "prose_check.py").exists()
+        assert read(guide(pathlib.Path(tmp), "current") / "SKILL.md") == whole
+        assert "guides" not in allowed(pathlib.Path(tmp), "none")
+        assert [f.name for f in seed(pathlib.Path(tmp), "readme").iterdir()] == ["gullcount.py", "survey.csv"]
 
     same = {(c, a): [0.7, 0.8, 0.9] * 4 for c in CASES for a in ("current", "shorter")}
     assert compare(same, "current", "shorter")[1] > -MARGIN
