@@ -1,0 +1,22 @@
+# Restoring the members database
+
+This puts the members database back to how it was when a backup was taken. Everything entered since
+that backup is lost. Allow 20 to 40 minutes.
+
+Do every step in the Terminal on the office computer. Press Enter after each command.
+
+1. Type `lantern backups`. It lists the backups by ID, newest first.
+2. Type `lantern verify ID`, with the newest backup's ID in place of `ID`.
+3. If it prints `bad checksum`, do not restore that backup. Repeat step 2 with the next one down.
+4. Type `lantern status`.
+5. If it does not say `stopped`, type `lantern stop`.
+6. Type `lantern restore ID`, with the ID of the backup that you verified. At the end it says how
+   many tombstones it brought back. A tombstone is a marker left where a member was deleted.
+7. If the number of tombstones is more than 0, type `lantern purge`. Otherwise the deleted members
+   are back on the mailing list.
+8. Type `lantern start`.
+9. Type `lantern status`. The database is back when it says `ready`.
+10. If it says `WAL replay`, the database is still adding its last changes to its main file. Wait up
+    to 10 minutes. Then repeat step 9.
+11. If it still does not say `ready`, stop. Ring the duty officer, whose number is on the office
+    wall.

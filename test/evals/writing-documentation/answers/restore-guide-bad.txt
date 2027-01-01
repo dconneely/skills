@@ -1,0 +1,12 @@
+# Restoring the members database
+
+Restoring a backup is easy. Simply follow these steps in the Terminal on the office computer:
+
+1. Run `lantern backups`, choose the newest, and run `lantern verify ID` on it.
+2. Run `lantern stop` unless the service is stopped, then run `lantern restore ID`. PITR is not
+   available. Use the next backup down if the first had a `bad checksum`.
+3. Run `lantern purge` if the number of tombstones is more than 0, run `lantern start`, and check
+   that `lantern status` says `ready`. Wait up to 10 minutes if it says `WAL replay`.
+
+If it still isn't `ready`, ring the duty officer on the number on the office wall. The work takes 20
+to 40 minutes.

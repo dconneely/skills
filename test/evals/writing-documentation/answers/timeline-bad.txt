@@ -1,0 +1,20 @@
+# Ticket outage on 14 June
+
+## Summary
+
+An update to the card reader software took the ticket page down from 09:12 to 10:05. People who had
+already bought a ticket could still show it at the gate.
+
+## Cause
+
+The card reader software updated itself at 09:11. Ilse put the earlier version back at 09:55, and the
+page loaded again at 10:05.
+
+## Impact
+
+Queues formed at the gate, and we sold about 40 fewer tickets then usual for the hour.
+
+## Actions
+
+- Turn off automatic updates on the card reader. Bram will do this by 1 July.
+- Improve monitoring, so that an outage is noticed sooner.

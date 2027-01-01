@@ -1,0 +1,16 @@
+# Caching
+
+croft keeps the results of a build in a cache. On the 2,000 notes of the sample collection, a build
+took 41 seconds without the cache and 6 seconds with it.
+
+Each entry expires after 300 seconds. To change this, set the `CROFT_CACHE_TTL` environment variable
+to a number of seconds.
+
+- `--no-cache` skips the cache for one build.
+- `--refresh` rebuilds the cache from scratch.
+
+After moving notes to another folder, you should clear the cache with `croft cache clear`.
+
+For a small collection, the cache might take up more space than the notes.
+
+In 0.2.4, a build may have returned stale notes after a note was renamed. This was fixed in 0.2.5.

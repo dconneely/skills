@@ -1,0 +1,21 @@
+# Rebuilding the index on save
+
+Status: undecided.
+
+`croft build` builds the search index, and `croft watch` leaves it alone, so a search during
+`croft watch` misses what was written since the last build. Two people have asked about this.
+
+## Options
+
+- Rebuild the whole index on every save. This is the simplest change. A rebuild took 3.1 seconds on
+  the 2,000-note sample, measured over five runs on the build machine, so each save would take
+  seconds to show up.
+- Update the index for the changed note only. Juno expects this to take well under a second, but
+  nobody has tried it. The index file has no way to remove one note, so its format would have to
+  change.
+- Leave the index to `croft build`, and say on the search page when it was built.
+
+## What is not known
+
+- How long an update for one note takes.
+- How large people's collections are.

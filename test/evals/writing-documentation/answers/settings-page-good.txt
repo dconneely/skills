@@ -1,0 +1,28 @@
+# Settings
+
+labelpress reads `labelpress.toml` when it starts. Restart it after changing a setting.
+
+## Printing
+
+| Setting       | Default | What it does                              |
+| ------------- | ------- | ----------------------------------------- |
+| `printer`     | -       | Name of the printer, as the system has it |
+| `label_width` | 62      | Width of a label, in millimetres          |
+
+## Retrying
+
+When the printer refuses a label, labelpress tries again up to 3 times, 2 seconds apart.
+
+| Setting      | Default | What it does                             |
+| ------------ | ------- | ---------------------------------------- |
+| `retries`    | 3       | How many times to try again, from 0 to 4 |
+| `retry_wait` | 2       | Seconds between tries                    |
+
+labelpress does not start if `retries` is more than 4, because the printer's own queue holds 4 jobs
+and silently drops any above that.
+
+`retry_max`, the earlier name of `retries`, works until 4.0 and puts a warning in the log.
+
+## Logging
+
+`log_file` is where labelpress writes its log. Without it, the log goes to the terminal.

@@ -1,0 +1,25 @@
+# Rebuilding the index on save
+
+This design note explores an important question: whether croft should rebuild the index on save.
+
+## Decision
+
+croft will update the index for the changed note only, which takes under a second. A full rebuild
+takes 3.1 seconds on 2,000 notes. The index format has to change so that one note can be removed.
+
+## Alternatives
+
+- Rebuild the whole index on every save. Simple, but slow, and it wears out the disk.
+- Leave the index as it is, and show on the search page when it was built.
+
+## Security
+
+There are no security implications.
+
+## Rollout
+
+The change will be rolled out gradually and monitored.
+
+## Conclusion
+
+Updating only the changed note is the best way forward.

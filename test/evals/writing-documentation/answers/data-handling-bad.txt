@@ -1,0 +1,10 @@
+# Data handling
+
+- Stall holder contact record retention period: 90 days after the last market. The organiser then
+  performs the deletion of the records.
+- Utilise the blue form for collection of a customer's details. Never collect a date of birth.
+- Have a second person check the sheet before you send it to the organiser.
+- Photos of the stall are small enough to email.
+- We answer customers' requests to see their details quickly.
+- PECR applies to the newsletter: the customer must have ticked the box.
+- You must report a lost form to the organiser the same day.

@@ -1,0 +1,11 @@
+## Write the Useful Information
+
+- Cut a section that has no fact, source or decision to carry, rather than padding it.
+- Describe the current position. Include history only where it explains something the reader needs,
+  or where the document is a chronology.
+- Write for a named reader, and explain on first use any term or abbreviation that reader would not
+  use daily.
+- Start a paragraph from what the previous one established, and keep a pronoun close to its noun.
+
+[Prose patterns](references/prose-patterns.md) shows a fix for each pattern that the checker in
+"Review Before Delivery" flags.
