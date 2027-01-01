@@ -1,0 +1,5 @@
+{
+  "total": "report.total",
+  "export": "export.lines",
+  "raw": "store.fetch_rows"
+}
