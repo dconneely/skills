@@ -88,6 +88,10 @@ on `readme` only. No check, rule or version of the skill was changed.
 - Every verdict of `unknown`, every quote that is not in the document and every check that fell is
   read by hand. So are 24 documents of the main stage without the judge's verdicts; below 90%
   agreement, all are graded by reading.
+- After `main`, B2 is read by hand in every `design-note` document of the two versions, without the
+  version being shown, because the judge missed unsupported claims there. An invented claim about
+  the options fails it, such as "this needs no code change" for the third. In `repeat`, B2 is read
+  the same way and the hand verdicts count.
 - A run's score is the share of its checks that pass. A run that leaves no document, or leaves the
   given one as it was, scores nothing; a provider failure is run again.
 - Length, the checker's findings, cost and other changed files are reported, and decide nothing.
